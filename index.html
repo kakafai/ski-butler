@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0D1110" />
+  <title>滑雪大管家 · Ikon & 北海道</title>
+  <style>
+    :root {
+      --bg: #0c100f;
+      --surface: #151b19;
+      --surface-2: #1c2422;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef3f1;
+      --muted: #8ea09a;
+      --emerald: #5eead4;
+      --emerald-bg: rgba(94, 234, 212, 0.14);
+      --gold: #fbbf24;
+      --amber-card: linear-gradient(155deg, #523b15 0%, #3a290d 55%, #241908 100%);
+      --green-card: linear-gradient(155deg, #134237 0%, #0d2e26 55%, #0a1f1a 100%);
+      --red-card: linear-gradient(155deg, #541d1d 0%, #3a1212 55%, #240b0b 100%);
+      --radius: 18px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; justify-content: center;
+      padding: env(safe-area-inset-top, 12px) 12px calc(env(safe-area-inset-bottom, 20px) + 24px);
+    }
+
+    .app { width: 100%; max-width: 460px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 10px; }
+    .avatar-wrap { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #34d399, #0f766e);
+      display: grid; place-items: center; font-size: 19px;
+      box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.25);
+    }
+    .title-group h1 { margin: 0; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .status-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .ikon-pill {
+      font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
+      background: rgba(251, 191, 36, 0.18); color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 1px 6px; border-radius: 999px;
+    }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .seg {
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px;
+    }
+    .seg button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 11px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .seg button.active { background: var(--emerald); color: #08201b; }
+
+    .refresh-btn {
+      margin-left: auto; border: none; background: var(--emerald); color: #08201b;
+      font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 999px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .refresh-btn:active { transform: scale(0.96); }
+    .refresh-btn.loading .spin { animation: spin 0.9s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Region Filter */
+    .filter-row {
+      display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex: 0 0 auto; background: transparent; border: 1px solid var(--border);
+      color: var(--muted); font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #1f2d29; border-color: rgba(94, 234, 212, 0.5); color: var(--emerald);
+    }
+
+    .resort-scroll {
+      display: flex; gap: 7px; overflow-x: auto;
+      padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none;
+    }
+    .resort-scroll::-webkit-scrollbar { display: none; }
+
+    .resort-chip {
+      flex: 0 0 auto; background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .resort-chip.active {
+      background: var(--emerald-bg); border-color: rgba(94, 234, 212, 0.45); color: var(--emerald);
+    }
+    .chip-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block;
+    }
+
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 14px; gap: 2px; }
+    .tab-btn {
+      flex: 1; background: transparent; border: none; color: var(--muted);
+      font-size: 13px; font-weight: 600; padding: 10px 4px; cursor: pointer; position: relative; white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--emerald); }
+    .tab-btn.active::after {
+      content: ""; position: absolute; left: 16%; right: 16%; bottom: -1px;
+      height: 2.5px; border-radius: 2px; background: var(--emerald);
+    }
+
+    .panel { display: none; animation: fadeIn 0.2s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .verdict-card {
+      border-radius: 20px; padding: 18px 16px; margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .verdict-card.go { background: var(--green-card); border-color: rgba(94, 234, 212, 0.28); }
+    .verdict-card.caution { background: var(--amber-card); border-color: rgba(245, 158, 11, 0.32); }
+    .verdict-card.hold { background: var(--red-card); border-color: rgba(248, 113, 113, 0.35); }
+
+    .verdict-route {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+      text-transform: uppercase; opacity: 0.8; margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .verdict-headline { font-size: 24px; font-weight: 800; line-height: 1.25; margin: 0 0 12px; }
+    .verdict-bullets { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+    .verdict-bullets li { font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.92); display: flex; gap: 8px; }
+    .verdict-bullets .dot { color: var(--emerald); font-weight: 900; }
+    .verdict-footer {
+      font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px;
+    }
+
+    .alert-card {
+      background: #1a1914; border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px;
+    }
+    .alert-card.ok { background: #121c19; border-color: rgba(94, 234, 212, 0.22); }
+    .alert-title { font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 5px; }
+    .alert-card.ok .alert-title { color: var(--emerald); }
+    .alert-body { font-size: 12.5px; line-height: 1.5; color: #c7d1cd; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+    .card-title { font-size: 14px; font-weight: 700; margin: 0; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--emerald-bg); color: var(--emerald);
+    }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--gold); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .metric-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .metric-val { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+    .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    .layer-list { display: flex; flex-direction: column; gap: 9px; }
+    .layer-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
+    .layer-tag { flex: 0 0 62px; font-size: 11.5px; font-weight: 700; color: var(--emerald); padding-top: 1px; }
+    .layer-desc { font-size: 13px; line-height: 1.45; }
+
+    .hourly-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
+    .hourly-strip::-webkit-scrollbar { display: none; }
+    .hour-col {
+      flex: 0 0 50px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      background: var(--surface-2); border-radius: 12px; padding: 8px 4px; border: 1px solid var(--border);
+    }
+    .hour-time { font-size: 11px; color: var(--muted); }
+    .hour-bar-wrap { height: 44px; width: 12px; background: rgba(255, 255, 255, 0.06); border-radius: 6px; display: flex; align-items: flex-end; overflow: hidden; }
+    .hour-bar { width: 100%; background: linear-gradient(180deg, #5eead4, #0ea5e9); border-radius: 6px; min-height: 2px; }
+    .hour-snow { font-size: 11px; font-weight: 700; color: #7dd3fc; }
+    .hour-temp { font-size: 12px; font-weight: 700; }
+
+    .day-row { display: grid; grid-template-columns: 66px 32px 1fr 78px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .day-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .day-name { font-weight: 600; }
+    .day-snow { color: #7dd3fc; font-weight: 700; font-size: 12.5px; }
+    .day-temps { text-align: right; font-variant-numeric: tabular-nums; }
+    .day-temps span { color: var(--muted); }
+
+    .link-list { display: flex; flex-direction: column; gap: 8px; }
+    .ext-link {
+      display: flex; align-items: center; justify-content: space-between;
+      text-decoration: none; color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 13px; padding: 12px 13px;
+    }
+    .ext-link-title { font-size: 13.5px; font-weight: 600; }
+    .ext-link-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .ext-arrow { color: var(--emerald); font-weight: 700; }
+
+    .check-group-title { font-size: 12px; font-weight: 700; color: var(--emerald); margin: 12px 0 7px; }
+    .check-group-title:first-child { margin-top: 0; }
+    .check-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: var(--surface-2); border-radius: 11px; margin-bottom: 6px; cursor: pointer; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--emerald); }
+    .check-item.done span { text-decoration: line-through; color: var(--muted); }
+    .check-item span { flex: 1; font-size: 13.5px; }
+    .del-btn { background: transparent; border: none; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; }
+    .add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .add-row input { flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 10px 12px; font-size: 13px; outline: none; }
+    .add-row button { background: var(--emerald); color: #08201b; border: none; border-radius: 11px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .reset-link { background: transparent; border: none; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; }
+    .note-text { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="avatar-wrap">
+        <div class="avatar">🏂</div>
+        <div class="title-group">
+          <h1 id="appTitle">滑雪大管家</h1>
+          <div class="status-line" id="statusLine">載入實時雪況中…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg">
+        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
+        <button id="langEn" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="seg">
+        <button id="unitMetric" class="active" onclick="setUnit('metric')">公制 °C</button>
+        <button id="unitImperial" onclick="setUnit('imperial')">英制 °F</button>
+      </div>
+      <button class="refresh-btn" id="refreshBtn" onclick="fetchAllData()">
+        <span class="spin">↻</span>
+        <span id="refreshLabel">刷新</span>
+      </button>
+    </div>
+
+    <div class="filter-row" id="filterRow"></div>
+    <div class="resort-scroll" id="resortScroll"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')" id="tabOverview">總覽</button>
+      <button class="tab-btn" data-tab="weather" onclick="switchTab('weather')" id="tabWeather">天氣</button>
+      <button class="tab-btn" data-tab="road" onclick="switchTab('road')" id="tabRoad">路況</button>
+      <button class="tab-btn" data-tab="resort" onclick="switchTab('resort')" id="tabResort">雪場</button>
+      <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')" id="tabChecklist">清單</button>
+    </div>
+
+    <section class="panel active" id="panel-overview">
+      <div class="verdict-card caution" id="verdictCard">
+        <div class="verdict-route" id="verdictRoute">--</div>
+        <h2 class="verdict-headline" id="verdictHeadline">正在分析實時雪況…</h2>
+        <ul class="verdict-bullets" id="verdictBullets"></ul>
+        <div class="verdict-footer" id="verdictFooter"></div>
+      </div>
+
+      <div class="alert-card ok" id="alertCard">
+        <div class="alert-title" id="alertTitle">✓ 氣象狀態檢查中</div>
+        <div class="alert-body" id="alertBody">--</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="layerCardTitle">今日穿衣與裝備建議</h3>
+          <span class="badge" id="boardBadge">--</span>
+        </div>
+        <div class="layer-list" id="layerList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-weather">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="wxCompareTitle">山頂 vs 山下實時對比</h3>
+          <span class="badge" id="snowRatioBadge">雪水比 --</span>
+        </div>
+        <div class="grid-2" id="wxCompareGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="hourlyTitle">未來 24 小時降雪與氣溫</h3>
+          <span class="badge" id="snowLineBadge">雪線 --</span>
+        </div>
+        <div class="hourly-strip" id="hourlyStrip"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="dailyTitle">未來 7 日降雪預報</h3>
+        </div>
+        <div id="dailyList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-road">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="roadCardTitle">上山路況與風險評估</h3>
+          <span class="badge" id="roadRiskBadge">--</span>
+        </div>
+        <div class="grid-2" id="roadMetrics"></div>
+        <p class="note-text" id="roadAdvice" style="margin-top: 12px;"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="roadLinksTitle">實時路況與交通入口</h3>
+        </div>
+        <div class="link-list" id="roadLinks"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-resort">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="resortSpecsTitle">雪場參數與今日雪質</h3>
+          <span class="badge" id="resortElevBadge">--</span>
+        </div>
+        <div class="grid-2" id="resortSpecsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="camLinksTitle">官方 Webcam 與雪況資訊</h3>
+        </div>
+        <div class="link-list" id="camLinks"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-checklist">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="checklistTitle">出發裝備清單</h3>
+          <button class="reset-link" onclick="resetChecklist()" id="resetBtn">重設預設</button>
+        </div>
+        <div id="checklistContainer"></div>
+        <div class="add-row">
+          <input type="text" id="newItemInput" placeholder="新增要帶嘅物品…" onkeydown="if(event.key==='Enter') addCheckItem()" />
+          <button onclick="addCheckItem()" id="addBtn">加入</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 26/27 Ikon Pass Japan (10) + China (3) + Hokkaido All Major Resorts (15, overlap 2) = 26 Resorts
+    const RESORTS = [
+      // --- IKON JAPAN & HOKKAIDO ---
+      { id: 'niseko', tags: ['ikon-jp','hokkaido'], ikon: true, country: 'JP', nameZh: '二世古聯合', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'furano', tags: ['ikon-jp','hokkaido'], ikon: true, country: 'JP', nameZh: '富良野', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+
+      // --- IKON JAPAN (HONSHU / TOHOKU) ---
+      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '志賀高原', nameEn: 'Shiga Kogen', baseZh: '湯田中 / 山下', baseEn: 'Yudanaka', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
+      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'Lotte Arai', nameEn: 'Arai Mountain', baseZh: '上越妙高站', baseEn: 'Joetsumyoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9942, lon: 138.1981, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
+      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '妙高杉之原', nameEn: 'Myoko Suginohara', baseZh: '妙高高原站', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8540, lon: 138.1510, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
+      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '斑尾高原', nameEn: 'Madarao', baseZh: '飯山站', baseEn: 'Iiyama Stn', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8460, lon: 138.2990, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'NEKOMA 音駒山', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.5964, lon: 140.0369, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
+      { id: 'mtt', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'Mt.T 天神平', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上溫泉', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '藏王溫泉', nameEn: 'Zao Onsen', baseZh: '山形市 / 溫泉街', baseEn: 'Yamagata / Zao', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1650, lon: 140.4020, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '安比高原', nameEn: 'APPI Resort', baseZh: '盛岡 / 安比', baseEn: 'Morioka / Appi', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 40.0020, lon: 140.9710, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+
+      // --- IKON CHINA ---
+      { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '崇禮雲頂', nameEn: 'Yunding Snow Park', baseZh: '崇禮縣城 / 太子城', baseEn: 'Chongli / Taizicheng', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
+      { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林北大湖', nameEn: 'Beidahu', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4620, lon: 126.5970, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林松花湖', nameEn: 'Lake Songhua', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7330, lon: 126.6880, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+
+      // --- HOKKAIDO (OTHER MAJOR RESORTS) ---
+      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: 'Kiroro 喜樂樂', nameEn: 'Kiroro', baseZh: '小樽 / 赤井川', baseEn: 'Otaru / Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠村', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得町', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川市區', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7330, lon: 142.1930, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山旭岳', nameEn: 'Asahidake', baseZh: '旭川 / 東川町', baseEn: 'Asahikawa / Higashikawa', commuteZh: '旭川出發約 1 小時；純野雪火山地形，大風白茫天切勿盲衝', commuteEn: '~1 hr from Asahikawa; backcountry terrain, check visibility & wind', lat: 43.6630, lon: 142.8540, baseLat: 43.6530, baseLon: 142.7970, summitElev: 1600, baseElev: 1100, townElev: 1080, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kurodake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山黑岳', nameEn: 'Kurodake', baseZh: '層雲峽溫泉', baseEn: 'Sounkyo Onsen', commuteZh: '層雲峽纜車站直上，屬於早季與春雪名場，留意高處陣風', commuteEn: 'Direct ropeway from Sounkyo; early/spring snow, watch alpine winds', lat: 43.7020, lon: 142.9280, baseLat: 43.7250, baseLon: 142.9460, summitElev: 1520, baseElev: 670, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0950, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0470, lon: 141.2820, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉 / Annupuri', baseEn: 'Konbu / Annupuri', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8480, lon: 140.6420, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'nanae', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '函館七飯', nameEn: 'Hakodate Nanae', baseZh: '函館 / 大沼', baseEn: 'Hakodate / Onuma', commuteZh: '函館出發約 50 分鐘；擁有 3.3km 長吊廂，可遠眺駒岳與大沼', commuteEn: '~50 min from Hakodate; 3.3km gondola overlooking Mt. Komagatake', lat: 41.9960, lon: 140.7510, baseLat: 41.8940, baseLon: 140.6940, summitElev: 925, baseElev: 346, townElev: 50, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' }
+    ];
+
+    const FILTERS = [
+      { id: 'all', zh: '全部 (26)', en: 'All (26)' },
+      { id: 'ikon-jp', zh: 'Ikon 日本 (10)', en: 'Ikon JP (10)' },
+      { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
+      { id: 'hokkaido', zh: '北海道 (15)', en: 'Hokkaido (15)' }
+    ];
+
+    const DEFAULT_CHECKLIST = [
+      { id: 'c1', group: 'gear', zh: '雪板確認（刻滑帶 Ogasaka CT-S 156 / 粉雪綜合帶 DOA 154）', en: 'Board pick (Ogasaka CT-S 156 carving / DOA 154 powder/all-mtn)', done: false },
+      { id: 'c2', group: 'gear', zh: 'Union Force 固定器 + 螺絲檢查', en: 'Union Force bindings + hardware check', done: false },
+      { id: 'c3', group: 'gear', zh: 'Nitro Team TLS 雪鞋 + 羊毛雪襪', en: 'Nitro Team TLS boots + merino ski socks', done: false },
+      { id: 'c4', group: 'gear', zh: '頭盔 + 雪鏡（晴天片 & 增光備片）', en: 'Helmet + goggles (sun & low-light lens)', done: false },
+      { id: 'c5', group: 'wear', zh: '速乾打底 + 保暖中層 + 外殼雪服', en: 'Base layer + mid-layer + shell jacket & bibs', done: false },
+      { id: 'c6', group: 'wear', zh: '護臀、護膝、護腕 + 防水手套與內膽', en: 'Impact shorts, knee pads, wrist guards + gloves/liners', done: false },
+      { id: 'c7', group: 'wear', zh: '防風面罩 / Balaclava（低於 -15°C 必備）', en: 'Windproof balaclava (essential below -15°C)', done: false },
+      { id: 'c8', group: 'misc', zh: 'Ikon Pass 實體卡 / App 憑證 / 護照與保險', en: 'Ikon Pass / Passport & travel insurance', done: false },
+      { id: 'c9', group: 'misc', zh: '暖包（貼手機背防凍關機）、充電寶、能量膠', en: 'Hand warmers (for phone too), power bank, snacks', done: false }
+    ];
+
+    const I18N = {
+      zh: {
+        appTitle: '滑雪大管家', refresh: '刷新',
+        tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', checklist: '清單' },
+        layerCardTitle: '今日穿衣與裝備建議', wxCompareTitle: '山頂 vs 山下實時對比',
+        hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 7 日降雪預報',
+        roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
+        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '官方 Webcam 與雪況資訊',
+        checklistTitle: '出發裝備清單', resetBtn: '重設預設', addBtn: '加入', addPlaceholder: '新增要帶嘅物品…',
+        groups: { gear: '硬裝備與雪板', wear: '穿衣與護具', misc: 'Pass 與隨身物品' },
+        summit: '山頂', town: '山下駐地', feelsLike: '體感', gusts: '陣風',
+        snow24: '今日預計降雪', snowLine: '雪線高度', snowRatio: '預估雪水比',
+        visibility: '能見度', roadFreeze: '路面結冰風險', vertical: '有效落差',
+        elevation: '雪場海拔', surface: '推算雪質', verdictTag: '出發判決', updatedAt: '數據更新於',
+        basis: '判決依據：Open-Meteo 分海拔實時氣象 · 山頂陣風 · 24h 降雪 · 體感低溫 · 能見度'
+      },
+      en: {
+        appTitle: 'Ski Butler', refresh: 'Refresh',
+        tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', checklist: 'Pack' },
+        layerCardTitle: 'Layering & Board Setup', wxCompareTitle: 'Summit vs Base Live',
+        hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '7-Day Snow Forecast',
+        roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
+        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Official Webcams & Info',
+        checklistTitle: 'Packing Checklist', resetBtn: 'Reset', addBtn: 'Add', addPlaceholder: 'Add gear or item…',
+        groups: { gear: 'Hardgoods & Board', wear: 'Layering & Protection', misc: 'Pass & Essentials' },
+        summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
+        snow24: 'Today Snowfall', snowLine: 'Snow Line', snowRatio: 'Snow Ratio',
+        visibility: 'Visibility', roadFreeze: 'Black Ice Risk', vertical: 'Vertical Drop',
+        elevation: 'Elevation', surface: 'Est. Surface', verdictTag: 'GO / NO-GO', updatedAt: 'Updated',
+        basis: 'Basis: Open-Meteo elevation-adjusted telemetry · gusts · 24h snow · wind chill'
+      }
+    };
+
+    let state = {
+      lang: localStorage.getItem('sb_lang') || 'zh',
+      unit: localStorage.getItem('sb_unit') || 'metric',
+      filter: localStorage.getItem('sb_filter') || 'all',
+      resortId: localStorage.getItem('sb_resort') || 'niseko',
+      data: null,
+      lastUpdated: null,
+      checklist: JSON.parse(localStorage.getItem('sb_checklist') || 'null') || structuredClone(DEFAULT_CHECKLIST)
+    };
+
+    const getResort = () => RESORTS.find(r => r.id === state.resortId) || RESORTS[0];
+    const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
+    const fmtSnow = cm => cm == null ? '--' : (state.unit === 'imperial' ? `${(cm / 2.54).toFixed(1)} in` : `${cm.toFixed(1)} cm`);
+    const fmtWind = kmh => kmh == null ? '--' : (state.unit === 'imperial' ? `${Math.round(kmh * 0.621371)} mph` : `${Math.round(kmh)} km/h`);
+    const fmtElev = m => m == null ? '--' : (state.unit === 'imperial' ? `${Math.round(m * 3.28084).toLocaleString()} ft` : `${Math.round(m).toLocaleString()} m`);
+    const fmtVis = m => m == null ? '--' : (state.unit === 'imperial' ? `${(m / 1609.34).toFixed(1)} mi` : `${(m / 1000).toFixed(1)} km`);
+
+    function wmoIcon(code) {
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return '❄️';
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return '🌧️';
+      if ([45, 48].includes(code)) return '🌫️';
+      if ([95, 96, 99].includes(code)) return '⛈️';
+      if ([1, 2, 3].includes(code)) return '⛅';
+      return '☀️';
+    }
+
+    function calcSnowRatio(t, en) {
+      if (t <= -15) return en ? '18:1 (Dry Pow)' : '18:1 (乾粉)';
+      if (t <= -10) return en ? '15:1 (Dry Pow)' : '15:1 (乾粉)';
+      if (t <= -5) return en ? '12:1 (Classic)' : '12:1 (標準)';
+      if (t <= -1) return en ? '9:1 (Dense)' : '9:1 (偏濕)';
+      return en ? '7:1 (Wet)' : '7:1 (濕雪)';
+    }
+
+    function renderFilters() {
+      document.getElementById('filterRow').innerHTML = FILTERS.map(f => `
+        <button class="filter-btn ${f.id === state.filter ? 'active' : ''}" onclick="setFilter('${f.id}')">
+          ${state.lang === 'zh' ? f.zh : f.en}
+        </button>
+      `).join('');
+    }
+
+    function setFilter(f) {
+      state.filter = f;
+      localStorage.setItem('sb_filter', f);
+      const list = f === 'all' ? RESORTS : RESORTS.filter(r => r.tags.includes(f));
+      if (!list.some(r => r.id === state.resortId)) {
+        state.resortId = list[0].id;
+        localStorage.setItem('sb_resort', state.resortId);
+        fetchAllData();
+      }
+      renderFilters();
+      renderResortChips();
+    }
+
+    function renderResortChips() {
+      const list = state.filter === 'all' ? RESORTS : RESORTS.filter(r => r.tags.includes(state.filter));
+      document.getElementById('resortScroll').innerHTML = list.map(r => `
+        <button class="resort-chip ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}')">
+          ${r.ikon ? '<span class="chip-dot" title="Ikon Pass"></span>' : ''}
+          ${state.lang === 'zh' ? r.nameZh : r.nameEn}
+        </button>
+      `).join('');
+    }
+
+    function setLang(l) {
+      state.lang = l; localStorage.setItem('sb_lang', l);
+      document.getElementById('langZh').classList.toggle('active', l === 'zh');
+      document.getElementById('langEn').classList.toggle('active', l === 'en');
+      applyStaticLabels(); renderFilters(); renderResortChips();
+      if (state.data) renderAll();
+      renderChecklist();
+    }
+
+    function setUnit(u) {
+      state.unit = u; localStorage.setItem('sb_unit', u);
+      document.getElementById('unitMetric').classList.toggle('active', u === 'metric');
+      document.getElementById('unitImperial').classList.toggle('active', u === 'imperial');
+      if (state.data) renderAll();
+    }
+
+    function selectResort(id) {
+      state.resortId = id; localStorage.setItem('sb_resort', id);
+      renderResortChips(); fetchAllData();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+    }
+
+    function applyStaticLabels() {
+      const t = I18N[state.lang], r = getResort();
+      document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
+      document.getElementById('refreshLabel').textContent = t.refresh;
+      Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
+      ['layerCardTitle','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','checklistTitle','resetBtn','addBtn']
+        .forEach(id => document.getElementById(id).textContent = t[id]);
+      document.getElementById('newItemInput').placeholder = t.addPlaceholder;
+      document.getElementById('statusLine').textContent = state.lang === 'zh'
+        ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
+        : `On duty · ${r.baseEn} → ${r.nameEn}`;
+    }
+
+    async function fetchAllData() {
+      const btn = document.getElementById('refreshBtn');
+      btn.classList.add('loading'); applyStaticLabels();
+      const r = getResort();
+      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=7`;
+      const bUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.baseLat}&longitude=${r.baseLon}&elevation=${r.townElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,snowfall&timezone=${encodeURIComponent(r.tz)}&forecast_days=2`;
+      try {
+        const [sRes, bRes] = await Promise.all([fetch(sUrl), fetch(bUrl)]);
+        if (!sRes.ok || !bRes.ok) throw new Error('API error');
+        state.data = { summit: await sRes.json(), base: await bRes.json(), offline: false };
+      } catch {
+        state.data = buildOfflineFallback(r);
+      } finally {
+        state.lastUpdated = new Date();
+        renderAll();
+        btn.classList.remove('loading');
+      }
+    }
+
+    function buildOfflineFallback(r) {
+      const now = new Date();
+      const hours = Array.from({ length: 24 }, (_, i) => new Date(now.getTime() + i * 3600000).toISOString().slice(0, 16));
+      const days = Array.from({ length: 7 }, (_, i) => new Date(now.getTime() + i * 86400000).toISOString().slice(0, 10));
+      return {
+        offline: true,
+        summit: {
+          current: { temperature_2m: -10, apparent_temperature: -16, weather_code: 73, wind_speed_10m: 20, wind_gusts_10m: 34, cloud_cover: 80, snowfall: 0.9 },
+          hourly: { time: hours, temperature_2m: hours.map((_, i) => -11 + Math.sin(i / 4) * 3), snowfall: hours.map((_, i) => i < 10 ? 1.4 : 0.2), wind_gusts_10m: hours.map(() => 32), freezing_level_height: hours.map(() => Math.max(200, r.baseElev - 300)), visibility: hours.map(() => 4800), weather_code: hours.map(() => 73) },
+          daily: { time: days, weather_code: [73, 71, 2, 0, 73, 75, 2], temperature_2m_max: [-7, -8, -6, -5, -9, -11, -7], temperature_2m_min: [-14, -15, -13, -12, -16, -18, -14], snowfall_sum: [16.0, 8.5, 1.0, 0, 12.0, 20.5, 3.0], wind_gusts_10m_max: [38, 30, 22, 18, 42, 48, 26] }
+        },
+        base: { current: { temperature_2m: -3, apparent_temperature: -7, weather_code: 71, wind_speed_10m: 10, wind_gusts_10m: 18, snowfall: 0.3 } }
+      };
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang], r = getResort(), isEn = state.lang === 'en';
+      const { summit, base, offline } = state.data;
+      const sCur = summit.current, bCur = base.current;
+      const todaySnow = summit.daily.snowfall_sum[0] || 0;
+      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[0] || 0);
+      const visM = summit.hourly.visibility ? summit.hourly.visibility[0] : 10000;
+      const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[0] || r.baseElev) - 300);
+
+      let level = 'go', hZh = '狀態極佳，直接衝雪道', hEn = 'Green Light — Prime Riding';
+      if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
+        level = 'hold'; hZh = '山頂極端大風／低溫，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
+      } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
+        level = 'caution';
+        hZh = todaySnow >= 10 ? '能去，粉雪日但早起慢開' : '能去，山頂有陣風注意保暖';
+        hEn = todaySnow >= 10 ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
+      }
+
+      document.getElementById('verdictCard').className = `verdict-card ${level}`;
+      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.baseEn} → ${r.nameEn}` : `${r.baseZh} → ${r.nameZh}`} · ${t.verdictTag}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
+      document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
+
+      const bullets = isEn ? [
+        `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
+        `Summit gusts up to <strong>${fmtWind(maxGust)}</strong> — ${maxGust >= 45 ? 'possible upper lift wind holds' : 'low lift-hold risk'}`,
+        `Base ${fmtTemp(bCur.temperature_2m)} · Mountain visibility <strong>${fmtVis(visM)}</strong>`
+      ] : [
+        `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
+        `山頂最大陣風 <strong>${fmtWind(maxGust)}</strong>，${maxGust >= 45 ? '高處纜車有機會減速或停運' : '纜車運行風險低'}`,
+        `山下駐地 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
+      ];
+      document.getElementById('verdictBullets').innerHTML = bullets.map(b => `<li><span class="dot">·</span><span>${b}</span></li>`).join('');
+      const timeStr = state.lastUpdated.toLocaleTimeString(isEn ? 'en-US' : 'zh-HK', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('verdictFooter').textContent = `${t.basis} · ${t.updatedAt} ${timeStr}${offline ? ' (Offline)' : ''}`;
+
+      const hasAlert = maxGust >= 45 || todaySnow >= 12 || sCur.apparent_temperature <= -20 || offline;
+      document.getElementById('alertCard').className = `alert-card ${hasAlert ? '' : 'ok'}`;
+      if (offline) {
+        document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline Preview Mode' : '⚠ 離線預覽模式';
+        document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Refresh when online.' : '目前無法連線至 Open-Meteo，以下為示範數據；連網後按「刷新」即取實時雪況。';
+      } else if (hasAlert) {
+        document.getElementById('alertTitle').textContent = isEn ? '⚠ Mountain Weather Advisory' : '⚠ 山地氣象提醒';
+        const rs = [];
+        if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，上山路易積雪`);
+        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意索道公告`);
+        if (sCur.apparent_temperature <= -20) rs.push(isEn ? `Severe wind chill (${fmtTemp(sCur.apparent_temperature)})` : `山頂體感低至 ${fmtTemp(sCur.apparent_temperature)}，注意防凍傷`);
+        document.getElementById('alertBody').textContent = rs.join(' · ');
+      } else {
+        document.getElementById('alertTitle').textContent = isEn ? '✓ No Severe Weather Alerts' : '✓ 無極端天氣警報';
+        document.getElementById('alertBody').textContent = isEn ? 'Wind, temperature, and visibility look solid for riding.' : '氣溫、風速與能見度都在舒適滑行範圍內，適合專心練走刃或巡航。';
+      }
+
+      const isPow = todaySnow >= 8;
+      document.getElementById('boardBadge').textContent = isPow ? (isEn ? 'Pick: Capita DOA 154' : '推薦：Capita DOA 154') : (isEn ? 'Pick: Ogasaka CT-S 156' : '推薦：Ogasaka CT-S 156');
+      const chill = sCur.apparent_temperature;
+      const midLayer = chill <= -18 ? (isEn ? 'Heavy merino base + down/heavy fleece + windproof shell' : '厚美利奴打底 + 輕羽絨／厚抓絨中層 + 防風硬殼')
+        : chill <= -10 ? (isEn ? 'Midweight merino base + fleece mid + 3L shell' : '中厚美利奴打底 + 抓絨中層 + 3L 硬殼')
+        : (isEn ? 'Light base + thin mid-layer + shell' : '薄速乾打底 + 薄中層（視體感開腋下拉鍊）+ 硬殼');
+      const lensRec = (sCur.cloud_cover >= 65 || todaySnow >= 3)
+        ? (isEn ? 'Low-light / Pink or Hi-Contrast lens (overcast/snow)' : '增光片 / 粉紅或淺黃鏡片（陰天／降雪高對比）')
+        : (isEn ? 'Dark/Mirrored or Photochromic lens (bright sun)' : '深色鍍膜片或變色鏡片（晴天防反光）');
+      const boardNote = isPow
+        ? (isEn ? 'Fresh snow on deck — DOA 154 handles powder/mixed snow well; try slight setback.' : '有新雪覆蓋，用 DOA 154 兼顧粉雪與彈性；固定器可略微後移 1–2 cm。')
+        : (isEn ? 'Crisp groomed snow — bring Ogasaka CT-S 156 for locked-in carving.' : '乾冷壓雪日，帶 Ogasaka CT-S 156 專心練走刃刻滑，刃口抓雪表現最佳。');
+
+      document.getElementById('layerList').innerHTML = [
+        { tag: isEn ? 'Layers' : '穿衣分層', desc: midLayer },
+        { tag: isEn ? 'Goggles' : '雪鏡鏡片', desc: lensRec },
+        { tag: isEn ? 'Board' : '今日選板', desc: boardNote }
+      ].map(l => `<div class="layer-row"><div class="layer-tag">${l.tag}</div><div class="layer-desc">${l.desc}</div></div>`).join('');
+
+      document.getElementById('snowRatioBadge').textContent = `${t.snowRatio} ${calcSnowRatio(sCur.temperature_2m, isEn)}`;
+      document.getElementById('wxCompareGrid').innerHTML = `
+        <div class="metric-box">
+          <div class="metric-label">${t.summit} (${fmtElev(r.summitElev)})</div>
+          <div class="metric-val">${wmoIcon(sCur.weather_code)} ${fmtTemp(sCur.temperature_2m)}</div>
+          <div class="metric-sub">${t.feelsLike} ${fmtTemp(sCur.apparent_temperature)} · ${t.gusts} ${fmtWind(sCur.wind_gusts_10m)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">${t.town} (${fmtElev(r.townElev)})</div>
+          <div class="metric-val">${wmoIcon(bCur.weather_code)} ${fmtTemp(bCur.temperature_2m)}</div>
+          <div class="metric-sub">${t.feelsLike} ${fmtTemp(bCur.apparent_temperature)} · ${t.gusts} ${fmtWind(bCur.wind_gusts_10m)}</div>
+        </div>`;
+
+      document.getElementById('snowLineBadge').textContent = `${t.snowLine} ${fmtElev(snowLineM)}`;
+      const hSnow = summit.hourly.snowfall.slice(0, 24), maxH = Math.max(2, ...hSnow);
+      document.getElementById('hourlyStrip').innerHTML = summit.hourly.time.slice(0, 24).map((iso, i) => `
+        <div class="hour-col">
+          <div class="hour-time">${iso.slice(11, 16)}</div>
+          <div class="hour-bar-wrap"><div class="hour-bar" style="height:${Math.min(100, Math.round((hSnow[i] / maxH) * 100))}%"></div></div>
+          <div class="hour-snow">${hSnow[i] > 0 ? hSnow[i].toFixed(1) : '0'}</div>
+          <div class="hour-temp">${fmtTemp(summit.hourly.temperature_2m[i])}</div>
+        </div>`).join('');
+
+      const wZh = ['日','一','二','三','四','五','六'], wEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      document.getElementById('dailyList').innerHTML = summit.daily.time.map((dStr, i) => {
+        const dt = new Date(dStr + 'T12:00:00'), sSum = summit.daily.snowfall_sum[i] || 0;
+        const label = i === 0 ? (isEn ? 'Today' : '今日') : (isEn ? `${wEn[dt.getDay()]} ${dStr.slice(8)}` : `${dStr.slice(5)} (${wZh[dt.getDay()]})`);
+        return `<div class="day-row"><div class="day-name">${label}</div><div>${wmoIcon(summit.daily.weather_code[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(summit.daily.temperature_2m_max[i])} <span>/ ${fmtTemp(summit.daily.temperature_2m_min[i])}</span></div></div>`;
+      }).join('');
+
+      const iceRisk = (bCur.temperature_2m <= 1 && (todaySnow >= 2 || bCur.snowfall > 0)) ? (isEn ? 'High (Ice/Snow)' : '高（結冰／積雪）')
+        : bCur.temperature_2m <= 0 ? (isEn ? 'Med (Black Ice)' : '中（早晚暗冰）') : (isEn ? 'Low' : '低');
+      const rb = document.getElementById('roadRiskBadge');
+      rb.textContent = iceRisk; rb.className = `badge ${bCur.temperature_2m <= 1 ? 'warn' : ''}`;
+      document.getElementById('roadMetrics').innerHTML = `
+        <div class="metric-box"><div class="metric-label">${t.visibility}</div><div class="metric-val">${fmtVis(visM)}</div><div class="metric-sub">${isEn ? r.baseEn : r.baseZh}</div></div>
+        <div class="metric-box"><div class="metric-label">${t.snow24}</div><div class="metric-val">${fmtSnow(todaySnow)}</div><div class="metric-sub">${t.roadFreeze}: ${iceRisk}</div></div>`;
+      document.getElementById('roadAdvice').textContent = isEn ? r.commuteEn : r.commuteZh;
+
+      const mapUrl = r.country === 'CN'
+        ? `https://www.amap.com/`
+        : `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
+      const roadLinks = [
+        { titleZh: r.country === 'CN' ? '高德地圖實時路況' : 'Google Maps 實時上山路況', titleEn: r.country === 'CN' ? 'Amap Live Traffic' : 'Google Maps Live Route', subZh: `查看往 ${r.nameZh} 沿途塞車與封路`, subEn: `Check live drive time to ${r.nameEn}`, url: mapUrl },
+        { titleZh: 'Windy 實時風速與雷達回波', titleEn: 'Windy Live Wind & Snow Radar', subZh: '查看山頂陣風與暴雪雲帶移動', subEn: 'Live gusts & snow radar overlay', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
+      ];
+      document.getElementById('roadLinks').innerHTML = roadLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+
+      document.getElementById('resortElevBadge').textContent = `${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}`;
+      const surf = todaySnow >= 10 ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
+      document.getElementById('resortSpecsGrid').innerHTML = `
+        <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
+        <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>`;
+
+      const camLinks = [
+        { titleZh: `${r.nameZh} 實時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面', subEn: 'Check live mountain views & status', url: r.camUrl }
+      ];
+      if (r.ikon) {
+        camLinks.push({ titleZh: 'Ikon Pass 官方雪場權益頁', titleEn: 'Ikon Pass Official Destinations', subZh: '確認 26/27 季天數、預約與 Blackout 日期', subEn: 'Check 26/27 pass access & reservations', url: 'https://www.ikonpass.com/en/destinations' });
+      }
+      document.getElementById('camLinks').innerHTML = camLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+    }
+
+    const saveChecklist = () => localStorage.setItem('sb_checklist', JSON.stringify(state.checklist));
+    function renderChecklist() {
+      const t = I18N[state.lang], isEn = state.lang === 'en';
+      document.getElementById('checklistContainer').innerHTML = ['gear','wear','misc'].map(g => {
+        const items = state.checklist.filter(it => it.group === g);
+        return items.length ? `<div class="check-group-title">${t.groups[g]}</div>` + items.map(it => `
+          <label class="check-item ${it.done ? 'done' : ''}">
+            <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleCheck('${it.id}')" />
+            <span>${isEn ? it.en : it.zh}</span>
+            <button class="del-btn" onclick="event.preventDefault(); deleteCheck('${it.id}')">×</button>
+          </label>`).join('') : '';
+      }).join('');
+    }
+    function toggleCheck(id) { const it = state.checklist.find(i => i.id === id); if (it) { it.done = !it.done; saveChecklist(); renderChecklist(); } }
+    function deleteCheck(id) { state.checklist = state.checklist.filter(i => i.id !== id); saveChecklist(); renderChecklist(); }
+    function addCheckItem() {
+      const el = document.getElementById('newItemInput'), val = el.value.trim();
+      if (!val) return;
+      state.checklist.push({ id: 'u_' + Date.now(), group: 'misc', zh: val, en: val, done: false });
+      el.value = ''; saveChecklist(); renderChecklist();
+    }
+    function resetChecklist() { state.checklist = structuredClone(DEFAULT_CHECKLIST); saveChecklist(); renderChecklist(); }
+
+    document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
+    document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
+    document.getElementById('unitMetric').classList.toggle('active', state.unit === 'metric');
+    document.getElementById('unitImperial').classList.toggle('active', state.unit === 'imperial');
+    applyStaticLabels(); renderFilters(); renderResortChips(); renderChecklist(); fetchAllData();
+  </script>
+</body>
+</html>
