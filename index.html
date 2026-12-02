@@ -943,6 +943,16 @@
 
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
+      try {
+        const staticRes = await fetch(`./data/pistes/${r.id}.json`);
+        if (staticRes.ok) {
+          const bundle = await staticRes.json();
+          if (bundle && bundle.pistes && bundle.lifts) {
+            pisteGeoCache[r.id] = bundle;
+            return bundle;
+          }
+        }
+      } catch {}
       const dLat = 0.042, dLon = 0.056;
       const bbox = `${(r.lat - dLat).toFixed(4)},${(r.lon - dLon).toFixed(4)},${(r.lat + dLat).toFixed(4)},${(r.lon + dLon).toFixed(4)}`;
       const query = `[out:json][timeout:18];(way["piste:type"="downhill"](${bbox});way["aerialway"~"^(gondola|cable_car|chair_lift|mixed_lift|drag_lift|t-bar|j-bar|platter)$"](${bbox}););out body;>;out skel qt;`;
