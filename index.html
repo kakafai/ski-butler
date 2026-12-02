@@ -200,6 +200,10 @@
       border: 1px solid var(--border); background: #0f1413; z-index: 1;
     }
 
+    .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+    }
+
     .map-legend { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -543,9 +547,9 @@
     function initMap() {
       if (mapInstance || typeof L === 'undefined') return;
       mapInstance = L.map('skiMap', { zoomControl: true }).setView([41.5, 136.5], 5);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
-        maxZoom: 16
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18
       }).addTo(mapInstance);
       renderMapMarkers();
     }
