@@ -198,8 +198,16 @@
       width: 100%; height: 420px; border-radius: 14px;
       border: 1px solid var(--border); background: #0f1413; z-index: 1;
     }
-    .leaflet-tile-pane {
+    #skiMap .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+    }
+    #pisteMap {
+      width: 100%; height: 340px; border-radius: 14px;
+      border: 1px solid var(--border); background: #141a18; z-index: 1;
+    }
+    .piste-legend {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
+      font-size: 11.5px; color: var(--muted);
     }
 
     .map-legend { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
@@ -337,7 +345,19 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="camLinksTitle">官方 Webcam 與雪況資訊</h3>
+          <h3 class="card-title" id="pisteCardTitle">互動雪道與纜車圖</h3>
+          <span class="badge" id="pisteBadge">雙指縮放</span>
+        </div>
+        <div id="pisteMap"></div>
+        <div class="piste-legend">
+          <span>🟢 初級</span><span>🔵 中級</span><span>🔴 進階</span><span>⚫ 高級</span><span>🚡 纜車線</span>
+        </div>
+        <p class="note-text" id="pisteNote" style="margin-top:8px;">實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="camLinksTitle">實時開道狀態與官方 Webcam</h3>
         </div>
         <div class="link-list" id="camLinks"></div>
       </div>
@@ -434,7 +454,7 @@
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
-        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '官方 Webcam 與雪況資訊',
+        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', pisteCardTitle: '互動雪道與纜車圖', pisteBadge: '雙指縮放', pisteNote: '實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。',
         mapCardTitle: '亞歐雪場分佈地圖', mapCountBadge: '36 個雪場',
         zAll: '亞歐全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
@@ -452,7 +472,7 @@
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
-        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Official Webcams & Info',
+        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', pisteCardTitle: 'Interactive Piste & Lift Map', pisteBadge: 'Pinch to Zoom', pisteNote: 'Live open/closed run status is published per resort; use the live status link below to verify today\'s openings.',
         mapCardTitle: 'Asia & Europe Resort Map', mapCountBadge: '36 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
@@ -476,6 +496,7 @@
 
     let mapInstance = null;
     let mapMarkers = [];
+    let pisteMapInstance = null;
 
     const getResort = () => RESORTS.find(r => r.id === state.resortId) || RESORTS[0];
     const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
@@ -693,6 +714,7 @@
       state.resortId = id; localStorage.setItem('sb_resort', id);
       renderResortChips();
       if (mapInstance) renderMapMarkers();
+      if (pisteMapInstance) updatePisteMap();
       if (goOverview) switchTab('overview');
       fetchAllData();
     }
@@ -705,7 +727,30 @@
           initMap();
           mapInstance.invalidateSize();
         }, 60);
+      } else if (tab === 'resort') {
+        setTimeout(() => {
+          initPisteMap();
+          if (pisteMapInstance) pisteMapInstance.invalidateSize();
+        }, 60);
       }
+    }
+
+    function initPisteMap() {
+      if (typeof L === 'undefined') return;
+      const r = getResort();
+      if (!pisteMapInstance) {
+        pisteMapInstance = L.map('pisteMap', { zoomControl: true }).setView([r.lat, r.lon], 13);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(pisteMapInstance);
+        L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png', { attribution: '&copy; OpenSnowMap', maxZoom: 18, opacity: 0.92 }).addTo(pisteMapInstance);
+      } else {
+        updatePisteMap();
+      }
+    }
+
+    function updatePisteMap() {
+      if (!pisteMapInstance) return;
+      const r = getResort();
+      pisteMapInstance.setView([r.lat, r.lon], 13);
     }
 
     function initMap() {
@@ -769,7 +814,7 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => document.getElementById(id).textContent = t[id]);
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
@@ -932,6 +977,8 @@
         <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>`;
 
       const camLinks = [
+        { titleZh: `${r.nameZh} 今日實時開道與纜車狀態`, titleEn: `${r.nameEn} Live Open Runs & Lifts`, subZh: '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: 'Check open pistes (km) & operating lifts on SkiResort.info', url: `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` },
+        { titleZh: `${r.nameZh} OpenSkiMap 全山互動雪道圖`, titleEn: `${r.nameEn} OpenSkiMap Interactive Trails`, subZh: '點擊查看每條雪道名稱、坡度與海拔落差', subEn: 'Tap runs for trail names, pitch & elevation profile', url: `https://openskimap.org/#13.5/${r.lat}/${r.lon}` },
         { titleZh: `${r.nameZh} 實時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面', subEn: 'Check live mountain views & status', url: r.camUrl }
       ];
       if (r.ikon) {
