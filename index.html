@@ -345,7 +345,7 @@
         <button id="unitMetric" class="active" onclick="setUnit('metric')">公制 °C</button>
         <button id="unitImperial" onclick="setUnit('imperial')">英制 °F</button>
       </div>
-      <button class="refresh-btn" id="refreshBtn" onclick="fetchAllData()">
+      <button class="refresh-btn" id="refreshBtn" onclick="fetchAllData(); loadLiftStatus();">
         <span class="spin">↻</span>
         <span id="refreshLabel">刷新</span>
       </button>
@@ -793,6 +793,9 @@
       const list = f === 'all' ? RESORTS : RESORTS.filter(r => r.tags.includes(f));
       if (!list.some(r => r.id === state.resortId)) {
         state.resortId = list[0].id; localStorage.setItem('sb_resort', state.resortId);
+        renderLiftStatus();
+        syncOfficialMapBtn();
+        if (pisteMapInstance) updatePisteMap();
         fetchAllData();
       }
       renderFilters(); renderResortChips();
@@ -828,6 +831,8 @@
     function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
       renderResortChips();
+      renderLiftStatus();
+      syncOfficialMapBtn();
       if (mapInstance) renderMapMarkers();
       if (pisteMapInstance) updatePisteMap();
       if (goOverview) switchTab('overview');
