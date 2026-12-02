@@ -9,6 +9,8 @@
   <title>滑雪大管家 · Ikon 亞歐 & 北海道</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
     :root {
       --bg: #0c100f;
@@ -243,9 +245,47 @@
       filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
     }
     #pisteMap {
-      width: 100%; height: 340px; border-radius: 14px;
-      border: 1px solid var(--border); background: #141a18; z-index: 1;
+      width: 100%; height: 380px; border-radius: 14px;
+      border: 1px solid var(--border); background: #dbe7f0; z-index: 1;
+      overflow: hidden; position: relative;
     }
+    .piste-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 9px; flex-wrap: wrap;
+    }
+    .piste-mode-seg {
+      display: inline-flex; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px;
+    }
+    .piste-mode-seg button {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; cursor: pointer;
+    }
+    .piste-mode-seg button.active { background: var(--emerald); color: #08201b; }
+    .official-map-wrap {
+      display: none; width: 100%; border-radius: 14px;
+      border: 1px solid var(--border); background: #0f1413; overflow: hidden;
+    }
+    .official-map-wrap img {
+      width: 100%; height: auto; display: block; cursor: zoom-in;
+    }
+    .official-map-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 11px; font-size: 11.5px; color: var(--muted);
+      background: var(--surface-2); border-top: 1px solid var(--border);
+    }
+    .official-map-bar a { color: var(--emerald); font-weight: 700; text-decoration: none; }
+    .maplibregl-popup-content {
+      background: #141d1b !important; color: #eef3f1 !important;
+      border: 1px solid rgba(94, 234, 212, 0.35); border-radius: 12px !important;
+      padding: 9px 12px !important; font-family: var(--font);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5) !important;
+    }
+    .maplibregl-popup-tip { border-top-color: #141d1b !important; border-bottom-color: #141d1b !important; }
+    .maplibregl-popup-close-button { color: #8ea09a !important; font-size: 16px; padding: 2px 6px; }
+    .ml-pop-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+    .ml-pop-sub { font-size: 11.5px; color: #9db0aa; }
     .piste-legend {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
       font-size: 11px; color: var(--muted);
@@ -402,14 +442,31 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="pisteCardTitle">互動雪道與纜車圖</h3>
-          <span class="badge" id="pisteBadge">雙指縮放</span>
+          <h3 class="card-title" id="pisteCardTitle">3D 地形雪道與纜車圖</h3>
+          <span class="badge" id="pisteBadge">載入中…</span>
+        </div>
+        <div class="piste-toolbar">
+          <div class="piste-mode-seg">
+            <button id="pmBtn3d" class="active" onclick="setPisteMode('3d')">3D 山形</button>
+            <button id="pmBtn2d" onclick="setPisteMode('2d')">2D 俯視</button>
+            <button id="pmBtnOfficial" style="display:none;" onclick="setPisteMode('official')">官方手繪圖</button>
+          </div>
+          <button class="map-zoom-btn" id="pmResetBtn" onclick="resetPisteCamera()">↻ 重置視角</button>
         </div>
         <div id="pisteMap"></div>
-        <div class="piste-legend">
-          <span>🟢 超新手</span><span>🔵 初級(日本綠道)</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span>🚡 纜車</span>
+        <div class="official-map-wrap" id="officialMapWrap">
+          <a id="officialMapLink" href="#" target="_blank" rel="noopener">
+            <img id="officialMapImg" src="" alt="Official Trail Map" loading="lazy" />
+          </a>
+          <div class="official-map-bar">
+            <span id="officialMapCap">官方 26/27 立體雪道圖（點擊放大原圖）</span>
+            <a id="officialMapOpen" href="#" target="_blank" rel="noopener">開啟原圖 ↗</a>
+          </div>
         </div>
-        <p class="note-text" id="pisteNote" style="margin-top:8px;">實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。</p>
+        <div class="piste-legend">
+          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span>━━ 吊椅／纜車 (點擊睇名)</span>
+        </div>
+        <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雙指可縮放及旋轉山形，點擊任何雪道或纜車可查名稱。</p>
       </div>
 
       <div class="card">
@@ -519,7 +576,7 @@
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
-        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', pisteCardTitle: '互動雪道與纜車圖', pisteBadge: '雙指縮放', pisteNote: '實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。',
+        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雙指可縮放及旋轉山形，點擊任何雪道或纜車可查名稱。',
         mapCardTitle: '亞歐雪場分佈地圖', mapCountBadge: '36 個雪場',
         zAll: '亞歐全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
@@ -537,7 +594,7 @@
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
-        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', pisteCardTitle: 'Interactive Piste & Lift Map', pisteBadge: 'Pinch to Zoom', pisteNote: 'Live open/closed run status is published per resort; use the live status link below to verify today\'s openings.',
+        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with single-line runs & bold lifts (no street clutter). Drag/pinch to tilt & tap any run or lift.',
         mapCardTitle: 'Asia & Europe Resort Map', mapCountBadge: '36 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
@@ -788,27 +845,382 @@
       } else if (tab === 'resort') {
         setTimeout(() => {
           initPisteMap();
-          if (pisteMapInstance) pisteMapInstance.invalidateSize();
+          if (pisteMapInstance && pisteMapReady) pisteMapInstance.resize();
         }, 60);
       }
     }
 
+    const OFFICIAL_TRAIL_MAPS = {
+      niseko: {
+        img: 'https://www.niseko.ne.jp/en/wp-content/uploads/2026/09/2026-27_NU_Trail-Map_EN-scaled.jpg',
+        capZh: 'Niseko United 官方 26/27 立體雪道圖（點擊放大原圖）',
+        capEn: 'Niseko United Official 26/27 Trail Map (Tap for Full-Res)'
+      },
+      rusutsu: {
+        img: 'https://rusutsu.com/wp-content/uploads/fieldmap_winter_eng.jpg',
+        capZh: 'Rusutsu 留壽都官方冬季雪道圖（點擊放大原圖）',
+        capEn: 'Rusutsu Resort Official Winter Trail Map (Tap for Full-Res)'
+      }
+    };
+
+    let pisteMode = '3d';
+    let pisteMapReady = false;
+    const pisteGeoCache = {};
+
+    function setPisteMode(mode) {
+      const r = getResort();
+      if (mode === 'official' && !OFFICIAL_TRAIL_MAPS[r.id]) mode = '3d';
+      pisteMode = mode;
+      document.getElementById('pmBtn3d').classList.toggle('active', mode === '3d');
+      document.getElementById('pmBtn2d').classList.toggle('active', mode === '2d');
+      document.getElementById('pmBtnOfficial').classList.toggle('active', mode === 'official');
+
+      const mapEl = document.getElementById('pisteMap');
+      const offEl = document.getElementById('officialMapWrap');
+      const resetBtn = document.getElementById('pmResetBtn');
+
+      if (mode === 'official') {
+        mapEl.style.display = 'none';
+        offEl.style.display = 'block';
+        resetBtn.style.display = 'none';
+        const info = OFFICIAL_TRAIL_MAPS[r.id];
+        document.getElementById('officialMapImg').src = info.img;
+        document.getElementById('officialMapLink').href = info.img;
+        document.getElementById('officialMapOpen').href = info.img;
+        document.getElementById('officialMapCap').textContent = state.lang === 'en' ? info.capEn : info.capZh;
+      } else {
+        mapEl.style.display = 'block';
+        offEl.style.display = 'none';
+        resetBtn.style.display = 'inline-block';
+        if (pisteMapInstance && pisteMapReady) {
+          pisteMapInstance.resize();
+          pisteMapInstance.easeTo({ pitch: mode === '3d' ? 54 : 0, bearing: mode === '3d' ? -15 : 0, duration: 500 });
+        }
+      }
+    }
+
+    function resetPisteCamera() {
+      if (!pisteMapInstance) return;
+      const r = getResort();
+      pisteMapInstance.flyTo({
+        center: [r.lon, r.lat],
+        zoom: 13.1,
+        pitch: pisteMode === '3d' ? 54 : 0,
+        bearing: pisteMode === '3d' ? -15 : 0,
+        duration: 600
+      });
+    }
+
+    function syncOfficialMapBtn() {
+      const r = getResort();
+      const hasOff = !!OFFICIAL_TRAIL_MAPS[r.id];
+      const btn = document.getElementById('pmBtnOfficial');
+      if (btn) btn.style.display = hasOff ? 'inline-block' : 'none';
+      if (!hasOff && pisteMode === 'official') setPisteMode('3d');
+      else if (hasOff && pisteMode === 'official') setPisteMode('official');
+    }
+
+    function matchLiveLiftStatus(liftName) {
+      const r = getResort();
+      const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      if (!entry || !entry.areas || !liftName) return 'unknown';
+      const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]/g, '');
+      const target = norm(liftName);
+      if (target.length < 3) return 'unknown';
+      for (const a of entry.areas) {
+        for (const l of a.lifts) {
+          const ln = norm(l.name);
+          if (ln && (ln.includes(target) || target.includes(ln))) return l.status;
+        }
+      }
+      return 'unknown';
+    }
+
+    async function fetchResortSkiVectors(r) {
+      if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
+      const dLat = 0.042, dLon = 0.056;
+      const bbox = `${(r.lat - dLat).toFixed(4)},${(r.lon - dLon).toFixed(4)},${(r.lat + dLat).toFixed(4)},${(r.lon + dLon).toFixed(4)}`;
+      const query = `[out:json][timeout:18];(way["piste:type"="downhill"](${bbox});way["aerialway"~"^(gondola|cable_car|chair_lift|mixed_lift|drag_lift|t-bar|j-bar|platter)$"](${bbox}););out body;>;out skel qt;`;
+      const endpoints = [
+        'https://overpass-api.de/api/interpreter',
+        'https://overpass.kumi.systems/api/interpreter'
+      ];
+      let data = null;
+      for (const ep of endpoints) {
+        try {
+          const res = await fetch(ep, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'data=' + encodeURIComponent(query)
+          });
+          if (res.ok) { data = await res.json(); break; }
+        } catch {}
+      }
+      if (!data || !data.elements) return null;
+
+      const nodes = {};
+      data.elements.forEach(el => {
+        if (el.type === 'node') nodes[el.id] = [el.lon, el.lat];
+      });
+
+      const pistes = [];
+      const lifts = [];
+      const stations = [];
+
+      data.elements.forEach(el => {
+        if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) return;
+        const tags = el.tags || {};
+        if (tags.area === 'yes') return;
+        const coords = el.nodes.map(nid => nodes[nid]).filter(Boolean);
+        if (coords.length < 2) return;
+
+        if (tags.aerialway) {
+          const name = tags['name:en'] || tags.name || tags.ref || tags.aerialway;
+          const isGondola = ['gondola', 'cable_car', 'mixed_lift'].includes(tags.aerialway);
+          const liveSt = matchLiveLiftStatus(name);
+          lifts.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: coords },
+            properties: {
+              name,
+              kind: isGondola ? 'gondola' : 'chair',
+              aerialway: tags.aerialway,
+              liveStatus: liveSt
+            }
+          });
+          stations.push(
+            { type: 'Feature', geometry: { type: 'Point', coordinates: coords[0] }, properties: { name, kind: isGondola ? 'gondola' : 'chair', liveStatus: liveSt } },
+            { type: 'Feature', geometry: { type: 'Point', coordinates: coords[coords.length - 1] }, properties: { name, kind: isGondola ? 'gondola' : 'chair', liveStatus: liveSt } }
+          );
+        } else if (tags['piste:type'] === 'downhill') {
+          if (el.nodes[0] === el.nodes[el.nodes.length - 1] && coords.length > 4) return;
+          const rawDiff = (tags['piste:difficulty'] || 'easy').toLowerCase();
+          let level = 'green';
+          if (rawDiff === 'intermediate') level = 'red';
+          else if (['advanced', 'expert'].includes(rawDiff)) level = 'black';
+          else if (rawDiff === 'freeride') level = 'orange';
+          pistes.push({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: coords },
+            properties: {
+              name: tags['name:en'] || tags.name || tags['piste:name'] || '',
+              level,
+              rawDiff
+            }
+          });
+        }
+      });
+
+      const bundle = {
+        pistes: { type: 'FeatureCollection', features: pistes },
+        lifts: { type: 'FeatureCollection', features: lifts },
+        stations: { type: 'FeatureCollection', features: stations }
+      };
+      pisteGeoCache[r.id] = bundle;
+      return bundle;
+    }
+
+    function applyPisteGeoData(bundle) {
+      if (!pisteMapInstance || !pisteMapReady || !bundle) return;
+      bundle.lifts.features.forEach(f => { f.properties.liveStatus = matchLiveLiftStatus(f.properties.name); });
+      bundle.stations.features.forEach(f => { f.properties.liveStatus = matchLiveLiftStatus(f.properties.name); });
+
+      pisteMapInstance.getSource('ski-pistes').setData(bundle.pistes);
+      pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
+      pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
+
+      const isEn = state.lang === 'en';
+      const pCnt = bundle.pistes.features.length;
+      const lCnt = bundle.lifts.features.length;
+      document.getElementById('pisteBadge').textContent = isEn ? `${pCnt} Runs · ${lCnt} Lifts` : `${pCnt} 雪道 · ${lCnt} 纜車`;
+    }
+
     function initPisteMap() {
-      if (typeof L === 'undefined') return;
+      syncOfficialMapBtn();
+      if (typeof maplibregl === 'undefined') return;
       const r = getResort();
       if (!pisteMapInstance) {
-        pisteMapInstance = L.map('pisteMap', { zoomControl: true }).setView([r.lat, r.lon], 13);
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap', maxZoom: 18 }).addTo(pisteMapInstance);
-        L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png', { attribution: '&copy; OpenSnowMap', maxZoom: 18, opacity: 0.92 }).addTo(pisteMapInstance);
+        const demSource = {
+          type: 'raster-dem',
+          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          tileSize: 256,
+          encoding: 'terrarium',
+          maxzoom: 14
+        };
+        pisteMapInstance = new maplibregl.Map({
+          container: 'pisteMap',
+          center: [r.lon, r.lat],
+          zoom: 13.1,
+          pitch: pisteMode === '3d' ? 54 : 0,
+          bearing: pisteMode === '3d' ? -15 : 0,
+          maxPitch: 72,
+          attributionControl: false,
+          style: {
+            version: 8,
+            sources: {
+              terrain: demSource,
+              hillshade: demSource,
+              'ski-pistes': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+            },
+            terrain: { source: 'terrain', exaggeration: 1.55 },
+            sky: {
+              'sky-color': '#5da9e9',
+              'horizon-color': '#dbeeff',
+              'fog-color': '#e8f1f8',
+              'sky-horizon-blend': 0.55
+            },
+            layers: [
+              { id: 'snow-bg', type: 'background', paint: { 'background-color': '#eaf2f8' } },
+              {
+                id: 'mountain-hillshade',
+                type: 'hillshade',
+                source: 'hillshade',
+                paint: {
+                  'hillshade-illumination-direction': 315,
+                  'hillshade-exaggeration': 0.82,
+                  'hillshade-shadow-color': '#496b8c',
+                  'hillshade-highlight-color': '#ffffff',
+                  'hillshade-accent-color': '#8fb0cc'
+                }
+              },
+              {
+                id: 'piste-casing',
+                type: 'line',
+                source: 'ski-pistes',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': ['match', ['get', 'level'], 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.2, 15, 6.2]
+                }
+              },
+              {
+                id: 'piste-lines',
+                type: 'line',
+                source: 'ski-pistes',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': [
+                    'match', ['get', 'level'],
+                    'green', '#16a34a',
+                    'red', '#dc2626',
+                    'black', '#111827',
+                    'orange', '#ea580c',
+                    '#16a34a'
+                  ],
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]
+                }
+              },
+              {
+                id: 'lift-casing',
+                type: 'line',
+                source: 'ski-lifts',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#0f172a',
+                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 7.5, 5.8]
+                }
+              },
+              {
+                id: 'lift-lines',
+                type: 'line',
+                source: 'ski-lifts',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': [
+                    'match', ['get', 'liveStatus'],
+                    'open', '#34d399',
+                    'standby', '#fbbf24',
+                    'closed', '#94a3b8',
+                    ['case', ['==', ['get', 'kind'], 'gondola'], '#38bdf8', '#f8fafc']
+                  ],
+                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 4.2, 2.8]
+                }
+              },
+              {
+                id: 'lift-stations',
+                type: 'circle',
+                source: 'ski-stations',
+                paint: {
+                  'circle-radius': ['case', ['==', ['get', 'kind'], 'gondola'], 6.0, 4.5],
+                  'circle-color': [
+                    'match', ['get', 'liveStatus'],
+                    'open', '#10b981',
+                    'standby', '#f59e0b',
+                    'closed', '#475569',
+                    '#1e293b'
+                  ],
+                  'circle-stroke-color': '#ffffff',
+                  'circle-stroke-width': 2
+                }
+              }
+            ]
+          }
+        });
+
+        pisteMapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+        pisteMapInstance.on('load', () => {
+          pisteMapReady = true;
+          updatePisteMap();
+        });
+
+        pisteMapInstance.on('click', 'lift-lines', e => {
+          const f = e.features && e.features[0];
+          if (!f) return;
+          const isEn = state.lang === 'en';
+          const stMap = {
+            open: isEn ? '🟢 Open' : '🟢 運行中',
+            standby: isEn ? '🟡 Standby' : '🟡 待機／慢行',
+            closed: isEn ? '🔴 Closed' : '🔴 停運',
+            unknown: isEn ? '🚡 Lift' : '🚡 纜車／吊椅'
+          };
+          const kindTxt = f.properties.kind === 'gondola' ? (isEn ? 'Gondola / Ropeway' : '箱型纜車 Gondola') : (isEn ? 'Chairlift' : '吊椅 Chairlift');
+          new maplibregl.Popup({ offset: 8 })
+            .setLngLat(e.lngLat)
+            .setHTML(`<div class="ml-pop-title">${f.properties.name}</div><div class="ml-pop-sub">${kindTxt} · ${stMap[f.properties.liveStatus] || stMap.unknown}</div>`)
+            .addTo(pisteMapInstance);
+        });
+
+        pisteMapInstance.on('click', 'piste-lines', e => {
+          const f = e.features && e.features[0];
+          if (!f) return;
+          const isEn = state.lang === 'en';
+          const lvMap = {
+            green: isEn ? '🟢 Beginner' : '🟢 初級雪道',
+            red: isEn ? '🔴 Intermediate' : '🔴 中級雪道',
+            black: isEn ? '⚫ Advanced' : '⚫ 高級雪道',
+            orange: isEn ? '🟠 Off-Piste / Freeride' : '🟠 道外／野雪區'
+          };
+          const nm = f.properties.name || (isEn ? 'Ski Run' : '雪道');
+          new maplibregl.Popup({ offset: 8 })
+            .setLngLat(e.lngLat)
+            .setHTML(`<div class="ml-pop-title">${nm}</div><div class="ml-pop-sub">${lvMap[f.properties.level] || lvMap.green}</div>`)
+            .addTo(pisteMapInstance);
+        });
       } else {
         updatePisteMap();
       }
     }
 
-    function updatePisteMap() {
-      if (!pisteMapInstance) return;
-      const r = getResort();
-      pisteMapInstance.setView([r.lat, r.lon], 13);
+    async function updatePisteMap() {
+      syncOfficialMapBtn();
+      if (!pisteMapInstance || !pisteMapReady) return;
+      const r = getResort(), isEn = state.lang === 'en';
+      document.getElementById('pisteBadge').textContent = isEn ? 'Loading…' : '載入雪道中…';
+      pisteMapInstance.jumpTo({
+        center: [r.lon, r.lat],
+        zoom: 13.1,
+        pitch: pisteMode === '3d' ? 54 : 0,
+        bearing: pisteMode === '3d' ? -15 : 0
+      });
+      const bundle = await fetchResortSkiVectors(r);
+      if (bundle) {
+        applyPisteGeoData(bundle);
+      } else {
+        document.getElementById('pisteBadge').textContent = isEn ? '3D Terrain' : '3D 地形';
+      }
     }
 
     function initMap() {
@@ -1054,7 +1466,7 @@
     async function loadLiftStatus() {
       try {
         const res = await fetch('./lift-status.json?t=' + Date.now());
-        if (res.ok) { liftDataCache = await res.json(); renderLiftStatus(); }
+        if (res.ok) { liftDataCache = await res.json(); renderLiftStatus(); const r = getResort(); if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]); }
       } catch {}
     }
 
