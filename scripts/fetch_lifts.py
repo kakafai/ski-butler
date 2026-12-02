@@ -1,76 +1,340 @@
-import json, re, html, urllib.request
+import gzip
+import html
+import json
+import re
+import urllib.request
 from datetime import datetime, timezone, timedelta
 
-URL = "https://www.niseko.ne.jp/en/niseko-lift-status/"
 JST = timezone(timedelta(hours=9))
+HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 SkiButler/2.2"}
 
-def fetch_niseko():
-    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 SkiButler/1.0"})
-    raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", errors="ignore")
+JP_SOURCES = {
+    "niseko": "https://www.niseko.ne.jp/en/niseko-lift-status/",
+    "furano": "https://furapuri.com/ski/",
+    "rusutsu": "https://rusutsu.com/en/lift-and-trail-status/",
+    "kiroro": "https://www.kiroro.co.jp/dashboard/",
+    "tomamu": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
+    "sahoro": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
+    "kamui": "https://www.kamui-skilinks.com/en/today/",
+    "asahidake": "https://asahidake.hokkaido.jp/en/",
+    "kurodake": "https://www.rinyu.co.jp/kurodake/",
+    "teine": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
+    "kokusai": "https://www.sapporo-kokusai.jp/en/slopes/",
+    "bankei": "https://www.bankei.co.jp/home-english/",
+    "moiwa": "https://niseko-moiwa.jp/",
+    "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
+    "nanae": "https://www.snowjapan.com/ski-areas-in-japan/hokkaido/nanae-town/hakodate-nanae-snow-park",
+    "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
+    "arai": "https://www.lottehotel.com/arai-resort/en/snow/ski-lift/economy-class",
+    "suginohara": "https://www.princehotels.com/en/ski/myoko_kogen/",
+    "madarao": "https://www.madarao.jp/information/14065",
+    "nekoma": "https://en.nekoma.co.jp/liftguide/",
+    "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
+    "zao": "https://www.snowjapan.com/ski-areas-in-japan/yamagata-prefecture/yamagata-city/zao-onsen",
+    "appi": "https://www.appi.co.jp/en/",
+}
 
-    area_defs = [
-        ("Annupuri", r"ANNUPURI\s+LIVE\s+LIFT\s+STATUS"),
-        ("Niseko Village", r"NISEKO\s+VILLAGE\s+LIVE\s+LIFT\s+STATUS"),
-        ("Grand Hirafu", r"GRAND\s+HIRAFU\s+LIVE\s+LIFT\s+STATUS"),
-        ("Hanazono", r"HANAZONO\s+LIVE\s+LIFT\s+STATUS"),
-    ]
-    positions = []
-    for name, pat in area_defs:
-        m = re.search(pat, raw, re.I)
-        if m:
-            positions.append((m.start(), name))
-    positions.sort()
 
+def fetch_bytes(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    raw = urllib.request.urlopen(req, timeout=25).read()
+    if raw[:2] == b"\x1f\x8b":
+        raw = gzip.decompress(raw)
+    return raw
+
+
+def fetch_json(url):
+    return json.loads(fetch_bytes(url).decode("utf-8", errors="ignore"))
+
+
+def fetch_html(url):
+    return fetch_bytes(url).decode("utf-8", errors="ignore")
+
+
+def html_to_lines(raw):
+    s = re.sub(r'<img[^>]*alt=["\']([^"\']+)["\'][^>]*>', r' \1 ', raw, flags=re.I)
+    s = re.sub(r"<(script|style|noscript)[\s\S]*?</\1>", "\n", s, flags=re.I)
+    s = re.sub(r"</?(tr|div|p|li|dt|dd|h[1-6]|br|section|article|table|thead|tbody|td|th)[^>]*>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", " ", s)
+    s = html.unescape(s)
+    return [re.sub(r"\s+", " ", ln).strip() for ln in s.splitlines() if ln.strip()]
+
+
+def infer_status(text):
+    low = (text or "").lower()
+    if any(k in low for k in ["not operating", "suspend", "closed", "close", "運休", "営業終了", "休止", "閉鎖", "coming soon", "scheduled maintenance"]):
+        return "closed"
+    if any(k in low for k in ["stand-by", "standby", "slow", "delay", "hold", "prep", "investigation", "減速", "見合", "準備", "待機", "調査"]):
+        return "standby"
+    if any(k in low for k in ["operating", "in operation", "open", "running", "運行中", "営業中"]):
+        return "open"
+    return "closed"
+
+
+def extract_hours(text):
+    m = re.search(r"\d{1,2}:\d{2}\s*[〜~\-–]\s*\d{1,2}:\d{2}", text or "")
+    return m.group(0).replace("〜", "–").replace("~", "–").replace(" ", "") if m else "--:--"
+
+
+def parse_by_known_names(url, area_title, known_lifts, window_size=4):
+    lines = html_to_lines(fetch_html(url))
+    lifts = []
+    for target in known_lifts:
+        for i, ln in enumerate(lines):
+            if target.lower() in ln.lower():
+                window = ln + " " + " ".join(lines[i + 1 : min(i + window_size, len(lines))])
+                lifts.append({
+                    "name": target,
+                    "status": infer_status(window),
+                    "hours": extract_hours(window),
+                })
+                break
+    areas = [{"area": area_title, "lifts": lifts}] if lifts else []
+    return {"source": url, "areas": areas}
+
+
+def parse_niseko():
+    url = JP_SOURCES["niseko"]
     areas = []
-    for idx, (start, name) in enumerate(positions):
-        end = positions[idx + 1][0] if idx + 1 < len(positions) else start + 30000
-        chunk = raw[start:end]
-        table_m = re.search(r"<table[\s\S]*?</table>", chunk, re.I)
-        if not table_m:
-            continue
-        rows = re.findall(r"<tr[\s\S]*?</tr>", table_m.group(0), re.I)
+    for area_name, sid in [("Annupuri", 393), ("Niseko Village", 394), ("Grand Hirafu", 390), ("Hanazono", 379)]:
+        api_url = f"https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId={sid}"
+        data = fetch_json(api_url)
         lifts = []
-        for tr in rows[1:]:
-            tds = re.findall(r"<td[\s\S]*?</td>", tr, re.I)
-            if len(tds) < 3:
+        for item in data.get("results", []):
+            name = (item.get("name") or "").strip()
+            if not name:
                 continue
-            lift_name = html.unescape(re.sub(r"<[^>]+>", " ", tds[0])).strip()
-            lift_name = re.sub(r"\s+", " ", lift_name)
-            if not lift_name or "LIFT NAME" in lift_name.upper():
-                continue
-            status_raw = tds[2] + " " + (tds[3] if len(tds) > 3 else "")
-            status_txt = html.unescape(re.sub(r"<[^>]+>", " ", status_raw)).strip()
-            hours_m = re.search(r"\d{1,2}:\d{2}\s*[〜~\-–]\s*\d{1,2}:\d{2}", status_txt)
-            hours = hours_m.group(0) if hours_m else "--:--"
-
-            low = status_raw.lower()
-            if "suspend" in low or "closed" in low or "stop" in low:
-                st = "closed"
-            elif "standby" in low or "delay" in low or "slow" in low or "hold" in low:
-                st = "standby"
-            elif "operating" in low or "open" in low or hours != "--:--":
+            st_raw = (item.get("status") or "").upper()
+            if st_raw in {"OPEN", "OPERATING", "RUNNING"}:
                 st = "open"
+            elif any(k in st_raw for k in ["SLOW", "STANDBY", "DELAY", "HOLD", "PREP", "PARTIAL"]):
+                st = "standby"
             else:
                 st = "closed"
-
-            lifts.append({"name": lift_name, "status": st, "hours": hours})
+            s_t = (item.get("start_time") or "").strip()
+            e_t = (item.get("end_time") or "").strip()
+            hours = f"{s_t}–{e_t}" if s_t and e_t else "--:--"
+            lifts.append({"name": name, "status": st, "hours": hours})
         if lifts:
-            areas.append({"area": name, "lifts": lifts})
+            areas.append({"area": area_name, "lifts": lifts})
+    return {"source": url, "areas": areas}
 
-    return {
+
+def parse_rusutsu():
+    url = JP_SOURCES["rusutsu"]
+    data = fetch_json("https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php")
+    west, east, isola = [], [], []
+    for item in data.get("lift", []):
+        name = (item.get("nm") or "").strip()
+        key = (item.get("k") or "").lower()
+        stat = (item.get("stat") or "").strip()
+        if not name:
+            continue
+        low = stat.lower()
+        if any(k in low for k in ["運行中", "営業中", "open", "operating"]) and "終了" not in low and "運休" not in low:
+            st = "open"
+        elif any(k in low for k in ["減速", "見合", "準備", "待機", "standby", "slow", "delay"]):
+            st = "standby"
+        else:
+            st = "closed"
+        sh, sm, eh, em = str(item.get("sh", "0")), str(item.get("sm", "0")), str(item.get("eh", "0")), str(item.get("em", "0"))
+        hours = f"{int(sh):02d}:{int(sm):02d}–{int(eh):02d}:{int(em):02d}" if (sh != "0" or eh != "0") else "--:--"
+        entry = {"name": name, "status": st, "hours": hours}
+        if key.startswith("w"):
+            west.append(entry)
+        elif key.startswith("i") or key.startswith("a"):
+            isola.append(entry)
+        else:
+            east.append(entry)
+    areas = []
+    if west: areas.append({"area": "West Mt. (西山)", "lifts": west})
+    if east: areas.append({"area": "East Mt. (東山)", "lifts": east})
+    if isola: areas.append({"area": "Mt. Isola", "lifts": isola})
+    return {"source": url, "areas": areas}
+
+
+def parse_kiroro():
+    return parse_by_known_names(
+        JP_SOURCES["kiroro"],
+        "Kiroro Snow World",
+        [
+            "Kiroro Gondola", "Asari No.2 Express", "Yoichi No.1 Express",
+            "Yoichi No.2 Lift", "Center Express", "Nagamine No.1 Express",
+            "Nagamine No.2 Express", "Family Lift", "Gateway Express",
+        ],
+    )
+
+
+def parse_teine():
+    url = JP_SOURCES["teine"]
+    lines = html_to_lines(fetch_html(url))
+    highland_names = ["PANORAMA No.1", "PANORAMA No.2", "Summit Express", "PARADISE"]
+    olympia_names = ["EIGHT gondola", "SHIRAKABA No.1", "SHIRAKABA No.2", "SHIRAKABA No.3", "SEIKADAI No.1", "Snow Escalater"]
+    def scan(names):
+        out = []
+        for target in names:
+            for i, ln in enumerate(lines):
+                if target.lower() in ln.lower():
+                    win = ln + " " + " ".join(lines[i + 1 : min(i + 4, len(lines))])
+                    out.append({"name": target, "status": infer_status(win), "hours": extract_hours(win)})
+                    break
+        return out
+    areas = []
+    h, o = scan(highland_names), scan(olympia_names)
+    if h: areas.append({"area": "Highland Zone", "lifts": h})
+    if o: areas.append({"area": "Olympia Zone", "lifts": o})
+    return {"source": url, "areas": areas}
+
+
+def parse_kokusai():
+    return parse_by_known_names(
+        JP_SOURCES["kokusai"],
+        "Sapporo Kokusai",
+        ["SkyCabin8", "Marchen Quad Lift", "Echo Quad Lift", "Woody Pair Lift", "Snow Escalator"],
+        window_size=5,
+    )
+
+
+def parse_sahoro():
+    return parse_by_known_names(
+        JP_SOURCES["sahoro"],
+        "Tokachi Sahoro",
+        [
+            "Sahoro gondola", "Sahoro Express", "The first high-speed lift",
+            "The second high-speed lift", "Sixth lift", "Seventh lift", "Eighth lift",
+        ],
+        window_size=4,
+    )
+
+
+def parse_kamui():
+    return parse_by_known_names(
+        JP_SOURCES["kamui"],
+        "Kamui Ski Links",
+        ["カムイゴンドラ", "第1リフト", "第2リフト", "第3リフト", "第4リフト", "第5リフト"],
+        window_size=3,
+    )
+
+
+def parse_moiwa():
+    return parse_by_known_names(
+        JP_SOURCES["moiwa"],
+        "Niseko Moiwa",
+        ["QUAD LIFT", "PAIR LIFT #1", "PAIR LIFT #2"],
+        window_size=3,
+    )
+
+
+def parse_asahidake():
+    url = JP_SOURCES["asahidake"]
+    lines = html_to_lines(fetch_html(url))
+    joined = " ".join(lines)
+    st = "closed" if any(k in joined.lower() for k in ["suspended", "closed", "maintenance"]) else "open"
+    return {"source": url, "areas": [{"area": "Asahidake", "lifts": [{"name": "Asahidake Ropeway", "status": st, "hours": extract_hours(joined)}]}]}
+
+
+def parse_tomamu():
+    return parse_by_known_names(
+        JP_SOURCES["tomamu"],
+        "Hoshino Resorts TOMAMU",
+        ["Unkai Gondola", "Tower Express", "Powder Express", "Romance Chair", "Nipo Chair", "Resort Center"],
+        window_size=4,
+    )
+
+
+def parse_mtt():
+    return parse_by_known_names(
+        JP_SOURCES["mtt"],
+        "Mt.T (Tanigawadake)",
+        ["Ropeway", "Tenjin Touge Pair Lift", "Tenjindaira Lift", "Takakurayama Pair Lift #1"],
+        window_size=4,
+    )
+
+
+def parse_nekoma():
+    url = JP_SOURCES["nekoma"]
+    lines = html_to_lines(fetch_html(url))
+    lifts = []
+    for ln in lines:
+        m = re.search(r"Operating lifts:\s*(.+)", ln, flags=re.I)
+        if m:
+            for nm in re.split(r"[/,、]", m.group(1)):
+                nm = nm.strip()
+                if nm:
+                    lifts.append({"name": nm, "status": "open", "hours": "08:30–15:30"})
+            break
+    areas = [{"area": "NEKOMA Mountain (Operating)", "lifts": lifts}] if lifts else []
+    return {"source": url, "areas": areas}
+
+
+def parse_shiga():
+    url = JP_SOURCES["shiga"]
+    lines = html_to_lines(fetch_html(url))
+    areas = []
+    cur_area = None
+    cur_lifts = []
+    for ln in lines:
+        if ln.endswith("SKI AREA") or ln.endswith("SKI AREA."):
+            if cur_area and cur_lifts:
+                areas.append({"area": cur_area, "lifts": cur_lifts})
+            cur_area = ln.rstrip(".").title()
+            cur_lifts = []
+            continue
+        if cur_area and ("Lift" in ln or "Gondola" in ln) and ("Opening Hours" in ln or any(k in ln for k in ["Closed", "Open", "Operating", "Not Operating"])):
+            idx = lines.index(ln)
+            ctx = " ".join(lines[max(0, idx - 2) : idx + 2]).replace("Opening Hours", "")
+            st = infer_status(ctx)
+            hrs = extract_hours(ln)
+            clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", ln, flags=re.I)
+            clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
+            if clean_name and len(clean_name) > 2:
+                cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
+    if cur_area and cur_lifts:
+        areas.append({"area": cur_area, "lifts": cur_lifts})
+    return {"source": url, "areas": areas}
+
+
+def main():
+    resorts = {}
+    parsers = [
+        ("niseko", parse_niseko),
+        ("rusutsu", parse_rusutsu),
+        ("kiroro", parse_kiroro),
+        ("teine", parse_teine),
+        ("kokusai", parse_kokusai),
+        ("sahoro", parse_sahoro),
+        ("kamui", parse_kamui),
+        ("moiwa", parse_moiwa),
+        ("asahidake", parse_asahidake),
+        ("tomamu", parse_tomamu),
+        ("mtt", parse_mtt),
+        ("nekoma", parse_nekoma),
+        ("shiga", parse_shiga),
+    ]
+    for rid, fn in parsers:
+        try:
+            res = fn()
+            resorts[rid] = res
+            total = sum(len(a["lifts"]) for a in res["areas"])
+            opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
+            print(f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)")
+        except Exception as e:
+            print(f"⚠️ {rid} failed: {e}")
+            resorts[rid] = {"source": JP_SOURCES[rid], "areas": []}
+
+    # Include verified official links for remaining JP resorts
+    for rid, url in JP_SOURCES.items():
+        if rid not in resorts:
+            resorts[rid] = {"source": url, "areas": []}
+
+    payload = {
         "updatedAt": datetime.now(JST).strftime("%Y-%m-%d %H:%M JST"),
-        "resorts": {
-            "niseko": {
-                "source": URL,
-                "areas": areas
-            }
-        }
+        "resorts": resorts,
     }
+    with open("lift-status.json", "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"Saved lift-status.json ({len(resorts)} JP resorts) at {payload['updatedAt']}")
+
 
 if __name__ == "__main__":
-    data = fetch_niseko()
-    with open("lift-status.json", "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    total = sum(len(a["lifts"]) for a in data["resorts"]["niseko"]["areas"])
-    opened = sum(1 for a in data["resorts"]["niseko"]["areas"] for l in a["lifts"] if l["status"] == "open")
-    print(f"✅ 已更新 lift-status.json（Niseko United：{opened}/{total} 條纜車運行中）")
+    main()

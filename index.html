@@ -151,6 +151,47 @@
     .layer-tag { flex: 0 0 64px; font-size: 11.5px; font-weight: 700; color: var(--emerald); padding-top: 1px; }
     .layer-desc { font-size: 12.8px; line-height: 1.48; }
     .layer-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .goggle-hero {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px;
+    }
+    .goggle-icon-box {
+      flex: 0 0 62px; height: 62px; border-radius: 14px;
+      display: grid; place-items: center;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--emerald);
+    }
+    .goggle-icon-box.sunny { color: #fbbf24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.3); }
+    .goggle-icon-box.variable { color: #fcd34d; background: rgba(252, 211, 77, 0.1); border-color: rgba(252, 211, 77, 0.28); }
+    .goggle-icon-box.cloudy { color: #7dd3fc; background: rgba(125, 211, 252, 0.12); border-color: rgba(125, 211, 252, 0.3); }
+    .goggle-main { flex: 1; min-width: 0; }
+    .goggle-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.4px;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .goggle-pill.sunny { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .goggle-pill.variable { background: rgba(252, 211, 77, 0.16); color: #fcd34d; }
+    .goggle-pill.cloudy { background: rgba(125, 211, 252, 0.18); color: #7dd3fc; }
+    .goggle-lens-name { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .goggle-frame { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .goggle-reason { font-size: 11.8px; color: #c7d1cd; margin-top: 6px; line-height: 1.4; }
+    .vlt-scale {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px;
+    }
+    .vlt-cell {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 4px; text-align: center; opacity: 0.52;
+    }
+    .vlt-cell.active {
+      opacity: 1; border-color: var(--emerald); background: var(--emerald-bg);
+    }
+    .vlt-cat { font-size: 11px; font-weight: 800; color: var(--text); }
+    .vlt-pct { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+    .vlt-svg { margin: 4px auto 2px; display: flex; justify-content: center; color: var(--text); }
+    .vlt-lbl { font-size: 9px; font-weight: 700; letter-spacing: 0.3px; color: var(--muted); }
+    .vlt-cell.active .vlt-lbl, .vlt-cell.active .vlt-cat, .vlt-cell.active .vlt-svg { color: var(--emerald); }
 
     .hourly-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
     .hourly-strip::-webkit-scrollbar { display: none; }
@@ -296,7 +337,7 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="layerCardTitle">今日穿衣與裝備配搭</h3>
+          <h3 class="card-title" id="layerCardTitle">今日雪鏡鏡片推薦 · ANON M4S</h3>
           <div class="seg mini">
             <button id="riderMen" class="active" onclick="setRider('men')">男裝</button>
             <button id="riderWomen" onclick="setRider('women')">女裝</button>
@@ -473,7 +514,7 @@
       zh: {
         appTitle: '滑雪大管家', refresh: '刷新',
         tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', map: '地圖' },
-        layerCardTitle: '今日穿衣與裝備配搭', riderMen: '男裝', riderWomen: '女裝',
+        layerCardTitle: '今日雪鏡鏡片推薦 · ANON M4S', riderMen: '男裝', riderWomen: '女裝',
         wxCompareTitle: '山頂 vs 山下實時對比',
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
@@ -491,7 +532,7 @@
       en: {
         appTitle: 'Ski Butler', refresh: 'Refresh',
         tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', map: 'Map' },
-        layerCardTitle: 'Gear & Layering Pick', riderMen: 'Men', riderWomen: 'Women',
+        layerCardTitle: 'Goggle Lens Pick · ANON M4S', riderMen: 'Men', riderWomen: 'Women',
         wxCompareTitle: 'Summit vs Base Live',
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
@@ -556,140 +597,131 @@
       renderLiftStatus();
     }
 
+    const JP_LIFT_URLS = {
+      niseko: 'https://www.niseko.ne.jp/en/niseko-lift-status/',
+      furano: 'https://furapuri.com/ski/',
+      rusutsu: 'https://rusutsu.com/en/lift-and-trail-status/',
+      kiroro: 'https://www.kiroro.co.jp/dashboard/',
+      tomamu: 'https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/',
+      sahoro: 'https://sahoro-resort.com/winter/ski/course-info?lang=en',
+      kamui: 'https://www.kamui-skilinks.com/en/today/',
+      asahidake: 'https://asahidake.hokkaido.jp/en/',
+      kurodake: 'https://www.rinyu.co.jp/kurodake/',
+      teine: 'https://sapporo-teine.com/snow/lang/en/trailstatus/',
+      kokusai: 'https://www.sapporo-kokusai.jp/en/slopes/',
+      bankei: 'https://www.bankei.co.jp/home-english/',
+      moiwa: 'https://niseko-moiwa.jp/',
+      tenguyama: 'https://tenguyama.ckk.chuo-bus.co.jp/en/',
+      nanae: 'https://www.snowjapan.com/ski-areas-in-japan/hokkaido/nanae-town/hakodate-nanae-snow-park',
+      shiga: 'https://www.shigakogen.gr.jp/english/lift_information/',
+      arai: 'https://www.lottehotel.com/arai-resort/en/snow/ski-lift/economy-class',
+      suginohara: 'https://www.princehotels.com/en/ski/myoko_kogen/',
+      madarao: 'https://www.madarao.jp/information/14065',
+      nekoma: 'https://en.nekoma.co.jp/liftguide/',
+      mtt: 'https://tanigawadake-joch.com/en/mt-t/conditions/',
+      zao: 'https://www.snowjapan.com/ski-areas-in-japan/yamagata-prefecture/yamagata-city/zao-onsen',
+      appi: 'https://www.appi.co.jp/en/'
+    };
+
+    function anonWeatherSvg(type, size = 34) {
+      if (type === 'sunny') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="18" r="6.5"/>
+          <line x1="18" y1="4.5" x2="18" y2="8"/>
+          <line x1="18" y1="28" x2="18" y2="31.5"/>
+          <line x1="4.5" y1="18" x2="8" y2="18"/>
+          <line x1="28" y1="18" x2="31.5" y2="18"/>
+          <line x1="8.5" y1="8.5" x2="11" y2="11"/>
+          <line x1="25" y1="25" x2="27.5" y2="27.5"/>
+          <line x1="27.5" y1="8.5" x2="25" y2="11"/>
+          <line x1="11" y1="25" x2="8.5" y2="27.5"/>
+        </svg>`;
+      }
+      if (type === 'variable') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.5 18.5a4.5 4.5 0 1 1 6.3-5.2"/>
+          <line x1="12.5" y1="6.5" x2="12.5" y2="8.8"/>
+          <line x1="5.5" y1="14.5" x2="7.5" y2="14.5"/>
+          <line x1="7.5" y1="9.2" x2="9.2" y2="10.9"/>
+          <line x1="17.5" y1="9.2" x2="16" y2="10.8"/>
+          <path d="M12.5 26.5h14a4.5 4.5 0 0 0 .8-8.9A6.5 6.5 0 0 0 14.8 16a4.5 4.5 0 0 0-2.3 10.5z"/>
+        </svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 19.5H6.8a3.3 3.3 0 0 1-.2-6.6 4.2 4.2 0 0 1 7.6-1.2"/>
+        <path d="M11.5 24.5h11.5a4.8 4.8 0 0 0 .6-9.5 6.2 6.2 0 0 0-11.9-1.2 4.5 4.5 0 0 0-.2 10.7z"/>
+        <path d="M21 27.5h8.2a2.8 2.8 0 0 0 .3-5.6 3.7 3.7 0 0 0-7-.6 2.8 2.8 0 0 0-1.5 6.2z"/>
+      </svg>`;
+    }
+
     function renderGearRecommendations() {
       const isEn = state.lang === 'en';
       const { summit } = state.data;
       const sCur = summit.current;
       const todaySnow = summit.daily.snowfall_sum[0] || 0;
-      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[0] || 0);
-      const chill = sCur.apparent_temperature;
-      const lowLight = (sCur.cloud_cover >= 60 || todaySnow >= 2);
-      const stormy = (todaySnow >= 8 || maxGust >= 40 || sCur.temperature_2m >= -1);
+      const cloud = Math.round(sCur.cloud_cover || 0);
+      const lowLight = (cloud >= 60 || todaySnow >= 2);
 
-      let baseTxt, midTxt, shellTxt, goggleTxt, boardTxt, protectTxt;
-
+      let mode, badgeTxt, lensName, vltTxt, catCode, frameTxt;
       if (state.rider === 'men') {
-        // Men Base Layer
-        if (chill <= -16) {
-          baseTxt = isEn
-            ? 'icebreaker Oasis 200 Merino (Top + Bottom)'
-            : 'icebreaker Oasis 200 Merino 上下身（極寒首選）';
-        } else if (chill <= -10) {
-          baseTxt = isEn
-            ? 'UTO U2 Outdoor Base Layer (Top + Bottom)'
-            : 'UTO U2 保暖打底上下身（備選：TNF X Smartwool 150）';
-        } else if (chill <= -4) {
-          baseTxt = isEn
-            ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160'
-            : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+        frameTxt = 'ANON M4S · Summit Taupe';
+        if (lowLight) {
+          mode = 'cloudy'; catCode = 'S1'; vltTxt = '59% VLT · CAT S1';
+          badgeTxt = isEn ? 'CLOUDY LENS (S1)' : '陰天鏡 · CLOUDY';
+          lensName = 'Perceive Cloudy Burst';
         } else {
-          baseTxt = isEn
-            ? 'UTO U1 Outdoor Base Layer (Lightweight breathability)'
-            : 'UTO U1 輕薄速乾上下身（偏暖日防悶汗）';
+          mode = 'sunny'; catCode = 'S3'; vltTxt = '17% VLT · CAT S3';
+          badgeTxt = isEn ? 'SUNNY LENS (S3)' : '晴天鏡 · SUNNY';
+          lensName = 'Perceive Sunny Bronze';
         }
-
-        // Men Mid-Layer
-        if (chill <= -16) {
-          midTxt = isEn
-            ? 'icebreaker Merino Blend 300 RealFleece Descender Zip'
-            : 'icebreaker Merino 300 RealFleece Descender（重磅鎖溫）';
-        } else if (chill <= -10) {
-          midTxt = isEn
-            ? 'TNF Besar Fleece (NF0A88R8)'
-            : 'TNF Besar Fleece (NF0A88R8)（中厚抓絨）';
-        } else if (chill <= -4) {
-          midTxt = isEn
-            ? 'Montbell Climaplus 100 Fleece Jacket'
-            : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
-        } else {
-          midTxt = isEn
-            ? 'Skip mid-layer (or pack Montbell Climaplus 100 just in case)'
-            : '可免中層（或袋住 Montbell Climaplus 100 備用）';
-        }
-
-        // Men Goggle
-        goggleTxt = lowLight
-          ? (isEn ? 'ANON M4S (Summit Taupe) → Perceive Cloudy Burst (59% / S1)' : 'ANON M4S（Summit Taupe）換 Perceive Cloudy Burst (59% / S1) 增光片')
-          : (isEn ? 'ANON M4S (Summit Taupe) → Perceive Sunny Bronze (17% / S3)' : 'ANON M4S（Summit Taupe）配 Perceive Sunny Bronze (17% / S3) 晴天片');
-
-        // Men Board + Binding
-        const bindPick = todaySnow >= 8
-          ? (isEn ? 'Jones Mercury FASE (or Union Force White) for powder support' : '配 Jones Mercury FASE 或 Union Force (White) 增強粉雪支撐')
-          : (isEn ? 'Union Ultra (playful) or Jones Mercury FASE (carving)' : '刻滑走刃配 Jones Mercury FASE / Union Force；玩樂配 Union Ultra');
-        boardTxt = `Capita DOA 154 (24/25) · ${bindPick}`;
-        protectTxt = isEn
-          ? 'Oakley MOD 1 MIPS · ARKUS 3rd Gen AIR Armor + AIR Shorts + HP Knee'
-          : 'Oakley MOD 1 MIPS 頭盔 · ARKUS 第三代 AIR 護甲／AIR 護臀／HP 護膝';
       } else {
-        // Women Base Layer
-        if (chill <= -15) {
-          baseTxt = isEn
-            ? 'icebreaker Oasis 200 Merino (Top + Bottom)'
-            : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫）';
-        } else if (chill <= -9) {
-          baseTxt = isEn
-            ? 'awka Thermolite SGY05 (Top + Bottom)'
-            : 'awka Thermolite SGY05 上下身（寒冷保暖）';
-        } else if (chill <= -3) {
-          baseTxt = isEn
-            ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150'
-            : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+        frameTxt = 'ANON M4S · Coral';
+        if (lowLight) {
+          mode = 'cloudy'; catCode = 'S1'; vltTxt = '53% VLT · CAT S1';
+          badgeTxt = isEn ? 'CLOUDY LENS (S1)' : '陰天鏡 · CLOUDY';
+          lensName = 'Perceive Cloudy Pink';
         } else {
-          baseTxt = isEn
-            ? 'UTO U1 Outdoor Base Layer (Top + Bottom)'
-            : 'UTO U1 輕薄速乾上下身（偏暖透氣）';
+          mode = 'variable'; catCode = 'S2'; vltTxt = '21% VLT · CAT S2';
+          badgeTxt = isEn ? 'SUNNY / VARIABLE (S2)' : '晴天鏡 · VARIABLE';
+          lensName = 'Perceive Sunny Bronze';
         }
-
-        // Women Mid-Layer
-        if (chill <= -8) {
-          midTxt = isEn
-            ? 'icebreaker Women\'s Merino Blend 300 RealFleece Descender Hoodie'
-            : 'icebreaker Merino 300 RealFleece Descender 連帽中層（保暖防風）';
-        } else {
-          midTxt = isEn
-            ? 'Optional: icebreaker 300 RealFleece Hoodie (open vents if warm)'
-            : '體感尚算溫和，可視怕冷程度決定加唔加 icebreaker 300 連帽中層';
-        }
-
-        // Women Goggle
-        goggleTxt = lowLight
-          ? (isEn ? 'ANON M4S (Coral) → Perceive Cloudy Pink (53% / S1)' : 'ANON M4S（Coral）換 Perceive Cloudy Pink (53% / S1) 增光粉片')
-          : (isEn ? 'ANON M4S (Coral) → Perceive Sunny Bronze (21% / S2)' : 'ANON M4S（Coral）配 Perceive Sunny Bronze (21% / S2) 晴天多雲片');
-
-        // Women Board & Protection
-        boardTxt = isEn
-          ? 'Capita Paradise 147 (24/25) · Pair with Union Force (White) if sharing'
-          : 'Capita Paradise 147 (24/25)（共用固定器：Union Force White）';
-        protectTxt = isEn
-          ? 'Anon Prime MIPS · ARKUS 3rd Gen AIR Armor + HP Shorts + HP Knee'
-          : 'Anon Prime MIPS 頭盔 · ARKUS 第三代 AIR 護甲／HP 護臀／HP 護膝';
       }
 
-      // Shared Outerwear
-      if (stormy) {
-        shellTxt = isEn
-          ? 'Burton [ak] Cyclic or Burton Powline + AWKA Designer 3L3 (High waterproofing)'
-          : 'Burton [ak] Cyclic 或 Burton Powline ＋ AWKA Designer 3L3 雪褲（暴雪／大風高防水首選）';
-      } else {
-        shellTxt = isEn
-          ? 'Burton AIZAWA ROWDY (Full Set) or TNF SnowPark + Burton Circus Tricolor'
-          : 'Burton AIZAWA ROWDY 套裝，或 TNF SnowPark ＋ Burton Circus Tricolor 雪褲（晴天／輕雪）';
-      }
+      const reason = lowLight
+        ? (isEn
+            ? `Cloud cover ${cloud}% · Today's snow ${fmtSnow(todaySnow)} → High-VLT lens for flat light & snow contrast`
+            : `山頂雲量 ${cloud}% · 今日降雪 ${fmtSnow(todaySnow)} → 陰天／落雪換高透光鏡片睇清雪面凹凸`)
+        : (isEn
+            ? `Cloud cover ${cloud}% · Bright visibility → Low-VLT lens to cut snow glare`
+            : `山頂雲量 ${cloud}% · 光線充足 → 用深色晴天鏡抗雪面反光`);
 
-      const rows = [
-        { tag: isEn ? 'Base' : '打底層', desc: baseTxt },
-        { tag: isEn ? 'Mid' : '中層保暖', desc: midTxt },
-        { tag: isEn ? 'Shell' : '雪服雪褲', desc: shellTxt },
-        { tag: isEn ? 'Goggles' : '雪鏡鏡片', desc: goggleTxt },
-        { tag: isEn ? 'Setup' : '板與固定器', desc: boardTxt },
-        { tag: isEn ? 'Armor' : '頭盔護具', desc: protectTxt }
+      const cats = [
+        { cat: 'S4', pct: '4–8%', icon: 'sunny', lbl: 'SUNNY' },
+        { cat: 'S3', pct: '10–18%', icon: 'sunny', lbl: 'SUNNY' },
+        { cat: 'S2', pct: '20–42%', icon: 'variable', lbl: 'VARIABLE' },
+        { cat: 'S1', pct: '44–80%', icon: 'cloudy', lbl: 'CLOUDY' },
+        { cat: 'S0', pct: '82–100%', icon: 'cloudy', lbl: 'CLOUDY' }
       ];
 
-      document.getElementById('layerList').innerHTML = rows.map(r => `
-        <div class="layer-row">
-          <div class="layer-tag">${r.tag}</div>
-          <div class="layer-desc">${r.desc}</div>
-        </div>`).join('');
+      document.getElementById('layerList').innerHTML = `
+        <div class="goggle-hero">
+          <div class="goggle-icon-box ${mode}">${anonWeatherSvg(mode, 38)}</div>
+          <div class="goggle-main">
+            <div class="goggle-pill ${mode}">${badgeTxt}</div>
+            <div class="goggle-lens-name">${lensName}</div>
+            <div class="goggle-frame">${frameTxt} · <strong>${vltTxt}</strong></div>
+            <div class="goggle-reason">${reason}</div>
+          </div>
+        </div>
+        <div class="vlt-scale">
+          ${cats.map(c => `
+            <div class="vlt-cell ${c.cat === catCode ? 'active' : ''}">
+              <div class="vlt-cat">${c.cat}</div>
+              <div class="vlt-pct">${c.pct}</div>
+              <div class="vlt-svg">${anonWeatherSvg(c.icon, 22)}</div>
+              <div class="vlt-lbl">${c.lbl}</div>
+            </div>`).join('')}
+        </div>`;
     }
 
     function renderFilters() {
@@ -1032,11 +1064,19 @@
       const badge = document.getElementById('liftSummaryBadge');
       if (!body || !badge) return;
       const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      const jpUrl = (entry && entry.source) || JP_LIFT_URLS[r.id];
+
       if (!entry || !entry.areas || !entry.areas.length) {
-        badge.textContent = isEn ? 'Official Link' : '官方查詢';
-        body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts currently enabled for Niseko United. Use the live status links below for this resort.' : '目前自動同步已率先接通 Niseko United 全區吊椅；此雪場請點下方實時開道連結查閱。'}</p>`;
+        if (r.country === 'JP' && jpUrl) {
+          badge.textContent = isEn ? 'Official Live' : '官方實時';
+          body.innerHTML = `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方實時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '此雪場暫未開季或需於官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>`;
+        } else {
+          badge.textContent = isEn ? 'JP Only' : '僅支援日本';
+          body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts are currently enabled for Japanese resorts only. Check the links below for this resort.' : '實時纜車自動同步目前專注於日本雪場；此地區請使用下方連結查閱。'}</p>`;
+        }
         return;
       }
+
       let openCnt = 0, totalCnt = 0;
       const htmlAreas = entry.areas.map(a => {
         const rows = a.lifts.map(l => {
@@ -1047,8 +1087,10 @@
         }).join('');
         return `<div class="lift-area-title">${a.area}</div>${rows}`;
       }).join('');
+
       badge.textContent = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}`;
-      body.innerHTML = htmlAreas + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}</p>`;
+      const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
+      body.innerHTML = htmlAreas + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}${srcLink}</p>`;
     }
 
     applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
