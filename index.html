@@ -66,6 +66,7 @@
       border-radius: 999px; cursor: pointer;
     }
     .seg button.active { background: var(--emerald); color: #08201b; }
+    .seg.mini button { font-size: 11px; padding: 4px 10px; }
 
     .refresh-btn {
       margin-left: auto; border: none; background: var(--emerald); color: #08201b;
@@ -145,10 +146,11 @@
     .metric-val { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
     .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-    .layer-list { display: flex; flex-direction: column; gap: 9px; }
+    .layer-list { display: flex; flex-direction: column; gap: 8px; }
     .layer-row { display: flex; gap: 10px; align-items: flex-start; background: var(--surface-2); border-radius: 12px; padding: 10px 12px; }
-    .layer-tag { flex: 0 0 62px; font-size: 11.5px; font-weight: 700; color: var(--emerald); padding-top: 1px; }
-    .layer-desc { font-size: 13px; line-height: 1.45; }
+    .layer-tag { flex: 0 0 64px; font-size: 11.5px; font-weight: 700; color: var(--emerald); padding-top: 1px; }
+    .layer-desc { font-size: 12.8px; line-height: 1.48; }
+    .layer-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
     .hourly-strip { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
     .hourly-strip::-webkit-scrollbar { display: none; }
@@ -184,7 +186,7 @@
     .ext-arrow { color: var(--emerald); font-weight: 700; }
     .note-text { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0; }
 
-    /* Map Tab with Free OpenStreetMap Dark Filter */
+    /* Map Tab */
     .map-zoom-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
     .map-zoom-btn {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -270,8 +272,11 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="layerCardTitle">今日穿衣與裝備建議</h3>
-          <span class="badge" id="boardBadge">--</span>
+          <h3 class="card-title" id="layerCardTitle">今日穿衣與裝備配搭</h3>
+          <div class="seg mini">
+            <button id="riderMen" class="active" onclick="setRider('men')">男裝</button>
+            <button id="riderWomen" onclick="setRider('women')">女裝</button>
+          </div>
         </div>
         <div class="layer-list" id="layerList"></div>
       </div>
@@ -341,11 +346,11 @@
     <section class="panel" id="panel-map">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="mapCardTitle">雪場分佈地圖</h3>
+          <h3 class="card-title" id="mapCardTitle">亞歐雪場分佈地圖</h3>
           <span class="badge" id="mapCountBadge">36 個雪場</span>
         </div>
         <div class="map-zoom-row">
-          <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">全部</button>
+          <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">亞歐全覽</button>
           <button class="map-zoom-btn" onclick="zoomMap('hokkaido')" id="zHok">北海道</button>
           <button class="map-zoom-btn" onclick="zoomMap('honshu')" id="zHon">日本本州</button>
           <button class="map-zoom-btn" onclick="zoomMap('cnkr')" id="zCnKr">中韓</button>
@@ -363,9 +368,22 @@
 
   <script>
     const RESORTS = [
-      // --- IKON JAPAN & HOKKAIDO ---
-      { id: 'niseko', tags: ['ikon-jp','hokkaido'], ikon: true, country: 'JP', nameZh: '二世古聯合', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'furano', tags: ['ikon-jp','hokkaido'], ikon: true, country: 'JP', nameZh: '富良野', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      // --- HOKKAIDO (IKON + ALL MAJOR) ---
+      { id: 'niseko', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '二世古聯合', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'furano', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '富良野', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: 'Kiroro 喜樂樂', nameEn: 'Kiroro', baseZh: '小樽 / 赤井川', baseEn: 'Otaru / Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠村', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得町', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川市區', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7330, lon: 142.1930, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山旭岳', nameEn: 'Asahidake', baseZh: '旭川 / 東川町', baseEn: 'Asahikawa / Higashikawa', commuteZh: '旭川出發約 1 小時；純野雪火山地形，大風白茫天切勿盲衝', commuteEn: '~1 hr from Asahikawa; backcountry terrain, check visibility & wind', lat: 43.6630, lon: 142.8540, baseLat: 43.6530, baseLon: 142.7970, summitElev: 1600, baseElev: 1100, townElev: 1080, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kurodake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山黑岳', nameEn: 'Kurodake', baseZh: '層雲峽溫泉', baseEn: 'Sounkyo Onsen', commuteZh: '層雲峽纜車站直上，屬於早季與春雪名場，留意高處陣風', commuteEn: 'Direct ropeway from Sounkyo; early/spring snow, watch alpine winds', lat: 43.7020, lon: 142.9280, baseLat: 43.7250, baseLon: 142.9460, summitElev: 1520, baseElev: 670, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0950, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0470, lon: 141.2820, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉 / Annupuri', baseEn: 'Konbu / Annupuri', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8480, lon: 140.6420, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'nanae', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '函館七飯', nameEn: 'Hakodate Nanae', baseZh: '函館 / 大沼', baseEn: 'Hakodate / Onuma', commuteZh: '函館出發約 50 分鐘；擁有 3.3km 長吊廂，可遠眺駒岳與大沼', commuteEn: '~50 min from Hakodate; 3.3km gondola overlooking Mt. Komagatake', lat: 41.9960, lon: 140.7510, baseLat: 41.8940, baseLon: 140.6940, summitElev: 925, baseElev: 346, townElev: 50, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
 
       // --- IKON JAPAN (HONSHU / TOHOKU) ---
       { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '志賀高原', nameEn: 'Shiga Kogen', baseZh: '湯田中 / 山下', baseEn: 'Yudanaka', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
@@ -394,38 +412,25 @@
       { id: 'kitzbuehel', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '基茨比厄爾 Kitzbühel', nameEn: 'Kitzbühel', baseZh: '基茨比厄爾鎮', baseEn: 'Kitzbühel Town', commuteZh: '因斯布魯克／薩爾茨堡約 75 分鐘；經典 Streif 世界盃賽道所在地', commuteEn: '~75 min from Innsbruck/Salzburg; home of the legendary Streif run', lat: 47.4190, lon: 12.3570, baseLat: 47.4492, baseLon: 12.3919, summitElev: 2000, baseElev: 800, townElev: 762, tz: 'Europe/Vienna', camUrl: 'https://www.ikonpass.com/en/destinations' },
       { id: 'dolomiti', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '多洛米蒂 Dolomiti', nameEn: 'Dolomiti Superski', baseZh: 'Val Gardena', baseEn: 'Val Gardena', commuteZh: '威尼斯／因斯布魯克約 2–2.5 小時；Sella Ronda 環線留意末班纜車時間', commuteEn: '~2–2.5 hrs from Venice/Innsbruck; watch last-lift cutoffs on Sella Ronda', lat: 46.5405, lon: 11.8550, baseLat: 46.5560, baseLon: 11.7560, summitElev: 3269, baseElev: 1236, townElev: 1563, tz: 'Europe/Rome', camUrl: 'https://www.ikonpass.com/en/destinations' },
       { id: 'aosta', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '奧斯塔山谷 Aosta', nameEn: "Valle d'Aosta", baseZh: '奧斯塔 / Cervinia', baseEn: 'Aosta / Cervinia', commuteZh: '都靈機場約 90 分鐘；涵蓋 Cervinia（可跨境連策馬特）與 Courmayeur', commuteEn: '~90 min from Turin; includes Cervinia (links to Zermatt) & Courmayeur', lat: 45.9340, lon: 7.6300, baseLat: 45.7370, baseLon: 7.3200, summitElev: 3480, baseElev: 1224, townElev: 583, tz: 'Europe/Rome', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'grandvalira', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '安道爾 Grandvalira', nameEn: 'Grandvalira Resorts', baseZh: 'Soldeu / Pas de la Casa', baseEn: 'Soldeu / Andorra', commuteZh: '巴塞隆拿或圖盧茲車程約 3 小時；比利牛斯山脈陽光充足、雪道寬闊', commuteEn: '~3 hrs from Barcelona/Toulouse; sunny Pyrenees cruiser terrain', lat: 42.5420, lon: 1.7330, baseLat: 42.5760, baseLon: 1.6670, summitElev: 2640, baseElev: 1710, townElev: 1710, tz: 'Europe/Andorra', camUrl: 'https://www.ikonpass.com/en/destinations' },
-
-      // --- HOKKAIDO (OTHER MAJOR RESORTS) ---
-      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: 'Kiroro 喜樂樂', nameEn: 'Kiroro', baseZh: '小樽 / 赤井川', baseEn: 'Otaru / Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠村', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得町', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川市區', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7330, lon: 142.1930, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山旭岳', nameEn: 'Asahidake', baseZh: '旭川 / 東川町', baseEn: 'Asahikawa / Higashikawa', commuteZh: '旭川出發約 1 小時；純野雪火山地形，大風白茫天切勿盲衝', commuteEn: '~1 hr from Asahikawa; backcountry terrain, check visibility & wind', lat: 43.6630, lon: 142.8540, baseLat: 43.6530, baseLon: 142.7970, summitElev: 1600, baseElev: 1100, townElev: 1080, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kurodake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山黑岳', nameEn: 'Kurodake', baseZh: '層雲峽溫泉', baseEn: 'Sounkyo Onsen', commuteZh: '層雲峽纜車站直上，屬於早季與春雪名場，留意高處陣風', commuteEn: 'Direct ropeway from Sounkyo; early/spring snow, watch alpine winds', lat: 43.7020, lon: 142.9280, baseLat: 43.7250, baseLon: 142.9460, summitElev: 1520, baseElev: 670, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0950, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0470, lon: 141.2820, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉 / Annupuri', baseEn: 'Konbu / Annupuri', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8480, lon: 140.6420, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'nanae', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '函館七飯', nameEn: 'Hakodate Nanae', baseZh: '函館 / 大沼', baseEn: 'Hakodate / Onuma', commuteZh: '函館出發約 50 分鐘；擁有 3.3km 長吊廂，可遠眺駒岳與大沼', commuteEn: '~50 min from Hakodate; 3.3km gondola overlooking Mt. Komagatake', lat: 41.9960, lon: 140.7510, baseLat: 41.8940, baseLon: 140.6940, summitElev: 925, baseElev: 346, townElev: 50, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' }
+      { id: 'grandvalira', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '安道爾 Grandvalira', nameEn: 'Grandvalira Resorts', baseZh: 'Soldeu / Pas de la Casa', baseEn: 'Soldeu / Andorra', commuteZh: '巴塞隆拿或圖盧茲車程約 3 小時；比利牛斯山脈陽光充足、雪道寬闊', commuteEn: '~3 hrs from Barcelona/Toulouse; sunny Pyrenees cruiser terrain', lat: 42.5420, lon: 1.7330, baseLat: 42.5760, baseLon: 1.6670, summitElev: 2640, baseElev: 1710, townElev: 1710, tz: 'Europe/Andorra', camUrl: 'https://www.ikonpass.com/en/destinations' }
     ];
 
+    // Hokkaido (15) placed BEFORE Ikon Japan (10)
     const FILTERS = [
       { id: 'all', zh: '全部 (36)', en: 'All (36)' },
+      { id: 'hokkaido', zh: '北海道 (15)', en: 'Hokkaido (15)' },
       { id: 'ikon-jp', zh: 'Ikon 日本 (10)', en: 'Ikon JP (10)' },
       { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
       { id: 'ikon-kr', zh: 'Ikon 韓國 (1)', en: 'Ikon KR (1)' },
-      { id: 'ikon-eu', zh: 'Ikon 歐洲 (9)', en: 'Ikon EU (9)' },
-      { id: 'hokkaido', zh: '北海道 (15)', en: 'Hokkaido (15)' }
+      { id: 'ikon-eu', zh: 'Ikon 歐洲 (9)', en: 'Ikon EU (9)' }
     ];
 
     const I18N = {
       zh: {
         appTitle: '滑雪大管家', refresh: '刷新',
         tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', map: '地圖' },
-        layerCardTitle: '今日穿衣與裝備建議', wxCompareTitle: '山頂 vs 山下實時對比',
+        layerCardTitle: '今日穿衣與裝備配搭', riderMen: '男裝', riderWomen: '女裝',
+        wxCompareTitle: '山頂 vs 山下實時對比',
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
@@ -442,7 +447,8 @@
       en: {
         appTitle: 'Ski Butler', refresh: 'Refresh',
         tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', map: 'Map' },
-        layerCardTitle: 'Layering & Board Setup', wxCompareTitle: 'Summit vs Base Live',
+        layerCardTitle: 'Gear & Layering Pick', riderMen: 'Men', riderWomen: 'Women',
+        wxCompareTitle: 'Summit vs Base Live',
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
@@ -461,8 +467,9 @@
     let state = {
       lang: localStorage.getItem('sb_lang') || 'zh',
       unit: localStorage.getItem('sb_unit') || 'metric',
-      filter: localStorage.getItem('sb_filter') || 'all',
+      filter: localStorage.getItem('sb_filter') || 'hokkaido',
       resortId: localStorage.getItem('sb_resort') || 'niseko',
+      rider: localStorage.getItem('sb_rider') || 'men',
       data: null,
       lastUpdated: null
     };
@@ -492,6 +499,150 @@
       if (t <= -5) return en ? '12:1 (Classic)' : '12:1 (標準)';
       if (t <= -1) return en ? '9:1 (Dense)' : '9:1 (偏濕)';
       return en ? '7:1 (Wet)' : '7:1 (濕雪)';
+    }
+
+    function setRider(r) {
+      state.rider = r;
+      localStorage.setItem('sb_rider', r);
+      document.getElementById('riderMen').classList.toggle('active', r === 'men');
+      document.getElementById('riderWomen').classList.toggle('active', r === 'women');
+      if (state.data) renderGearRecommendations();
+    }
+
+    function renderGearRecommendations() {
+      const isEn = state.lang === 'en';
+      const { summit } = state.data;
+      const sCur = summit.current;
+      const todaySnow = summit.daily.snowfall_sum[0] || 0;
+      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[0] || 0);
+      const chill = sCur.apparent_temperature;
+      const lowLight = (sCur.cloud_cover >= 60 || todaySnow >= 2);
+      const stormy = (todaySnow >= 8 || maxGust >= 40 || sCur.temperature_2m >= -1);
+
+      let baseTxt, midTxt, shellTxt, goggleTxt, boardTxt, protectTxt;
+
+      if (state.rider === 'men') {
+        // Men Base Layer
+        if (chill <= -16) {
+          baseTxt = isEn
+            ? 'icebreaker Oasis 200 Merino (Top + Bottom)'
+            : 'icebreaker Oasis 200 Merino 上下身（極寒首選）';
+        } else if (chill <= -10) {
+          baseTxt = isEn
+            ? 'UTO U2 Outdoor Base Layer (Top + Bottom)'
+            : 'UTO U2 保暖打底上下身（備選：TNF X Smartwool 150）';
+        } else if (chill <= -4) {
+          baseTxt = isEn
+            ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160'
+            : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+        } else {
+          baseTxt = isEn
+            ? 'UTO U1 Outdoor Base Layer (Lightweight breathability)'
+            : 'UTO U1 輕薄速乾上下身（偏暖日防悶汗）';
+        }
+
+        // Men Mid-Layer
+        if (chill <= -16) {
+          midTxt = isEn
+            ? 'icebreaker Merino Blend 300 RealFleece Descender Zip'
+            : 'icebreaker Merino 300 RealFleece Descender（重磅鎖溫）';
+        } else if (chill <= -10) {
+          midTxt = isEn
+            ? 'TNF Besar Fleece (NF0A88R8)'
+            : 'TNF Besar Fleece (NF0A88R8)（中厚抓絨）';
+        } else if (chill <= -4) {
+          midTxt = isEn
+            ? 'Montbell Climaplus 100 Fleece Jacket'
+            : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
+        } else {
+          midTxt = isEn
+            ? 'Skip mid-layer (or pack Montbell Climaplus 100 just in case)'
+            : '可免中層（或袋住 Montbell Climaplus 100 備用）';
+        }
+
+        // Men Goggle
+        goggleTxt = lowLight
+          ? (isEn ? 'ANON M4S (Summit Taupe) → Perceive Cloudy Burst (59% / S1)' : 'ANON M4S（Summit Taupe）換 Perceive Cloudy Burst (59% / S1) 增光片')
+          : (isEn ? 'ANON M4S (Summit Taupe) → Perceive Sunny Bronze (17% / S3)' : 'ANON M4S（Summit Taupe）配 Perceive Sunny Bronze (17% / S3) 晴天片');
+
+        // Men Board + Binding
+        const bindPick = todaySnow >= 8
+          ? (isEn ? 'Jones Mercury FASE (or Union Force White) for powder support' : '配 Jones Mercury FASE 或 Union Force (White) 增強粉雪支撐')
+          : (isEn ? 'Union Ultra (playful) or Jones Mercury FASE (carving)' : '刻滑走刃配 Jones Mercury FASE / Union Force；玩樂配 Union Ultra');
+        boardTxt = `Capita DOA 154 (24/25) · ${bindPick}`;
+        protectTxt = isEn
+          ? 'Oakley MOD 1 MIPS · ARKUS 3rd Gen AIR Armor + AIR Shorts + HP Knee'
+          : 'Oakley MOD 1 MIPS 頭盔 · ARKUS 第三代 AIR 護甲／AIR 護臀／HP 護膝';
+      } else {
+        // Women Base Layer
+        if (chill <= -15) {
+          baseTxt = isEn
+            ? 'icebreaker Oasis 200 Merino (Top + Bottom)'
+            : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫）';
+        } else if (chill <= -9) {
+          baseTxt = isEn
+            ? 'awka Thermolite SGY05 (Top + Bottom)'
+            : 'awka Thermolite SGY05 上下身（寒冷保暖）';
+        } else if (chill <= -3) {
+          baseTxt = isEn
+            ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150'
+            : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+        } else {
+          baseTxt = isEn
+            ? 'UTO U1 Outdoor Base Layer (Top + Bottom)'
+            : 'UTO U1 輕薄速乾上下身（偏暖透氣）';
+        }
+
+        // Women Mid-Layer
+        if (chill <= -8) {
+          midTxt = isEn
+            ? 'icebreaker Women\'s Merino Blend 300 RealFleece Descender Hoodie'
+            : 'icebreaker Merino 300 RealFleece Descender 連帽中層（保暖防風）';
+        } else {
+          midTxt = isEn
+            ? 'Optional: icebreaker 300 RealFleece Hoodie (open vents if warm)'
+            : '體感尚算溫和，可視怕冷程度決定加唔加 icebreaker 300 連帽中層';
+        }
+
+        // Women Goggle
+        goggleTxt = lowLight
+          ? (isEn ? 'ANON M4S (Coral) → Perceive Cloudy Pink (53% / S1)' : 'ANON M4S（Coral）換 Perceive Cloudy Pink (53% / S1) 增光粉片')
+          : (isEn ? 'ANON M4S (Coral) → Perceive Sunny Bronze (21% / S2)' : 'ANON M4S（Coral）配 Perceive Sunny Bronze (21% / S2) 晴天多雲片');
+
+        // Women Board & Protection
+        boardTxt = isEn
+          ? 'Capita Paradise 147 (24/25) · Pair with Union Force (White) if sharing'
+          : 'Capita Paradise 147 (24/25)（共用固定器：Union Force White）';
+        protectTxt = isEn
+          ? 'Anon Prime MIPS · ARKUS 3rd Gen AIR Armor + HP Shorts + HP Knee'
+          : 'Anon Prime MIPS 頭盔 · ARKUS 第三代 AIR 護甲／HP 護臀／HP 護膝';
+      }
+
+      // Shared Outerwear
+      if (stormy) {
+        shellTxt = isEn
+          ? 'Burton [ak] Cyclic or Burton Powline + AWKA Designer 3L3 (High waterproofing)'
+          : 'Burton [ak] Cyclic 或 Burton Powline ＋ AWKA Designer 3L3 雪褲（暴雪／大風高防水首選）';
+      } else {
+        shellTxt = isEn
+          ? 'Burton AIZAWA ROWDY (Full Set) or TNF SnowPark + Burton Circus Tricolor'
+          : 'Burton AIZAWA ROWDY 套裝，或 TNF SnowPark ＋ Burton Circus Tricolor 雪褲（晴天／輕雪）';
+      }
+
+      const rows = [
+        { tag: isEn ? 'Base' : '打底層', desc: baseTxt },
+        { tag: isEn ? 'Mid' : '中層保暖', desc: midTxt },
+        { tag: isEn ? 'Shell' : '雪服雪褲', desc: shellTxt },
+        { tag: isEn ? 'Goggles' : '雪鏡鏡片', desc: goggleTxt },
+        { tag: isEn ? 'Setup' : '板與固定器', desc: boardTxt },
+        { tag: isEn ? 'Armor' : '頭盔護具', desc: protectTxt }
+      ];
+
+      document.getElementById('layerList').innerHTML = rows.map(r => `
+        <div class="layer-row">
+          <div class="layer-tag">${r.tag}</div>
+          <div class="layer-desc">${r.desc}</div>
+        </div>`).join('');
     }
 
     function renderFilters() {
@@ -559,7 +710,7 @@
 
     function initMap() {
       if (mapInstance || typeof L === 'undefined') return;
-      mapInstance = L.map('skiMap', { zoomControl: true }).setView([41.5, 136.5], 5);
+      mapInstance = L.map('skiMap', { zoomControl: true }).setView([43.1, 141.7], 7);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap',
         maxZoom: 18
@@ -618,7 +769,7 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => document.getElementById(id).textContent = t[id]);
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
@@ -719,24 +870,7 @@
         document.getElementById('alertBody').textContent = isEn ? 'Wind, temperature, and visibility look solid for riding.' : '氣溫、風速與能見度都在舒適滑行範圍內，適合專心練走刃或巡航。';
       }
 
-      const isPow = todaySnow >= 8;
-      document.getElementById('boardBadge').textContent = isPow ? (isEn ? 'Pick: Capita DOA 154' : '推薦：Capita DOA 154') : (isEn ? 'Pick: Ogasaka CT-S 156' : '推薦：Ogasaka CT-S 156');
-      const chill = sCur.apparent_temperature;
-      const midLayer = chill <= -18 ? (isEn ? 'Heavy merino base + down/heavy fleece + windproof shell' : '厚美利奴打底 + 輕羽絨／厚抓絨中層 + 防風硬殼')
-        : chill <= -10 ? (isEn ? 'Midweight merino base + fleece mid + 3L shell' : '中厚美利奴打底 + 抓絨中層 + 3L 硬殼')
-        : (isEn ? 'Light base + thin mid-layer + shell' : '薄速乾打底 + 薄中層（視體感開腋下拉鍊）+ 硬殼');
-      const lensRec = (sCur.cloud_cover >= 65 || todaySnow >= 3)
-        ? (isEn ? 'Low-light / Pink or Hi-Contrast lens (overcast/snow)' : '增光片 / 粉紅或淺黃鏡片（陰天／降雪高對比）')
-        : (isEn ? 'Dark/Mirrored or Photochromic lens (bright sun)' : '深色鍍膜片或變色鏡片（晴天防反光）');
-      const boardNote = isPow
-        ? (isEn ? 'Fresh snow on deck — DOA 154 handles powder/mixed snow well; try slight setback.' : '有新雪覆蓋，用 DOA 154 兼顧粉雪與彈性；固定器可略微後移 1–2 cm。')
-        : (isEn ? 'Crisp groomed snow — bring Ogasaka CT-S 156 for locked-in carving.' : '乾冷壓雪日，帶 Ogasaka CT-S 156 專心練走刃刻滑，刃口抓雪表現最佳。');
-
-      document.getElementById('layerList').innerHTML = [
-        { tag: isEn ? 'Layers' : '穿衣分層', desc: midLayer },
-        { tag: isEn ? 'Goggles' : '雪鏡鏡片', desc: lensRec },
-        { tag: isEn ? 'Board' : '今日選板', desc: boardNote }
-      ].map(l => `<div class="layer-row"><div class="layer-tag">${l.tag}</div><div class="layer-desc">${l.desc}</div></div>`).join('');
+      renderGearRecommendations();
 
       document.getElementById('snowRatioBadge').textContent = `${t.snowRatio} ${calcSnowRatio(sCur.temperature_2m, isEn)}`;
       document.getElementById('wxCompareGrid').innerHTML = `
@@ -810,6 +944,8 @@
     document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
     document.getElementById('unitMetric').classList.toggle('active', state.unit === 'metric');
     document.getElementById('unitImperial').classList.toggle('active', state.unit === 'imperial');
+    document.getElementById('riderMen').classList.toggle('active', state.rider === 'men');
+    document.getElementById('riderWomen').classList.toggle('active', state.rider === 'women');
     applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData();
   </script>
 </body>
