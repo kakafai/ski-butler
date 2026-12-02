@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0D1110" />
   <title>滑雪大管家 · Ikon & 北海道</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #0c100f;
@@ -74,24 +76,16 @@
     .refresh-btn.loading .spin { animation: spin 0.9s linear infinite; display: inline-block; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Region Filter */
-    .filter-row {
-      display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none;
-    }
+    .filter-row { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
     .filter-row::-webkit-scrollbar { display: none; }
     .filter-btn {
       flex: 0 0 auto; background: transparent; border: 1px solid var(--border);
       color: var(--muted); font-size: 11.5px; font-weight: 700;
       padding: 5px 10px; border-radius: 10px; cursor: pointer;
     }
-    .filter-btn.active {
-      background: #1f2d29; border-color: rgba(94, 234, 212, 0.5); color: var(--emerald);
-    }
+    .filter-btn.active { background: #1f2d29; border-color: rgba(94, 234, 212, 0.5); color: var(--emerald); }
 
-    .resort-scroll {
-      display: flex; gap: 7px; overflow-x: auto;
-      padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none;
-    }
+    .resort-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
     .resort-scroll::-webkit-scrollbar { display: none; }
 
     .resort-chip {
@@ -100,12 +94,8 @@
       padding: 6px 11px; border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
     }
-    .resort-chip.active {
-      background: var(--emerald-bg); border-color: rgba(94, 234, 212, 0.45); color: var(--emerald);
-    }
-    .chip-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block;
-    }
+    .resort-chip.active { background: var(--emerald-bg); border-color: rgba(94, 234, 212, 0.45); color: var(--emerald); }
+    .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); display: inline-block; }
 
     .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 14px; gap: 2px; }
     .tab-btn {
@@ -122,47 +112,31 @@
     .panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .verdict-card {
-      border-radius: 20px; padding: 18px 16px; margin-bottom: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .verdict-card { border-radius: 20px; padding: 18px 16px; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.12); }
     .verdict-card.go { background: var(--green-card); border-color: rgba(94, 234, 212, 0.28); }
     .verdict-card.caution { background: var(--amber-card); border-color: rgba(245, 158, 11, 0.32); }
     .verdict-card.hold { background: var(--red-card); border-color: rgba(248, 113, 113, 0.35); }
 
     .verdict-route {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
-      text-transform: uppercase; opacity: 0.8; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase;
+      opacity: 0.8; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
     .verdict-headline { font-size: 24px; font-weight: 800; line-height: 1.25; margin: 0 0 12px; }
     .verdict-bullets { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
     .verdict-bullets li { font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.92); display: flex; gap: 8px; }
     .verdict-bullets .dot { color: var(--emerald); font-weight: 900; }
-    .verdict-footer {
-      font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.65);
-      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px;
-    }
+    .verdict-footer { font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.65); border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 10px; }
 
-    .alert-card {
-      background: #1a1914; border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px;
-    }
+    .alert-card { background: #1a1914; border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius); padding: 13px 14px; margin-bottom: 12px; }
     .alert-card.ok { background: #121c19; border-color: rgba(94, 234, 212, 0.22); }
     .alert-title { font-size: 13.5px; font-weight: 700; color: var(--gold); margin-bottom: 5px; }
     .alert-card.ok .alert-title { color: var(--emerald); }
     .alert-body { font-size: 12.5px; line-height: 1.5; color: #c7d1cd; }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 15px; margin-bottom: 12px;
-    }
-    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; gap: 8px; }
     .card-title { font-size: 14px; font-weight: 700; margin: 0; }
-    .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-      background: var(--emerald-bg); color: var(--emerald);
-    }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--emerald-bg); color: var(--emerald); white-space: nowrap; }
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--gold); }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -188,12 +162,19 @@
     .hour-snow { font-size: 11px; font-weight: 700; color: #7dd3fc; }
     .hour-temp { font-size: 12px; font-weight: 700; }
 
-    .day-row { display: grid; grid-template-columns: 66px 32px 1fr 78px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
-    .day-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .day-row { display: grid; grid-template-columns: 74px 30px 1fr 80px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--border); font-size: 13px; border-radius: 8px; }
+    .day-row:last-child { border-bottom: none; padding-bottom: 2px; }
+    .day-row.pow-day { background: rgba(14, 165, 233, 0.12); }
+    .day-row.extended { opacity: 0.82; }
     .day-name { font-weight: 600; }
     .day-snow { color: #7dd3fc; font-weight: 700; font-size: 12.5px; }
+    .day-row.pow-day .day-snow { color: #38bdf8; }
     .day-temps { text-align: right; font-variant-numeric: tabular-nums; }
     .day-temps span { color: var(--muted); }
+    .trend-divider {
+      font-size: 11px; color: var(--muted); text-align: center;
+      padding: 8px 0 4px; letter-spacing: 0.5px;
+    }
 
     .link-list { display: flex; flex-direction: column; gap: 8px; }
     .ext-link {
@@ -204,19 +185,36 @@
     .ext-link-title { font-size: 13.5px; font-weight: 600; }
     .ext-link-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .ext-arrow { color: var(--emerald); font-weight: 700; }
-
-    .check-group-title { font-size: 12px; font-weight: 700; color: var(--emerald); margin: 12px 0 7px; }
-    .check-group-title:first-child { margin-top: 0; }
-    .check-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; background: var(--surface-2); border-radius: 11px; margin-bottom: 6px; cursor: pointer; }
-    .check-item input { width: 18px; height: 18px; accent-color: var(--emerald); }
-    .check-item.done span { text-decoration: line-through; color: var(--muted); }
-    .check-item span { flex: 1; font-size: 13.5px; }
-    .del-btn { background: transparent; border: none; color: var(--muted); font-size: 15px; cursor: pointer; padding: 2px 6px; }
-    .add-row { display: flex; gap: 8px; margin-top: 12px; }
-    .add-row input { flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 11px; padding: 10px 12px; font-size: 13px; outline: none; }
-    .add-row button { background: var(--emerald); color: #08201b; border: none; border-radius: 11px; padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; }
-    .reset-link { background: transparent; border: none; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; }
     .note-text { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 0; }
+
+    /* Map Tab */
+    .map-zoom-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .map-zoom-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 10px; cursor: pointer;
+    }
+    .map-zoom-btn:active { background: var(--emerald-bg); color: var(--emerald); }
+
+    #skiMap {
+      width: 100%; height: 420px; border-radius: 14px;
+      border: 1px solid var(--border); background: #0f1413; z-index: 1;
+    }
+
+    .map-legend { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #17201e !important; color: #eef3f1 !important;
+      border: 1px solid rgba(94, 234, 212, 0.25); box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .popup-box { font-family: var(--font); min-width: 165px; }
+    .popup-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .popup-sub { font-size: 12px; color: #9db0aa; margin-bottom: 9px; }
+    .popup-btn {
+      width: 100%; border: none; background: var(--emerald); color: #08201b;
+      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -254,7 +252,7 @@
       <button class="tab-btn" data-tab="weather" onclick="switchTab('weather')" id="tabWeather">天氣</button>
       <button class="tab-btn" data-tab="road" onclick="switchTab('road')" id="tabRoad">路況</button>
       <button class="tab-btn" data-tab="resort" onclick="switchTab('resort')" id="tabResort">雪場</button>
-      <button class="tab-btn" data-tab="checklist" onclick="switchTab('checklist')" id="tabChecklist">清單</button>
+      <button class="tab-btn" data-tab="map" onclick="switchTab('map')" id="tabMap">地圖</button>
     </div>
 
     <section class="panel active" id="panel-overview">
@@ -298,7 +296,8 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="dailyTitle">未來 7 日降雪預報</h3>
+          <h3 class="card-title" id="dailyTitle">未來 16 日降雪預報</h3>
+          <span class="badge" id="totalSnow16Badge">16日累計 --</span>
         </div>
         <div id="dailyList"></div>
       </div>
@@ -339,23 +338,29 @@
       </div>
     </section>
 
-    <section class="panel" id="panel-checklist">
+    <section class="panel" id="panel-map">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="checklistTitle">出發裝備清單</h3>
-          <button class="reset-link" onclick="resetChecklist()" id="resetBtn">重設預設</button>
+          <h3 class="card-title" id="mapCardTitle">雪場分佈地圖</h3>
+          <span class="badge" id="mapCountBadge">26 個雪場</span>
         </div>
-        <div id="checklistContainer"></div>
-        <div class="add-row">
-          <input type="text" id="newItemInput" placeholder="新增要帶嘅物品…" onkeydown="if(event.key==='Enter') addCheckItem()" />
-          <button onclick="addCheckItem()" id="addBtn">加入</button>
+        <div class="map-zoom-row">
+          <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">全部</button>
+          <button class="map-zoom-btn" onclick="zoomMap('hokkaido')" id="zHok">北海道</button>
+          <button class="map-zoom-btn" onclick="zoomMap('honshu')" id="zHon">日本本州</button>
+          <button class="map-zoom-btn" onclick="zoomMap('china')" id="zCn">中國</button>
+          <button class="map-zoom-btn" onclick="zoomMap('current')" id="zCur">定位目前雪場</button>
+        </div>
+        <div id="skiMap"></div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#fbbf24;"></span><span id="legIkon">Ikon Pass 雪場</span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:#5eead4;"></span><span id="legHok">北海道其他雪場</span></span>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    // 26/27 Ikon Pass Japan (10) + China (3) + Hokkaido All Major Resorts (15, overlap 2) = 26 Resorts
     const RESORTS = [
       // --- IKON JAPAN & HOKKAIDO ---
       { id: 'niseko', tags: ['ikon-jp','hokkaido'], ikon: true, country: 'JP', nameZh: '二世古聯合', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
@@ -399,28 +404,18 @@
       { id: 'hokkaido', zh: '北海道 (15)', en: 'Hokkaido (15)' }
     ];
 
-    const DEFAULT_CHECKLIST = [
-      { id: 'c1', group: 'gear', zh: '雪板確認（刻滑帶 Ogasaka CT-S 156 / 粉雪綜合帶 DOA 154）', en: 'Board pick (Ogasaka CT-S 156 carving / DOA 154 powder/all-mtn)', done: false },
-      { id: 'c2', group: 'gear', zh: 'Union Force 固定器 + 螺絲檢查', en: 'Union Force bindings + hardware check', done: false },
-      { id: 'c3', group: 'gear', zh: 'Nitro Team TLS 雪鞋 + 羊毛雪襪', en: 'Nitro Team TLS boots + merino ski socks', done: false },
-      { id: 'c4', group: 'gear', zh: '頭盔 + 雪鏡（晴天片 & 增光備片）', en: 'Helmet + goggles (sun & low-light lens)', done: false },
-      { id: 'c5', group: 'wear', zh: '速乾打底 + 保暖中層 + 外殼雪服', en: 'Base layer + mid-layer + shell jacket & bibs', done: false },
-      { id: 'c6', group: 'wear', zh: '護臀、護膝、護腕 + 防水手套與內膽', en: 'Impact shorts, knee pads, wrist guards + gloves/liners', done: false },
-      { id: 'c7', group: 'wear', zh: '防風面罩 / Balaclava（低於 -15°C 必備）', en: 'Windproof balaclava (essential below -15°C)', done: false },
-      { id: 'c8', group: 'misc', zh: 'Ikon Pass 實體卡 / App 憑證 / 護照與保險', en: 'Ikon Pass / Passport & travel insurance', done: false },
-      { id: 'c9', group: 'misc', zh: '暖包（貼手機背防凍關機）、充電寶、能量膠', en: 'Hand warmers (for phone too), power bank, snacks', done: false }
-    ];
-
     const I18N = {
       zh: {
         appTitle: '滑雪大管家', refresh: '刷新',
-        tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', checklist: '清單' },
+        tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', map: '地圖' },
         layerCardTitle: '今日穿衣與裝備建議', wxCompareTitle: '山頂 vs 山下實時對比',
-        hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 7 日降雪預報',
+        hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
+        total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
         resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '官方 Webcam 與雪況資訊',
-        checklistTitle: '出發裝備清單', resetBtn: '重設預設', addBtn: '加入', addPlaceholder: '新增要帶嘅物品…',
-        groups: { gear: '硬裝備與雪板', wear: '穿衣與護具', misc: 'Pass 與隨身物品' },
+        mapCardTitle: '雪場分佈地圖', mapCountBadge: '26 個雪場',
+        zAll: '全部', zHok: '北海道', zHon: '日本本州', zCn: '中國', zCur: '定位目前雪場',
+        legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下駐地', feelsLike: '體感', gusts: '陣風',
         snow24: '今日預計降雪', snowLine: '雪線高度', snowRatio: '預估雪水比',
         visibility: '能見度', roadFreeze: '路面結冰風險', vertical: '有效落差',
@@ -429,13 +424,15 @@
       },
       en: {
         appTitle: 'Ski Butler', refresh: 'Refresh',
-        tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', checklist: 'Pack' },
+        tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', map: 'Map' },
         layerCardTitle: 'Layering & Board Setup', wxCompareTitle: 'Summit vs Base Live',
-        hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '7-Day Snow Forecast',
+        hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
+        total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
         resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Official Webcams & Info',
-        checklistTitle: 'Packing Checklist', resetBtn: 'Reset', addBtn: 'Add', addPlaceholder: 'Add gear or item…',
-        groups: { gear: 'Hardgoods & Board', wear: 'Layering & Protection', misc: 'Pass & Essentials' },
+        mapCardTitle: 'Resort Map', mapCountBadge: '26 Resorts',
+        zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCn: 'China', zCur: 'Current Resort',
+        legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
         snow24: 'Today Snowfall', snowLine: 'Snow Line', snowRatio: 'Snow Ratio',
         visibility: 'Visibility', roadFreeze: 'Black Ice Risk', vertical: 'Vertical Drop',
@@ -450,9 +447,11 @@
       filter: localStorage.getItem('sb_filter') || 'all',
       resortId: localStorage.getItem('sb_resort') || 'niseko',
       data: null,
-      lastUpdated: null,
-      checklist: JSON.parse(localStorage.getItem('sb_checklist') || 'null') || structuredClone(DEFAULT_CHECKLIST)
+      lastUpdated: null
     };
+
+    let mapInstance = null;
+    let mapMarkers = [];
 
     const getResort = () => RESORTS.find(r => r.id === state.resortId) || RESORTS[0];
     const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
@@ -482,21 +481,18 @@
       document.getElementById('filterRow').innerHTML = FILTERS.map(f => `
         <button class="filter-btn ${f.id === state.filter ? 'active' : ''}" onclick="setFilter('${f.id}')">
           ${state.lang === 'zh' ? f.zh : f.en}
-        </button>
-      `).join('');
+        </button>`).join('');
     }
 
     function setFilter(f) {
-      state.filter = f;
-      localStorage.setItem('sb_filter', f);
+      state.filter = f; localStorage.setItem('sb_filter', f);
       const list = f === 'all' ? RESORTS : RESORTS.filter(r => r.tags.includes(f));
       if (!list.some(r => r.id === state.resortId)) {
-        state.resortId = list[0].id;
-        localStorage.setItem('sb_resort', state.resortId);
+        state.resortId = list[0].id; localStorage.setItem('sb_resort', state.resortId);
         fetchAllData();
       }
-      renderFilters();
-      renderResortChips();
+      renderFilters(); renderResortChips();
+      if (mapInstance) renderMapMarkers();
     }
 
     function renderResortChips() {
@@ -505,8 +501,7 @@
         <button class="resort-chip ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}')">
           ${r.ikon ? '<span class="chip-dot" title="Ikon Pass"></span>' : ''}
           ${state.lang === 'zh' ? r.nameZh : r.nameEn}
-        </button>
-      `).join('');
+        </button>`).join('');
     }
 
     function setLang(l) {
@@ -515,7 +510,7 @@
       document.getElementById('langEn').classList.toggle('active', l === 'en');
       applyStaticLabels(); renderFilters(); renderResortChips();
       if (state.data) renderAll();
-      renderChecklist();
+      if (mapInstance) renderMapMarkers();
     }
 
     function setUnit(u) {
@@ -523,16 +518,81 @@
       document.getElementById('unitMetric').classList.toggle('active', u === 'metric');
       document.getElementById('unitImperial').classList.toggle('active', u === 'imperial');
       if (state.data) renderAll();
+      if (mapInstance) renderMapMarkers();
     }
 
-    function selectResort(id) {
+    function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
-      renderResortChips(); fetchAllData();
+      renderResortChips();
+      if (mapInstance) renderMapMarkers();
+      if (goOverview) switchTab('overview');
+      fetchAllData();
     }
 
     function switchTab(tab) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+      if (tab === 'map') {
+        setTimeout(() => {
+          initMap();
+          mapInstance.invalidateSize();
+        }, 60);
+      }
+    }
+
+    function initMap() {
+      if (mapInstance || typeof L === 'undefined') return;
+      mapInstance = L.map('skiMap', { zoomControl: true }).setView([41.5, 136.5], 5);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 16
+      }).addTo(mapInstance);
+      renderMapMarkers();
+    }
+
+    function renderMapMarkers() {
+      if (!mapInstance) return;
+      mapMarkers.forEach(m => mapInstance.removeLayer(m));
+      mapMarkers = [];
+      const t = I18N[state.lang], isEn = state.lang === 'en';
+      RESORTS.forEach(r => {
+        const isSelected = r.id === state.resortId;
+        const fill = r.ikon ? '#fbbf24' : '#5eead4';
+        const marker = L.circleMarker([r.lat, r.lon], {
+          radius: isSelected ? 10 : 7,
+          fillColor: fill,
+          color: isSelected ? '#ffffff' : '#0c100f',
+          weight: isSelected ? 3 : 1.5,
+          opacity: 1,
+          fillOpacity: isSelected ? 1 : 0.85
+        }).addTo(mapInstance);
+
+        const popupHtml = `
+          <div class="popup-box">
+            <div class="popup-title">
+              <span>${isEn ? r.nameEn : r.nameZh}</span>
+              ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}
+            </div>
+            <div class="popup-sub">${t.elevation}: ${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}</div>
+            <button class="popup-btn" onclick="selectResort('${r.id}', true)">${t.switchHere}</button>
+          </div>`;
+        marker.bindPopup(popupHtml);
+        mapMarkers.push(marker);
+      });
+    }
+
+    function zoomMap(zone) {
+      if (!mapInstance) initMap();
+      if (!mapInstance) return;
+      if (zone === 'hokkaido') mapInstance.setView([43.1, 141.7], 7);
+      else if (zone === 'honshu') mapInstance.setView([37.8, 139.3], 7);
+      else if (zone === 'china') mapInstance.setView([42.4, 121.0], 5);
+      else if (zone === 'current') {
+        const r = getResort();
+        mapInstance.setView([r.lat, r.lon], 10);
+      } else {
+        mapInstance.setView([41.0, 133.5], 4);
+      }
     }
 
     function applyStaticLabels() {
@@ -540,9 +600,8 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','checklistTitle','resetBtn','addBtn']
+      ['layerCardTitle','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCn','zCur','legIkon','legHok']
         .forEach(id => document.getElementById(id).textContent = t[id]);
-      document.getElementById('newItemInput').placeholder = t.addPlaceholder;
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
         : `On duty · ${r.baseEn} → ${r.nameEn}`;
@@ -552,7 +611,7 @@
       const btn = document.getElementById('refreshBtn');
       btn.classList.add('loading'); applyStaticLabels();
       const r = getResort();
-      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=7`;
+      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=16`;
       const bUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.baseLat}&longitude=${r.baseLon}&elevation=${r.townElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,snowfall&timezone=${encodeURIComponent(r.tz)}&forecast_days=2`;
       try {
         const [sRes, bRes] = await Promise.all([fetch(sUrl), fetch(bUrl)]);
@@ -570,13 +629,21 @@
     function buildOfflineFallback(r) {
       const now = new Date();
       const hours = Array.from({ length: 24 }, (_, i) => new Date(now.getTime() + i * 3600000).toISOString().slice(0, 16));
-      const days = Array.from({ length: 7 }, (_, i) => new Date(now.getTime() + i * 86400000).toISOString().slice(0, 10));
+      const days = Array.from({ length: 16 }, (_, i) => new Date(now.getTime() + i * 86400000).toISOString().slice(0, 10));
+      const sampleSnow = [16.0, 8.5, 1.0, 0, 12.0, 20.5, 3.0, 0, 4.5, 14.2, 6.0, 0, 2.0, 11.5, 5.0, 0];
       return {
         offline: true,
         summit: {
           current: { temperature_2m: -10, apparent_temperature: -16, weather_code: 73, wind_speed_10m: 20, wind_gusts_10m: 34, cloud_cover: 80, snowfall: 0.9 },
           hourly: { time: hours, temperature_2m: hours.map((_, i) => -11 + Math.sin(i / 4) * 3), snowfall: hours.map((_, i) => i < 10 ? 1.4 : 0.2), wind_gusts_10m: hours.map(() => 32), freezing_level_height: hours.map(() => Math.max(200, r.baseElev - 300)), visibility: hours.map(() => 4800), weather_code: hours.map(() => 73) },
-          daily: { time: days, weather_code: [73, 71, 2, 0, 73, 75, 2], temperature_2m_max: [-7, -8, -6, -5, -9, -11, -7], temperature_2m_min: [-14, -15, -13, -12, -16, -18, -14], snowfall_sum: [16.0, 8.5, 1.0, 0, 12.0, 20.5, 3.0], wind_gusts_10m_max: [38, 30, 22, 18, 42, 48, 26] }
+          daily: {
+            time: days,
+            weather_code: sampleSnow.map(s => s >= 10 ? 75 : s > 0 ? 71 : 2),
+            temperature_2m_max: days.map((_, i) => -7 - (i % 4)),
+            temperature_2m_min: days.map((_, i) => -14 - (i % 5)),
+            snowfall_sum: sampleSnow,
+            wind_gusts_10m_max: days.map(() => 32)
+          }
         },
         base: { current: { temperature_2m: -3, apparent_temperature: -7, weather_code: 71, wind_speed_10m: 10, wind_gusts_10m: 18, snowfall: 0.3 } }
       };
@@ -676,11 +743,17 @@
           <div class="hour-temp">${fmtTemp(summit.hourly.temperature_2m[i])}</div>
         </div>`).join('');
 
+      // 16-Day Forecast + Total Snowfall
+      const total16 = (summit.daily.snowfall_sum || []).reduce((acc, v) => acc + (v || 0), 0);
+      document.getElementById('totalSnow16Badge').textContent = `${t.total16Prefix} ❄ ${fmtSnow(total16)}`;
+
       const wZh = ['日','一','二','三','四','五','六'], wEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
       document.getElementById('dailyList').innerHTML = summit.daily.time.map((dStr, i) => {
         const dt = new Date(dStr + 'T12:00:00'), sSum = summit.daily.snowfall_sum[i] || 0;
         const label = i === 0 ? (isEn ? 'Today' : '今日') : (isEn ? `${wEn[dt.getDay()]} ${dStr.slice(8)}` : `${dStr.slice(5)} (${wZh[dt.getDay()]})`);
-        return `<div class="day-row"><div class="day-name">${label}</div><div>${wmoIcon(summit.daily.weather_code[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(summit.daily.temperature_2m_max[i])} <span>/ ${fmtTemp(summit.daily.temperature_2m_min[i])}</span></div></div>`;
+        const divider = i === 7 ? `<div class="trend-divider">${t.trendDivider}</div>` : '';
+        const cls = `${sSum >= 10 ? 'pow-day' : ''} ${i >= 7 ? 'extended' : ''}`;
+        return `${divider}<div class="day-row ${cls}"><div class="day-name">${label}</div><div>${wmoIcon(summit.daily.weather_code[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(summit.daily.temperature_2m_max[i])} <span>/ ${fmtTemp(summit.daily.temperature_2m_min[i])}</span></div></div>`;
       }).join('');
 
       const iceRisk = (bCur.temperature_2m <= 1 && (todaySnow >= 2 || bCur.snowfall > 0)) ? (isEn ? 'High (Ice/Snow)' : '高（結冰／積雪）')
@@ -716,34 +789,11 @@
       document.getElementById('camLinks').innerHTML = camLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
     }
 
-    const saveChecklist = () => localStorage.setItem('sb_checklist', JSON.stringify(state.checklist));
-    function renderChecklist() {
-      const t = I18N[state.lang], isEn = state.lang === 'en';
-      document.getElementById('checklistContainer').innerHTML = ['gear','wear','misc'].map(g => {
-        const items = state.checklist.filter(it => it.group === g);
-        return items.length ? `<div class="check-group-title">${t.groups[g]}</div>` + items.map(it => `
-          <label class="check-item ${it.done ? 'done' : ''}">
-            <input type="checkbox" ${it.done ? 'checked' : ''} onchange="toggleCheck('${it.id}')" />
-            <span>${isEn ? it.en : it.zh}</span>
-            <button class="del-btn" onclick="event.preventDefault(); deleteCheck('${it.id}')">×</button>
-          </label>`).join('') : '';
-      }).join('');
-    }
-    function toggleCheck(id) { const it = state.checklist.find(i => i.id === id); if (it) { it.done = !it.done; saveChecklist(); renderChecklist(); } }
-    function deleteCheck(id) { state.checklist = state.checklist.filter(i => i.id !== id); saveChecklist(); renderChecklist(); }
-    function addCheckItem() {
-      const el = document.getElementById('newItemInput'), val = el.value.trim();
-      if (!val) return;
-      state.checklist.push({ id: 'u_' + Date.now(), group: 'misc', zh: val, en: val, done: false });
-      el.value = ''; saveChecklist(); renderChecklist();
-    }
-    function resetChecklist() { state.checklist = structuredClone(DEFAULT_CHECKLIST); saveChecklist(); renderChecklist(); }
-
     document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
     document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
     document.getElementById('unitMetric').classList.toggle('active', state.unit === 'metric');
     document.getElementById('unitImperial').classList.toggle('active', state.unit === 'imperial');
-    applyStaticLabels(); renderFilters(); renderResortChips(); renderChecklist(); fetchAllData();
+    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData();
   </script>
 </body>
 </html>
