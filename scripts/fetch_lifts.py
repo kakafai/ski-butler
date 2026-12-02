@@ -2,11 +2,16 @@ import gzip
 import html
 import json
 import re
+import subprocess
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
-HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 SkiButler/2.2"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9,ja;q=0.8",
+}
 
 JP_SOURCES = {
     "niseko": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -36,8 +41,17 @@ JP_SOURCES = {
 
 
 def fetch_bytes(url):
-    req = urllib.request.Request(url, headers=HEADERS)
-    raw = urllib.request.urlopen(req, timeout=25).read()
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        raw = urllib.request.urlopen(req, timeout=25).read()
+    except Exception:
+        raw = subprocess.check_output([
+            "curl", "-fsSL", "--max-time", "25",
+            "-A", HEADERS["User-Agent"],
+            "-H", f"Accept: {HEADERS['Accept']}",
+            "-H", f"Accept-Language: {HEADERS['Accept-Language']}",
+            url,
+        ])
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     return raw

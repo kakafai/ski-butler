@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 00:13 JST",
+  "updatedAt": "2026-12-03 00:14 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -428,7 +428,48 @@
     },
     "sahoro": {
       "source": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
-      "areas": []
+      "areas": [
+        {
+          "area": "Tokachi Sahoro",
+          "lifts": [
+            {
+              "name": "Sahoro gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sahoro Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "The first high-speed lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "The second high-speed lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sixth lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Seventh lift",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Eighth lift",
+              "status": "open",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
     },
     "kamui": {
       "source": "https://www.kamui-skilinks.com/en/today/",
