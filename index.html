@@ -206,9 +206,25 @@
       border: 1px solid var(--border); background: #141a18; z-index: 1;
     }
     .piste-legend {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;
-      font-size: 11.5px; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+      font-size: 11px; color: var(--muted);
     }
+    .lift-area-title {
+      font-size: 12px; font-weight: 700; color: var(--emerald);
+      margin: 12px 0 6px; letter-spacing: 0.4px;
+    }
+    .lift-area-title:first-child { margin-top: 0; }
+    .lift-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; background: var(--surface-2); border-radius: 10px; margin-bottom: 5px;
+      font-size: 12.5px;
+    }
+    .lift-name { flex: 1; font-weight: 600; }
+    .lift-hours { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .lift-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .lift-pill.open { background: rgba(52, 211, 153, 0.18); color: #34d399; }
+    .lift-pill.standby { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+    .lift-pill.closed { background: rgba(248, 113, 113, 0.16); color: #f87171; }
 
     .map-legend { display: flex; align-items: center; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -350,9 +366,17 @@
         </div>
         <div id="pisteMap"></div>
         <div class="piste-legend">
-          <span>🟢 初級</span><span>🔵 中級</span><span>🔴 進階</span><span>⚫ 高級</span><span>🚡 纜車線</span>
+          <span>🟢 超新手</span><span>🔵 初級(日本綠道)</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span>🚡 纜車</span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="liftCardTitle">實時纜車與吊椅狀態</h3>
+          <span class="badge" id="liftSummaryBadge">--</span>
+        </div>
+        <div id="liftStatusBody"></div>
       </div>
 
       <div class="card">
@@ -454,7 +478,7 @@
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
-        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', pisteCardTitle: '互動雪道與纜車圖', pisteBadge: '雙指縮放', pisteNote: '實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。',
+        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', pisteCardTitle: '互動雪道與纜車圖', pisteBadge: '雙指縮放', pisteNote: '實時開道／封道狀態由各雪場獨立發布，請點下方連結核對今日開放清單。',
         mapCardTitle: '亞歐雪場分佈地圖', mapCountBadge: '36 個雪場',
         zAll: '亞歐全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
@@ -472,7 +496,7 @@
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
-        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', pisteCardTitle: 'Interactive Piste & Lift Map', pisteBadge: 'Pinch to Zoom', pisteNote: 'Live open/closed run status is published per resort; use the live status link below to verify today\'s openings.',
+        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', pisteCardTitle: 'Interactive Piste & Lift Map', pisteBadge: 'Pinch to Zoom', pisteNote: 'Live open/closed run status is published per resort; use the live status link below to verify today\'s openings.',
         mapCardTitle: 'Asia & Europe Resort Map', mapCountBadge: '36 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
@@ -497,6 +521,7 @@
     let mapInstance = null;
     let mapMarkers = [];
     let pisteMapInstance = null;
+    let liftDataCache = null;
 
     const getResort = () => RESORTS.find(r => r.id === state.resortId) || RESORTS[0];
     const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
@@ -528,6 +553,7 @@
       document.getElementById('riderMen').classList.toggle('active', r === 'men');
       document.getElementById('riderWomen').classList.toggle('active', r === 'women');
       if (state.data) renderGearRecommendations();
+      renderLiftStatus();
     }
 
     function renderGearRecommendations() {
@@ -814,7 +840,7 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','liftCardTitle','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => document.getElementById(id).textContent = t[id]);
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
@@ -993,7 +1019,39 @@
     document.getElementById('unitImperial').classList.toggle('active', state.unit === 'imperial');
     document.getElementById('riderMen').classList.toggle('active', state.rider === 'men');
     document.getElementById('riderWomen').classList.toggle('active', state.rider === 'women');
-    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData();
+    async function loadLiftStatus() {
+      try {
+        const res = await fetch('./lift-status.json?t=' + Date.now());
+        if (res.ok) { liftDataCache = await res.json(); renderLiftStatus(); }
+      } catch {}
+    }
+
+    function renderLiftStatus() {
+      const r = getResort(), isEn = state.lang === 'en';
+      const body = document.getElementById('liftStatusBody');
+      const badge = document.getElementById('liftSummaryBadge');
+      if (!body || !badge) return;
+      const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      if (!entry || !entry.areas || !entry.areas.length) {
+        badge.textContent = isEn ? 'Official Link' : '官方查詢';
+        body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts currently enabled for Niseko United. Use the live status links below for this resort.' : '目前自動同步已率先接通 Niseko United 全區吊椅；此雪場請點下方實時開道連結查閱。'}</p>`;
+        return;
+      }
+      let openCnt = 0, totalCnt = 0;
+      const htmlAreas = entry.areas.map(a => {
+        const rows = a.lifts.map(l => {
+          totalCnt++;
+          if (l.status === 'open') openCnt++;
+          const stText = l.status === 'open' ? (isEn ? 'Open' : '運行中') : l.status === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
+          return `<div class="lift-row"><span class="lift-name">${l.name}</span><span class="lift-hours">${l.hours}</span><span class="lift-pill ${l.status}">${stText}</span></div>`;
+        }).join('');
+        return `<div class="lift-area-title">${a.area}</div>${rows}`;
+      }).join('');
+      badge.textContent = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}`;
+      body.innerHTML = htmlAreas + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}</p>`;
+    }
+
+    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
   </script>
 </body>
 </html>
