@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.92840, 42.73610] },
+      "properties": {
+        "name": "Isola 2000",
+        "zone": "Mt. Isola Base",
+        "locationZh": "Mt. Isola 山腳（Isola Gondola 下站）",
+        "locationEn": "Mt. Isola Base (by Isola Gondola)",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 400,
+        "mustEatZh": "十勝香草牛扒 / 留壽都豬扒 · 麵包碗蜆肉濃湯 (¥2,200) · 豚丼 (¥1,200) · 帝王蟹／蒸鮑魚",
+        "mustEatEn": "Tokachi Herb Beef / Rusutsu Pork · Sourdough Clam Chowder (¥2,200) · Pork Bowl (¥1,200)",
+        "commentZh": "滑完 3.5km Isola Grand Course 終點站，近年翻新木系風格兼設酒水吧；食客讚豚丼加溫玉夠飽肚兼支援電子支付，想食豪啲可以揀海鮮同牛扒。",
+        "commentEn": "Reward at the end of the 3.5km Isola Grand Course. Newly renovated wood interior with bar; reviewers praise the hearty pork bowl and signature sourdough clam chowder.",
+        "sourceUrl": "https://rusutsu.com/en/dining/isola2000/menu/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.93895, 42.72045] },
+      "properties": {
+        "name": "Steamboat",
+        "zone": "Mt. Isola",
+        "locationZh": "Isola #1 Quad 乘車場旁",
+        "locationEn": "By Isola #1 Quad Base",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 300,
+        "mustEatZh": "留壽都招牌半熟蛋包飯 · 海鮮丼 (¥1,480) · 辛味噌拉麵 · Paletas 水果雪條",
+        "mustEatEn": "Melting Omelette Rice · Seafood Bowl (¥1,480) · Spicy Miso Ramen · Paletas Fruit Bar",
+        "commentZh": "位於 Mt. Isola 最遠端，官網點名「半熟蛋包飯」係全場最人氣；Retty 食評驚喜大推雪場罕見嘅海鮮丼同辛味噌拉麵，甜品必試 Paletas 雪條。",
+        "commentEn": "Farthest point on Mt. Isola; famous for its Melting Omelette Rice, rare on-mountain seafood bowl, spicy miso ramen, and Paletas frozen fruit bars.",
+        "sourceUrl": "https://rusutsu.com/en/dining/steamboat/menu/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.89985, 42.74930] },
+      "properties": {
+        "name": "Horn",
+        "zone": "West Mt. Base",
+        "locationZh": "West Mt. 山腳 Highland Lodge 2F",
+        "locationEn": "Highland Lodge 2F (West Mt. Base)",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 350,
+        "mustEatZh": "留壽都炸豬扒丼 (¥1,500) · 留壽都豬扒咖喱 (¥1,700) · 札幌黃洋蔥叉燒拉麵 (¥1,700)",
+        "mustEatEn": "Rusutsu Pork Cutlet Bowl (¥1,500) · Katsu Curry (¥1,700) · Sapporo-ki Onion Ramen",
+        "commentZh": "緊鄰 West Gondola、租板店同滑雪學校，位置最就腳；主打留壽都本地豬扒飯同札幌黃洋蔥拉麵，快食醫肚性價比高。",
+        "commentEn": "Conveniently located at West Mt. base near rentals and ski school. Known for local Rusutsu pork katsu bowls, katsu curry, and Sapporo-ki onion ramen.",
+        "sourceUrl": "https://rusutsu.com/en/dining/horn/menu/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.91085, 42.73685] },
+      "properties": {
+        "name": "Lone Star",
+        "zone": "East Mt. Base",
+        "locationZh": "East Station（East Gondola 1/2 轉乘站）",
+        "locationEn": "East Station (East Gondola 1/2 Hub)",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 250,
+        "mustEatZh": "美式漢堡 · 咖喱飯 · 熱拉麵 · 炸雞薯條",
+        "mustEatEn": "Burgers · Curry Rice · Hot Ramen · Fried Chicken & Fries",
+        "commentZh": "連接 West 同 Isola 嘅必經轉乘點（East Gondola 1號線落車即到），唔想專程滑落山腳時最快手嘅補給站。",
+        "commentEn": "Right at the East Gondola transfer hub between West Mt. and Mt. Isola—ideal for a quick burger, curry, or ramen refuel without heading back to the resort base.",
+        "sourceUrl": "https://rusutsu.com/en/dining/"
+      }
+    }
+  ]
+}

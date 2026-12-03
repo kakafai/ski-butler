@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.68008, 42.86782] },
+      "properties": {
+        "name": "NEST813",
+        "zone": "Hirafu Upper",
+        "locationZh": "Ace Gondola 山頂站 2F（813m）",
+        "locationEn": "Ace Gondola Summit Station 2F (813m)",
+        "hours": "09:00–17:30 (LO 17:00)",
+        "hoursEn": "09:00–17:30 (LO 17:00)",
+        "seats": 180,
+        "mustEatZh": "和牛烤牛肉配焗薯 · 吞拿魚三文魚雙色丼 · 雙蛋三文治 · 手沖 Espresso",
+        "mustEatEn": "Wagyu Roast Beef · Tuna & Salmon Bowl · Two-Egg Sandwich · Espresso",
+        "commentZh": "Grand Hirafu 山腰新開高質感景觀餐廳，超大玻璃窗直望羊蹄山；食評讚環境舒服兼咖啡高質，唯一係價位偏高。",
+        "commentEn": "Upscale 813m lodge at the top of Ace Gondola with sweeping Mt. Yotei views. Praised for great espresso, pasta, and wagyu dishes, though on the pricey side.",
+        "sourceUrl": "https://en.grand-hirafu.jp/snow/restaurants/nest813/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.68170, 42.87156] },
+      "properties": {
+        "name": "King Bell Hut",
+        "zone": "Hirafu Mid",
+        "locationZh": "King Gondola 山頂站旁",
+        "locationEn": "By King Gondola Top Station",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 220,
+        "mustEatZh": "熱拉麵（加蔥份量極大） · 日式咖喱飯",
+        "mustEatEn": "Hot Ramen (huge scallion add-on) · Japanese Curry",
+        "commentZh": "老牌山中木屋，好天望到羊蹄山兼座位多；食評指拉麵暖身但加配料偏貴，炸豬排咖喱表現較一般。",
+        "commentEn": "Classic mid-mountain wooden hut with great clear-day views and plenty of seating; good for a quick hot ramen stop, though add-ons can be pricey.",
+        "sourceUrl": "https://wanderlog.com/place/details/5841679/king-bell-hutnext-to-top-of-hirafu-gondola"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.69335, 42.86260] },
+      "properties": {
+        "name": "Rest House Ace Hill",
+        "zone": "Hirafu Mid",
+        "locationZh": "Ace Family Quad 上站旁",
+        "locationEn": "By Ace Family Quad Top",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 160,
+        "mustEatZh": "美式漢堡包配薯條 · 西式熱食簡餐",
+        "mustEatEn": "Burgers & Fries · Western Comfort Food",
+        "commentZh": "位於 Hirafu 中段，唔想食拉麵咖喱想轉下口味食漢堡薯條時最方便嘅山中休息站。",
+        "commentEn": "Mid-mountain Hirafu stop—your go-to spot on the slopes when you're craving a burger and fries instead of noodles.",
+        "sourceUrl": "https://www.snowpak.com.au/japan/niseko/food-and-nightlife"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.69940, 42.89154] },
+      "properties": {
+        "name": "HANAZONO EDGE",
+        "zone": "Hanazono Base",
+        "locationZh": "Hanazono #1 / Symphony Gondola 山腳",
+        "locationEn": "Hanazono #1 & Symphony Gondola Base",
+        "hours": "10:00–16:00",
+        "hoursEn": "10:00–16:00",
+        "seats": 350,
+        "mustEatZh": "北海道蟹肉拉麵 · 漢堡扒／和牛丼 · 精品咖啡與精釀啤酒",
+        "mustEatEn": "Hokkaido Crab Ramen · Wagyu Bowl · Craft Beer & Coffee",
+        "commentZh": "可著雪靴直接行入去，空間寬敞現代化；食物質素比一般雪場高一截（特別多人讚蟹肉拉麵同漢堡），12 點午市高峰較易爆滿。",
+        "commentEn": "Modern ski-in/ski-out base lodge right by the lifts; widely praised for much higher food quality than standard cafeterias (crab ramen & wagyu bowls).",
+        "sourceUrl": "https://guide.cotaru.co/post/niseko-winter-mountain-lunch"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.68420, 42.84695] },
+      "properties": {
+        "name": "The Lookout Cafe",
+        "zone": "Niseko Village",
+        "locationZh": "Niseko Gondola 山腳（Hilton 旁）",
+        "locationEn": "Niseko Gondola Base (by Hilton)",
+        "hours": "11:00–16:00",
+        "hoursEn": "11:00–16:00",
+        "seats": 120,
+        "mustEatZh": "當代西式主菜 · 熱湯 · 精緻甜品與咖啡",
+        "mustEatEn": "Contemporary Western Mains · Hot Soup · Desserts",
+        "commentZh": "Hilton 營運嘅木條紋設計感餐廳，窗邊卡位景觀靚；價位較高但環境比一般雪場食堂靜同精緻。",
+        "commentEn": "Stylish timber-slatted slope-side café run by Hilton; pricier than a typical cafeteria, but offers refined dishes and great booth views.",
+        "sourceUrl": "https://www.snowpak.com.au/japan/niseko/food-and-nightlife"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.64796, 42.84759] },
+      "properties": {
+        "name": "Nook Annupuri",
+        "zone": "Annupuri Base",
+        "locationZh": "Annupuri Center House 2F（Gondola 旁）",
+        "locationEn": "Annupuri Center House 2F",
+        "hours": "11:00–20:00 (12/19–2/28 含晚市)",
+        "hoursEn": "11:00–20:00 (Dinner 12/19–2/28)",
+        "seats": 286,
+        "mustEatZh": "三文魚籽丼 (Ikura Don) · 日式咖喱／拉麵 · 晚市成吉思汗烤羊肉／和牛",
+        "mustEatEn": "Ikura Salmon Roe Bowl · Curry & Ramen · Dinner Jingisukan & Wagyu",
+        "commentZh": "Annupuri 山腳 286 席大食堂，全二世古最平實親民之一；夜晚仲有 44 席無煙燒肉區食成吉思汗烤肉同帝王蟹。",
+        "commentEn": "Affordable, spacious 286-seat Annupuri base lodge serving ramen, curry, and ikura bowls by day, plus smokeless Jingisukan & wagyu grill at night.",
+        "sourceUrl": "https://nisekoinsider.com/eat/nook-annupuri"
+      }
+    }
+  ]
+}
