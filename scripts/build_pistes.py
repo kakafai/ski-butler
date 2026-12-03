@@ -39,11 +39,11 @@ def normalize_lift_name(name):
     }
     if s in exact_map: return exact_map[s]
     s = re.sub(r"\b(\w+)\s+\1\b", r"\1", s, flags=re.I)
-    s = re.sub(r"\bNo\.?\s*(\d+)\b", r"#\1", s, flags=re.I)
+    s = re.sub(r"\bNo[.,]?\s*(\d+)\b", r"#\1", s, flags=re.I)
     s = re.sub(r"([A-Za-z])#(\d+)", r"\1 #\2", s)
     s = re.sub(r"\s*-\s*\d+\s*Person\b", "", s, flags=re.I)
     if s == s.upper(): s = s.title()
-    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola")
+    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Panaramo", "Panorama").replace("LIft", "Lift")
     return re.sub(r"\s+", " ", s).strip()
 
 def load_resorts():
@@ -156,6 +156,9 @@ for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").g
     lines = extract_lines(feat.get("geometry") or {}, allow_polygon=True)
     if not lines: continue
     props = feat.get("properties") or {}
+    if (props.get("status") or "operating").lower() != "operating": continue
+    if (props.get("status") or "operating").lower() != "operating": continue
+    if (props.get("status") or "operating").lower() != "operating": continue
     uses = set(props.get("uses") or [])
     if uses and not (uses & {"downhill", "backcountry"}): continue
     raw_diff = (props.get("difficulty") or ("freeride" if "backcountry" in uses else "easy")).lower()
@@ -173,6 +176,9 @@ for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").
     lines = extract_lines(feat.get("geometry") or {}, allow_polygon=False)
     if not lines: continue
     props = feat.get("properties") or {}
+    if (props.get("status") or "operating").lower() != "operating": continue
+    if (props.get("status") or "operating").lower() != "operating": continue
+    if (props.get("status") or "operating").lower() != "operating": continue
     ltype = (props.get("liftType") or "chair_lift").lower()
     if ltype in {"magic_carpet", "rope_tow"}: continue
     rc_list = None
@@ -180,6 +186,9 @@ for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").
         if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
             if rc_list is None:
                 rc_list = [round_coords(seg) for seg in lines]
+            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
+            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
+            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
             name = normalize_lift_name(props.get("name") or ltype)
             kind = "gondola" if ltype in {"gondola", "cable_car", "mixed_lift", "funicular", "funitel"} else "chair"
             for rc in rc_list:
