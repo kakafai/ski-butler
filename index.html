@@ -508,9 +508,10 @@
 
       <div class="card" id="restaurantCard" style="display:none;">
         <div class="card-header">
-          <h3 class="card-title" id="restCardTitle">雪場餐廳與必食推介</h3>
+          <h3 class="card-title" id="restCardTitle">雪場餐廳 · 咖啡 · 酒吧</h3>
           <span class="badge warn" id="restCountBadge">--</span>
         </div>
+        <div class="filter-row" id="restFilterRow" style="display:none;margin-bottom:10px;"></div>
         <div class="rest-list" id="restaurantList"></div>
       </div>
 
@@ -1359,6 +1360,21 @@
       return null;
     }
 
+    let restFilter = 'all';
+
+    function setRestFilter(f) {
+      restFilter = f;
+      renderRestaurantCard(restaurantGeoCache[state.resortId] || null);
+    }
+
+    function restCategoryMatch(cat, f) {
+      const c = cat || 'restaurant';
+      if (f === 'all') return true;
+      if (f === 'bar') return c === 'bar' || c === 'cafe-bar';
+      if (f === 'cafe') return c === 'cafe' || c === 'cafe-bar';
+      return c === f;
+    }
+
     function restCategoryIcon(cat) {
       if (cat === 'cafe') return '☕';
       if (cat === 'bar' || cat === 'cafe-bar') return '🍺';
@@ -1389,7 +1405,7 @@
       if (pisteMode === 'official') setPisteMode('3d');
       document.getElementById('pisteMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (pisteMapInstance && pisteMapReady) {
-        pisteMapInstance.easeTo({ center: coords, zoom: 14.6, duration: 550 });
+        pisteMapInstance.easeTo({ center: coords, zoom: 15.0, duration: 550 });
         showRestaurantPopup(feat.properties, coords);
       }
     }
@@ -1399,10 +1415,12 @@
       const list = document.getElementById('restaurantList');
       const badge = document.getElementById('restCountBadge');
       const legItem = document.getElementById('restLegendItem');
+      const filterRow = document.getElementById('restFilterRow');
       if (!card || !list) return;
       if (!fc || !fc.features || !fc.features.length) {
         card.style.display = 'none';
         if (legItem) legItem.style.display = 'none';
+        if (filterRow) filterRow.style.display = 'none';
         if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
           pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: [] });
         }
@@ -1411,8 +1429,25 @@
       const isEn = state.lang === 'en';
       card.style.display = 'block';
       if (legItem) legItem.style.display = 'inline-flex';
-      badge.textContent = isEn ? `${fc.features.length} Spots` : `${fc.features.length} 間`;
-      list.innerHTML = fc.features.map((f, idx) => {
+      const hasCafe = fc.features.some(f => restCategoryMatch(f.properties.category, 'cafe'));
+      const hasBar = fc.features.some(f => restCategoryMatch(f.properties.category, 'bar'));
+      if (filterRow) {
+        if (hasCafe || hasBar) {
+          filterRow.style.display = 'flex';
+          const opts = [
+            { id: 'all', zh: `全部 (${fc.features.length})`, en: `All (${fc.features.length})` },
+            { id: 'restaurant', zh: '🍴 餐廳', en: '🍴 Dining' },
+            ...(hasCafe ? [{ id: 'cafe', zh: '☕ 咖啡', en: '☕ Café' }] : []),
+            ...(hasBar ? [{ id: 'bar', zh: '🍺 酒吧', en: '🍺 Bar' }] : [])
+          ];
+          filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${restFilter === o.id ? 'active' : ''}" onclick="setRestFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+        } else {
+          filterRow.style.display = 'none';
+        }
+      }
+      const indexed = fc.features.map((f, idx) => ({ f, idx })).filter(({ f }) => restCategoryMatch(f.properties.category, restFilter));
+      badge.textContent = isEn ? `${indexed.length} Spots` : `${indexed.length} 間`;
+      list.innerHTML = indexed.map(({ f, idx }) => {
         const p = f.properties;
         const icon = restCategoryIcon(p.category);
         return `<div class="rest-item" onclick="focusRestaurant(${idx})">
@@ -1430,11 +1465,12 @@
         </div>`;
       }).join('');
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
-        pisteMapInstance.getSource('ski-restaurants').setData(fc);
+        pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: indexed.map(x => x.f) });
       }
     }
 
     async function loadResortRestaurants() {
+      restFilter = 'all';
       const r = getResort();
       const fc = await fetchResortRestaurants(r);
       if (getResort().id === r.id) renderRestaurantCard(fc);
@@ -1624,27 +1660,30 @@
                 source: 'ski-restaurants',
                 layout: {
                   'icon-image': ['match', ['get', 'category'], 'cafe', 'cafe-icon', 'bar', 'bar-icon', 'cafe-bar', 'bar-icon', 'rest-icon'],
-                  'icon-size': 0.85,
-                  'icon-allow-overlap': true,
-                  'icon-ignore-placement': true
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.48, 13.5, 0.66, 15.5, 0.85],
+                  'icon-allow-overlap': false,
+                  'icon-ignore-placement': false,
+                  'icon-padding': 2
                 }
               },
               {
                 id: 'restaurant-labels',
                 type: 'symbol',
                 source: 'ski-restaurants',
+                minzoom: 13.7,
                 layout: {
                   'text-field': ['get', 'name'],
-                  'text-size': 11.5,
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 13.7, 10, 15.5, 11.5],
                   'text-font': ['Open Sans Semibold'],
-                  'text-offset': [0, 1.35],
+                  'text-offset': [0, 1.15],
                   'text-anchor': 'top',
-                  'text-allow-overlap': true
+                  'text-allow-overlap': false,
+                  'text-optional': true
                 },
                 paint: {
                   'text-color': '#ffffff',
                   'text-halo-color': ['match', ['get', 'category'], 'cafe', '#451a03', 'bar', '#4c1d95', 'cafe-bar', '#4c1d95', '#78350f'],
-                  'text-halo-width': 2.2
+                  'text-halo-width': 2.0
                 }
               }
             ]
