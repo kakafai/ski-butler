@@ -182,6 +182,7 @@ for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").g
     rc_list = None
     for r in resorts:
         if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
+            if r["id"] == "suginohara" and not (props.get("name") or "").strip(): continue
             if rc_list is None:
                 rc_list = [round_coords(seg) for seg in lines]
             for rc in rc_list:
