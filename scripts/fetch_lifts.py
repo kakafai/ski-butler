@@ -294,22 +294,35 @@ def parse_furano():
         ("Kitanomine Romance #2", ["kitanomine romance", "北の峰第2"]),
         ("Link Lift", ["link lift", "連絡リフト"]),
     ]
-    # Primary: furapuri.com/ski/ (real-time Furano lift table without Incapsula WAF)
+    # Primary: furapuri.com/ski/data.json (real-time JSON backing furapuri.com/ski/)
     try:
-        raw = fetch_html("https://furapuri.com/ski/")
-        rows = re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", raw, flags=re.I)
+        data = fetch_json("https://furapuri.com/ski/data.json")
+        records = []
+        def walk(node, key_hint=""):
+            if isinstance(node, dict):
+                flat = key_hint + " " + " ".join(f"{k}:{v}" for k, v in node.items() if isinstance(v, (str, int, float, bool)))
+                records.append((flat, node))
+                for k, v in node.items():
+                    if isinstance(v, (dict, list)):
+                        walk(v, str(k))
+            elif isinstance(node, list):
+                for item in node:
+                    walk(item, key_hint)
+        walk(data)
         lifts = []
         for nm, aliases in known:
             matched = None
-            for row in rows:
-                rlow = row.lower()
-                if any(al.lower() in rlow for al in aliases):
-                    txt = strip_tags(row)
-                    matched = {"name": nm, "status": infer_status(txt), "hours": extract_hours(txt)}
+            for flat, obj in records:
+                flow = flat.lower()
+                if any(al.lower() in flow for al in aliases):
+                    st = infer_status(flat)
+                    if st == "closed" and any(str(v).strip() in {"運行", "○", "〇", "1", "true"} for v in obj.values()):
+                        st = "open"
+                    matched = {"name": nm, "status": st, "hours": extract_hours(flat)}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
         if lifts:
-            return {"source": JP_SOURCES["furano"], "areas": [{"area": "Furano Ski Resort", "lifts": lifts}]}
+            return {"source": "https://furapuri.com/ski/", "areas": [{"area": "Furano Ski Resort", "lifts": lifts}]}
     except Exception:
         pass
     try:
@@ -338,6 +351,8 @@ def parse_kiroro():
         if not re.search(r"[A-Za-z]", name):
             continue
         txt = strip_tags(item)
+        if "— —" in txt and 'status "' in item.lower():
+            continue
         if 'status active' in item.lower():
             st = "open"
         elif 'status close' in item.lower():
@@ -560,7 +575,7 @@ def parse_shiga():
     areas = []
     cur_area = None
     cur_lifts = []
-    for ln in lines:
+    for idx, ln in enumerate(lines):
         if ln.endswith("SKI AREA") or ln.endswith("SKI AREA."):
             if cur_area and cur_lifts:
                 areas.append({"area": cur_area, "lifts": cur_lifts})
@@ -568,10 +583,11 @@ def parse_shiga():
             cur_lifts = []
             continue
         if cur_area and ("Lift" in ln or "Gondola" in ln) and ("Opening Hours" in ln or any(k in ln for k in ["Closed", "Open", "Operating", "Not Operating"])):
-            idx = lines.index(ln)
-            ctx = " ".join(lines[max(0, idx - 2) : idx + 2]).replace("Opening Hours", "")
-            st = infer_status(ctx)
-            hrs = extract_hours(ctx)
+            # Status is on ln itself (never bleed from adjacent lifts in idx-2..idx+2)
+            st = infer_status(ln.replace("Opening Hours", ""))
+            hrs = extract_hours(ln)
+            if hrs == "--:--" and idx + 1 < len(lines):
+                hrs = extract_hours(lines[idx + 1])
             clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", ln, flags=re.I)
             clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
             if clean_name and len(clean_name) > 2:

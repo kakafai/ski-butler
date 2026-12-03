@@ -1660,11 +1660,12 @@
         return;
       }
 
-      let openCnt = 0, totalCnt = 0;
+      let openCnt = 0, standbyCnt = 0, totalCnt = 0;
       const htmlAreas = entry.areas.map(a => {
         const rows = a.lifts.map(l => {
           totalCnt++;
           if (l.status === 'open') openCnt++;
+          else if (l.status === 'standby') standbyCnt++;
           const stText = l.status === 'open' ? (isEn ? 'Open' : '運行中') : l.status === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
           const hrHtml = (l.hours && l.hours !== '--:--') ? `<span class="lift-hours">${l.hours}</span>` : '';
           return `<div class="lift-row"><span class="lift-name">${l.name}</span>${hrHtml}<span class="lift-pill ${l.status}">${stText}</span></div>`;
@@ -1672,7 +1673,8 @@
         return `<div class="lift-area-title">${a.area}</div>${rows}`;
       }).join('');
 
-      badge.textContent = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}`;
+      const sbPart = standbyCnt > 0 ? (isEn ? ` (${standbyCnt} Standby)` : ` (${standbyCnt} 待機)`) : '';
+      badge.textContent = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
       const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
       body.innerHTML = htmlAreas + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}${srcLink}</p>`;
     }
