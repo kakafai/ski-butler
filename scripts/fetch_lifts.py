@@ -82,7 +82,8 @@ def infer_status(text):
     if any(k in low for k in [
         "not operating", "suspension of operations", "temporarily suspended",
         "suspended", "suspend", "closed", "close", "coming soon",
-        "scheduled maintenance", "運休", "営業終了", "休止", "閉鎖", "見合わせ"
+        "opening soon", "open soon", "scheduled maintenance",
+        "運休", "営業終了", "休止", "閉鎖", "見合わせ"
     ]):
         return "closed"
     if any(k in low for k in [
@@ -100,7 +101,7 @@ def infer_status(text):
 def normalize_lift_name(name):
     if not name:
         return name
-    s = name.strip()
+    s = re.sub(r"^(?:opening\s+soon|open\s+soon|coming\s+soon|ing\s+soon)\s+", "", name.strip(), flags=re.I)
     if not re.search(r"[A-Za-z]", s):
         return s
     exact_map = {
@@ -116,11 +117,13 @@ def normalize_lift_name(name):
         "The first high-speed lift": "High-Speed Lift #1",
         "The second high-speed lift": "High-Speed Lift #2",
         "Sixth lift": "Lift #6",
-        "Sixth Pearifuto": "6th Pair Lift",
+        "Sixth Pearifuto": "Pair Lift #6",
+        "6th Pair Lift": "Pair Lift #6",
         "Seventh lift": "Lift #7",
         "Eighth lift": "Lift #8",
         "Ropeway": "Tanigawadake Ropeway",
-        "Sibutoge 1st Romance Lift": "Shibutoge 1st Romance Lift",
+        "Sibutoge 1st Romance Lift": "Shibutoge #1 Romance Lift",
+        "Shibutoge 1st Romance Lift": "Shibutoge #1 Romance Lift",
         "Yakebitaiyama No.1 Gondola": "Yakebitaiyama Gondola #1",
         "Yakebitaiyama No.2 Gondola": "Yakebitaiyama Gondola #2",
     }
@@ -128,6 +131,7 @@ def normalize_lift_name(name):
         return exact_map[s]
     s = re.sub(r"\b(\w+)\s+\1\b", r"\1", s, flags=re.I)
     s = re.sub(r"\bNo\.?\s*(\d+)\b", r"#\1", s, flags=re.I)
+    s = re.sub(r"\bLift\s+(\d+)\b", r"Lift #\1", s, flags=re.I)
     s = re.sub(r"\b(?:1st|First)\b", "#1", s, flags=re.I)
     s = re.sub(r"\b(?:2nd|Second)\b", "#2", s, flags=re.I)
     s = re.sub(r"\b(?:3rd|Third)\b", "#3", s, flags=re.I)
@@ -606,9 +610,10 @@ def parse_shiga():
                 continue
             st = infer_status(txt.replace("Opening Hours", ""))
             hrs = extract_hours(txt)
-            clean_name = re.sub(r"^\d+(?:-[a-z]+|[A-Z])?\s*(?:Coming Soon|Weather Pending|Partially Open|Not Operating|Operating|Closed|Open)\s*", "", txt, flags=re.I)
+            clean_name = re.sub(r"^\d+(?:-[a-z]+|[A-Z])?\s*(?:Opening Soon|Open Soon|Coming Soon|Weather Pending|Partially Open|Not Operating|Operating|Closed|Open)\s*", "", txt, flags=re.I)
+            clean_name = re.sub(r"^ing\s+Soon\s+", "", clean_name, flags=re.I)
             clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
-            if clean_name and len(clean_name) > 2:
+            if clean_name and len(clean_name) > 2 and not any(x["name"] == clean_name for x in cur_lifts):
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
     if cur_area and cur_lifts:
         areas.append({"area": cur_area, "lifts": cur_lifts})

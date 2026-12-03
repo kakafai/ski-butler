@@ -503,7 +503,7 @@
               "hours": "--:--"
             },
             {
-              "name": "6th Pair Lift",
+              "name": "Pair Lift #6",
               "status": "closed",
               "hours": "--:--"
             },
@@ -533,7 +533,7 @@
               "hours": "--:--"
             },
             {
-              "name": "Lift 1",
+              "name": "Lift #1",
               "status": "closed",
               "hours": "--:--"
             },
@@ -543,12 +543,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Lift 3",
+              "name": "Lift #3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift 4",
+              "name": "Lift #4",
               "status": "closed",
               "hours": "--:--"
             },
@@ -911,11 +911,6 @@
               "name": "Ichinose Diamond",
               "status": "closed",
               "hours": "08:30–16:30"
-            },
-            {
-              "name": "Ichinose Diamond",
-              "status": "closed",
-              "hours": "08:30–16:30"
             }
           ]
         },
@@ -953,8 +948,8 @@
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Yakebitaiyama #4 Romance Lift",
-              "status": "open",
+              "name": "Yakebitaiyama #4 Romance Lift",
+              "status": "closed",
               "hours": "--:--"
             }
           ]
@@ -963,13 +958,13 @@
           "area": "Okushiga Kogen Ski Area",
           "lifts": [
             {
-              "name": "ing Soon Okushiga Kogen Gondola",
-              "status": "open",
+              "name": "Okushiga Kogen Gondola",
+              "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Okushiga Kogen #1",
-              "status": "open",
+              "name": "Okushiga Kogen #1",
+              "status": "closed",
               "hours": "--:--"
             },
             {
@@ -978,8 +973,8 @@
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Okushiga Kogen #3 Rapid",
-              "status": "open",
+              "name": "Okushiga Kogen #3 Rapid",
+              "status": "closed",
               "hours": "--:--"
             },
             {
@@ -1043,8 +1038,8 @@
               "hours": "09:00–15:40"
             },
             {
-              "name": "ing Soon Yokoteyama #4",
-              "status": "open",
+              "name": "Yokoteyama #4",
+              "status": "closed",
               "hours": "08:45–16:10"
             },
             {
@@ -1068,7 +1063,7 @@
           "area": "Shibutoge Ski Area",
           "lifts": [
             {
-              "name": "Shibutoge 1st Romance Lift",
+              "name": "Shibutoge #1 Romance Lift",
               "status": "closed",
               "hours": "08:45–15:40"
             }
