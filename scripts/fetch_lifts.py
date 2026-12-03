@@ -21,8 +21,6 @@ JP_SOURCES = {
     "tomamu": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
     "sahoro": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
     "kamui": "https://www.kamui-skilinks.com/en/today/",
-    "asahidake": "https://asahidake.hokkaido.jp/en/",
-    "kurodake": "https://www.rinyu.co.jp/kurodake/",
     "teine": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
     "kokusai": "https://www.sapporo-kokusai.jp/en/slopes/",
     "bankei": "https://www.bankei.co.jp/home-english/ski-en/",
@@ -280,11 +278,34 @@ def parse_teine():
 
 
 def parse_kokusai():
-    return parse_with_fallback(
-        "kokusai",
-        "Sapporo Kokusai",
-        ["SkyCabin8", "Marchen Quad Lift", "Echo Quad Lift", "Woody Pair Lift", "Snow Escalator"],
-    )
+    en_lifts = ["SkyCabin8", "Marchen Quad Lift", "Echo Quad Lift", "Woody Pair Lift", "Snow Escalator"]
+    try:
+        res = parse_by_known_names(JP_SOURCES["kokusai"], "Sapporo Kokusai", en_lifts, window_size=5)
+        if res.get("areas") and any(l["status"] != "closed" for a in res["areas"] for l in a["lifts"]):
+            return res
+    except Exception:
+        pass
+    ja_map = [
+        ("スカイキャビン8", "Sky Cabin 8 Gondola"),
+        ("メルヘンクワッド", "Marchen Quad Lift"),
+        ("エコークワッド", "Echo Quad Lift"),
+        ("ウッディペア", "Woody Pair Lift"),
+        ("スノーエスカレーター", "Snow Escalator"),
+    ]
+    try:
+        lines = html_to_lines(fetch_html("https://www.sapporo-kokusai.jp/slopes/"))
+        lifts = []
+        for ja, en in ja_map:
+            for i, ln in enumerate(lines):
+                if ja in ln:
+                    win = ln + " " + " ".join(lines[i + 1 : min(i + 5, len(lines))])
+                    lifts.append({"name": en, "status": infer_status(win), "hours": extract_hours(win)})
+                    break
+        if lifts:
+            return {"source": JP_SOURCES["kokusai"], "areas": [{"area": "Sapporo Kokusai", "lifts": lifts}]}
+    except Exception:
+        pass
+    return parse_with_fallback("kokusai", "Sapporo Kokusai", en_lifts)
 
 
 def parse_sahoro():
@@ -464,7 +485,6 @@ def main():
         ("sahoro", parse_sahoro),
         ("kamui", parse_kamui),
         ("moiwa", parse_moiwa),
-        ("asahidake", parse_asahidake),
         ("tomamu", parse_tomamu),
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
