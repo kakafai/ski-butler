@@ -1,5 +1,7 @@
 import io
 import os
+import ssl
+import subprocess
 import urllib.request
 import fitz
 from PIL import Image
@@ -17,14 +19,38 @@ MAPS = {
     "sahoro": "https://se.snow-forecast.com/pistemaps/SahoroResort_pistemap.jpg",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/assets/pdf/skiablearea2024-25.pdf",
     "zao": "https://zaomountainresort.com/wp-content/uploads/2023/11/2024ZAO_Map_English.pdf",
+    "nekoma": "https://www.snow-forecast.com/pistemaps/UrabandaiNekoma_pistemap_full.png",
     "suginohara": "https://www.princehotels.co.jp/image.jsp?id=528992",
-    "madarao": "https://madaraokogen.com/wp-content/uploads/2024/11/2024-Madarao-trail-map.jpg",
+    "madarao": "https://madaraokogen.com/wp-content/uploads/2024/11/madarao-trail-map-2024.pdf",
+    "shiga": "https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg",
     "yunding": "https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg",
     "songhua": "https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf",
 }
 
 OUT_DIR = os.path.join("data", "maps")
-HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"}
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+HEADERS = {
+    "User-Agent": UA,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,application/pdf,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9,ja;q=0.8",
+}
+
+
+def fetch_bytes(url: str) -> bytes:
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=45, context=ctx) as resp:
+            return resp.read()
+    except Exception:
+        res = subprocess.run(
+            ["curl", "-fsSLk", "--retry", "2", "--max-time", "60", "-A", UA, url],
+            capture_output=True,
+            check=True,
+        )
+        return res.stdout
 
 
 def to_rgb_jpg(img: Image.Image, out_path: str, max_dim: int = 2400) -> None:
@@ -48,9 +74,7 @@ def main() -> None:
     for rid, url in MAPS.items():
         out_path = os.path.join(OUT_DIR, f"{rid}.jpg")
         try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                raw = resp.read()
+            raw = fetch_bytes(url)
             if raw[:4] == b"%PDF" or url.lower().endswith(".pdf"):
                 doc = fitz.open(stream=raw, filetype="pdf")
                 page = doc[0]
