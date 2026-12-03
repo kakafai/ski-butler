@@ -1004,6 +1004,25 @@
       else if (hasOff && pisteMode === 'official') setPisteMode('official');
     }
 
+    function resortLocalMinutes(tz) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz || 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':');
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      } catch { return null; }
+    }
+
+    function effectiveLiftStatus(l, r) {
+      if (!l || (l.status !== 'open' && l.status !== 'standby')) return l ? l.status : 'closed';
+      const m = (l.hours || '').match(/(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})/);
+      if (!m) return l.status;
+      const nowM = resortLocalMinutes(r && r.tz);
+      if (nowM == null) return l.status;
+      const startM = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const endM = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      if (nowM > endM + 5 || nowM < startM - 15) return 'closed';
+      return l.status;
+    }
+
     function matchLiveLiftStatus(liftName) {
       const r = getResort();
       const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
@@ -1026,7 +1045,7 @@
           if (!ln) continue;
           for (const al of aliases) {
             const tn = norm(al), tt = tokens(al);
-            if (tn.length >= 2 && (ln === tn || ln.includes(tn) || tn.includes(ln) || (lt && lt === tt))) return l.status;
+            if (tn.length >= 2 && (ln === tn || ln.includes(tn) || tn.includes(ln) || (lt && lt === tt))) return effectiveLiftStatus(l, r);
           }
         }
       }
@@ -1746,12 +1765,13 @@
       let openCnt = 0, standbyCnt = 0, totalCnt = 0;
       const htmlAreas = entry.areas.map(a => {
         const rows = a.lifts.map(l => {
+          const st = effectiveLiftStatus(l, r);
           totalCnt++;
-          if (l.status === 'open') openCnt++;
-          else if (l.status === 'standby') standbyCnt++;
-          const stText = l.status === 'open' ? (isEn ? 'Open' : '運行中') : l.status === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
+          if (st === 'open') openCnt++;
+          else if (st === 'standby') standbyCnt++;
+          const stText = st === 'open' ? (isEn ? 'Open' : '運行中') : st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
           const hrHtml = (l.hours && l.hours !== '--:--') ? `<span class="lift-hours">${l.hours}</span>` : '';
-          return `<div class="lift-row"><span class="lift-name">${l.name}</span>${hrHtml}<span class="lift-pill ${l.status}">${stText}</span></div>`;
+          return `<div class="lift-row"><span class="lift-name">${l.name}</span>${hrHtml}<span class="lift-pill ${st}">${stText}</span></div>`;
         }).join('');
         return `<div class="lift-area-title">${a.area}</div>${rows}`;
       }).join('');

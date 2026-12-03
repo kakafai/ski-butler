@@ -3,7 +3,7 @@ on:
   push:
     paths: ["scripts/fetch_lifts.py", ".github/workflows/update-lifts.yml"]
   schedule:
-    - cron: "*/30 22-23,0-8 * * *"
+    - cron: "*/30 22-23,0-13 * * *"
   workflow_dispatch:
 
 permissions:
