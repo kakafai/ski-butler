@@ -907,8 +907,10 @@
         const info = OFFICIAL_TRAIL_MAPS[r.id];
         const imgEl = document.getElementById('officialMapImg');
         const linkEl = document.getElementById('officialMapLink');
+        const openEl = document.getElementById('officialMapOpen');
         let pdfBox = document.getElementById('officialMapBox');
         const targetUrl = info.img || info.url;
+        const localMapUrl = `./data/maps/${r.id}.jpg`;
         const showFallbackBtn = () => {
           imgEl.style.display = 'none';
           if (!pdfBox) { pdfBox = document.createElement('div'); pdfBox.id = 'officialMapBox'; pdfBox.style.cssText = 'padding:28px 16px;text-align:center;background:#141d1b;'; linkEl.parentNode.insertBefore(pdfBox, linkEl.nextSibling); }
@@ -917,14 +919,20 @@
         };
         if (pdfBox) pdfBox.style.display = 'none';
         imgEl.style.display = 'block';
+        imgEl.onload = () => {
+          if (imgEl.dataset.fb === '0') {
+            linkEl.href = localMapUrl;
+            openEl.href = localMapUrl;
+          }
+        };
         imgEl.onerror = () => {
           if (info.img && imgEl.dataset.fb !== '1') { imgEl.dataset.fb = '1'; imgEl.src = info.img; }
           else showFallbackBtn();
         };
         imgEl.dataset.fb = '0';
-        imgEl.src = `./data/maps/${r.id}.jpg`;
+        imgEl.src = localMapUrl;
         linkEl.href = targetUrl;
-        document.getElementById('officialMapOpen').href = targetUrl;
+        openEl.href = targetUrl;
         document.getElementById('officialMapCap').textContent = state.lang === 'en' ? info.capEn : info.capZh;
       } else {
         mapEl.style.display = 'block';
