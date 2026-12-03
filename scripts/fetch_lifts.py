@@ -34,9 +34,6 @@ JP_SOURCES = {
     "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
-    "yunding": "https://www.secretgardenresorts.com/xdkfqk/?lang=en",
-    "beidahu": "https://en.beidahu.com/",
-    "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/openStatusBoard.do",
 }
 
 
@@ -806,9 +803,6 @@ def main():
         ("arai", parse_arai),
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
-        ("yunding", parse_yunding),
-        ("beidahu", parse_beidahu),
-        ("yongpyong", parse_yongpyong),
     ]
     for rid, fn in parsers:
         try:

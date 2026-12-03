@@ -468,13 +468,13 @@
             <a id="officialMapOpen" href="#" target="_blank" rel="noopener">開啟原圖 ↗</a>
           </div>
         </div>
-        <div class="piste-legend">
+        <div class="piste-legend" id="pisteLegend">
           <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
 
-      <div class="card">
+      <div class="card" id="liftStatusCard">
         <div class="card-header">
           <h3 class="card-title" id="liftCardTitle">實時纜車與吊椅狀態</h3>
           <span class="badge" id="liftSummaryBadge">--</span>
@@ -909,15 +909,20 @@
         const linkEl = document.getElementById('officialMapLink');
         let pdfBox = document.getElementById('officialMapBox');
         const targetUrl = info.img || info.url;
-        if (info.img) {
-          imgEl.style.display = 'block'; imgEl.src = info.img;
-          if (pdfBox) pdfBox.style.display = 'none';
-        } else {
+        const showFallbackBtn = () => {
           imgEl.style.display = 'none';
           if (!pdfBox) { pdfBox = document.createElement('div'); pdfBox.id = 'officialMapBox'; pdfBox.style.cssText = 'padding:28px 16px;text-align:center;background:#141d1b;'; linkEl.parentNode.insertBefore(pdfBox, linkEl.nextSibling); }
           pdfBox.style.display = 'block';
           pdfBox.innerHTML = `<a href="${targetUrl}" target="_blank" rel="noopener" style="display:inline-block;background:var(--emerald);color:#08201b;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:999px;text-decoration:none;">${state.lang === 'en' ? 'Open Official Map ↗' : '開啟官方全山雪道圖 ↗'}</a>`;
-        }
+        };
+        if (pdfBox) pdfBox.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.onerror = () => {
+          if (info.img && imgEl.dataset.fb !== '1') { imgEl.dataset.fb = '1'; imgEl.src = info.img; }
+          else showFallbackBtn();
+        };
+        imgEl.dataset.fb = '0';
+        imgEl.src = `./data/maps/${r.id}.jpg`;
         linkEl.href = targetUrl;
         document.getElementById('officialMapOpen').href = targetUrl;
         document.getElementById('officialMapCap').textContent = state.lang === 'en' ? info.capEn : info.capZh;
@@ -1011,10 +1016,28 @@
     }
 
     function syncOfficialMapBtn() {
-      const r = getResort();
+      const r = getResort(), isEn = state.lang === 'en';
+      const isCnKr = r.country === 'CN' || r.country === 'KR';
       const hasOff = !!OFFICIAL_TRAIL_MAPS[r.id];
       const btn = document.getElementById('pmBtnOfficial');
+      const b3d = document.getElementById('pmBtn3d');
+      const b2d = document.getElementById('pmBtn2d');
+      const rst = document.getElementById('pmResetBtn');
+      const leg = document.getElementById('pisteLegend');
+      const note = document.getElementById('pisteNote');
+      const badge = document.getElementById('pisteBadge');
+      const title = document.getElementById('pisteCardTitle');
+      const liftCard = document.getElementById('liftStatusCard');
       if (btn) btn.style.display = hasOff ? 'inline-block' : 'none';
+      if (b3d) b3d.style.display = isCnKr ? 'none' : 'inline-block';
+      if (b2d) b2d.style.display = isCnKr ? 'none' : 'inline-block';
+      if (leg) leg.style.display = isCnKr ? 'none' : 'flex';
+      if (note) note.style.display = isCnKr ? 'none' : 'block';
+      if (badge) badge.style.display = isCnKr ? 'none' : 'inline-block';
+      if (liftCard) liftCard.style.display = isCnKr ? 'none' : 'block';
+      if (title) title.textContent = isCnKr ? (isEn ? 'Official Trail Map' : '官方雪道圖') : I18N[state.lang].pisteCardTitle;
+      if (isCnKr && hasOff) { setPisteMode('official'); return; }
+      if (rst && pisteMode !== 'official') rst.style.display = 'inline-block';
       if (!hasOff && pisteMode === 'official') setPisteMode('3d');
       else if (hasOff && pisteMode === 'official') setPisteMode('official');
     }
