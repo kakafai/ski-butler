@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 15:13 JST",
+  "updatedAt": "2026-12-03 15:30 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -338,19 +338,24 @@
               "hours": "--:--"
             },
             {
+              "name": "Asari #1 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
               "name": "Asari #2 Express",
               "status": "closed",
               "hours": "--:--"
             },
             {
               "name": "Yoichi #1 Express",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–15:30"
             },
             {
               "name": "Yoichi #2 Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:15–15:30"
             },
             {
               "name": "Center Express",
@@ -369,13 +374,13 @@
             },
             {
               "name": "Family Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–15:30"
             },
             {
               "name": "Gateway Express",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:30–16:15"
             }
           ]
         }
@@ -390,22 +395,22 @@
             {
               "name": "Panorama #1",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "9:00–15:30"
             },
             {
               "name": "Panorama #2",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–15:30"
             },
             {
               "name": "Summit Express",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "standby",
+              "hours": "9:00–15:15"
             },
             {
               "name": "Paradise",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "9:00–16:00"
             }
           ]
         },
@@ -436,11 +441,6 @@
               "name": "Seikadai #1",
               "status": "closed",
               "hours": "--:--"
-            },
-            {
-              "name": "Snow Escalator",
-              "status": "closed",
-              "hours": "--:--"
             }
           ]
         }
@@ -454,8 +454,8 @@
           "lifts": [
             {
               "name": "Sky Cabin 8 Gondola",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–15:20"
             },
             {
               "name": "Marchen Quad Lift",
@@ -464,8 +464,8 @@
             },
             {
               "name": "Echo Quad Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–15:20"
             },
             {
               "name": "Woody Pair Lift",
@@ -538,7 +538,7 @@
               "hours": "--:--"
             },
             {
-              "name": "Lift #1",
+              "name": "Lift 1",
               "status": "closed",
               "hours": "--:--"
             },
@@ -548,12 +548,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Lift #3",
+              "name": "Lift 3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #4",
+              "name": "Lift 4",
               "status": "closed",
               "hours": "--:--"
             },
@@ -579,13 +579,13 @@
             },
             {
               "name": "Pair Lift #1",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:30–15:30"
             },
             {
               "name": "Pair Lift #2",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:30–15:30"
             }
           ]
         }
@@ -775,252 +775,337 @@
       "source": "https://www.shigakogen.gr.jp/english/lift_information/",
       "areas": [
         {
-          "area": "Shiga",
+          "area": "Sun Valley Ski Area",
           "lifts": [
             {
-              "name": "第6ペア",
+              "name": "Hosaka 1st Quad",
               "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "V1リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
+              "hours": "08:30–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Maruike Ski Area",
+          "lifts": [
             {
               "name": "Maruike 1st Triple",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30–16:30"
             },
             {
-              "name": "V4リフト",
+              "name": "Maruike 2nd Pair",
               "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Takamagahara 2nd Triple",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "西館第2トリプル",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "一の瀬第2ペアB線",
-              "status": "closed",
-              "hours": "--:--"
-            },
+              "hours": "08:30–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Hasuike Ski Area",
+          "lifts": [
             {
               "name": "Hasuike Triple",
               "status": "closed",
-              "hours": "--:--"
-            },
+              "hours": "08:30–16:20"
+            }
+          ]
+        },
+        {
+          "area": "Giant Ski Area",
+          "lifts": [
             {
-              "name": "Maruike 2nd pair",
+              "name": "Giant Pair",
               "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "V3リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Okushiga Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "一の瀬山の神第2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Terakoya First Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Hōsaka #1 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "V2リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "一の瀬第3クワッド",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "#2 High Speed Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nishitate Hoodie Quad Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nishitateyama Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Okushiga Pair #4",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "一の瀬第8クワッド",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "S3リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bunadaira Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "3rd lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "V10リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "#1 Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "一の瀬ダイヤモンドクワッド",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第1ペア",
-              "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30–16:30"
             },
             {
               "name": "Shiga Kogen Resort Gondola",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30–16:40"
+            }
+          ]
+        },
+        {
+          "area": "Hoppo Bunadaira Ski Area",
+          "lifts": [
+            {
+              "name": "Bunadaira Gondola",
+              "status": "closed",
+              "hours": "08:45–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Nishidateyama Ski Area",
+          "lifts": [
+            {
+              "name": "Nishitateyama",
+              "status": "closed",
+              "hours": "08:30–16:30"
             },
             {
-              "name": "High Speed Pair #2",
+              "name": "Nishitate Hoodie",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:40–16:20"
             },
             {
-              "name": "第2ペアリフトB",
+              "name": "Nishitate 2nd",
               "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Terakoya Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Takamagahara Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "S1リフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第1ペアリフトB",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第4ロマンスリフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "#3 High Speed Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Giant Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Okushiga High-Speed Pair #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
+              "hours": "08:40–16:20"
+            }
+          ]
+        },
+        {
+          "area": "Higashidateyama Ski Area",
+          "lifts": [
             {
               "name": "Higashitateyama Gondola",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "09:00–16:10"
+            }
+          ]
+        },
+        {
+          "area": "Terakoya Ski Area",
+          "lifts": [
+            {
+              "name": "Terakoya",
+              "status": "closed",
+              "hours": "09:10–15:50"
             },
             {
-              "name": "#2 Gondola",
+              "name": "Terakoya 1st",
+              "status": "closed",
+              "hours": "09:10–15:50"
+            }
+          ]
+        },
+        {
+          "area": "Takamagahara Mammoth Ski Area",
+          "lifts": [
+            {
+              "name": "Takamagahara 2nd",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "第2ペアリフトA",
+              "name": "Takamagahara 3rd",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "一の瀬第2ペアA線",
+              "name": "Takamagahara",
+              "status": "closed",
+              "hours": "08:50–16:10"
+            },
+            {
+              "name": "Maeyama Lift",
+              "status": "closed",
+              "hours": "08:45–16:00"
+            }
+          ]
+        },
+        {
+          "area": "Tanne No Mori Okojo Ski Area",
+          "lifts": [
+            {
+              "name": "Ichinose 8th",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Ichinose Family Ski Area",
+          "lifts": [
+            {
+              "name": "Ichinose",
+              "status": "closed",
+              "hours": "08:30–16:20"
+            },
+            {
+              "name": "Ichinose 2nd Pair A Lift",
+              "status": "closed",
+              "hours": "08:30–16:20"
+            },
+            {
+              "name": "Ichinose 2nd Pair B Lift",
+              "status": "closed",
+              "hours": "08:30–16:00"
+            },
+            {
+              "name": "Ichinose 3rd",
+              "status": "closed",
+              "hours": "08:30–16:20"
+            }
+          ]
+        },
+        {
+          "area": "Ichinose Diamond Ski Area",
+          "lifts": [
+            {
+              "name": "Ichinose Diamond",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            },
+            {
+              "name": "Ichinose Diamond",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Ichinose Yamanokami Ski Area",
+          "lifts": [
+            {
+              "name": "Ichinose Yamanokami 2nd Lift",
+              "status": "closed",
+              "hours": "08:30–16:10"
+            }
+          ]
+        },
+        {
+          "area": "Yakebitaiyama Ski Area",
+          "lifts": [
+            {
+              "name": "Yakebitaiyama Gondola #1",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Takamagahara 3rd Pair",
+              "name": "Yakebitaiyama Gondola #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "一の瀬クワッド",
+              "name": "Yakebitaiyama 2nd High-speed Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "第1ペアリフトA",
+              "name": "Yakebitaiyama 3rd High-speed Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "一の瀬ダイヤモンドペア",
+              "name": "Yakebitaiyama 4th Romance Lift",
+              "status": "open",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Okushiga Kogen Ski Area",
+          "lifts": [
+            {
+              "name": "Okushiga Kogen Gondola",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Okushiga Kogen 1st",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Okushiga Kogen 2nd Rapid",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "V9リフト",
-              "status": "closed",
+              "name": "Okushiga Kogen 3rd Rapid",
+              "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "竜王Rw",
+              "name": "Okushiga Kogen 4th",
               "status": "closed",
               "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Kumanoyu Ski Area",
+          "lifts": [
+            {
+              "name": "Kumanoyu 1st",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            },
+            {
+              "name": "Kumanoyu 2nd Pair A",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            },
+            {
+              "name": "Kumanoyu 2nd Pair B",
+              "status": "open",
+              "hours": "08:30–16:30"
+            },
+            {
+              "name": "Kumanoyu 3rd",
+              "status": "closed",
+              "hours": "09:00–15:30"
+            },
+            {
+              "name": "Kumanoyu 4th Pair",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            }
+          ]
+        },
+        {
+          "area": "Yokoteyama Ski Area",
+          "lifts": [
+            {
+              "name": "Yokoteyama 1st Sky A",
+              "status": "closed",
+              "hours": "08:30–16:30"
+            },
+            {
+              "name": "Yokoteyama 1st Sky B",
+              "status": "closed",
+              "hours": "08:30–16:10"
+            },
+            {
+              "name": "Yokoteyama 2nd Sky Lift",
+              "status": "closed",
+              "hours": "08:45–16:10"
+            },
+            {
+              "name": "Yokoteyama 3rd Sky Lift",
+              "status": "closed",
+              "hours": "09:00–15:40"
+            },
+            {
+              "name": "Yokoteyama 4th",
+              "status": "open",
+              "hours": "08:45–16:10"
+            },
+            {
+              "name": "Yokoteyama 5th Single Lift",
+              "status": "closed",
+              "hours": "08:45–15:40"
+            },
+            {
+              "name": "Yokoteyama 6th Single Lift",
+              "status": "closed",
+              "hours": "09:00–15:30"
+            },
+            {
+              "name": "Yokoteyama Sky-rator Single Lift",
+              "status": "closed",
+              "hours": "08:45–15:20"
+            }
+          ]
+        },
+        {
+          "area": "Shibutoge Ski Area",
+          "lifts": [
+            {
+              "name": "Shibutoge 1st Romance Lift",
+              "status": "closed",
+              "hours": "08:45–15:40"
             }
           ]
         }
