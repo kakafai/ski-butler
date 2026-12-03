@@ -88,12 +88,12 @@
           "area": "Grand Hirafu",
           "lifts": [
             {
-              "name": "Ace Gondola - 10 Person",
+              "name": "Ace Gondola",
               "status": "closed",
               "hours": "8:30–15:30"
             },
             {
-              "name": "King Gondola - 8 Person",
+              "name": "King Gondola",
               "status": "closed",
               "hours": "8:30–16:30"
             },
@@ -143,17 +143,17 @@
               "hours": "--:--"
             },
             {
-              "name": "Hanazono Lift#1",
+              "name": "Hanazono Lift #1",
               "status": "closed",
               "hours": "8:30–15:30"
             },
             {
-              "name": "Hanazono 2",
+              "name": "Hanazono Lift #2",
               "status": "closed",
               "hours": "8:40–15:00"
             },
             {
-              "name": "Hanazono 3",
+              "name": "Hanazono Lift #3",
               "status": "closed",
               "hours": "8:40–15:00"
             }
@@ -283,17 +283,17 @@
               "hours": "--:--"
             },
             {
-              "name": "Asari No.2 Express",
+              "name": "Asari #2 Express",
               "status": "closed",
               "hours": "9:00-15:30"
             },
             {
-              "name": "Yoichi No.1 Express",
+              "name": "Yoichi #1 Express",
               "status": "closed",
               "hours": "9:00-15:30"
             },
             {
-              "name": "Yoichi No.2 Lift",
+              "name": "Yoichi #2 Lift",
               "status": "closed",
               "hours": "9:15-15:30"
             },
@@ -303,12 +303,12 @@
               "hours": "9:00-15:30"
             },
             {
-              "name": "Nagamine No.1 Express",
+              "name": "Nagamine #1 Express",
               "status": "closed",
               "hours": "9:00-15:30"
             },
             {
-              "name": "Nagamine No.2 Express",
+              "name": "Nagamine #2 Express",
               "status": "closed",
               "hours": "9:00-15:30"
             },
@@ -333,12 +333,12 @@
           "area": "Highland Zone",
           "lifts": [
             {
-              "name": "PANORAMA No.1",
+              "name": "Panorama #1",
               "status": "closed",
               "hours": "9:00–15:30"
             },
             {
-              "name": "PANORAMA No.2",
+              "name": "Panorama #2",
               "status": "standby",
               "hours": "9:00–15:30"
             },
@@ -348,7 +348,7 @@
               "hours": "9:00–15:15"
             },
             {
-              "name": "PARADISE",
+              "name": "Paradise",
               "status": "closed",
               "hours": "--:--"
             }
@@ -358,32 +358,32 @@
           "area": "Olympia Zone",
           "lifts": [
             {
-              "name": "EIGHT gondola",
+              "name": "Eight Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "SHIRAKABA No.1",
+              "name": "Shirakaba #1",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "SHIRAKABA No.2",
+              "name": "Shirakaba #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "SHIRAKABA No.3",
+              "name": "Shirakaba #3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "SEIKADAI No.1",
+              "name": "Seikadai #1",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Snow Escalater",
+              "name": "Snow Escalator",
               "status": "closed",
               "hours": "--:--"
             }
@@ -398,7 +398,7 @@
           "area": "Sapporo Kokusai",
           "lifts": [
             {
-              "name": "SkyCabin8",
+              "name": "Sky Cabin 8 Gondola",
               "status": "open",
               "hours": "--:--"
             },
@@ -433,7 +433,7 @@
           "area": "Tokachi Sahoro",
           "lifts": [
             {
-              "name": "Sahoro gondola",
+              "name": "Sahoro Gondola",
               "status": "closed",
               "hours": "--:--"
             },
@@ -443,27 +443,27 @@
               "hours": "--:--"
             },
             {
-              "name": "The first high-speed lift",
+              "name": "High-Speed Lift #1",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "The second high-speed lift",
+              "name": "High-Speed Lift #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sixth lift",
+              "name": "Lift #6",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Seventh lift",
+              "name": "Lift #7",
               "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "Eighth lift",
+              "name": "Lift #8",
               "status": "open",
               "hours": "--:--"
             }
@@ -482,17 +482,17 @@
           "area": "Niseko Moiwa",
           "lifts": [
             {
-              "name": "QUAD LIFT",
+              "name": "Quad Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "PAIR LIFT #1",
+              "name": "Pair Lift #1",
               "status": "closed",
               "hours": "8:30-15:30"
             },
             {
-              "name": "PAIR LIFT #2",
+              "name": "Pair Lift #2",
               "status": "open",
               "hours": "8:30-15:30"
             }
@@ -557,7 +557,7 @@
           "area": "Mt.T (Tanigawadake)",
           "lifts": [
             {
-              "name": "Ropeway",
+              "name": "Tanigawadake Ropeway",
               "status": "closed",
               "hours": "--:--"
             },
@@ -781,12 +781,12 @@
           "area": "Yakebitaiyama Ski Area",
           "lifts": [
             {
-              "name": "Yakebitaiyama No.1 Gondola",
+              "name": "Yakebitaiyama Gondola #1",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Yakebitaiyama No.2 Gondola",
+              "name": "Yakebitaiyama Gondola #2",
               "status": "closed",
               "hours": "--:--"
             },
@@ -896,12 +896,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Yokoteyama 5th Single Single Lift",
+              "name": "Yokoteyama 5th Single Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Yokoteyama 6th Single Single Lift",
+              "name": "Yokoteyama 6th Single Lift",
               "status": "closed",
               "hours": "--:--"
             },
@@ -916,7 +916,7 @@
           "area": "Shibutoge Ski Area",
           "lifts": [
             {
-              "name": "Sibutoge 1st Romance Lift",
+              "name": "Shibutoge 1st Romance Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -938,10 +938,6 @@
     },
     "tenguyama": {
       "source": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
-      "areas": []
-    },
-    "nanae": {
-      "source": "https://www.snowjapan.com/ski-areas-in-japan/hokkaido/nanae-town/hakodate-nanae-snow-park",
       "areas": []
     },
     "arai": {

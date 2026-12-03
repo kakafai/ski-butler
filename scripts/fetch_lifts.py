@@ -15,7 +15,7 @@ HEADERS = {
 
 JP_SOURCES = {
     "niseko": "https://www.niseko.ne.jp/en/niseko-lift-status/",
-    "furano": "https://furapuri.com/ski/",
+    "furano": "https://www.princehotels.co.jp/ski/furano/winter/coursemap/",
     "rusutsu": "https://rusutsu.com/en/lift-and-trail-status/",
     "kiroro": "https://www.kiroro.co.jp/dashboard/",
     "tomamu": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
@@ -25,18 +25,17 @@ JP_SOURCES = {
     "kurodake": "https://www.rinyu.co.jp/kurodake/",
     "teine": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
     "kokusai": "https://www.sapporo-kokusai.jp/en/slopes/",
-    "bankei": "https://www.bankei.co.jp/home-english/",
+    "bankei": "https://www.bankei.co.jp/home-english/ski-en/",
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
-    "nanae": "https://www.snowjapan.com/ski-areas-in-japan/hokkaido/nanae-town/hakodate-nanae-snow-park",
     "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
-    "arai": "https://www.lottehotel.com/arai-resort/en/snow/ski-lift/economy-class",
-    "suginohara": "https://www.princehotels.com/en/ski/myoko_kogen/",
-    "madarao": "https://www.madarao.jp/information/14065",
+    "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+    "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
+    "madarao": "https://www.madarao.jp/ski",
     "nekoma": "https://en.nekoma.co.jp/liftguide/",
     "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
-    "zao": "https://www.snowjapan.com/ski-areas-in-japan/yamagata-prefecture/yamagata-city/zao-onsen",
-    "appi": "https://www.appi.co.jp/en/",
+    "zao": "https://zaomountainresort.com/ropeway-lift-information/",
+    "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
 }
 
 
@@ -83,6 +82,42 @@ def infer_status(text):
     if any(k in low for k in ["operating", "in operation", "open", "running", "運行中", "営業中"]):
         return "open"
     return "closed"
+
+
+
+def normalize_lift_name(name):
+    if not name: return name
+    s = name.strip()
+    if not re.search(r"[A-Za-z]", s): return s
+    exact_map = {
+        "Ace Gondola - 10 Person": "Ace Gondola",
+        "King Gondola - 8 Person": "King Gondola",
+        "Hanazono Lift#1": "Hanazono Lift #1",
+        "Hanazono 2": "Hanazono Lift #2",
+        "Hanazono 3": "Hanazono Lift #3",
+        "SkyCabin8": "Sky Cabin 8 Gondola",
+        "EIGHT gondola": "Eight Gondola",
+        "Snow Escalater": "Snow Escalator",
+        "Sahoro gondola": "Sahoro Gondola",
+        "The first high-speed lift": "High-Speed Lift #1",
+        "The second high-speed lift": "High-Speed Lift #2",
+        "Sixth lift": "Lift #6",
+        "Seventh lift": "Lift #7",
+        "Eighth lift": "Lift #8",
+        "Ropeway": "Tanigawadake Ropeway",
+        "Sibutoge 1st Romance Lift": "Shibutoge 1st Romance Lift",
+        "Yakebitaiyama No.1 Gondola": "Yakebitaiyama Gondola #1",
+        "Yakebitaiyama No.2 Gondola": "Yakebitaiyama Gondola #2",
+    }
+    if s in exact_map: return exact_map[s]
+    s = re.sub(r"\b(\w+)\s+\1\b", r"\1", s, flags=re.I)
+    s = re.sub(r"\bNo\.?\s*(\d+)\b", r"#\1", s, flags=re.I)
+    s = re.sub(r"([A-Za-z])#(\d+)", r"\1 #\2", s)
+    s = re.sub(r"\s*-\s*\d+\s*Person\b", "", s, flags=re.I)
+    if s == s.upper(): s = s.title()
+    else: s = re.sub(r"\b(PANORAMA|PARADISE|SHIRAKABA|SEIKADAI|EIGHT|QUAD|PAIR|LIFT)\b", lambda m: m.group(1).title(), s)
+    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola")
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def extract_hours(text):
@@ -347,6 +382,11 @@ def main():
     for rid, url in JP_SOURCES.items():
         if rid not in resorts:
             resorts[rid] = {"source": url, "areas": []}
+
+    for info in resorts.values():
+        for a in info.get("areas", []):
+            for l in a.get("lifts", []):
+                l["name"] = normalize_lift_name(l.get("name", ""))
 
     payload = {
         "updatedAt": datetime.now(JST).strftime("%Y-%m-%d %H:%M JST"),
