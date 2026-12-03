@@ -395,7 +395,54 @@ def parse_shiga():
     return {"source": url, "areas": areas}
 
 
+def parse_with_fallback(rid, area_title, known_lifts):
+    url = JP_SOURCES[rid]
+    res = parse_by_known_names(url, area_title, known_lifts, window_size=4)
+    if not res["areas"]:
+        res["areas"] = [{
+            "area": area_title,
+            "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in known_lifts]
+        }]
+    return res
+
+
+def parse_suginohara():
+    return parse_with_fallback("suginohara", "Myoko Suginohara", [
+        "Suginohara Gondola", "Mitahara #2 High-Speed", "Mitahara #3 High-Speed",
+        "Suginohara #1 Romance", "Suginohara #2 Romance",
+    ])
+
+
+def parse_madarao():
+    return parse_with_fallback("madarao", "Madarao Mountain", [
+        "Super Quad", "Lift #1", "Lift #2", "Lift #3", "Lift #5",
+        "Lift #11", "Lift #12", "Lift #13", "Lift #15",
+    ])
+
+
+def parse_appi():
+    return parse_with_fallback("appi", "APPI Resort", [
+        "Appi Gondola", "Central Quad", "Sailer Quad", "Vista Quad",
+        "Central Lift #2", "Central Lift #3", "Central Lift #5", "Sailer Lift #2",
+    ])
+
+
+def parse_zao():
+    return parse_with_fallback("zao", "Zao Onsen", [
+        "Zao Ropeway Sanroku", "Zao Ropeway Sancho", "Zao Chuo Ropeway", "Zao Sky Cable",
+        "Onsen #2 Quad", "Onsen #4 Quad", "Kurohime #1 Quad", "Kurohime #2 Quad",
+        "Omori Quattro", "Paradise #3 Pair", "Diamond #1 Pair", "Diamond #2 Pair",
+    ])
+
+
 def main():
+    prev_resorts = {}
+    try:
+        with open("lift-status.json", "r", encoding="utf-8") as pf:
+            prev_resorts = json.load(pf).get("resorts", {})
+    except Exception:
+        pass
+
     resorts = {}
     parsers = [
         ("niseko", parse_niseko),
@@ -412,22 +459,33 @@ def main():
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
         ("shiga", parse_shiga),
+        ("appi", parse_appi),
+        ("zao", parse_zao),
+        ("suginohara", parse_suginohara),
+        ("madarao", parse_madarao),
     ]
     for rid, fn in parsers:
         try:
             res = fn()
-            resorts[rid] = res
-            total = sum(len(a["lifts"]) for a in res["areas"])
-            opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
-            print(f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)")
+            if not res.get("areas") and prev_resorts.get(rid, {}).get("areas"):
+                print(f"⚠️ {rid} returned empty, keeping previous areas")
+                resorts[rid] = prev_resorts[rid]
+            else:
+                resorts[rid] = res
+                total = sum(len(a["lifts"]) for a in res["areas"])
+                opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
+                print(f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)")
         except Exception as e:
             print(f"⚠️ {rid} failed: {e}")
-            resorts[rid] = {"source": JP_SOURCES[rid], "areas": []}
+            if prev_resorts.get(rid, {}).get("areas"):
+                resorts[rid] = prev_resorts[rid]
+            else:
+                resorts[rid] = {"source": JP_SOURCES[rid], "areas": []}
 
     # Include verified official links for remaining JP resorts
     for rid, url in JP_SOURCES.items():
         if rid not in resorts:
-            resorts[rid] = {"source": url, "areas": []}
+            resorts[rid] = prev_resorts.get(rid) or {"source": url, "areas": []}
 
     for info in resorts.values():
         for a in info.get("areas", []):
