@@ -555,18 +555,23 @@ def parse_mtt():
 
 def parse_nekoma():
     url = JP_SOURCES["nekoma"]
-    lines = html_to_lines(fetch_html(url))
-    lifts = []
-    for ln in lines:
-        m = re.search(r"Operating lifts:\s*(.+)", ln, flags=re.I)
-        if m:
-            for nm in re.split(r"[/,、]", m.group(1)):
-                nm = nm.strip()
-                if nm:
-                    lifts.append({"name": nm, "status": "open", "hours": "08:30–15:30"})
-            break
-    areas = [{"area": "NEKOMA Mountain (Operating)", "lifts": lifts}] if lifts else []
-    return {"source": url, "areas": areas}
+    north = ["Devil Cat Chair", "Forest Cat Chair", "Excite Cat Chair", "Deep Cat Chair", "Friendly Cat Express"]
+    south = ["Alts Express", "Black Valley Express", "White Valley Chair", "Frozen Chair", "Rock Chair", "Batow Chair", "First Chair", "Nyalts Chair"]
+    op_text = ""
+    for u in [url, "https://en.nekoma.co.jp/"]:
+        try:
+            joined = "\n".join(html_to_lines(fetch_html(u)))
+            m = re.search(r"(?:Operating lifts|Lifts):\s*([^\n]+)", joined, flags=re.I)
+            if m:
+                op_text += " " + m.group(1).lower()
+        except Exception:
+            pass
+    def build(names):
+        return [{"name": nm, "status": "open" if nm.lower() in op_text else "closed", "hours": "08:30–15:30" if nm.lower() in op_text else "--:--"} for nm in names]
+    return {"source": url, "areas": [
+        {"area": "North Area (NEKOMA)", "lifts": build(north)},
+        {"area": "South Area (ALTS Bandai)", "lifts": build(south)},
+    ]}
 
 
 def parse_shiga():
@@ -666,9 +671,21 @@ def parse_madarao():
 
 def parse_appi():
     return parse_with_fallback("appi", "APPI Resort", [
-        "Appi Gondola", "Central Quad", "Sailer Quad", "Vista Quad",
-        "Central Lift #2", "Central Lift #3", "Central Lift #5", "Sailer Lift #2",
+        "Appi Gondola", "Central Quad", "Central Lift #2", "Central Lift #3",
+        "Sailer Quad", "Vista Quad",
     ])
+
+
+def parse_arai():
+    url = JP_SOURCES["arai"]
+    known = ["Arai Gondola", "Sanroku 1st Lift", "Sanroku 2nd Lift", "Zendana Lift", "Kokenashi Lift"]
+    try:
+        res = parse_by_known_names("https://www.lottehotel.com/arai-resort/en/snow-season", "Lotte Arai Resort", known)
+        if res.get("areas") and len(res["areas"][0]["lifts"]) == len(known):
+            return res
+    except Exception:
+        pass
+    return {"source": url, "areas": [{"area": "Lotte Arai Resort", "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in known]}]}
 
 
 def parse_zao():
@@ -728,6 +745,7 @@ def main():
         ("shiga", parse_shiga),
         ("appi", parse_appi),
         ("zao", parse_zao),
+        ("arai", parse_arai),
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
     ]
