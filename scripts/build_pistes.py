@@ -28,8 +28,9 @@ EXCLUDE_BY_RESORT = {
     "madarao": ["1st pair", "2nd pair", "第1ペア", "第2ペア", "tangram", "タングラム", "momo downhill", "anzu downhill", "budosawa", "budodani"],
     "bankei": ["moiwayama", "藻岩山"],
     "tenguyama": ["asarigawa", "朝里川", "onze"],
+    "teine": ["白樺第1リフトb線", "b line"],
     "mtt": ["white valley", "okutone", "minakami", "ホワイトバレー", "奥利根"],
-    "shiga": ["竜王", "ryūō", "ryuoo", "dragon king", "喜太郎", "講習バーン", "v1リフト", "v2リフト", "v3リフト", "v4リフト", "v9リフト", "v10リフト", "s1リフト", "s3リフト", "木落し", "kiotoshi", "第1ペアリフト", "第2ペアリフト", "第3リフト", "第3ゲレンデ", "第一ゲレンデ", "第二ゲレンデ", "blueゲレンデ", "redゲレンデ", "greenゲレンデ", "midゲレンデ", "baseゲレンデ"],
+    "shiga": ["竜王", "ryūō", "ryuoo", "dragon king", "喜太郎", "講習バーン", "v1リフト", "v2リフト", "v3リフト", "v4リフト", "v9リフト", "v10リフト", "s1リフト", "s3リフト", "木落し", "kiotoshi", "第1ペアリフト", "第2ペアリフト", "第3リフト", "第3ゲレンデ", "第一ゲレンデ", "第二ゲレンデ", "blueゲレンデ", "redゲレンデ", "greenゲレンデ", "midゲレンデ", "baseゲレンデ", "drag_lift", "一の瀬ダイヤモンドペア"],
     "yunding": ["wanlong", "taiwu", "万龙", "太舞"],
 }
 
@@ -151,7 +152,7 @@ def point_allowed(rid, pt):
         return False
     if rid == "nekoma" and lon > 140.054:
         return False
-    if rid == "suginohara" and (lon > 138.152 or lat > 36.8770):
+    if rid == "suginohara" and ((lat > 36.8690 and lon > 138.140) or lat > 36.8770 or lon > 138.162):
         return False
     if rid == "madarao" and lon < 138.270:
         return False

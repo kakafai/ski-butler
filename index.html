@@ -1612,13 +1612,13 @@
               },
               {
                 id: 'restaurant-pins',
-                type: 'circle',
+                type: 'symbol',
                 source: 'ski-restaurants',
-                paint: {
-                  'circle-radius': 7.5,
-                  'circle-color': '#f59e0b',
-                  'circle-stroke-color': '#ffffff',
-                  'circle-stroke-width': 2.2
+                layout: {
+                  'icon-image': 'rest-icon',
+                  'icon-size': 0.85,
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true
                 }
               },
               {
@@ -1626,11 +1626,11 @@
                 type: 'symbol',
                 source: 'ski-restaurants',
                 layout: {
-                  'text-field': ['concat', '🍴 ', ['get', 'name']],
+                  'text-field': ['get', 'name'],
                   'text-size': 11.5,
                   'text-font': ['Open Sans Semibold'],
-                  'text-offset': [0, -1.4],
-                  'text-anchor': 'bottom',
+                  'text-offset': [0, 1.35],
+                  'text-anchor': 'top',
                   'text-allow-overlap': true
                 },
                 paint: {
@@ -1646,6 +1646,22 @@
         pisteMapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
         pisteMapInstance.on('load', () => {
+          const c = document.createElement('canvas');
+          c.width = 64; c.height = 64;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ea580c';
+          ctx.beginPath(); ctx.arc(32, 32, 26, 0, Math.PI * 2); ctx.fill();
+          ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round';
+          // Fork (left)
+          ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.moveTo(23, 18); ctx.lineTo(23, 28); ctx.moveTo(19, 18); ctx.lineTo(19, 25); ctx.moveTo(27, 18); ctx.lineTo(27, 25); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(19, 25); ctx.quadraticCurveTo(23, 30, 27, 25); ctx.stroke();
+          ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.moveTo(23, 28); ctx.lineTo(23, 45); ctx.stroke();
+          // Knife (right)
+          ctx.beginPath(); ctx.moveTo(41, 18); ctx.quadraticCurveTo(46, 24, 42, 32); ctx.lineTo(42, 45); ctx.lineTo(39, 45); ctx.lineTo(39, 18); ctx.closePath(); ctx.fill();
+          pisteMapInstance.addImage('rest-icon', ctx.getImageData(0, 0, 64, 64), { pixelRatio: 2 });
           pisteMapReady = true;
           updatePisteMap();
         });
