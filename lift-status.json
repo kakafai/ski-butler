@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 15:46 JST",
+  "updatedAt": "2026-12-03 15:56 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -953,7 +953,17 @@
               "hours": "--:--"
             },
             {
-              "name": "Yakebitaiyama 4th Romance Lift",
+              "name": "ing Soon Yakebitaiyama 4th Romance Lift",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "A3 Gondola Detour Course Detour course from A1 to D1. Intermediate 364m",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "A2 #1 Gondola Connection Course Narrow slope with enjoyable up and down. Intermediate 680m",
               "status": "closed",
               "hours": "--:--"
             }
@@ -963,13 +973,13 @@
           "area": "Okushiga Kogen Ski Area",
           "lifts": [
             {
-              "name": "Okushiga Kogen Gondola",
-              "status": "closed",
+              "name": "ing Soon Okushiga Kogen Gondola",
+              "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "Okushiga Kogen 1st",
-              "status": "closed",
+              "name": "ing Soon Okushiga Kogen 1st",
+              "status": "open",
               "hours": "--:--"
             },
             {
@@ -978,12 +988,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Okushiga Kogen 3rd Rapid",
-              "status": "closed",
+              "name": "ing Soon Okushiga Kogen 3rd Rapid",
+              "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "Okushiga Kogen 4th",
+              "name": "51 Weather Pending Okushiga Kogen 4th",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1004,7 +1014,7 @@
             },
             {
               "name": "Kumanoyu 2nd Pair B",
-              "status": "closed",
+              "status": "open",
               "hours": "08:30–16:30"
             },
             {
@@ -1016,6 +1026,16 @@
               "name": "Kumanoyu 4th Pair",
               "status": "closed",
               "hours": "08:30–16:30"
+            },
+            {
+              "name": "67-d Closed Kumanoyu 4th Lift Connection Course Connecting course from the Second Summit to Event Course and Course 4A. Intermediate 350m",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "72-j Closed Kumanoyu - Yokoteyama Connection Course An ultra-long course that lets you ski all the way from Kumanoyu Third Summit to the Yokoteyama Second Lift station! Beginner 1,600m",
+              "status": "closed",
+              "hours": "--:--"
             }
           ]
         },
@@ -1044,7 +1064,7 @@
             },
             {
               "name": "Yokoteyama 4th",
-              "status": "closed",
+              "status": "open",
               "hours": "08:45–16:10"
             },
             {
@@ -1061,6 +1081,11 @@
               "name": "Yokoteyama Sky-rator Single Lift",
               "status": "closed",
               "hours": "08:45–15:20"
+            },
+            {
+              "name": "77-a Partially Open Yokoteyama Kaiwa Gelende A Course A short course along the Yokoteyama 4th",
+              "status": "open",
+              "hours": "--:--"
             }
           ]
         },
