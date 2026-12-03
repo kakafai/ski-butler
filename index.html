@@ -511,39 +511,39 @@
   <script>
     const RESORTS = [
       // --- HOKKAIDO (IKON + ALL MAJOR) ---
-      { id: 'niseko', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '二世古聯合', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'furano', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '富良野', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'niseko', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '二世古 Niseko', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'furano', tags: ['hokkaido','ikon-jp'], ikon: true, country: 'JP', nameZh: '富良野 Furano', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都 Rusutsu', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: 'Kiroro 喜樂樂', nameEn: 'Kiroro', baseZh: '小樽 / 赤井川', baseEn: 'Otaru / Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠村', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得町', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川市區', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7330, lon: 142.1930, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山旭岳', nameEn: 'Asahidake', baseZh: '旭川 / 東川町', baseEn: 'Asahikawa / Higashikawa', commuteZh: '旭川出發約 1 小時；純野雪火山地形，大風白茫天切勿盲衝', commuteEn: '~1 hr from Asahikawa; backcountry terrain, check visibility & wind', lat: 43.6630, lon: 142.8540, baseLat: 43.6530, baseLon: 142.7970, summitElev: 1600, baseElev: 1100, townElev: 1080, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kurodake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山黑岳', nameEn: 'Kurodake', baseZh: '層雲峽溫泉', baseEn: 'Sounkyo Onsen', commuteZh: '層雲峽纜車站直上，屬於早季與春雪名場，留意高處陣風', commuteEn: 'Direct ropeway from Sounkyo; early/spring snow, watch alpine winds', lat: 43.7020, lon: 142.9280, baseLat: 43.7250, baseLon: 142.9460, summitElev: 1520, baseElev: 670, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0950, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0470, lon: 141.2820, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山旭岳 Asahidake', nameEn: 'Asahidake', baseZh: '旭川 / 東川町', baseEn: 'Asahikawa / Higashikawa', commuteZh: '旭川出發約 1 小時；純野雪火山地形，大風白茫天切勿盲衝', commuteEn: '~1 hr from Asahikawa; backcountry terrain, check visibility & wind', lat: 43.6630, lon: 142.8540, baseLat: 43.6530, baseLon: 142.7970, summitElev: 1600, baseElev: 1100, townElev: 1080, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kurodake', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '大雪山黑岳 Kurodake', nameEn: 'Kurodake', baseZh: '層雲峽溫泉', baseEn: 'Sounkyo Onsen', commuteZh: '層雲峽纜車站直上，屬於早季與春雪名場，留意高處陣風', commuteEn: 'Direct ropeway from Sounkyo; early/spring snow, watch alpine winds', lat: 43.7020, lon: 142.9280, baseLat: 43.7250, baseLon: 142.9460, summitElev: 1520, baseElev: 670, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻 Teine', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際 Kokusai', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0950, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪 Bankei', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0470, lon: 141.2820, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉 / Annupuri', baseEn: 'Konbu / Annupuri', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8480, lon: 140.6420, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'nanae', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '函館七飯', nameEn: 'Hakodate Nanae', baseZh: '函館 / 大沼', baseEn: 'Hakodate / Onuma', commuteZh: '函館出發約 50 分鐘；擁有 3.3km 長吊廂，可遠眺駒岳與大沼', commuteEn: '~50 min from Hakodate; 3.3km gondola overlooking Mt. Komagatake', lat: 41.9960, lon: 140.7510, baseLat: 41.8940, baseLon: 140.6940, summitElev: 925, baseElev: 346, townElev: 50, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山 Tenguyama', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'nanae', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '函館七飯 Nanae', nameEn: 'Hakodate Nanae', baseZh: '函館 / 大沼', baseEn: 'Hakodate / Onuma', commuteZh: '函館出發約 50 分鐘；擁有 3.3km 長吊廂，可遠眺駒岳與大沼', commuteEn: '~50 min from Hakodate; 3.3km gondola overlooking Mt. Komagatake', lat: 41.9960, lon: 140.7510, baseLat: 41.8940, baseLon: 140.6940, summitElev: 925, baseElev: 346, townElev: 50, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
 
       // --- IKON JAPAN (HONSHU / TOHOKU) ---
-      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '志賀高原', nameEn: 'Shiga Kogen', baseZh: '湯田中 / 山下', baseEn: 'Yudanaka', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
-      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'Lotte Arai', nameEn: 'Arai Mountain', baseZh: '上越妙高站', baseEn: 'Joetsumyoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9942, lon: 138.1981, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
-      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '妙高杉之原', nameEn: 'Myoko Suginohara', baseZh: '妙高高原站', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8540, lon: 138.1510, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
-      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '斑尾高原', nameEn: 'Madarao', baseZh: '飯山站', baseEn: 'Iiyama Stn', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8460, lon: 138.2990, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '志賀高原 Shiga Kogen', nameEn: 'Shiga Kogen', baseZh: '湯田中 / 山下', baseEn: 'Yudanaka', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
+      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '上越妙高站', baseEn: 'Joetsumyoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9942, lon: 138.1981, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
+      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原站', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8540, lon: 138.1510, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
+      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山站', baseEn: 'Iiyama Stn', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8460, lon: 138.2990, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'NEKOMA 音駒山', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.5964, lon: 140.0369, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
       { id: 'mtt', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: 'Mt.T 天神平', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上溫泉', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '藏王溫泉', nameEn: 'Zao Onsen', baseZh: '山形市 / 溫泉街', baseEn: 'Yamagata / Zao', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1650, lon: 140.4020, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '安比高原', nameEn: 'APPI Resort', baseZh: '盛岡 / 安比', baseEn: 'Morioka / Appi', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 40.0020, lon: 140.9710, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形市 / 溫泉街', baseEn: 'Yamagata / Zao', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1650, lon: 140.4020, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '盛岡 / 安比', baseEn: 'Morioka / Appi', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 40.0020, lon: 140.9710, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
 
       // --- IKON CHINA ---
-      { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '崇禮雲頂', nameEn: 'Yunding Snow Park', baseZh: '崇禮縣城 / 太子城', baseEn: 'Chongli / Taizicheng', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
-      { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林北大湖', nameEn: 'Beidahu', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4620, lon: 126.5970, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林松花湖', nameEn: 'Lake Songhua', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7330, lon: 126.6880, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮縣城 / 太子城', baseEn: 'Chongli / Taizicheng', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
+      { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林北大湖 Beidahu', nameEn: 'Beidahu', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4620, lon: 126.5970, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7330, lon: 126.6880, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON KOREA ---
-      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', nameZh: '韓國龍平', nameEn: 'Mona Yongpyong', baseZh: '平昌 / 珍富站', baseEn: 'Pyeongchang / Jinbu', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌 / 珍富站', baseEn: 'Pyeongchang / Jinbu', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON EUROPE ---
       { id: 'chamonix', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '霞慕尼 Chamonix', nameEn: 'Chamonix Mont-Blanc', baseZh: '霞慕尼鎮', baseEn: 'Chamonix Town', commuteZh: '日內瓦機場約 75 分鐘；各雪區靠免費雪巴串連，高山區極度視乎風速', commuteEn: '~75 min from Geneva; free valley bus links areas, watch high-alpine wind', lat: 45.9237, lon: 6.8694, baseLat: 45.9237, baseLon: 6.8694, summitElev: 3275, baseElev: 1035, townElev: 1035, tz: 'Europe/Paris', camUrl: 'https://www.ikonpass.com/en/destinations' },
@@ -899,21 +899,70 @@
         resetBtn.style.display = 'inline-block';
         if (pisteMapInstance && pisteMapReady) {
           pisteMapInstance.resize();
-          pisteMapInstance.easeTo({ pitch: mode === '3d' ? 54 : 0, bearing: mode === '3d' ? -15 : 0, duration: 500 });
+          fitResortBounds(pisteGeoCache[r.id], true);
         }
       }
     }
 
-    function resetPisteCamera() {
-      if (!pisteMapInstance) return;
+    function calcUphillBearing(r) {
+      if (r.baseLat == null || r.baseLon == null) return 0;
+      const dLon = (r.lon - r.baseLon) * Math.PI / 180;
+      const lat1 = r.baseLat * Math.PI / 180;
+      const lat2 = r.lat * Math.PI / 180;
+      if (Math.abs(r.lon - r.baseLon) < 0.002 && Math.abs(r.lat - r.baseLat) < 0.002) return 0;
+      const y = Math.sin(dLon) * Math.cos(lat2);
+      const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+      return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
+    }
+
+    function fitResortBounds(bundle, animate = true) {
+      if (!pisteMapInstance || !pisteMapReady) return;
       const r = getResort();
-      pisteMapInstance.flyTo({
-        center: [r.lon, r.lat],
-        zoom: 13.1,
-        pitch: pisteMode === '3d' ? 54 : 0,
-        bearing: pisteMode === '3d' ? -15 : 0,
-        duration: 600
-      });
+      const bearing = pisteMode === '3d' ? calcUphillBearing(r) : 0;
+      const pitch = pisteMode === '3d' ? 46 : 0;
+      let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+      const collect = fc => {
+        if (!fc || !fc.features) return;
+        fc.features.forEach(f => {
+          const coords = f.geometry && f.geometry.coordinates;
+          if (!coords) return;
+          const pts = f.geometry.type === 'Point' ? [coords] : coords;
+          pts.forEach(pt => {
+            if (!Array.isArray(pt) || pt.length < 2) return;
+            if (Math.abs(pt[0] - r.lon) > 0.07 || Math.abs(pt[1] - r.lat) > 0.055) return;
+            if (pt[0] < minLon) minLon = pt[0];
+            if (pt[0] > maxLon) maxLon = pt[0];
+            if (pt[1] < minLat) minLat = pt[1];
+            if (pt[1] > maxLat) maxLat = pt[1];
+          });
+        });
+      };
+      if (bundle) {
+        collect(bundle.pistes);
+        collect(bundle.lifts);
+      }
+      if (isFinite(minLon) && (maxLon - minLon > 0.002 || maxLat - minLat > 0.002)) {
+        pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
+          padding: { top: 34, bottom: 30, left: 26, right: 26 },
+          pitch,
+          bearing,
+          maxZoom: 14.3,
+          duration: animate ? 550 : 0
+        });
+      } else {
+        pisteMapInstance.easeTo({
+          center: [r.lon, r.lat],
+          zoom: 12.8,
+          pitch,
+          bearing,
+          duration: animate ? 500 : 0
+        });
+      }
+    }
+
+    function resetPisteCamera() {
+      const r = getResort();
+      fitResortBounds(pisteGeoCache[r.id], true);
     }
 
     function syncOfficialMapBtn() {
@@ -1233,6 +1282,7 @@
       const bundle = await fetchResortSkiVectors(r);
       if (bundle) {
         applyPisteGeoData(bundle);
+        fitResortBounds(bundle, true);
       } else {
         document.getElementById('pisteBadge').textContent = isEn ? '3D Terrain' : '3D 地形';
       }
@@ -1357,12 +1407,12 @@
       const visM = summit.hourly.visibility ? summit.hourly.visibility[0] : 10000;
       const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[0] || r.baseElev) - 300);
 
-      let level = 'go', hZh = '狀態極佳，直接衝雪道', hEn = 'Green Light — Prime Riding';
+      let level = 'go', hZh = '狀態一流，直接出發衝雪道！', hEn = 'Green Light — Prime Riding';
       if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
-        level = 'hold'; hZh = '山頂極端大風／低溫，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
+        level = 'hold'; hZh = '山頂強風／嚴寒，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
       } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
-        hZh = todaySnow >= 10 ? '能去，粉雪日但早起慢開' : '能去，山頂有陣風注意保暖';
+        hZh = todaySnow >= 10 ? '粉雪日！建議早啲出發，路面小心慢駛' : '可以出發，山頂有陣風記得做足保暖';
         hEn = todaySnow >= 10 ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
       }
 
@@ -1391,8 +1441,8 @@
       } else if (hasAlert) {
         document.getElementById('alertTitle').textContent = isEn ? '⚠ Mountain Weather Advisory' : '⚠ 山地氣象提醒';
         const rs = [];
-        if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，上山路易積雪`);
-        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意索道公告`);
+        if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，上山路面易積雪，駕車小心慢駛`);
+        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意纜車運作公告`);
         if (sCur.apparent_temperature <= -20) rs.push(isEn ? `Severe wind chill (${fmtTemp(sCur.apparent_temperature)})` : `山頂體感低至 ${fmtTemp(sCur.apparent_temperature)}，注意防凍傷`);
         document.getElementById('alertBody').textContent = rs.join(' · ');
       } else {
