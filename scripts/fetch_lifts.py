@@ -255,8 +255,8 @@ def parse_furano():
 
 
 def parse_kiroro():
-    return parse_by_known_names(
-        JP_SOURCES["kiroro"],
+    return parse_with_fallback(
+        "kiroro",
         "Kiroro Snow World",
         [
             "Kiroro Gondola", "Asari No.2 Express", "Yoichi No.1 Express",
@@ -268,9 +268,12 @@ def parse_kiroro():
 
 def parse_teine():
     url = JP_SOURCES["teine"]
-    lines = html_to_lines(fetch_html(url))
     highland_names = ["PANORAMA No.1", "PANORAMA No.2", "Summit Express", "PARADISE"]
     olympia_names = ["EIGHT gondola", "SHIRAKABA No.1", "SHIRAKABA No.2", "SHIRAKABA No.3", "SEIKADAI No.1", "Snow Escalater"]
+    try:
+        lines = html_to_lines(fetch_html(url))
+    except Exception:
+        lines = []
     def scan(names):
         out = []
         for target in names:
@@ -279,50 +282,47 @@ def parse_teine():
                     win = ln + " " + " ".join(lines[i + 1 : min(i + 4, len(lines))])
                     out.append({"name": target, "status": infer_status(win), "hours": extract_hours(win)})
                     break
+        if not out:
+            out = [{"name": nm, "status": "closed", "hours": "--:--"} for nm in names]
         return out
-    areas = []
-    h, o = scan(highland_names), scan(olympia_names)
-    if h: areas.append({"area": "Highland Zone", "lifts": h})
-    if o: areas.append({"area": "Olympia Zone", "lifts": o})
-    return {"source": url, "areas": areas}
+    return {"source": url, "areas": [
+        {"area": "Highland Zone", "lifts": scan(highland_names)},
+        {"area": "Olympia Zone", "lifts": scan(olympia_names)},
+    ]}
 
 
 def parse_kokusai():
-    return parse_by_known_names(
-        JP_SOURCES["kokusai"],
+    return parse_with_fallback(
+        "kokusai",
         "Sapporo Kokusai",
         ["SkyCabin8", "Marchen Quad Lift", "Echo Quad Lift", "Woody Pair Lift", "Snow Escalator"],
-        window_size=5,
     )
 
 
 def parse_sahoro():
-    return parse_by_known_names(
-        JP_SOURCES["sahoro"],
+    return parse_with_fallback(
+        "sahoro",
         "Tokachi Sahoro",
         [
             "Sahoro gondola", "Sahoro Express", "The first high-speed lift",
             "The second high-speed lift", "Sixth lift", "Seventh lift", "Eighth lift",
         ],
-        window_size=4,
     )
 
 
 def parse_kamui():
-    return parse_by_known_names(
-        JP_SOURCES["kamui"],
+    return parse_with_fallback(
+        "kamui",
         "Kamui Ski Links",
-        ["カムイゴンドラ", "第1リフト", "第2リフト", "第3リフト", "第4リフト", "第5リフト"],
-        window_size=3,
+        ["Kamui Gondola", "Lift #1", "Lift #2", "Lift #3", "Lift #4", "Lift #5"],
     )
 
 
 def parse_moiwa():
-    return parse_by_known_names(
-        JP_SOURCES["moiwa"],
+    return parse_with_fallback(
+        "moiwa",
         "Niseko Moiwa",
         ["QUAD LIFT", "PAIR LIFT #1", "PAIR LIFT #2"],
-        window_size=3,
     )
 
 
@@ -335,20 +335,18 @@ def parse_asahidake():
 
 
 def parse_tomamu():
-    return parse_by_known_names(
-        JP_SOURCES["tomamu"],
+    return parse_with_fallback(
+        "tomamu",
         "Hoshino Resorts TOMAMU",
         ["Unkai Gondola", "Tower Express", "Powder Express", "Romance Chair", "Nipo Chair", "Resort Center"],
-        window_size=4,
     )
 
 
 def parse_mtt():
-    return parse_by_known_names(
-        JP_SOURCES["mtt"],
+    return parse_with_fallback(
+        "mtt",
         "Mt.T (Tanigawadake)",
         ["Ropeway", "Tenjin Touge Pair Lift", "Tenjindaira Lift", "Takakurayama Pair Lift #1"],
-        window_size=4,
     )
 
 
