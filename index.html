@@ -1681,7 +1681,7 @@
                 },
                 paint: {
                   'text-color': '#ffffff',
-                  'text-halo-color': ['match', ['get', 'category'], 'cafe', '#451a03', 'bar', '#4c1d95', 'cafe-bar', '#4c1d95', '#78350f'],
+                  'text-halo-color': ['match', ['get', 'category'], 'cafe', '#451a03', 'bar', '#854d0e', 'cafe-bar', '#854d0e', '#78350f'],
                   'text-halo-width': 2.0
                 }
               }
@@ -1692,14 +1692,14 @@
         pisteMapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
         pisteMapInstance.on('load', () => {
-          const mkBadge = (bg, drawFn) => {
+          const mkBadge = (bg, drawFn, fg = '#ffffff', ring = '#ffffff') => {
             const c = document.createElement('canvas');
             c.width = 64; c.height = 64;
             const ctx = c.getContext('2d');
             ctx.fillStyle = bg;
             ctx.beginPath(); ctx.arc(32, 32, 26, 0, Math.PI * 2); ctx.fill();
-            ctx.lineWidth = 4; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round';
+            ctx.lineWidth = 4; ctx.strokeStyle = ring; ctx.stroke();
+            ctx.fillStyle = fg; ctx.strokeStyle = fg; ctx.lineCap = 'round';
             drawFn(ctx);
             return ctx.getImageData(0, 0, 64, 64);
           };
@@ -1719,12 +1719,12 @@
             ctx.lineWidth = 2.4;
             ctx.beginPath(); ctx.moveTo(24, 20); ctx.lineTo(24, 16); ctx.moveTo(30, 20); ctx.lineTo(30, 15); ctx.moveTo(35, 20); ctx.lineTo(35, 16); ctx.stroke();
           }), { pixelRatio: 2 });
-          pisteMapInstance.addImage('bar-icon', mkBadge('#7c3aed', ctx => {
+          pisteMapInstance.addImage('bar-icon', mkBadge('#facc15', ctx => {
             ctx.fillRect(21, 22, 16, 22);
             ctx.lineWidth = 3;
             ctx.beginPath(); ctx.arc(38, 32, 4.5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
             ctx.beginPath(); ctx.arc(25, 20, 4, 0, Math.PI * 2); ctx.arc(31, 19, 4.5, 0, Math.PI * 2); ctx.arc(35, 21, 3.5, 0, Math.PI * 2); ctx.fill();
-          }), { pixelRatio: 2 });
+          }, '#422006', '#713f12'), { pixelRatio: 2 });
           pisteMapReady = true;
           updatePisteMap();
         });
