@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 18:13 JST",
+  "updatedAt": "2026-12-03 19:46 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -723,7 +723,7 @@
               "hours": "--:--"
             },
             {
-              "name": "First Chair",
+              "name": "#1 Chair",
               "status": "closed",
               "hours": "--:--"
             },
@@ -743,7 +743,7 @@
           "area": "Sun Valley Ski Area",
           "lifts": [
             {
-              "name": "Hosaka 1st Quad",
+              "name": "Hosaka #1 Quad",
               "status": "closed",
               "hours": "08:30–16:30"
             }
@@ -753,12 +753,12 @@
           "area": "Maruike Ski Area",
           "lifts": [
             {
-              "name": "Maruike 1st Triple",
+              "name": "Maruike #1 Triple",
               "status": "closed",
               "hours": "08:30–16:30"
             },
             {
-              "name": "Maruike 2nd Pair",
+              "name": "Maruike #2 Pair",
               "status": "closed",
               "hours": "08:30–16:30"
             }
@@ -813,7 +813,7 @@
               "hours": "08:40–16:20"
             },
             {
-              "name": "Nishitate 2nd",
+              "name": "Nishitate #2",
               "status": "closed",
               "hours": "08:40–16:20"
             }
@@ -838,7 +838,7 @@
               "hours": "09:10–15:50"
             },
             {
-              "name": "Terakoya 1st",
+              "name": "Terakoya #1",
               "status": "closed",
               "hours": "09:10–15:50"
             }
@@ -848,12 +848,12 @@
           "area": "Takamagahara Mammoth Ski Area",
           "lifts": [
             {
-              "name": "Takamagahara 2nd",
+              "name": "Takamagahara #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Takamagahara 3rd",
+              "name": "Takamagahara #3",
               "status": "closed",
               "hours": "--:--"
             },
@@ -873,7 +873,7 @@
           "area": "Tanne No Mori Okojo Ski Area",
           "lifts": [
             {
-              "name": "Ichinose 8th",
+              "name": "Ichinose #8",
               "status": "closed",
               "hours": "08:30–16:30"
             }
@@ -888,17 +888,17 @@
               "hours": "08:30–16:20"
             },
             {
-              "name": "Ichinose 2nd Pair A Lift",
+              "name": "Ichinose #2 Pair A Lift",
               "status": "closed",
               "hours": "08:30–16:20"
             },
             {
-              "name": "Ichinose 2nd Pair B Lift",
+              "name": "Ichinose #2 Pair B Lift",
               "status": "closed",
               "hours": "08:30–16:00"
             },
             {
-              "name": "Ichinose 3rd",
+              "name": "Ichinose #3",
               "status": "closed",
               "hours": "08:30–16:20"
             }
@@ -923,7 +923,7 @@
           "area": "Ichinose Yamanokami Ski Area",
           "lifts": [
             {
-              "name": "Ichinose Yamanokami 2nd Lift",
+              "name": "Ichinose Yamanokami #2 Lift",
               "status": "closed",
               "hours": "08:30–16:10"
             }
@@ -943,28 +943,18 @@
               "hours": "--:--"
             },
             {
-              "name": "Yakebitaiyama 2nd High-speed Lift",
+              "name": "Yakebitaiyama #2 High-speed Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Yakebitaiyama 3rd High-speed Lift",
+              "name": "Yakebitaiyama #3 High-speed Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Yakebitaiyama 4th Romance Lift",
+              "name": "ing Soon Yakebitaiyama #4 Romance Lift",
               "status": "open",
-              "hours": "--:--"
-            },
-            {
-              "name": "A3 Gondola Detour Course Detour course from A1 to D1. Intermediate 364m",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "A2 #1 Gondola Connection Course Narrow slope with enjoyable up and down. Intermediate 680m",
-              "status": "closed",
               "hours": "--:--"
             }
           ]
@@ -978,22 +968,22 @@
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Okushiga Kogen 1st",
+              "name": "ing Soon Okushiga Kogen #1",
               "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "Okushiga Kogen 2nd Rapid",
+              "name": "Okushiga Kogen #2 Rapid",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "ing Soon Okushiga Kogen 3rd Rapid",
+              "name": "ing Soon Okushiga Kogen #3 Rapid",
               "status": "open",
               "hours": "--:--"
             },
             {
-              "name": "51 Weather Pending Okushiga Kogen 4th",
+              "name": "Okushiga Kogen #4",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1003,39 +993,29 @@
           "area": "Kumanoyu Ski Area",
           "lifts": [
             {
-              "name": "Kumanoyu 1st",
+              "name": "Kumanoyu #1",
               "status": "closed",
               "hours": "08:30–16:30"
             },
             {
-              "name": "Kumanoyu 2nd Pair A",
+              "name": "Kumanoyu #2 Pair A",
               "status": "closed",
               "hours": "08:30–16:30"
             },
             {
-              "name": "Kumanoyu 2nd Pair B",
+              "name": "Kumanoyu #2 Pair B",
               "status": "open",
               "hours": "08:30–16:30"
             },
             {
-              "name": "Kumanoyu 3rd",
+              "name": "Kumanoyu #3",
               "status": "closed",
               "hours": "09:00–15:30"
             },
             {
-              "name": "Kumanoyu 4th Pair",
+              "name": "Kumanoyu #4 Pair",
               "status": "closed",
               "hours": "08:30–16:30"
-            },
-            {
-              "name": "67-d Closed Kumanoyu 4th Lift Connection Course Connecting course from the Second Summit to Event Course and Course 4A. Intermediate 350m",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "72-j Closed Kumanoyu - Yokoteyama Connection Course An ultra-long course that lets you ski all the way from Kumanoyu Third Summit to the Yokoteyama Second Lift station! Beginner 1,600m",
-              "status": "closed",
-              "hours": "--:--"
             }
           ]
         },
@@ -1043,37 +1023,37 @@
           "area": "Yokoteyama Ski Area",
           "lifts": [
             {
-              "name": "Yokoteyama 1st Sky A",
+              "name": "Yokoteyama #1 Sky A",
               "status": "closed",
               "hours": "08:30–16:30"
             },
             {
-              "name": "Yokoteyama 1st Sky B",
+              "name": "Yokoteyama #1 Sky B",
               "status": "closed",
               "hours": "08:30–16:10"
             },
             {
-              "name": "Yokoteyama 2nd Sky Lift",
+              "name": "Yokoteyama #2 Sky Lift",
               "status": "closed",
               "hours": "08:45–16:10"
             },
             {
-              "name": "Yokoteyama 3rd Sky Lift",
+              "name": "Yokoteyama #3 Sky Lift",
               "status": "closed",
               "hours": "09:00–15:40"
             },
             {
-              "name": "Yokoteyama 4th",
+              "name": "ing Soon Yokoteyama #4",
               "status": "open",
               "hours": "08:45–16:10"
             },
             {
-              "name": "Yokoteyama 5th Single Lift",
+              "name": "Yokoteyama #5 Single Lift",
               "status": "closed",
               "hours": "08:45–15:40"
             },
             {
-              "name": "Yokoteyama 6th Single Lift",
+              "name": "Yokoteyama #6 Single Lift",
               "status": "closed",
               "hours": "09:00–15:30"
             },
@@ -1081,11 +1061,6 @@
               "name": "Yokoteyama Sky-rator Single Lift",
               "status": "closed",
               "hours": "08:45–15:20"
-            },
-            {
-              "name": "77-a Partially Open Yokoteyama Kaiwa Gelende A Course A short course along the Yokoteyama 4th",
-              "status": "open",
-              "hours": "--:--"
             }
           ]
         },
@@ -1223,12 +1198,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Sanroku 1st Lift",
+              "name": "Sanroku #1 Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sanroku 2nd Lift",
+              "name": "Sanroku #2 Lift",
               "status": "closed",
               "hours": "--:--"
             },
