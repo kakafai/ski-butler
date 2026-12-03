@@ -952,7 +952,7 @@
           const pts = f.geometry.type === 'Point' ? [coords] : coords;
           pts.forEach(pt => {
             if (!Array.isArray(pt) || pt.length < 2) return;
-            if (Math.abs(pt[0] - r.lon) > 0.036 || Math.abs(pt[1] - r.lat) > 0.028) return;
+            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > 0.06) return;
             if (pt[0] < minLon) minLon = pt[0];
             if (pt[0] > maxLon) maxLon = pt[0];
             if (pt[1] < minLat) minLat = pt[1];
@@ -1016,7 +1016,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?t=${Date.now()}`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
