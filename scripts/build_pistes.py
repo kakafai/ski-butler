@@ -1,137 +1,64 @@
-import json
-import re
-import time
-import urllib.parse
-import urllib.request
+import json, re, urllib.request
 from pathlib import Path
 
 OUT_DIR = Path("data/pistes")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+HEADERS = {"User-Agent": "SkiButlerStaticBuilder/2.0 (+https://kakafai.github.io/ski-butler/)"}
 
-ENDPOINTS = [
-    "https://overpass-api.de/api/interpreter",
-    "https://overpass.kumi.systems/api/interpreter",
-]
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) SkiButlerStaticBuilder/1.0",
-    "Content-Type": "application/x-www-form-urlencoded",
-}
-
-
-def load_resorts_from_html():
+def load_resorts():
     html = Path("index.html").read_text(encoding="utf-8")
     resorts = []
     for m in re.finditer(r"\{\s*id:\s*'([^']+)'[^}]*?country:\s*'([^']+)'[^}]*?lat:\s*([0-9.\-]+),\s*lon:\s*([0-9.\-]+)", html):
-        resorts.append({
-            "id": m.group(1),
-            "country": m.group(2),
-            "lat": float(m.group(3)),
-            "lon": float(m.group(4)),
-        })
+        lat, lon = float(m.group(3)), float(m.group(4))
+        resorts.append({"id": m.group(1), "min_lat": lat - 0.045, "max_lat": lat + 0.045, "min_lon": lon - 0.060, "max_lon": lon + 0.060, "pistes": [], "lifts": [], "stations": []})
     return resorts
 
+def download_json(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="ignore"))
 
-def fetch_overpass(lat, lon):
-    d_lat, d_lon = 0.042, 0.056
-    bbox = f"{lat - d_lat:.4f},{lon - d_lon:.4f},{lat + d_lat:.4f},{lon + d_lon:.4f}"
-    query = (
-        f'[out:json][timeout:25];('
-        f'way["piste:type"="downhill"]({bbox});'
-        f'way["aerialway"~"^(gondola|cable_car|chair_lift|mixed_lift|drag_lift|t-bar|j-bar|platter)$"]({bbox});'
-        f');out body;>;out skel qt;'
-    )
-    body = ("data=" + urllib.parse.quote(query)).encode("utf-8")
-    for ep in ENDPOINTS:
-        for attempt in range(2):
-            try:
-                req = urllib.request.Request(ep, data=body, headers=HEADERS, method="POST")
-                with urllib.request.urlopen(req, timeout=30) as resp:
-                    if resp.status == 200:
-                        return json.loads(resp.read().decode("utf-8", errors="ignore"))
-            except Exception as e:
-                time.sleep(2.0 * (attempt + 1))
-    return None
+def round_coords(coords):
+    return [[round(pt[0], 5), round(pt[1], 5)] for pt in coords if len(pt) >= 2]
 
-
-def build_bundle(data):
-    nodes = {}
-    for el in data.get("elements", []):
-        if el.get("type") == "node":
-            nodes[el["id"]] = [round(el["lon"], 5), round(el["lat"], 5)]
-
-    pistes, lifts, stations = [], [], []
-    for el in data.get("elements", []):
-        if el.get("type") != "way" or len(el.get("nodes", [])) < 2:
-            continue
-        tags = el.get("tags") or {}
-        if tags.get("area") == "yes":
-            continue
-        coords = [nodes[nid] for nid in el["nodes"] if nid in nodes]
-        if len(coords) < 2:
-            continue
-
-        if tags.get("aerialway"):
-            name = tags.get("name:en") or tags.get("name") or tags.get("ref") or tags["aerialway"]
-            is_gondola = tags["aerialway"] in {"gondola", "cable_car", "mixed_lift"}
-            kind = "gondola" if is_gondola else "chair"
-            lifts.append({
-                "type": "Feature",
-                "geometry": {"type": "LineString", "coordinates": coords},
-                "properties": {"name": name, "kind": kind, "aerialway": tags["aerialway"], "liveStatus": "unknown"},
-            })
-            stations.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
-            stations.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
-        elif tags.get("piste:type") == "downhill":
-            if el["nodes"][0] == el["nodes"][-1] and len(coords) > 4:
-                continue
-            raw_diff = (tags.get("piste:difficulty") or "easy").lower()
-            level = "green"
-            if raw_diff == "intermediate":
-                level = "red"
-            elif raw_diff in {"advanced", "expert"}:
-                level = "black"
-            elif raw_diff == "freeride":
-                level = "orange"
-            pistes.append({
-                "type": "Feature",
-                "geometry": {"type": "LineString", "coordinates": coords},
-                "properties": {
-                    "name": tags.get("name:en") or tags.get("name") or tags.get("piste:name") or "",
-                    "level": level,
-                    "rawDiff": raw_diff,
-                },
-            })
-
-    return {
-        "pistes": {"type": "FeatureCollection", "features": pistes},
-        "lifts": {"type": "FeatureCollection", "features": lifts},
-        "stations": {"type": "FeatureCollection", "features": stations},
-    }
-
-
-def main():
-    resorts = load_resorts_from_html()
-    print(f"Found {len(resorts)} resorts in index.html")
-    ok_cnt = 0
+resorts = load_resorts()
+for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
+    geom = feat.get("geometry") or {}
+    if geom.get("type") != "LineString": continue
+    props = feat.get("properties") or {}
+    uses = props.get("uses") or []
+    if uses and "downhill" not in uses: continue
+    c = geom.get("coordinates") or []
+    if len(c) < 2: continue
+    lon, lat = c[0][0], c[0][1]
     for r in resorts:
-        out_file = OUT_DIR / f"{r['id']}.json"
-        if out_file.exists() and out_file.stat().st_size > 200:
-            ok_cnt += 1
-            print(f"⏭️  {r['id']}: cached ({out_file.stat().st_size} bytes)")
-            continue
-        data = fetch_overpass(r["lat"], r["lon"])
-        if data and data.get("elements"):
-            bundle = build_bundle(data)
-            out_file.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-            p_n = len(bundle["pistes"]["features"])
-            l_n = len(bundle["lifts"]["features"])
-            ok_cnt += 1
-            print(f"✅ {r['id']}: {p_n} runs, {l_n} lifts ({out_file.stat().st_size:,} bytes)")
-        else:
-            print(f"⚠️ {r['id']}: fetch failed")
-        time.sleep(1.2)
-    print(f"Done: {ok_cnt}/{len(resorts)} static piste files ready.")
+        if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"]:
+            raw_diff = (props.get("difficulty") or "easy").lower()
+            level = "red" if raw_diff == "intermediate" else "black" if raw_diff in {"advanced", "expert"} else "orange" if raw_diff == "freeride" else "green"
+            r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": round_coords(c)}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
+            break
 
+for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").get("features", []):
+    geom = feat.get("geometry") or {}
+    if geom.get("type") != "LineString": continue
+    props = feat.get("properties") or {}
+    ltype = (props.get("liftType") or "chair_lift").lower()
+    if ltype in {"magic_carpet", "rope_tow"}: continue
+    c = geom.get("coordinates") or []
+    if len(c) < 2: continue
+    lon, lat = c[0][0], c[0][1]
+    for r in resorts:
+        if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"]:
+            coords = round_coords(c)
+            name = props.get("name") or ltype
+            kind = "gondola" if ltype in {"gondola", "cable_car", "mixed_lift", "funicular", "funitel"} else "chair"
+            r["lifts"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {"name": name, "kind": kind, "aerialway": ltype, "liveStatus": "unknown"}})
+            r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+            r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coords[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+            break
 
-if __name__ == "__main__":
-    main()
+for r in resorts:
+    if not r["pistes"] and not r["lifts"]: continue
+    bundle = {"pistes": {"type": "FeatureCollection", "features": r["pistes"]}, "lifts": {"type": "FeatureCollection", "features": r["lifts"]}, "stations": {"type": "FeatureCollection", "features": r["stations"]}}
+    (OUT_DIR / f"{r['id']}.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"✅ {r['id']}: {len(r['pistes'])} runs, {len(r['lifts'])} lifts")

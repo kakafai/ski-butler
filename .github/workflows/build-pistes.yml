@@ -1,0 +1,22 @@
+name: Build Static Piste Data
+on:
+  push:
+    paths: ["scripts/build_pistes.py", ".github/workflows/build-pistes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/build_pistes.py
+      - run: |
+          git config user.name "ski-butler-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/pistes
+          git diff --staged --quiet || git commit -m "chore: pre-bake static ski trail & lift vectors"
+          git push
