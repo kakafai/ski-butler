@@ -284,22 +284,32 @@ def parse_snowjapan_now(slug, known_lifts):
 
 def parse_furano():
     known = [
-        ("Furano Ropeway", ["furano ropeway"]),
-        ("Furano Downhill Swift #1", ["downhill swift", "swift lift 1", "swift #1"]),
-        ("Downhill Romance #2", ["downhill romance 2", "romance 2", "romance #2"]),
-        ("Downhill Romance #3", ["downhill romance 3", "romance 3", "romance #3"]),
-        ("Prince Romance", ["prince romance"]),
-        ("Kitanomine Gondola", ["kitanomine gondola"]),
-        ("Kitanomine Swift #1", ["kitanomine swift", "kitanomine high speed"]),
-        ("Kitanomine Romance #2", ["kitanomine romance", "kitanomine 2"]),
-        ("Link Lift", ["link lift"]),
+        ("Furano Ropeway", ["furano ropeway", "富良野ロープウェー"]),
+        ("Furano Downhill Swift #1", ["furano downhill romance no.1", "downhill swift", "富良野ダウンヒル第1"]),
+        ("Downhill Romance #2", ["furano downhill romance no.2", "downhill romance 2", "富良野ダウンヒル第2"]),
+        ("Downhill Romance #3", ["furano downhill romance no.3", "downhill romance 3", "富良野ダウンヒル第3"]),
+        ("Prince Romance", ["prince romance", "プリンスロマンス"]),
+        ("Kitanomine Gondola", ["kitanomine gondola", "北の峰ゴンドラ"]),
+        ("Kitanomine Swift #1", ["kitanomine swift", "北の峰第1"]),
+        ("Kitanomine Romance #2", ["kitanomine romance", "北の峰第2"]),
+        ("Link Lift", ["link lift", "連絡リフト"]),
     ]
+    # Primary: furapuri.com/ski/ (real-time Furano lift table without Incapsula WAF)
     try:
-        raw = fetch_html(JP_SOURCES["furano"])
-        if "_Incapsula_Resource" not in raw:
-            res = parse_by_known_names(JP_SOURCES["furano"], "Furano Ski Resort", [k[0] for k in known])
-            if res.get("areas") and any(l["status"] != "closed" for a in res["areas"] for l in a["lifts"]):
-                return res
+        raw = fetch_html("https://furapuri.com/ski/")
+        rows = re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", raw, flags=re.I)
+        lifts = []
+        for nm, aliases in known:
+            matched = None
+            for row in rows:
+                rlow = row.lower()
+                if any(al.lower() in rlow for al in aliases):
+                    txt = strip_tags(row)
+                    matched = {"name": nm, "status": infer_status(txt), "hours": extract_hours(txt)}
+                    break
+            lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
+        if lifts:
+            return {"source": JP_SOURCES["furano"], "areas": [{"area": "Furano Ski Resort", "lifts": lifts}]}
     except Exception:
         pass
     try:
