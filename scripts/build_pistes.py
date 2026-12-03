@@ -29,6 +29,7 @@ EXCLUDE_BY_RESORT = {
     "bankei": ["moiwayama", "藻岩山"],
     "tenguyama": ["asarigawa", "朝里川", "onze"],
     "mtt": ["white valley", "okutone", "minakami", "ホワイトバレー", "奥利根"],
+    "shiga": ["竜王", "ryūō", "ryuoo", "dragon king", "喜太郎", "講習バーン", "v1リフト", "v2リフト", "v3リフト", "v4リフト", "v9リフト", "v10リフト", "第1ペアリフト", "第2ペアリフト", "第3リフト", "第3ゲレンデ", "第一ゲレンデ", "第二ゲレンデ", "blueゲレンデ", "redゲレンデ", "greenゲレンデ", "midゲレンデ", "baseゲレンデ"],
     "yunding": ["wanlong", "taiwu", "万龙", "太舞"],
 }
 
@@ -154,7 +155,7 @@ def point_allowed(rid, pt):
         return False
     if rid == "madarao" and lon < 138.270:
         return False
-    if rid == "shiga" and lat < 36.705:
+    if rid == "shiga" and (lat < 36.705 or lon < 138.4690):
         return False
     return True
 

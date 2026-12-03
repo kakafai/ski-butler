@@ -1247,22 +1247,34 @@
       let s = (raw || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
       const dict = [
         ['杉ノ原ゴンドラ', 'Suginohara Gondola'], ['杉ノ原', 'Suginohara '], ['三田原', 'Mitahara '],
-        ['一の瀬', 'Ichinose '], ['山の神', 'Yamanokami '], ['西館', 'Nishidate '], ['東館', 'Higashidate '],
+        ['一の瀬', 'Ichinose '], ['山の神', 'Yamanokami '], ['西館山', 'Nishidateyama '], ['東館山', 'Higashidateyama '],
+        ['西館', 'Nishidate '], ['東館', 'Higashidate '], ['高天ヶ原', 'Takamagahara '],
         ['黒姫', 'Kurohime '], ['中央', 'Chuo '], ['温泉', 'Onsen '], ['竜山', 'Tatsuyama '],
-        ['横倉', 'Yokokura '], ['大森', 'Omori '], ['中森', 'Nakamori '], ['唐松', 'Karamatsu '],
+        ['横倉の壁', 'Yokokura Wall '], ['横倉', 'Yokokura '], ['大森', 'Omori '], ['中森', 'Nakamori '], ['唐松', 'Karamatsu '],
         ['片貝', 'Katagai '], ['菖蒲沼', 'Shobunuma '], ['蔵王', 'Zao '], ['樹氷原', 'Juhyogen '],
-        ['ザンゲ坂', 'Zangezaka '], ['クマ落とし', 'Kumaotoshi '], ['連絡', 'Link '],
-        ['迂回コース', 'Bypass'], ['ジャイアントコース', 'Giant Course'], ['ダイヤモンド', 'Diamond'],
+        ['ザンゲ坂', 'Zangezaka '], ['クマ落とし', 'Kumaotoshi '], ['木落し', 'Kiotoshi '],
+        ['タンネの森', 'Tanne no Mori'], ['ブナ平', 'Bunadaira '], ['太平', 'Taihei '], ['見返り', 'Mikaeri '], ['高鳥', 'Takatori '],
+        ['六本木ロード', 'Roppongi Road'], ['妙高ロングラン', 'Myoko Long Run'],
+        ['天狗', 'Tengu '], ['白熊', 'Shirokuma '], ['山麓', ' Base '], ['正面', ' Front '], ['林間', ' Forest '], ['連絡', 'Link '],
+        ['初級', 'Beginner '], ['中級', 'Intermediate '], ['上級', 'Advanced '], ['上部', 'Upper'], ['下部', 'Lower'],
+        ['迂回コース', 'Bypass'], ['ジャイアントスラローム', 'Giant Slalom'], ['スーパージャイアント', 'Super Giant'],
+        ['ジャイアントコース', 'Giant Course'], ['ジャイアント', 'Giant'], ['ダイヤモンド', 'Diamond'],
         ['パラダイス', 'Paradise'], ['ユートピア', 'Utopia'], ['アストリア', 'Astoria'],
         ['サンライズ', 'Sunrise'], ['かもしか', 'Kamoshika'], ['イースト', 'East'], ['オリンピック', 'Olympic'],
         ['パノラマ', 'Panorama'], ['クレセント', 'Crescent'], ['クリフサイド', 'Cliffside'],
         ['ナイアガラ', 'Niagara'], ['エキサイター', 'Exciter'], ['ディスカバリー', 'Discovery'],
         ['レジェンダリー', 'Legendary'], ['プライマリーライン', 'Primary Line'],
+        ['アンコール', 'Encore'], ['ビーフリー', 'Be Free'], ['ベアバレー', 'Bear Valley'], ['ヴィレッジロード', 'Village Road'],
+        ['ハーネンカム', 'Hahnenkamm '], ['コネクション', 'Connection '], ['スーパー', 'Super '],
+        ['サウス', 'South '], ['ダウンヒル', 'Downhill '], ['パーフェクター', 'Perfector '], ['ヒルサイド', 'Hillside '],
+        ['ミドル', 'Middle '], ['メイン', 'Main '], ['モンキー', 'Monkey '], ['ラビット', 'Rabbit '],
+        ['ワールドカップ', 'World Cup '], ['ファミリー', 'Family '], ['マンモス', 'Mammoth '],
         ['チューブスライダー', 'Tube Slider'], ['ソリエリア', 'Sled Area'],
         ['高速リフト', ' High-Speed'], ['ロマンスリフト', ' Romance'], ['ペアリフト', ' Pair'],
         ['クワッドリフト', ' Quad'], ['トリプルリフト', ' Triple'], ['ケーブル', ' Cable'],
         ['ゴンドラ', ' Gondola'], ['クワッド', ' Quad'], ['クワトロ', ' Quattro'],
-        ['トリプル', ' Triple'], ['ペア', ' Pair'], ['リフト', ' Lift'], ['コース', ' Course']
+        ['トリプル', ' Triple'], ['ペア', ' Pair'], ['リフト', ' Lift'], ['コース', ' Course'], ['ゲレンデ', ' Slope'],
+        ['A線', ' Line A'], ['B線', ' Line B'], ['・', ' / ']
       ];
       for (const [ja, en] of dict) s = s.split(ja).join(en);
       s = s.replace(/第(\d+)/g, ' #$1').replace(/([A-Za-z0-9])\s*([AB])\b/g, '$1 $2');
@@ -1282,10 +1294,10 @@
         if (/^(A|B|C|D|E|F|G|H|J|K|L|UU)$/i.test(raw)) return `${raw.toUpperCase()}索`;
         return raw;
       }
-      const en = parts.find(p => /[A-Za-z]/.test(p));
-      if (en) return en;
-      if (country === 'JP') return jaToEnLabel(parts[0] || '');
-      return parts[0] || '';
+      const pureEn = parts.find(p => /[A-Za-z]/.test(p) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(p));
+      if (pureEn) return pureEn;
+      if (country === 'JP') return jaToEnLabel(parts.find(p => /[A-Za-z]/.test(p)) || parts[0] || '');
+      return parts.find(p => /[A-Za-z]/.test(p)) || parts[0] || '';
     }
 
     function applyPisteGeoData(bundle) {
