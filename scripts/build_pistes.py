@@ -7,7 +7,7 @@ HEADERS = {"User-Agent": "SkiButlerStaticBuilder/5.0 (+https://kakafai.github.io
 
 RESORT_RADIUS = {
     "rusutsu": (0.042, 0.052), "teine": (0.028, 0.036), "kokusai": (0.024, 0.030),
-    "moiwa": (0.016, 0.020), "niseko": (0.034, 0.042), "furano": (0.035, 0.044),
+    "moiwa": (0.014, 0.012), "niseko": (0.034, 0.042), "furano": (0.035, 0.044),
     "tomamu": (0.028, 0.036), "kamui": (0.028, 0.036), "kiroro": (0.028, 0.036),
     "sahoro": (0.024, 0.030), "asahidake": (0.028, 0.036), "kurodake": (0.026, 0.032),
     "bankei": (0.018, 0.024), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
@@ -18,7 +18,7 @@ RESORT_RADIUS = {
 }
 EXCLUDE_BY_RESORT = {
     "niseko": ["moiwa", "weiss", "asahigaoka", "chisenupuri", "旭ヶ丘", "モイワ"],
-    "moiwa": ["annupuri", "hirafu", "hanazono", "niseko village", "アンヌプリ"],
+    "moiwa": ["annupuri", "hirafu", "hanazono", "niseko village", "アンヌプリ", "dream quad", "jumbo", "ドリーム", "ジャンボ"],
     "suginohara": ["akakura", "ikenotaira", "赤倉", "池の平"],
     "bankei": ["moiwayama", "藻岩山"],
     "tenguyama": ["asarigawa", "朝里川", "onze"],
