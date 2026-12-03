@@ -8,7 +8,7 @@ HEADERS = {"User-Agent": "SkiButlerStaticBuilder/5.0 (+https://kakafai.github.io
 RESORT_RADIUS = {
     "rusutsu": (0.042, 0.052), "teine": (0.028, 0.036), "kokusai": (0.024, 0.030),
     "moiwa": (0.016, 0.020), "niseko": (0.034, 0.042), "furano": (0.035, 0.044),
-    "tomamu": (0.028, 0.036), "kamui": (0.024, 0.030), "kiroro": (0.028, 0.036),
+    "tomamu": (0.028, 0.036), "kamui": (0.028, 0.036), "kiroro": (0.028, 0.036),
     "sahoro": (0.024, 0.030), "asahidake": (0.028, 0.036), "kurodake": (0.026, 0.032),
     "bankei": (0.018, 0.024), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
     "zao": (0.038, 0.046), "nekoma": (0.036, 0.044), "arai": (0.030, 0.038),
