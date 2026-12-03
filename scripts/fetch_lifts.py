@@ -316,7 +316,7 @@ def parse_furano():
                 flow = flat.lower()
                 if any(al.lower() in flow for al in aliases):
                     st = infer_status(flat)
-                    if st == "closed" and any(str(v).strip() in {"運行", "○", "〇", "1", "true"} for v in obj.values()):
+                    if st == "closed" and any(str(v).strip() in {"運行", "○", "〇"} for v in obj.values()):
                         st = "open"
                     matched = {"name": nm, "status": st, "hours": extract_hours(flat)}
                     break
@@ -576,24 +576,25 @@ def parse_nekoma():
 
 def parse_shiga():
     url = JP_SOURCES["shiga"]
-    lines = html_to_lines(fetch_html(url))
+    raw = fetch_html(url)
+    # Scan area headings + table rows in document order so status never bleeds across lifts
     areas = []
     cur_area = None
     cur_lifts = []
-    for idx, ln in enumerate(lines):
-        if ln.endswith("SKI AREA") or ln.endswith("SKI AREA."):
+    for blk in re.findall(r"<(?:h[1-6]|tr)\b[^>]*>[\s\S]*?</(?:h[1-6]|tr)>", raw, flags=re.I):
+        txt = strip_tags(blk)
+        if not txt:
+            continue
+        if txt.endswith("SKI AREA") or txt.endswith("SKI AREA."):
             if cur_area and cur_lifts:
                 areas.append({"area": cur_area, "lifts": cur_lifts})
-            cur_area = ln.rstrip(".").title()
+            cur_area = txt.rstrip(".").title()
             cur_lifts = []
             continue
-        if cur_area and ("Lift" in ln or "Gondola" in ln) and ("Opening Hours" in ln or any(k in ln for k in ["Closed", "Open", "Operating", "Not Operating"])):
-            # Status is on ln itself (never bleed from adjacent lifts in idx-2..idx+2)
-            st = infer_status(ln.replace("Opening Hours", ""))
-            hrs = extract_hours(ln)
-            if hrs == "--:--" and idx + 1 < len(lines):
-                hrs = extract_hours(lines[idx + 1])
-            clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", ln, flags=re.I)
+        if cur_area and ("Lift" in txt or "Gondola" in txt) and ("Opening Hours" in txt or any(k in txt for k in ["Closed", "Open", "Operating", "Not Operating"])):
+            st = infer_status(txt.replace("Opening Hours", ""))
+            hrs = extract_hours(txt)
+            clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", txt, flags=re.I)
             clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
             if clean_name and len(clean_name) > 2:
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
