@@ -315,10 +315,16 @@ def parse_furano():
             for flat, obj in records:
                 flow = flat.lower()
                 if any(al.lower() in flow for al in aliases):
-                    st = infer_status(flat)
-                    if st == "closed" and any(str(v).strip() in {"運行", "○", "〇"} for v in obj.values()):
+                    val_txt = " ".join(str(v) for v in obj.values() if isinstance(v, (str, int, float)) and not isinstance(v, bool))
+                    st_vals = [str(obj[k]).strip() for k in obj if any(sk in k.lower() for sk in ("status", "state", "ope", "run", "open", "cond")) and obj[k] is not None]
+                    st_joined = " ".join(st_vals)
+                    if any(v is False or str(v).strip().lower() in {"0", "false", "close", "closed", "運休", "休止", "停止", "営業時間外", "quiet hours", "-"} for v in st_vals):
+                        st = "closed"
+                    elif any(str(v).strip() in {"運行", "運行中", "運転中", "○", "〇"} for v in st_vals) or any(str(v).strip().lower() in {"open", "operating", "running", "true"} for v in st_vals):
                         st = "open"
-                    matched = {"name": nm, "status": st, "hours": extract_hours(flat)}
+                    else:
+                        st = infer_status(st_joined or val_txt)
+                    matched = {"name": nm, "status": st, "hours": extract_hours(val_txt)}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
         if lifts:
