@@ -47,7 +47,7 @@ def normalize_lift_name(name):
     s = re.sub(r"([A-Za-z])#(\d+)", r"\1 #\2", s)
     s = re.sub(r"\s*-\s*\d+\s*Person\b", "", s, flags=re.I)
     if s == s.upper(): s = s.title()
-    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Panaramo", "Panorama").replace("LIft", "Lift")
+    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Life 22", "Lift 22").replace("뉴레드", "뉴레드, New Red")
     return re.sub(r"\s+", " ", s).strip()
 
 def load_resorts():

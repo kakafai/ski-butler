@@ -34,6 +34,9 @@ JP_SOURCES = {
     "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "yunding": "https://www.secretgardenresorts.com/xdkfqk/?lang=en",
+    "beidahu": "https://en.beidahu.com/",
+    "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/openStatusBoard.do",
 }
 
 
@@ -727,6 +730,48 @@ def parse_zao():
         return parse_with_fallback("zao", "Zao Onsen", [k[0] for k in known])
 
 
+def parse_yunding():
+    return parse_with_fallback("yunding", "Yunding Snow Park", [
+        "Lift 1", "Lift 3", "Lift 5", "6索", "Lift 22",
+    ])
+
+
+def parse_beidahu():
+    url = JP_SOURCES["beidahu"]
+    known = [
+        ("A Cable", ["a cable"]), ("B Cable", ["b cable"]), ("C Cable", ["c cable"]),
+        ("D Cable", ["d cable"]), ("E Cable", ["e cable"]), ("G Cable", ["g cable"]),
+        ("H Cable", ["h cable"]), ("J Cable", ["j cable"]), ("K Cable", ["k cable"]),
+        ("L Cable", ["l cable"]), ("UU Cable", ["uu cable"]),
+    ]
+    try:
+        lines = html_to_lines(fetch_html(url))
+        joined = "\n".join(lines)
+        m = re.search(r"Open cableway([\s\S]{0,600}?)(?:Open ski trail|Magic Carpet|$)", joined, flags=re.I)
+        open_sec = m.group(1).lower() if m else ""
+        lifts = []
+        for nm, aliases in known:
+            is_open = any(al in open_sec for al in aliases)
+            hrs = "--:--"
+            if is_open:
+                hm = re.search(aliases[0] + r"[^\n]{0,40}?(\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2})", open_sec, flags=re.I)
+                if hm:
+                    hrs = extract_hours(hm.group(1))
+            lifts.append({"name": nm, "status": "open" if is_open else "closed", "hours": hrs})
+        return {"source": url, "areas": [{"area": "Beidahu Ski Resort", "lifts": lifts}]}
+    except Exception:
+        return {"source": url, "areas": [{"area": "Beidahu Ski Resort", "lifts": [{"name": k[0], "status": "closed", "hours": "--:--"} for k in known]}]}
+
+
+def parse_yongpyong():
+    url = JP_SOURCES["yongpyong"]
+    known = [
+        "Rainbow Gondola", "Rainbow", "Gold", "New Gold", "Red", "New Red",
+        "Silver", "Green", "Mega Green", "Blue", "Bridge", "Yellow",
+    ]
+    return parse_with_fallback("yongpyong", "Mona Yongpyong", known)
+
+
 def main():
     prev_resorts = {}
     try:
@@ -755,6 +800,9 @@ def main():
         ("arai", parse_arai),
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
+        ("yunding", parse_yunding),
+        ("beidahu", parse_beidahu),
+        ("yongpyong", parse_yongpyong),
     ]
     for rid, fn in parsers:
         try:
