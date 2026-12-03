@@ -69,6 +69,21 @@ def to_rgb_jpg(img: Image.Image, out_path: str, max_dim: int = 2400) -> None:
     img.save(out_path, "JPEG", quality=88, optimize=True)
 
 
+def crop_nekoma_ad(img: Image.Image) -> Image.Image:
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    cut_x = 0
+    step = max(1, h // 80)
+    ys = range(0, h, step)
+    for x in range(int(w * 0.35)):
+        bright = sum(1 for y in ys if (px[x, y][0] + px[x, y][1] + px[x, y][2]) / 3 > 165)
+        if bright / max(1, len(ys)) > 0.45:
+            cut_x = x
+            break
+    return rgb.crop((cut_x, 0, w, h)) if cut_x > int(w * 0.05) else rgb
+
+
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     for rid, url in MAPS.items():
@@ -82,6 +97,8 @@ def main() -> None:
                 img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
             else:
                 img = Image.open(io.BytesIO(raw))
+            if rid == "nekoma":
+                img = crop_nekoma_ad(img)
             to_rgb_jpg(img, out_path)
             print(f"OK   {rid} -> {out_path}")
         except Exception as exc:
