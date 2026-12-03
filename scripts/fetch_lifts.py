@@ -179,9 +179,30 @@ def parse_niseko():
 def parse_rusutsu():
     url = JP_SOURCES["rusutsu"]
     data = fetch_json("https://rusutsu.com/assets/partial/ajax/trail-and-lift/get-front.php")
+    en_map = {
+        "羊蹄ゴンドラ": "West Gondola",
+        "ウエスト第1クワッド": "West #1 Quad",
+        "ウエスト第2クワッド": "West #2 Quad",
+        "ウエストタイガーペアリフト": "West Tiger Pair Lift",
+        "イーストゴンドラ1号線": "East Gondola #1",
+        "イーストゴンドラ2号線": "East Gondola #2",
+        "イーストクワッド": "East Quad",
+        "イースト第1ペアリフト": "East #1 Pair Lift",
+        "イースト第2ペアリフト": "East #2 Pair Lift",
+        "タワーペアリフト": "Tower Pair Lift",
+        "イゾラゴンドラ": "Isola Gondola",
+        "アクロス第1ペアリフト": "Across #1 Pair Lift",
+        "アクロス第2ペアリフト": "Across #2 Pair Lift",
+        "イゾラ第1クワッド": "Isola #1 Quad",
+        "イゾラ第2クワッド": "Isola #2 Quad",
+        "イゾラ第3クワッド": "Isola #3 Quad",
+        "イゾラ第4超高速クワッド": "Isola #4 Quad",
+        "イゾラ第5ペアリフト": "Isola #5 Pair Lift",
+    }
     west, east, isola = [], [], []
     for item in data.get("lift", []):
-        name = (item.get("nm") or "").strip()
+        raw_name = (item.get("nm") or "").strip()
+        name = en_map.get(raw_name, raw_name)
         key = (item.get("k") or "").lower()
         stat = (item.get("stat") or "").strip()
         if not name:
@@ -203,10 +224,34 @@ def parse_rusutsu():
         else:
             east.append(entry)
     areas = []
-    if west: areas.append({"area": "West Mt. (西山)", "lifts": west})
-    if east: areas.append({"area": "East Mt. (東山)", "lifts": east})
+    if west: areas.append({"area": "West Mt.", "lifts": west})
+    if east: areas.append({"area": "East Mt.", "lifts": east})
     if isola: areas.append({"area": "Mt. Isola", "lifts": isola})
     return {"source": url, "areas": areas}
+
+
+def parse_furano():
+    url = JP_SOURCES["furano"]
+    res = parse_by_known_names(
+        url,
+        "Furano Ski Resort",
+        [
+            "Furano Ropeway", "Furano Downhill Swift #1", "Downhill Romance #2",
+            "Downhill Romance #3", "Prince Romance", "Kitanomine Gondola",
+            "Kitanomine Swift #1", "Kitanomine Romance #2", "Link Lift",
+        ],
+        window_size=4,
+    )
+    if not res["areas"]:
+        res["areas"] = [{
+            "area": "Furano Ski Resort",
+            "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in [
+                "Furano Ropeway", "Furano Downhill Swift #1", "Downhill Romance #2",
+                "Downhill Romance #3", "Prince Romance", "Kitanomine Gondola",
+                "Kitanomine Swift #1", "Kitanomine Romance #2", "Link Lift",
+            ]]
+        }]
+    return res
 
 
 def parse_kiroro():
@@ -354,6 +399,7 @@ def main():
     resorts = {}
     parsers = [
         ("niseko", parse_niseko),
+        ("furano", parse_furano),
         ("rusutsu", parse_rusutsu),
         ("kiroro", parse_kiroro),
         ("teine", parse_teine),
