@@ -454,7 +454,7 @@
           <div class="piste-mode-seg">
             <button id="pmBtn3d" class="active" onclick="setPisteMode('3d')">3D 山形</button>
             <button id="pmBtn2d" onclick="setPisteMode('2d')">2D 俯視</button>
-            <button id="pmBtnOfficial" style="display:none;" onclick="setPisteMode('official')">官方手繪圖</button>
+            <button id="pmBtnOfficial" style="display:none;" onclick="setPisteMode('official')">官方地圖</button>
           </div>
           <button class="map-zoom-btn" id="pmResetBtn" onclick="resetPisteCamera()">↻ 重置視角</button>
         </div>
@@ -532,7 +532,7 @@
       // --- IKON JAPAN (HONSHU / TOHOKU — NORTH TO SOUTH) ---
       { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '盛岡 / 安比', baseEn: 'Morioka / Appi', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 39.9845, lon: 140.9639, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
       { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形市 / 溫泉街', baseEn: 'Yamagata / Zao', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1600, lon: 140.4060, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '貓魔滑雪場 NEKOMA', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
+      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '貓魔 Nekoma', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
       { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '上越妙高站', baseEn: 'Joetsumyoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9884, lon: 138.1602, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
       { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原站', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8642, lon: 138.1350, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
       { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山站', baseEn: 'Iiyama Stn', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
@@ -861,16 +861,27 @@
     }
 
     const OFFICIAL_TRAIL_MAPS = {
-      niseko: {
-        img: 'https://www.niseko.ne.jp/en/wp-content/uploads/2026/09/2026-27_NU_Trail-Map_EN-scaled.jpg',
-        capZh: 'Niseko United 官方 26/27 立體雪道圖（點擊放大原圖）',
-        capEn: 'Niseko United Official 26/27 Trail Map (Tap for Full-Res)'
-      },
-      rusutsu: {
-        img: 'https://rusutsu.com/wp-content/uploads/fieldmap_winter_eng.jpg',
-        capZh: 'Rusutsu 留壽都官方冬季雪道圖（點擊放大原圖）',
-        capEn: 'Rusutsu Resort Official Winter Trail Map (Tap for Full-Res)'
-      }
+      niseko: { img: 'https://www.niseko.ne.jp/en/wp-content/uploads/2026/09/2026-27_NU_Trail-Map_EN-scaled.jpg', capZh: 'Niseko United 官方雪道圖（點擊放大原圖）', capEn: 'Niseko United Official Trail Map' },
+      furano: { img: 'https://www.princehotels.co.jp/image.jsp?id=526343', capZh: 'Furano 富良野官方雪道圖（點擊放大原圖）', capEn: 'Furano Official Trail Map' },
+      rusutsu: { img: 'https://rusutsu.com/wp-content/uploads/trail-map-winter.jpg', capZh: 'Rusutsu 留壽都官方雪道圖（點擊放大原圖）', capEn: 'Rusutsu Official Trail Map' },
+      teine: { url: 'https://sapporo-teine.com/snow/lang/en/wp-content/themes/teine-snow/assets/pdf/trail_map.pdf', capZh: '札幌手稻官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Sapporo Teine Trail Map PDF' },
+      kokusai: { img: 'https://www.sapporo-kokusai.jp/en/slopes/images/slopemap.png', capZh: '札幌國際官方雪道圖（點擊放大原圖）', capEn: 'Sapporo Kokusai Official Trail Map' },
+      moiwa: { url: 'https://niseko-moiwa.jp/wp-content/themes/moiwa/images/slopemap.pdf', capZh: 'Niseko Moiwa 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Niseko Moiwa Trail Map PDF' },
+      tomamu: { url: 'https://www.snowtomamu.jp/assets/ski/pdf/areamap/map2526-en.pdf', capZh: '星野 Tomamu 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Hoshino Tomamu Trail Map PDF' },
+      kamui: { url: 'https://kamuiresort.com/wp-content/uploads/2023/12/Kamui_Trail.pdf', capZh: '神居 Kamui 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Kamui Ski Links Trail Map PDF' },
+      kiroro: { img: 'https://www.kiroro.co.jp/wp-content/webp-express/webp-images/uploads/2026/10/map_260730_en-002.jpg.webp', capZh: '喜樂樂 Kiroro 官方雪道圖（點擊放大原圖）', capEn: 'Kiroro Official Trail Map' },
+      sahoro: { img: 'https://se.snow-forecast.com/pistemaps/SahoroResort_pistemap.jpg', capZh: '佐幌 Sahoro 官方雪道圖（點擊放大原圖）', capEn: 'Sahoro Official Trail Map' },
+      tenguyama: { url: 'https://www.snow-forecast.com/resorts/OtaruTenguyama/pistemap', capZh: '小樽天狗山雪道圖（點擊開啟原頁）', capEn: 'Otaru Tenguyama Trail Map' },
+      appi: { url: 'https://www.appi.co.jp/snow-mountain-resort/assets/pdf/skiablearea2024-25.pdf', capZh: '安比高原 APPI 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'APPI Resort Trail Map PDF' },
+      zao: { url: 'https://zaomountainresort.com/wp-content/uploads/2023/11/2024ZAO_Map_English.pdf', capZh: '藏王溫泉 Zao 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Zao Onsen Trail Map PDF' },
+      nekoma: { url: 'https://en.nekoma.co.jp/liftguide/', capZh: '貓魔 Nekoma 官方雪道圖與纜車指南', capEn: 'Nekoma Mountain Official Trail Map' },
+      suginohara: { img: 'https://www.princehotels.co.jp/image.jsp?id=528992', capZh: '妙高杉之原官方雪道圖（點擊放大原圖）', capEn: 'Myoko Suginohara Official Trail Map' },
+      madarao: { img: 'https://madaraokogen.com/wp-content/uploads/2024/11/2024-Madarao-trail-map.jpg', capZh: '斑尾高原 Madarao 官方雪道圖（點擊放大原圖）', capEn: 'Madarao Official Trail Map' },
+      shiga: { url: 'https://shigakogen.info/shiga-kogen-maps/', capZh: '志賀高原官方全山雪道圖（點擊開啟原頁）', capEn: 'Shiga Kogen Official Trail Maps' },
+      yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
+      beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
+      songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
+      yongpyong: { url: 'https://www.yongpyong.co.kr/zh-TW/skiNboard/slopeMap.do', capZh: '韓國龍平官方雪道圖與 PDF 入口', capEn: 'Mona Yongpyong Official Trail Map' }
     };
 
     let pisteMode = '3d';
@@ -894,9 +905,21 @@
         offEl.style.display = 'block';
         resetBtn.style.display = 'none';
         const info = OFFICIAL_TRAIL_MAPS[r.id];
-        document.getElementById('officialMapImg').src = info.img;
-        document.getElementById('officialMapLink').href = info.img;
-        document.getElementById('officialMapOpen').href = info.img;
+        const imgEl = document.getElementById('officialMapImg');
+        const linkEl = document.getElementById('officialMapLink');
+        let pdfBox = document.getElementById('officialMapBox');
+        const targetUrl = info.img || info.url;
+        if (info.img) {
+          imgEl.style.display = 'block'; imgEl.src = info.img;
+          if (pdfBox) pdfBox.style.display = 'none';
+        } else {
+          imgEl.style.display = 'none';
+          if (!pdfBox) { pdfBox = document.createElement('div'); pdfBox.id = 'officialMapBox'; pdfBox.style.cssText = 'padding:28px 16px;text-align:center;background:#141d1b;'; linkEl.parentNode.insertBefore(pdfBox, linkEl.nextSibling); }
+          pdfBox.style.display = 'block';
+          pdfBox.innerHTML = `<a href="${targetUrl}" target="_blank" rel="noopener" style="display:inline-block;background:var(--emerald);color:#08201b;font-weight:800;font-size:13.5px;padding:11px 20px;border-radius:999px;text-decoration:none;">${state.lang === 'en' ? 'Open Official Map ↗' : '開啟官方全山雪道圖 ↗'}</a>`;
+        }
+        linkEl.href = targetUrl;
+        document.getElementById('officialMapOpen').href = targetUrl;
         document.getElementById('officialMapCap').textContent = state.lang === 'en' ? info.capEn : info.capZh;
       } else {
         mapEl.style.display = 'block';

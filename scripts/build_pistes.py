@@ -142,10 +142,20 @@ def extract_lines(geom, allow_polygon=False):
         return out
     return []
 
+def point_allowed(rid, pt):
+    lon, lat = pt[0], pt[1]
+    if rid == "zao" and ((lon > 140.422 and lat < 38.145) or (lon > 140.425 and lat > 38.165)):
+        return False
+    if rid == "nekoma" and lon > 140.054:
+        return False
+    if rid == "suginohara" and lon > 138.152:
+        return False
+    return True
+
 def any_point_in_box(lines, r):
     for seg in lines:
         for pt in seg:
-            if len(pt) >= 2 and r["min_lon"] <= pt[0] <= r["max_lon"] and r["min_lat"] <= pt[1] <= r["max_lat"]:
+            if len(pt) >= 2 and r["min_lon"] <= pt[0] <= r["max_lon"] and r["min_lat"] <= pt[1] <= r["max_lat"] and point_allowed(r["id"], pt):
                 return True
     return False
 
