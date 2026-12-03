@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 17:13 JST",
+  "updatedAt": "2026-12-03 18:13 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -230,7 +230,7 @@
             {
               "name": "West #1 Quad",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "09:00–15:45"
             },
             {
               "name": "West #2 Quad",
