@@ -1560,7 +1560,8 @@
           totalCnt++;
           if (l.status === 'open') openCnt++;
           const stText = l.status === 'open' ? (isEn ? 'Open' : '運行中') : l.status === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
-          return `<div class="lift-row"><span class="lift-name">${l.name}</span><span class="lift-hours">${l.hours}</span><span class="lift-pill ${l.status}">${stText}</span></div>`;
+          const hrHtml = (l.hours && l.hours !== '--:--') ? `<span class="lift-hours">${l.hours}</span>` : '';
+          return `<div class="lift-row"><span class="lift-name">${l.name}</span>${hrHtml}<span class="lift-pill ${l.status}">${stText}</span></div>`;
         }).join('');
         return `<div class="lift-area-title">${a.area}</div>${rows}`;
       }).join('');

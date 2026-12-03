@@ -86,8 +86,15 @@ def infer_status(text):
 
 
 def extract_hours(text):
-    m = re.search(r"\d{1,2}:\d{2}\s*[〜~\-–]\s*\d{1,2}:\d{2}", text or "")
-    return m.group(0).replace("〜", "–").replace("~", "–").replace(" ", "") if m else "--:--"
+    if not text:
+        return "--:--"
+    # Normalize full-width digits/colons/tildes used on Japanese resort sites
+    t = text.translate(str.maketrans("０１２３４５６７８９：～〜—", "0123456789:–––-"))
+    m = re.search(r"\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?\s*[–\-~]\s*\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?", t, flags=re.I)
+    if not m:
+        return "--:--"
+    res = re.sub(r"\s*[–\-~]\s*", "–", m.group(0).strip())
+    return re.sub(r"\s+", " ", res)
 
 
 def parse_by_known_names(url, area_title, known_lifts, window_size=4):
@@ -298,7 +305,7 @@ def parse_shiga():
             idx = lines.index(ln)
             ctx = " ".join(lines[max(0, idx - 2) : idx + 2]).replace("Opening Hours", "")
             st = infer_status(ctx)
-            hrs = extract_hours(ln)
+            hrs = extract_hours(ctx)
             clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", ln, flags=re.I)
             clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
             if clean_name and len(clean_name) > 2:
