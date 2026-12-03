@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.03711, 37.60326] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.03711,
+          37.60326
+        ]
+      },
       "properties": {
         "name": "The Rider's (ザ・ライダーズ)",
         "zone": "South Mid-Mountain",
@@ -16,12 +22,19 @@
         "mustEatEn": "🥇 Signature Rider's Burger · Craft Beer",
         "commentZh": "官網重點推介山腰漢堡店，2025/26 季全新升級多汁牛肉漢堡配精釀啤酒，店內仲有桌球檯同小型滑板坡道，氣氛最潮。",
         "commentEn": "Nekoma's signature mid-mountain burger & craft beer hangout—newly upgraded Rider's Burger, plus pool tables and a mini skate ramp inside.",
-        "sourceUrl": "https://www.nekoma.co.jp/food/"
+        "sourceUrl": "https://www.nekoma.co.jp/food/",
+        "category": "bar"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.03397, 37.58699] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.03397,
+          37.58699
+        ]
+      },
       "properties": {
         "name": "磐梯食堂 (Bandai Shokudo)",
         "zone": "South Base",
@@ -34,12 +47,19 @@
         "mustEatEn": "Aizu Bandai Sauce Katsudon · Spicy Katsu Curry",
         "commentZh": "南區最大食堂，必試福島會津靈魂美食「甜辣醬汁炸豬排丼」，同大份量微辣炸豬排咖喱。",
         "commentEn": "Main South Base dining hall featuring Aizu's soul food—Bandai Sauce Katsudon—alongside hearty spicy katsu curry.",
-        "sourceUrl": "https://www.nekoma.co.jp/food/"
+        "sourceUrl": "https://www.nekoma.co.jp/food/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.03755, 37.62635] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.03755,
+          37.62635
+        ]
+      },
       "properties": {
         "name": "猫魔食堂 (Nekoma Shokudo)",
         "zone": "North Base",
@@ -52,7 +72,58 @@
         "mustEatEn": "🥇 Dual-Style Salt Katsudon (w/ Dashi Broth) · Pork Kimchi Ramen",
         "commentZh": "北區主食堂，招牌「塩味炸豬排丼」食到一半可以淋熱高湯變身茶漬飯，極受滑雪客歡迎；凍天食碗泡菜豚肉拉麵即刻暖晒。",
         "commentEn": "North Base cafeteria famous for its Salt Katsudon (pour hot dashi halfway for ochazuke style) and warming pork kimchi ramen.",
-        "sourceUrl": "https://www.nekoma.co.jp/food/"
+        "sourceUrl": "https://www.nekoma.co.jp/food/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.0345,
+          37.5875
+        ]
+      },
+      "properties": {
+        "name": "yamacafe",
+        "category": "cafe",
+        "zone": "Minami Base · Café",
+        "locationZh": "南區 Resort Center EAST 1F",
+        "locationEn": "Minami Resort Center EAST 1F",
+        "hours": "09:00–17:00（夜場至 18:00）",
+        "hoursEn": "09:00–17:00 (18:00 night ski)",
+        "seats": 30,
+        "mustEatZh": "現整鮮忌廉班戟 (Crepe) · 熱咖啡與熱飲",
+        "mustEatEn": "Fresh Cream Crepes · Hot Coffee & Drinks",
+        "commentZh": "星野貓魔南區山腳必食甜品咖啡店，滑完雪臨走買份 Crepe 配熱咖啡超治癒。",
+        "commentEn": "Signature slope-side café at South Base famous for fresh cream crepes and hot coffee.",
+        "sourceUrl": "https://en.nekoma.co.jp/food/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.0334,
+          37.5865
+        ]
+      },
+      "properties": {
+        "name": "Aizu SAKE Bar / MATATABI",
+        "category": "bar",
+        "zone": "Minami Base · Bar",
+        "locationZh": "磐梯山溫泉酒店（南區山腳直連）",
+        "locationEn": "Bandaisan Onsen Hotel (South Base)",
+        "hours": "16:00–22:30",
+        "hoursEn": "16:00–22:30",
+        "seats": 40,
+        "mustEatZh": "會津 30 間酒藏清酒（¥200 起/杯） · 夜間生啤與佐酒小食",
+        "mustEatEn": "30+ Aizu Local Sakes (from ¥200) · Night Beer & Snacks",
+        "commentZh": "南區山腳酒店內嘅會津清酒 Bar 同夜間啤酒屋 MATATABI，¥200 一杯試勻會津名酒。",
+        "commentEn": "Sake bar featuring 30 Aizu breweries from ¥200/cup plus night-only BeerHouse MATATABI right at South Base.",
+        "sourceUrl": "https://hoshinoresorts.com/en/hotels/bunklodgenekoma/dining/"
       }
     }
   ]

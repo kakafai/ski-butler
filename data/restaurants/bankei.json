@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [141.27853, 43.03045] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.27853,
+          43.03045
+        ]
+      },
       "properties": {
         "name": "Berg Hutte (ベルクヒュッテ)",
         "zone": "Center Lodge 2F",
@@ -16,7 +22,33 @@
         "mustEatEn": "Homemade Keema Curry · Miso Ramen · Cheesecake",
         "commentZh": "盤溪 Center Lodge 2 樓木屋風 Cafe，食評讚氣氛靚兼咖喱香濃唔算太辣，夜場時段一樣有得食（留意逢星期二休息）。",
         "commentEn": "Cozy 2F lodge cafe right at Bankei base; reviewers praise the flavorful curry and cheesecake, open into night-skiing hours (closed Tuesdays).",
-        "sourceUrl": "https://www.bankei.co.jp/restaurant/berghutte/"
+        "sourceUrl": "https://www.bankei.co.jp/restaurant/berghutte/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.278,
+          43.0299
+        ]
+      },
+      "properties": {
+        "name": "Dining room PANKE",
+        "category": "cafe-bar",
+        "zone": "Bankei Base · Dining & Bar",
+        "locationZh": "Center Lodge 2F（夜場開至 21:00）",
+        "locationEn": "Center Lodge 2F (Open to 21:00)",
+        "hours": "11:00–21:00 (LO 20:00)",
+        "hoursEn": "11:00–21:00 (LO 20:00)",
+        "seats": 200,
+        "mustEatZh": "盤溪招牌漢堡 · 熱三文治 · Churros · 生啤與熱咖啡",
+        "mustEatEn": "Bankei Burger · Hot Sandwich · Churros · Beer & Coffee",
+        "commentZh": "盤溪中央小屋 2 樓開到夜晚 9 點，補滑夜場中間上嚟食 Churros、漢堡或飲杯啤酒好方便。",
+        "commentEn": "Center Lodge 2F dining & drink hall open until 9pm for night skiing—burgers, hot sandwiches, churros, coffee & beer.",
+        "sourceUrl": "https://www.bankei.co.jp/restaurant-en/panke-en/"
       }
     }
   ]

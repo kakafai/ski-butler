@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.97050, 40.00100] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9705,
+          40.001
+        ]
+      },
       "properties": {
         "name": "Appi Plaza Food Court & 八幡平",
         "zone": "Appi Plaza Base",
@@ -16,12 +22,19 @@
         "mustEatEn": "🥇 Morioka Reimen (Cold Noodles) · Appi Gouda Baked Cheese Curry · Beef Tendon Ramen",
         "commentZh": "東北最大規模山腳美食廣場，必試岩手三大麵之一「盛岡冷麵」，仲有酒店總廚監修嘅安比牧場高達芝士燒咖喱同牛筋拉麵。",
         "commentEn": "Massive base food hall featuring岩手's famous Morioka Reimen noodles, Appi farm Gouda baked cheese curry, and beef tendon ramen.",
-        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/"
+        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.96028, 39.97816] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.96028,
+          39.97816
+        ]
+      },
       "properties": {
         "name": "Little Rabbit (リトルラビット)",
         "zone": "Summit / Mid",
@@ -34,7 +47,58 @@
         "mustEatEn": "Appi Milk Mont Blanc Soft Serve · Burgers · Curry",
         "commentZh": "山頂站歇腳點，除咗漢堡同咖喱，即場擠絲嘅安比高原鮮奶「蒙布朗軟雪糕」係全場人氣打卡甜品。",
         "commentEn": "Summit refuel spot serving burgers and curry, plus its viral freshly piped Appi Milk Mont Blanc soft serve.",
-        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/"
+        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/",
+        "category": "cafe-bar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.971,
+          40.0014
+        ]
+      },
+      "properties": {
+        "name": "West Coffee Stand",
+        "category": "cafe",
+        "zone": "Appi Base · Café",
+        "locationZh": "Appi Resort Center 內（纜車站旁）",
+        "locationEn": "Inside Appi Resort Center",
+        "hours": "08:30–16:30",
+        "hoursEn": "08:30–16:30",
+        "seats": 20,
+        "mustEatZh": "手沖精品咖啡 · 拿鐵 · 輕食糕點",
+        "mustEatEn": "Specialty Coffee · Lattes · Light Bites",
+        "commentZh": "安比山腳 Resort Center 內專門咖啡檔，上 Gondola 前買杯精品咖啡提神最順路。",
+        "commentEn": "Dedicated specialty coffee stand inside Appi Resort Center right before boarding the gondola.",
+        "sourceUrl": "https://snow.tohokukanko.jp/en/resorts/detail_appi.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9608,
+          39.9786
+        ]
+      },
+      "properties": {
+        "name": "Summit Cafe @TAWARA",
+        "category": "cafe",
+        "zone": "Appi Summit · Café",
+        "locationZh": "安比山頂／前森山區",
+        "locationEn": "Appi Summit Area",
+        "hours": "10:00–15:00",
+        "hoursEn": "10:00–15:00",
+        "seats": 40,
+        "mustEatZh": "熱咖啡 · 熱可可 · 山頂甜品小食",
+        "mustEatEn": "Hot Coffee · Hot Cocoa · Summit Snacks",
+        "commentZh": "滑到安比山頂時中途保暖休息嘅咖啡站，唔使落返山腳都有熱飲。",
+        "commentEn": "On-mountain summit café stop at Appi for a quick warm coffee or cocoa without descending to the base.",
+        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/redhouse.php"
       }
     }
   ]

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.99068, 43.06751] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.99068,
+          43.06751
+        ]
+      },
       "properties": {
         "name": "Brasserie Akaigawa",
         "zone": "Gondola Base 1F",
@@ -16,12 +22,19 @@
         "mustEatEn": "Akaigawa Local Noodle Dishes · Hokkaido Pork & Veg",
         "commentZh": "就喺 Kiroro Gondola 山腳站 1 樓，主打新鮮現做赤井川村本地肉類同蔬菜麵食，滑完長距離 Gondola 落嚟即食最方便。",
         "commentEn": "Located on 1F of the Kiroro Gondola base station, serving freshly prepared noodles and dishes featuring local Akaigawa vegetables and pork.",
-        "sourceUrl": "https://www.kiroro.co.jp/ja/dining/"
+        "sourceUrl": "https://www.kiroro.co.jp/ja/dining/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.99050, 43.06665] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9905,
+          43.06665
+        ]
+      },
       "properties": {
         "name": "Cafeteria Lumiere (ルミエール)",
         "zone": "Mountain Center 1F",
@@ -34,7 +47,33 @@
         "mustEatEn": "Hokkaido Ramen · Seafood Bowl · Curry · Oven & Chinese Dishes",
         "commentZh": "雪道旁邊主食堂，套餐包埋沙律、湯同自助飲品吧，仲有北海道限定 Sapporo Classic 生啤；另有付費半私密 Lounge 可預約。",
         "commentEn": "Slope-side main cafeteria at Mountain Center 1F with ramen, seafood bowls, and oven dishes—sets include salad, soup & drink bar.",
-        "sourceUrl": "https://www.kiroro.co.jp/ja/dining/"
+        "sourceUrl": "https://www.kiroro.co.jp/ja/dining/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9912,
+          43.0671
+        ]
+      },
+      "properties": {
+        "name": "Yuki Lounge Cafe & Bar",
+        "category": "cafe-bar",
+        "zone": "Kiroro Base · Café & Bar",
+        "locationZh": "Yu Kiroro 酒店大堂（Ski-in/out）",
+        "locationEn": "Yu Kiroro Lobby (Ski-in/out)",
+        "hours": "07:00–23:00（Bar 15:00 起）",
+        "hoursEn": "07:00–23:00 (Bar from 15:00)",
+        "seats": 60,
+        "mustEatZh": "手沖咖啡 · Après-ski 特調雞尾酒 · 余市／響日本威士忌",
+        "mustEatEn": "Barista Coffee · Après Cocktails · Yoichi & Hibiki Whisky",
+        "commentZh": "朝早 7 點開門賣咖啡，下午 3 點起變身 Après-ski 酒吧，仲有余市、山崎等日威飲。",
+        "commentEn": "Ski-in/out lounge pouring barista coffee from 7am, then après-ski cocktails and Yoichi/Hibiki whisky from 3pm.",
+        "sourceUrl": "https://yukiroro.com/dining/lobby-cafe"
       }
     }
   ]

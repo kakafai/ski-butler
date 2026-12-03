@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.14950, 36.99475] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.1495,
+          36.99475
+        ]
+      },
       "properties": {
         "name": "Sky Restaurant ZEN (スカイレストラン ZEN)",
         "zone": "Zendana Station",
@@ -16,12 +22,19 @@
         "mustEatEn": "Myoko Ramen · Japanese Curry · Western Mains",
         "commentZh": "位於 Gondola 山頂站（456 席），大窗望到妙高群山絕景，滑 Freeride 區／膳棚吊椅中間唔使落山腳直接喺度食飯。",
         "commentEn": "Large 456-seat mountaintop dining hall at the Arai Gondola summit station with panoramic Myoko views—ideal when lapping Zendana & Freeride zones.",
-        "sourceUrl": "https://travel.rakuten.co.jp/HOTEL/164639/CUSTOM/GW164639190725150606.html"
+        "sourceUrl": "https://travel.rakuten.co.jp/HOTEL/164639/CUSTOM/GW164639190725150606.html",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.18020, 36.99084] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.1802,
+          36.99084
+        ]
+      },
       "properties": {
         "name": "Gondola Restaurant Village & Bakery",
         "zone": "Village Base",
@@ -34,7 +47,58 @@
         "mustEatEn": "Korean-Inspired Mains · Yakiniku Bowl · Bakery Burgers & Sausage Dogs",
         "commentZh": "山腳 Gondola 站美食廣場（支援 QR Code 落單），旁邊酒店區仲有自家烘焙店（20 款現烤麵包漢堡）同正宗韓式一隻雞鍋。",
         "commentEn": "Base food court at the gondola terminal with QR ordering, plus nearby resort bakery burgers and Lotte's signature Korean dining options.",
-        "sourceUrl": "https://www.lottehotel.com/arai-resort/ja/dining/gondola-restaurant-village"
+        "sourceUrl": "https://www.lottehotel.com/arai-resort/ja/dining/gondola-restaurant-village",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.1807,
+          36.9912
+        ]
+      },
+      "properties": {
+        "name": "Myoko Coffee (Lotte Arai)",
+        "category": "cafe",
+        "zone": "Arai Base · Café",
+        "locationZh": "Village Station 1F（Gondola 山腳）",
+        "locationEn": "Village Station 1F (Gondola Base)",
+        "hours": "10:00–16:00",
+        "hoursEn": "10:00–16:00",
+        "seats": 30,
+        "mustEatZh": "妙高名店手沖精品咖啡 · 烘焙麵包與糕點",
+        "mustEatEn": "Specialty Pour-Over Coffee · Bakery & Pastries",
+        "commentZh": "妙高人氣精品咖啡店駐場，就喺新井 Gondola 入口旁，朝早買杯咖啡上山最順。",
+        "commentEn": "Acclaimed local roaster Myoko Coffee right at Village Station 1F by the Arai Gondola base.",
+        "sourceUrl": "https://www.lottehotel.com/arai-resort/en/dining/info-cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.1796,
+          36.9903
+        ]
+      },
+      "properties": {
+        "name": "Cafe & Bar Ruri",
+        "category": "bar",
+        "zone": "Arai Base · Bar",
+        "locationZh": "Lodge Building 1F（山腳度假村）",
+        "locationEn": "Lodge Building 1F",
+        "hours": "14:00–23:00",
+        "hoursEn": "14:00–23:00",
+        "seats": 45,
+        "mustEatZh": "特調雞尾酒 · 日本威士忌 · 精選咖啡與吧枱輕食",
+        "mustEatEn": "Craft Cocktails · Japanese Whisky · Coffee & Lounge Bites",
+        "commentZh": "新井山腳 Lodge 1 樓嘅時尚酒廊，滑完 Powder 返落嚟飲杯 Cocktail 或日威超放鬆。",
+        "commentEn": "Stylish slope-side lounge bar in the Lodge building serving craft cocktails, whisky, and coffee.",
+        "sourceUrl": "https://www.lottehotel.com/arai-resort/en/dining/bar-ruri"
       }
     }
   ]

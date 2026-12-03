@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.53511, 36.76637] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.53511,
+          36.76637
+        ]
+      },
       "properties": {
         "name": "La Stella Alpina & 奧志賀高原",
         "zone": "Okushiga Base",
@@ -16,12 +22,19 @@
         "mustEatEn": "Milanese Lasagna · Okushiga Salmon & Char Bowl · Grilled Trout",
         "commentZh": "BEAMS 雜誌推介必食意式千層麵就喺 Grand Phenix 內；隔離奧志賀高原酒店嘅雙層岩魚＋信州三文魚丼亦極豪華足料。",
         "commentEn": "Home to Grand Phenix's acclaimed Milanese lasagna (featured by BEAMS) and Okushiga Hotel's lavish two-layer Shinshu salmon & char rice bowl.",
-        "sourceUrl": "https://www.beams.co.jp/special/beams_sports/contents/2273/"
+        "sourceUrl": "https://www.beams.co.jp/special/beams_sports/contents/2273/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.50799, 36.73015] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.50799,
+          36.73015
+        ]
+      },
       "properties": {
         "name": "レストランたかま & 銀嶺 (Takama / Ginrei)",
         "zone": "Takamagahara",
@@ -34,12 +47,19 @@
         "mustEatEn": "🥇 Ginrei Mega Karaage Set (¥1,100) · Shinshu Apple Pizza · Shiga Kogen Beer",
         "commentZh": "高天ヶ原區兩大名店：銀嶺 10 幾件炸雞山定食僅 ¥1,100 性價比爆燈；たかま 必飲本地志賀高原 Pale Ale 生啤配 14:00 限定蘋果 Pizza。",
         "commentEn": "Two Takamagahara favorites: Ginrei's ¥1,100 mega-karaage set and Takama's wood-fired pizzas, gelato, and fresh Shiga Kogen Pale Ale on tap.",
-        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/"
+        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.51358, 36.73858] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.51358,
+          36.73858
+        ]
+      },
       "properties": {
         "name": "ロッキー & レストラン一の瀬",
         "zone": "Ichinose",
@@ -52,12 +72,19 @@
         "mustEatEn": "Rocky Omurice · Katsu Curry (¥1,000) · Sugar Butter Ice Cream Crepe",
         "commentZh": "志賀中央樞紐位置，食完飯即刻接駁去燒額山或高天ヶ原；食客讚炸豬排咖喱平靚正兼焦糖牛油脆皮 Crepe 好味。",
         "commentEn": "Central Ichinose hub right between Yakebitaiyama and Takamagahara—popular for ¥1,000 katsu curry, Rocky's omurice, and crispy butter crepes.",
-        "sourceUrl": "https://retty.me/area/PRE20/ARE82/SUB55706/LND29330/"
+        "sourceUrl": "https://retty.me/area/PRE20/ARE82/SUB55706/LND29330/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [138.49625, 36.71252] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.49625,
+          36.71252
+        ]
+      },
       "properties": {
         "name": "山の駅 & アスペン志賀 (Yama no Eki / Aspen)",
         "zone": "Giant / Hasuike",
@@ -70,7 +97,58 @@
         "mustEatEn": "Shinshu Sanzoku-yaki Curry (¥1,300) · Rice-Fed Pork Katsu · Apple Pie Beer",
         "commentZh": "Giant 雪道山腳嘅アスペン手工蘋果批同「蘋果批啤酒」口碑極高；山の駅嘅信州山賊燒（大塊炸雞扒）咖喱份量十足。",
         "commentEn": "At Giant & Hasuike base: Aspen Shiga is famous for homemade apple pie and apple pie beer, while Yama-no-eki serves huge Shinshu Sanzoku-yaki curry.",
-        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/"
+        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.5142,
+          36.7391
+        ]
+      },
+      "properties": {
+        "name": "Teppa Room",
+        "category": "bar",
+        "zone": "Ichinose · Craft Beer Bar",
+        "locationZh": "Chalet Shiga 1F（一之瀨 Ski-in）",
+        "locationEn": "Chalet Shiga 1F (Ichinose Ski-in)",
+        "hours": "15:00–22:00",
+        "hoursEn": "15:00–22:00",
+        "seats": 45,
+        "mustEatZh": "志賀高原官方 8 款 On-Tap 精釀啤酒（Tamamura Honten）",
+        "mustEatEn": "8 Official Shiga Kogen Craft Beers on Tap",
+        "commentZh": "志賀高原啤酒迷必朝聖嘅 Ski-in 酒吧，齊集官方玉村本店 8 款生啤 On-Tap！",
+        "commentEn": "Official Shiga Kogen craft beer taproom at Chalet Shiga in Ichinose—pouring all eight local brews on tap.",
+        "sourceUrl": "https://japanspecialists.com/restaurants-nightlife/shiga-kogen"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          138.4968,
+          36.713
+        ]
+      },
+      "properties": {
+        "name": "Yama-no-Cafe",
+        "category": "cafe",
+        "zone": "Hasuike / Yama-no-eki · Café",
+        "locationZh": "志賀高原 山の駅（蓮池纜車與巴士總站）",
+        "locationEn": "Shiga Kogen Yama-no-eki (Hasuike Hub)",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 50,
+        "mustEatZh": "熱咖啡 · 信州蘋果批／甜品 · 輕食三文治",
+        "mustEatEn": "Hot Coffee · Shinshu Apple Pie · Light Bites",
+        "commentZh": "轉車或轉雪區必經嘅山の駅咖啡館，等巴士或休息買杯咖啡食件蘋果批最啱。",
+        "commentEn": "Convenient slope-side café inside Shiga Kogen Yama-no-eki hub—great for coffee and apple pie between zones.",
+        "sourceUrl": "https://www.shigakogen-ski.or.jp/restaurant/en-index.html"
       }
     }
   ]

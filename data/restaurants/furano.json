@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.32526, 43.32779] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.32526,
+          43.32779
+        ]
+      },
       "properties": {
         "name": "Restaurant Downhill",
         "zone": "Furano Summit",
@@ -16,12 +22,19 @@
         "mustEatEn": "Zangi Fried Chicken Curry · 1kg French Fries · Chicken Tempura Soba/Udon",
         "commentZh": "坐富良野纜車直達山頂，可以一邊望雪景一邊食地道北海道炸雞（Zangi）咖喱同熱湯麵；食客讚價錢比山腳酒店親民，1kg 薯條最啱一班人 share。",
         "commentEn": "Top-of-the-ropeway cafeteria praised for affordable slope-side lunches—Hokkaido Zangi curry, hot soba/udon, and shareable 1kg fries.",
-        "sourceUrl": "https://wanderlog.com/place/details/11220075/restaurant-downhill"
+        "sourceUrl": "https://wanderlog.com/place/details/11220075/restaurant-downhill",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.35344, 43.32547] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.35344,
+          43.32547
+        ]
+      },
       "properties": {
         "name": "Furano Ropeway Base Dining",
         "zone": "Furano Zone Base",
@@ -34,12 +47,19 @@
         "mustEatEn": "Furano Ramen · Japanese Curry · Hokkaido Dairy Sweets",
         "commentZh": "Furano Zone 山腳基地，滑完夜場或搭完纜車落嚟最方便歇腳食拉麵同咖喱。",
         "commentEn": "Convenient Furano Zone base stop right by the ropeway and Prince Hotel for ramen, curry, and warm breaks.",
-        "sourceUrl": "https://www.princehotels.co.jp/ski/furano/winter/"
+        "sourceUrl": "https://www.princehotels.co.jp/ski/furano/winter/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.36011, 43.34390] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.36011,
+          43.3439
+        ]
+      },
       "properties": {
         "name": "Kitanomine Terminal Dining",
         "zone": "Kitanomine Base",
@@ -52,7 +72,58 @@
         "mustEatEn": "Miso Ramen · Katsudon · Furano Soup Curry nearby",
         "commentZh": "北之峰區主基地，附近仲有富良野出名嘅湯咖喱名店同蕎麥麵屋，想食地道餐廳揀北之峰落腳最就腳。",
         "commentEn": "Kitanomine Zone base hub with easy access to classic ski-lodge bowls and renowned local Furano soup curry and soba spots.",
-        "sourceUrl": "https://japanskiexperience.com/furano/restaurants/"
+        "sourceUrl": "https://japanskiexperience.com/furano/restaurants/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.3596,
+          43.3433
+        ]
+      },
+      "properties": {
+        "name": "Bar & Dining AJITO",
+        "category": "bar",
+        "zone": "Kitanomine · Bar",
+        "locationZh": "北之峰纜車站步行 1 分鐘（Kitanomine 13-13）",
+        "locationEn": "1 min from Kitanomine Lifts",
+        "hours": "17:00–24:00（週一休息）",
+        "hoursEn": "17:00–24:00 (Closed Mon)",
+        "seats": 40,
+        "mustEatZh": "北海道生啤 · 雞尾酒 · 飛鏢／桌球吧枱小食",
+        "mustEatEn": "Draft Beer · Cocktails · Sports Bar Bites",
+        "commentZh": "北之峰山腳最人氣嘅本地 Sports Bar，滑完雪行過去飲杯生啤睇波打桌球一流。",
+        "commentEn": "Popular local sports bar a minute from Kitanomine lifts—great for draft beer, darts, and pool after riding.",
+        "sourceUrl": "https://www.furanotourism.com/en/spot/spot_S.php?kid1=3&kid2=12&kid3=52"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.3539,
+          43.3249
+        ]
+      },
+      "properties": {
+        "name": "Soh's Bar",
+        "category": "bar",
+        "zone": "Furano Base · Bar",
+        "locationZh": "新富良野王子酒店森林內石木小屋",
+        "locationEn": "Forest Cabin by New Furano Prince Hotel",
+        "hours": "19:00–24:00",
+        "hoursEn": "19:00–24:00",
+        "seats": 30,
+        "mustEatZh": "威士忌與經典雞尾酒 · 芝士火鍋 (Fondue) · 佐酒小食",
+        "mustEatEn": "Whisky & Cocktails · Cheese Fondue · Bar Snacks",
+        "commentZh": "藏身森林深處嘅石頭木屋酒吧，氣氛靜謐有格調，適合夜晚歎杯威士忌。",
+        "commentEn": "Cozy, secluded stone-and-log cabin bar nestled in the forest by New Furano Prince Hotel.",
+        "sourceUrl": "https://www.furanotourism.com/en/spot/spot_S.php?kid1=3&kid2=12&kid3=52"
       }
     }
   ]

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.63050, 42.84890] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6305,
+          42.8489
+        ]
+      },
       "properties": {
         "name": "Restaurant Moiwa",
         "zone": "Center Lodge 2F",
@@ -16,12 +22,19 @@
         "mustEatEn": "Made-to-Order Pizza · Hot Ramen · Curry & Rice Bowls",
         "commentZh": "Moiwa 主食堂，人流比隔離 Niseko United 少好多，唔使排長龍；即叫即整 Pizza 同熱拉麵係粉雪日回血首選。",
         "commentEn": "Relaxed, uncrowded cafeteria at the base of Moiwa—famous for made-to-order pizzas, steaming ramen, and rice bowls without Niseko's lunch queues.",
-        "sourceUrl": "https://niseko-moiwa.jp/restaurant/"
+        "sourceUrl": "https://niseko-moiwa.jp/restaurant/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.62920, 42.84920] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6292,
+          42.8492
+        ]
+      },
       "properties": {
         "name": "Restaurant & Bar Raphael",
         "zone": "Lodge Moiwa 834",
@@ -34,7 +47,8 @@
         "mustEatEn": "Fresh Home-Cooked Western/Japanese · Sapporo Classic · Hot Sake",
         "commentZh": "氣氛輕鬆溫馨，除咗午市仲開埋 Après-Ski 同晚市，提供素食／無麩質選項，滑完樹林粉雪飲杯啤酒一流。",
         "commentEn": "Cozy lodge restaurant & bar great for lunch or après-ski drinks, with fresh daily dishes and vegan/gluten-free options.",
-        "sourceUrl": "https://niseko-moiwa.jp/restaurant/"
+        "sourceUrl": "https://niseko-moiwa.jp/restaurant/",
+        "category": "cafe-bar"
       }
     }
   ]

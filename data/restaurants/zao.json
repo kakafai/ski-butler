@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.41965, 38.16822] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.41965,
+          38.16822
+        ]
+      },
       "properties": {
         "name": "Sangoro Hut (三五郎小屋)",
         "zone": "Chuo Slope",
@@ -16,12 +22,19 @@
         "mustEatEn": "🥇 Bread Bowl Clam Chowder · Thick Pork Chop · Chicken Nanban · Pancakes",
         "commentZh": "藏王人氣 No.1 歐風原木山屋（Retty 4.5★），食評大讚「完全超越一般雪場食堂水準」；週末 11 點前到免排隊。",
         "commentEn": "Zao's highest-rated log-cabin eatery (Retty 4.5★)—famous for thick pork chops, bread-bowl clam chowder, and chicken nanban. Arrive before 11am on weekends.",
-        "sourceUrl": "https://retty.me/area/PRE06/ARE162/SUB16201/100000961531/"
+        "sourceUrl": "https://retty.me/area/PRE06/ARE162/SUB16201/100000961531/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.39573, 38.16486] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.39573,
+          38.16486
+        ]
+      },
       "properties": {
         "name": "Zao Base / Chuo Ropeway Dining",
         "zone": "Onsen Base",
@@ -34,7 +47,58 @@
         "mustEatEn": "Yamagata Imoni Stew · Zao Jingisukan Lamb · Sauce Katsudon",
         "commentZh": "中央纜車山腳出發前／落山後最方便補食，溫泉街一帶亦有多間地道藏王成吉思汗烤羊肉老店。",
         "commentEn": "Convenient base dining by Zao Chuo Ropeway with local Yamagata Imoni stew and nearby Zao Jingisukan lamb grill houses.",
-        "sourceUrl": "https://retty.me/area/PRE06/ARE162/SUB34703/100001117737/"
+        "sourceUrl": "https://retty.me/area/PRE06/ARE162/SUB34703/100001117737/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.3964,
+          38.1653
+        ]
+      },
+      "properties": {
+        "name": "Cafe & Bar Chamonix",
+        "category": "cafe-bar",
+        "zone": "Zao Base · Café & Bar",
+        "locationZh": "藏王溫泉上の台 99（雪場山腳）",
+        "locationEn": "99 Uenodai, Zao Onsen (Base)",
+        "hours": "09:00–23:00",
+        "hoursEn": "09:00–23:00",
+        "seats": 40,
+        "mustEatZh": "黑膠唱片氛圍酒吧 · 生啤與咖啡 · 暖胃日式咖喱",
+        "mustEatEn": "Vinyl-Spinning Bar · Beer & Coffee · Warming Curry",
+        "commentZh": "藏王極具復古味道嘅咖啡兼夜間酒吧，播住黑膠唱片飲啤酒食咖喱開到夜晚 11 點。",
+        "commentEn": "Cozy retro café and late-night bar spinning vintage vinyl records with draft beer, coffee, and warming curry.",
+        "sourceUrl": "https://zaoonsen3.wordpress.com/2023/02/27/zao-onsen-cafe-and-restaurant-guide/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.3951,
+          38.1643
+        ]
+      },
+      "properties": {
+        "name": "Otochaya",
+        "category": "cafe-bar",
+        "zone": "Zao Base · Café & Craft Beer",
+        "locationZh": "藏王溫泉 935-24（中央纜車山腳附近）",
+        "locationEn": "935-24 Zao Onsen (Near Central Ropeway)",
+        "hours": "11:30–20:00（週五至日 09:00 起）",
+        "hoursEn": "11:30–20:00 (09:00 Fri–Sun)",
+        "seats": 45,
+        "mustEatZh": "山形本地精釀啤酒 · 手沖咖啡 · 日式刨冰與定食",
+        "mustEatEn": "Local Craft Beer · Specialty Coffee · Kakigori & Meals",
+        "commentZh": "主打山形本地精釀啤酒同咖啡嘅文青茶屋，空間寬敞，滑完雪歎杯 Craft Beer 最寫意。",
+        "commentEn": "Local craft-beer & café spot near Central Ropeway serving regional brews, coffee, and warm meals.",
+        "sourceUrl": "https://zaoonsen3.wordpress.com/2023/02/27/zao-onsen-cafe-and-restaurant-guide/"
       }
     }
   ]

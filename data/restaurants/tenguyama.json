@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.97221, 43.17207] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.97221,
+          43.17207
+        ]
+      },
       "properties": {
         "name": "TENGUU CAFE (山頂展望台)",
         "zone": "Summit (532m)",
@@ -16,7 +22,8 @@
         "mustEatEn": "Tengu Soft Serve · Clam Chowder · Sunset Soda · Curry & Pasta",
         "commentZh": "小樽最高絕景窗邊吧檯，俯瞰小樽港同石狩灣（仲免費提供望遠鏡）；黃昏滑完順便睇埋北海道三大夜景兼飲熱湯或食天狗軟雪糕一流。",
         "commentEn": "Panoramic summit counter overlooking Otaru Harbour & Ishikari Bay (with free binoculars); great for clam chowder, Tengu soft serve, and Otaru's famous night view.",
-        "sourceUrl": "https://retty.me/area/PRE01/ARE446/SUB26101/100001676401/"
+        "sourceUrl": "https://retty.me/area/PRE01/ARE446/SUB26101/100001676401/",
+        "category": "cafe"
       }
     }
   ]

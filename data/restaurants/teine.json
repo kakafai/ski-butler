@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [141.19725, 43.07480] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.19725,
+          43.0748
+        ]
+      },
       "properties": {
         "name": "Hot Cafe 1023",
         "zone": "Highland Summit",
@@ -16,12 +22,19 @@
         "mustEatEn": "Pork Bun (¥380) · Red Bean Bun (¥290) · Hot Coffee & Udon",
         "commentZh": "海拔約 1,000m 山頂絕景位，靠窗吧檯直望札幌市區同石狩灣；屬輕食休息站（即棄餐具、微波加熱包點為主），滑完北壁或女子大回轉飲杯熱嘢一流，注意平日多數唔開。",
         "commentEn": "Panoramic 1,000m summit counter overlooking Sapporo & Ishikari Bay. Quick-bite rest stop (steamed buns, udon, hot drinks); mainly open weekends & holidays.",
-        "sourceUrl": "https://sapporo-teine.com/snow/facilities/hotcafe"
+        "sourceUrl": "https://sapporo-teine.com/snow/facilities/hotcafe",
+        "category": "cafe"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [141.20380, 43.08385] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.2038,
+          43.08385
+        ]
+      },
       "properties": {
         "name": "Skadi",
         "zone": "Highland Base",
@@ -34,12 +47,19 @@
         "mustEatEn": "🥇 Katsu Curry · 🥈 Teine Spicy Tonkotsu Ramen · 🥉 Sapporo Veggie Miso Ramen · Zangi Mayo Don · An-Croissant",
         "commentZh": "手稻最大間主餐廳（支援手機預先落單），官方銷量第 1 係炸豬排咖喱、第 2 係帶微辣嘅手稻豚骨拉麵；Retty 食評大推炸雞蛋黃醬丼（¥1,100 夠大碗）同酥脆紅豆牛角包，職員私心推介脆麵芡汁炒麵。",
         "commentEn": "Teine's largest 650-seat flagship cafeteria (mobile order supported). Top sellers: Katsu Curry & Teine spicy tonkotsu ramen; reviewers praise the hearty Zangi Mayo Don & crispy An-Croissant.",
-        "sourceUrl": "https://sapporo-teine.com/snow/blog/%E3%80%8C%E3%83%86%E3%82%A4%E3%83%8D%E3%81%AE%E3%82%B2%E3%83%AC%E9%A3%9F%E3%80%8D%E6%B3%A8%E6%96%87%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%92%E3%81%94%E7%B4%B9%E4%BB%8B%EF%BC%81"
+        "sourceUrl": "https://sapporo-teine.com/snow/blog/%E3%80%8C%E3%83%86%E3%82%A4%E3%83%8D%E3%81%AE%E3%82%B2%E3%83%AC%E9%A3%9F%E3%80%8D%E6%B3%A8%E6%96%87%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%92%E3%81%94%E7%B4%B9%E4%BB%8B%EF%BC%81",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [141.21080, 43.09475] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.2108,
+          43.09475
+        ]
+      },
       "properties": {
         "name": "Ullr",
         "zone": "Olympia Base",
@@ -52,12 +72,19 @@
         "mustEatEn": "Fresh-Baked Pizza · Omurice & Rice Bowls · Curry & Ramen · Drink Bar",
         "commentZh": "Olympia 區主力餐廳，全場餐單選擇最多，大窗望晒成條白樺雪道；適合一家大細或練完初中級道坐低慢慢食 Pizza 兼嘆 Drink Bar。",
         "commentEn": "Main Olympia Zone dining hall with the widest menu—freshly baked pizza, rice bowls, and a self-serve drink bar overlooking the Shirakaba slope.",
-        "sourceUrl": "https://sapporo-teine.com/snow/facilities/restaurant"
+        "sourceUrl": "https://sapporo-teine.com/snow/facilities/restaurant",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [141.20975, 43.09595] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.20975,
+          43.09595
+        ]
+      },
       "properties": {
         "name": "North Maple",
         "zone": "Olympia Shirakaba",
@@ -70,7 +97,33 @@
         "mustEatEn": "Burgers · Beef Sukiyaki Bowl · Curry · Steamed Pork Bun",
         "commentZh": "Olympia 區唯一開埋夜場時段嘅 Cafe 休息站，滑夜場必靠佢醫肚；高峰期（1–2 月午市）較易爆滿，3 月或傍晚就位多好坐。",
         "commentEn": "The only eatery open for Olympia night skiing; casual burgers, sukiyaki bowls, and warm snacks right by the Shirakaba lifts.",
-        "sourceUrl": "https://watabi.org/en/articles/sapporo-teine-ski-guide"
+        "sourceUrl": "https://watabi.org/en/articles/sapporo-teine-ski-guide",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.2033,
+          43.0834
+        ]
+      },
+      "properties": {
+        "name": "K-Lounge",
+        "category": "cafe",
+        "zone": "Highland · Café Lounge",
+        "locationZh": "Highland Ski Center 3F（付費休息室）",
+        "locationEn": "Highland Ski Center 3F (Paid Lounge)",
+        "hours": "09:00–16:30",
+        "hoursEn": "09:00–16:30",
+        "seats": 40,
+        "mustEatZh": "無限任飲熱咖啡及飲品 · 舒適梳化除雪靴休息區",
+        "mustEatEn": "Unlimited Coffee & Soft Drinks · Sofa Boot-Off Lounge",
+        "commentZh": "入場費 ¥2,000（可即日自由出入），除雪靴坐梳化歎熱咖啡避開食堂人潮。",
+        "commentEn": "Quiet paid lounge (¥2,000, re-entry all day) with sofas and complimentary coffee—great escape from cafeteria crowds.",
+        "sourceUrl": "https://sapporo-teine.com/snow/lang/en/facilities/"
       }
     }
   ]

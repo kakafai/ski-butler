@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.21230, 43.69528] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.2123,
+          43.69528
+        ]
+      },
       "properties": {
         "name": "Trattoria & Pizzeria Monte751",
         "zone": "Summit (751m)",
@@ -16,12 +22,19 @@
         "mustEatEn": "Wood-Fired Pizza · Pasta · Local Sausage",
         "commentZh": "山頂暖爐意式餐廳，連唔滑雪嘅遊客都會專登搭 Gondola 上嚟食；對住道北樹氷絕景食正宗 Pizza 同 Pasta，記得 14:00 前入座。",
         "commentEn": "Fireside Italian restaurant at the 751m summit—so good that non-skiers ride the gondola up just for its pizzas, pasta, and rime-ice views.",
-        "sourceUrl": "https://www.kamui-skilinks.com/restaurant/"
+        "sourceUrl": "https://www.kamui-skilinks.com/restaurant/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.18762, 43.70490] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.18762,
+          43.7049
+        ]
+      },
       "properties": {
         "name": "Center House 2F & らぁめん食堂 NOBu",
         "zone": "Base 2F",
@@ -34,7 +47,33 @@
         "mustEatEn": "Authentic Asahikawa Ramen (NOBu) · Imo-Buta Pork Bowl · Katsu Curry",
         "commentZh": "500 席大食堂加埋拉麵專門店 NOBu，必試地道旭川風味拉麵同旭川名產「芋豚」精力丼，同層 Links Cafe 仲有新鮮麵包同湯。",
         "commentEn": "500-seat base dining hall featuring authentic Asahikawa ramen shop NOBu, local Imo-Buta pork stamina bowls, katsu curry, and Links Cafe bakery.",
-        "sourceUrl": "https://www.kamui-skilinks.com/restaurant/"
+        "sourceUrl": "https://www.kamui-skilinks.com/restaurant/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.1882,
+          43.7044
+        ]
+      },
+      "properties": {
+        "name": "Links Cafe",
+        "category": "cafe",
+        "zone": "Kamui Base · Café",
+        "locationZh": "Center House 2F（望雪道吧枱位）",
+        "locationEn": "Center House 2F (Slope-View Counter)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 45,
+        "mustEatZh": "即焗手工麵包 · 熱咖啡 · 熱湯與甜品",
+        "mustEatEn": "Freshly Baked Bread · Hot Coffee · Soup & Sweets",
+        "commentZh": "神居山腳 Center House 望住雪道嘅咖啡角，即焗麵包配熱咖啡性價比高。",
+        "commentEn": "Cozy 2F slope-view café counter at Kamui base serving freshly baked bread, soup, sweets, and coffee.",
+        "sourceUrl": "https://www.kamui-skilinks.com/en/restaurant/"
       }
     }
   ]

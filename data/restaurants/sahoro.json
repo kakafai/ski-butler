@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.80780, 43.17400] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.8078,
+          43.174
+        ]
+      },
       "properties": {
         "name": "Restaurant Formalhaut (フォーマルハウト)",
         "zone": "Ski Center Base",
@@ -16,12 +22,19 @@
         "mustEatEn": "🥇 Tokachi Specialty Pork Bowl (¥1,500) · Curry · Ramen",
         "commentZh": "由酒店廚師團隊掌廚嘅主食堂，水準比一般雪場餐廳高，必食十勝名物秘製甜醬炭燒豚丼（¥1,500）。",
         "commentEn": "Run by the resort hotel's kitchen team—famous for authentic Tokachi-style Pork Bowl (¥1,500) with rich house tare sauce.",
-        "sourceUrl": "https://sahoro-resort.com/winter/ski/gere-shoku"
+        "sourceUrl": "https://sahoro-resort.com/winter/ski/gere-shoku",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [142.81148, 43.16700] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.81148,
+          43.167
+        ]
+      },
       "properties": {
         "name": "Hana-Mori-Kuma (花森熊)",
         "zone": "Sahoro Hotel",
@@ -34,7 +47,8 @@
         "mustEatEn": "Tokachi Cheese Fondue · Fresh Pizza · Desserts",
         "commentZh": "酒店內洋食 Cafe 餐廳，適合想坐得舒服啲嘆熱辣辣芝士火鍋、Pizza 同十勝甜品。",
         "commentEn": "Cozy hotel cafe-restaurant offering hot Tokachi cheese fondue, pizzas, and sweets.",
-        "sourceUrl": "https://skiski.jp/snowcomi/2018-068/"
+        "sourceUrl": "https://skiski.jp/snowcomi/2018-068/",
+        "category": "cafe"
       }
     }
   ]

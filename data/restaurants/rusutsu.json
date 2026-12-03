@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.92840, 42.73610] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9284,
+          42.7361
+        ]
+      },
       "properties": {
         "name": "Isola 2000",
         "zone": "Mt. Isola Base",
@@ -16,12 +22,19 @@
         "mustEatEn": "Tokachi Herb Beef / Rusutsu Pork · Sourdough Clam Chowder (¥2,200) · Pork Bowl (¥1,200)",
         "commentZh": "滑完 3.5km Isola Grand Course 終點站，近年翻新木系風格兼設酒水吧；食客讚豚丼加溫玉夠飽肚兼支援電子支付，想食豪啲可以揀海鮮同牛扒。",
         "commentEn": "Reward at the end of the 3.5km Isola Grand Course. Newly renovated wood interior with bar; reviewers praise the hearty pork bowl and signature sourdough clam chowder.",
-        "sourceUrl": "https://rusutsu.com/en/dining/isola2000/menu/"
+        "sourceUrl": "https://rusutsu.com/en/dining/isola2000/menu/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.93895, 42.72045] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.93895,
+          42.72045
+        ]
+      },
       "properties": {
         "name": "Steamboat",
         "zone": "Mt. Isola",
@@ -34,12 +47,19 @@
         "mustEatEn": "Melting Omelette Rice · Seafood Bowl (¥1,480) · Spicy Miso Ramen · Paletas Fruit Bar",
         "commentZh": "位於 Mt. Isola 最遠端，官網點名「半熟蛋包飯」係全場最人氣；Retty 食評驚喜大推雪場罕見嘅海鮮丼同辛味噌拉麵，甜品必試 Paletas 雪條。",
         "commentEn": "Farthest point on Mt. Isola; famous for its Melting Omelette Rice, rare on-mountain seafood bowl, spicy miso ramen, and Paletas frozen fruit bars.",
-        "sourceUrl": "https://rusutsu.com/en/dining/steamboat/menu/"
+        "sourceUrl": "https://rusutsu.com/en/dining/steamboat/menu/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.89985, 42.74930] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.89985,
+          42.7493
+        ]
+      },
       "properties": {
         "name": "Horn",
         "zone": "West Mt. Base",
@@ -52,12 +72,19 @@
         "mustEatEn": "Rusutsu Pork Cutlet Bowl (¥1,500) · Katsu Curry (¥1,700) · Sapporo-ki Onion Ramen",
         "commentZh": "緊鄰 West Gondola、租板店同滑雪學校，位置最就腳；主打留壽都本地豬扒飯同札幌黃洋蔥拉麵，快食醫肚性價比高。",
         "commentEn": "Conveniently located at West Mt. base near rentals and ski school. Known for local Rusutsu pork katsu bowls, katsu curry, and Sapporo-ki onion ramen.",
-        "sourceUrl": "https://rusutsu.com/en/dining/horn/menu/"
+        "sourceUrl": "https://rusutsu.com/en/dining/horn/menu/",
+        "category": "restaurant"
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.91085, 42.73685] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.91085,
+          42.73685
+        ]
+      },
       "properties": {
         "name": "Lone Star",
         "zone": "East Mt. Base",
@@ -70,6 +97,57 @@
         "mustEatEn": "Burgers · Curry Rice · Hot Ramen · Fried Chicken & Fries",
         "commentZh": "連接 West 同 Isola 嘅必經轉乘點（East Gondola 1號線落車即到），唔想專程滑落山腳時最快手嘅補給站。",
         "commentEn": "Right at the East Gondola transfer hub between West Mt. and Mt. Isola—ideal for a quick burger, curry, or ramen refuel without heading back to the resort base.",
+        "sourceUrl": "https://rusutsu.com/en/dining/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.8992,
+          42.7488
+        ]
+      },
+      "properties": {
+        "name": "Névé Café",
+        "category": "cafe",
+        "zone": "Rusutsu Base · Café",
+        "locationZh": "Rusutsu Resort Hotel North Wing 2F",
+        "locationEn": "Rusutsu Resort Hotel North Wing 2F",
+        "hours": "09:00–17:00",
+        "hoursEn": "09:00–17:00",
+        "seats": 50,
+        "mustEatZh": "手沖及濃縮咖啡 · 北海道甜品蛋糕 · 輕食",
+        "mustEatEn": "Specialty Coffee · Hokkaido Pastries & Cakes",
+        "commentZh": "大落地玻璃望雪景嘅山腳咖啡館，滑到累想靜靜飲杯好咖啡同食甜品首選。",
+        "commentEn": "Bright, sunlit slope-side café with floor-to-ceiling windows—ideal for specialty coffee and desserts.",
+        "sourceUrl": "https://rusutsu.com/en/dining/neve-cafe/menu/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.9004,
+          42.7498
+        ]
+      },
+      "properties": {
+        "name": "Pub Cricket",
+        "category": "bar",
+        "zone": "Rusutsu Base · Bar",
+        "locationZh": "Rusutsu Resort Hotel（West Mt. 山腳）",
+        "locationEn": "Rusutsu Resort Hotel (West Mt. Base)",
+        "hours": "17:00–23:00",
+        "hoursEn": "17:00–23:00",
+        "seats": 70,
+        "mustEatZh": "北海道精釀生啤 · 燒烤串燒 · 美式漢堡",
+        "mustEatEn": "Draft Craft Beer · Grill & Pub Bites",
+        "commentZh": "West Mt. 山腳最熱鬧嘅 Ski-in Après-ski 酒吧，收工即刻飲啤酒食燒烤。",
+        "commentEn": "Lively ski-in après-ski pub at Rusutsu Resort Hotel serving draft beers and grill plates.",
         "sourceUrl": "https://rusutsu.com/en/dining/"
       }
     }
