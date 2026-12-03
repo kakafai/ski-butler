@@ -141,7 +141,7 @@ def normalize_lift_name(name):
 def extract_hours(text):
     if not text:
         return "--:--"
-    t = text.translate(str.maketrans("０１２３４５６７８９：～〜—", "0123456789:–––-"))
+    t = text.translate(str.maketrans("０１２３４５６７８９：～〜—", "0123456789:---"))
     m = re.search(r"\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?\s*[–\-~]\s*\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?", t, flags=re.I)
     if not m:
         return "--:--"
