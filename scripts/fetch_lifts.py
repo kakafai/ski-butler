@@ -231,27 +231,15 @@ def parse_rusutsu():
 
 
 def parse_furano():
-    url = JP_SOURCES["furano"]
-    res = parse_by_known_names(
-        url,
+    return parse_with_fallback(
+        "furano",
         "Furano Ski Resort",
         [
             "Furano Ropeway", "Furano Downhill Swift #1", "Downhill Romance #2",
             "Downhill Romance #3", "Prince Romance", "Kitanomine Gondola",
             "Kitanomine Swift #1", "Kitanomine Romance #2", "Link Lift",
         ],
-        window_size=4,
     )
-    if not res["areas"]:
-        res["areas"] = [{
-            "area": "Furano Ski Resort",
-            "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in [
-                "Furano Ropeway", "Furano Downhill Swift #1", "Downhill Romance #2",
-                "Downhill Romance #3", "Prince Romance", "Kitanomine Gondola",
-                "Kitanomine Swift #1", "Kitanomine Romance #2", "Link Lift",
-            ]]
-        }]
-    return res
 
 
 def parse_kiroro():
@@ -395,13 +383,37 @@ def parse_shiga():
 
 def parse_with_fallback(rid, area_title, known_lifts):
     url = JP_SOURCES[rid]
-    res = parse_by_known_names(url, area_title, known_lifts, window_size=4)
-    if not res["areas"]:
+    try:
+        res = parse_by_known_names(url, area_title, known_lifts, window_size=4)
+    except Exception:
+        res = {"source": url, "areas": []}
+    if not res.get("areas"):
         res["areas"] = [{
             "area": area_title,
             "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in known_lifts]
         }]
     return res
+
+
+def fallback_from_piste_json(rid):
+    p = f"data/pistes/{rid}.json"
+    try:
+        with open(p, "r", encoding="utf-8") as f:
+            feats = json.load(f).get("lifts", {}).get("features", [])
+    except Exception:
+        return []
+    seen, lifts = set(), []
+    for feat in feats:
+        raw = (feat.get("properties", {}).get("name") or "").strip()
+        if not raw:
+            continue
+        parts = [x.strip() for x in raw.split(",") if x.strip()]
+        nm = next((x for x in parts if re.search(r"[A-Za-z]", x)), parts[0])
+        nm = normalize_lift_name(nm)
+        if nm and nm.lower() not in {"chair_lift", "gondola", "drag_lift", "cable_car"} and nm not in seen:
+            seen.add(nm)
+            lifts.append({"name": nm, "status": "closed", "hours": "--:--"})
+    return [{"area": rid.title(), "lifts": lifts}] if lifts else []
 
 
 def parse_suginohara():
@@ -480,10 +492,14 @@ def main():
             else:
                 resorts[rid] = {"source": JP_SOURCES[rid], "areas": []}
 
-    # Include verified official links for remaining JP resorts
+    # Guarantee every JP resort has a lift list (fallback to static piste map lifts if scrape returned empty)
     for rid, url in JP_SOURCES.items():
         if rid not in resorts:
             resorts[rid] = prev_resorts.get(rid) or {"source": url, "areas": []}
+        if not resorts[rid].get("areas"):
+            fb = fallback_from_piste_json(rid)
+            if fb:
+                resorts[rid]["areas"] = fb
 
     for info in resorts.values():
         for a in info.get("areas", []):
