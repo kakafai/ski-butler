@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 15:42 JST",
+  "updatedAt": "2026-12-03 15:46 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -660,35 +660,20 @@
       "source": "https://en.nekoma.co.jp/liftguide/",
       "areas": [
         {
-          "area": "Nekoma",
+          "area": "North Area (NEKOMA)",
           "lifts": [
             {
-              "name": "第3ペアリフト",
-              "status": "closed",
-              "hours": "--:--"
+              "name": "Devil Cat Chair",
+              "status": "open",
+              "hours": "08:30–15:30"
             },
             {
-              "name": "Batow Chair",
-              "status": "closed",
-              "hours": "--:--"
+              "name": "Forest Cat Chair",
+              "status": "open",
+              "hours": "08:30–15:30"
             },
             {
               "name": "Excite Cat Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第3ロマンスリフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第1ペアリフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "First Chair",
               "status": "closed",
               "hours": "--:--"
             },
@@ -698,22 +683,17 @@
               "hours": "--:--"
             },
             {
-              "name": "Nyalts chair",
+              "name": "Friendly Cat Express",
               "status": "closed",
               "hours": "--:--"
-            },
+            }
+          ]
+        },
+        {
+          "area": "South Area (ALTS Bandai)",
+          "lifts": [
             {
-              "name": "Forest Cat Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Frozen Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第1ロマンスリフト",
+              "name": "Alts Express",
               "status": "closed",
               "hours": "--:--"
             },
@@ -728,37 +708,27 @@
               "hours": "--:--"
             },
             {
-              "name": "第2ペアリフト",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alts Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Friendly Cat Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mt. Bandai Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Devil Cat Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "第2ロマンスリフト",
+              "name": "Frozen Chair",
               "status": "closed",
               "hours": "--:--"
             },
             {
               "name": "Rock Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Batow Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "First Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Nyalts Chair",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1123,16 +1093,6 @@
               "hours": "--:--"
             },
             {
-              "name": "Sailer Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Vista Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
               "name": "Central Lift #2",
               "status": "closed",
               "hours": "--:--"
@@ -1143,12 +1103,12 @@
               "hours": "--:--"
             },
             {
-              "name": "Central Lift #5",
+              "name": "Sailer Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sailer Lift #2",
+              "name": "Vista Quad",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1219,6 +1179,41 @@
             },
             {
               "name": "Diamond #2 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+      "areas": [
+        {
+          "area": "Lotte Arai Resort",
+          "lifts": [
+            {
+              "name": "Arai Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku 1st Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku 2nd Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zendana Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kokenashi Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1374,36 +1369,6 @@
             },
             {
               "name": "Summit Family Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
-      "areas": [
-        {
-          "area": "Arai",
-          "lifts": [
-            {
-              "name": "Kokenashi Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku 1st Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Arai Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku 2nd Lift",
               "status": "closed",
               "hours": "--:--"
             }
