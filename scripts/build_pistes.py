@@ -10,7 +10,7 @@ def load_resorts():
     resorts = []
     for m in re.finditer(r"\{\s*id:\s*'([^']+)'[^}]*?country:\s*'([^']+)'[^}]*?lat:\s*([0-9.\-]+),\s*lon:\s*([0-9.\-]+)", html):
         lat, lon = float(m.group(3)), float(m.group(4))
-        resorts.append({"id": m.group(1), "min_lat": lat - 0.045, "max_lat": lat + 0.045, "min_lon": lon - 0.060, "max_lon": lon + 0.060, "pistes": [], "lifts": [], "stations": []})
+        resorts.append({"id": m.group(1), "min_lat": lat - 0.030, "max_lat": lat + 0.030, "min_lon": lon - 0.038, "max_lon": lon + 0.038, "pistes": [], "lifts": [], "stations": []})
     return resorts
 
 def download_json(url):
@@ -21,6 +21,7 @@ def download_json(url):
 def round_coords(coords):
     return [[round(pt[0], 5), round(pt[1], 5)] for pt in coords if len(pt) >= 2]
 
+EXCLUDE_BY_RESORT = {"niseko": ["moiwa", "weiss", "asahigaoka", "chisenupuri", "旭ヶ丘", "モイワ"]}
 resorts = load_resorts()
 for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
     geom = feat.get("geometry") or {}
@@ -32,6 +33,9 @@ for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").g
     if len(c) < 2: continue
     lon, lat = c[0][0], c[0][1]
     for r in resorts:
+        ex = EXCLUDE_BY_RESORT.get(r["id"], [])
+        sa_txt = json.dumps(props.get("skiAreas") or [], ensure_ascii=False).lower() + " " + (props.get("name") or "").lower()
+        if ex and any(k in sa_txt for k in ex): continue
         if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"]:
             raw_diff = (props.get("difficulty") or "easy").lower()
             level = "red" if raw_diff == "intermediate" else "black" if raw_diff in {"advanced", "expert"} else "orange" if raw_diff == "freeride" else "green"
@@ -48,6 +52,9 @@ for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").
     if len(c) < 2: continue
     lon, lat = c[0][0], c[0][1]
     for r in resorts:
+        ex = EXCLUDE_BY_RESORT.get(r["id"], [])
+        sa_txt = json.dumps(props.get("skiAreas") or [], ensure_ascii=False).lower() + " " + (props.get("name") or "").lower()
+        if ex and any(k in sa_txt for k in ex): continue
         if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"]:
             coords = round_coords(c)
             name = props.get("name") or ltype

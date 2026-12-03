@@ -929,7 +929,7 @@
           const pts = f.geometry.type === 'Point' ? [coords] : coords;
           pts.forEach(pt => {
             if (!Array.isArray(pt) || pt.length < 2) return;
-            if (Math.abs(pt[0] - r.lon) > 0.07 || Math.abs(pt[1] - r.lat) > 0.055) return;
+            if (Math.abs(pt[0] - r.lon) > 0.036 || Math.abs(pt[1] - r.lat) > 0.028) return;
             if (pt[0] < minLon) minLon = pt[0];
             if (pt[0] > maxLon) maxLon = pt[0];
             if (pt[1] < minLat) minLat = pt[1];
@@ -1183,7 +1183,7 @@
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#0f172a',
-                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 7.5, 5.8]
+                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 5.5, 4.2]
                 }
               },
               {
@@ -1199,7 +1199,7 @@
                     'closed', '#94a3b8',
                     ['case', ['==', ['get', 'kind'], 'gondola'], '#38bdf8', '#f8fafc']
                   ],
-                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 4.2, 2.8]
+                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 3.2, 2.2]
                 }
               },
               {
@@ -1207,7 +1207,7 @@
                 type: 'circle',
                 source: 'ski-stations',
                 paint: {
-                  'circle-radius': ['case', ['==', ['get', 'kind'], 'gondola'], 6.0, 4.5],
+                  'circle-radius': ['case', ['==', ['get', 'kind'], 'gondola'], 4.2, 3.0],
                   'circle-color': [
                     'match', ['get', 'liveStatus'],
                     'open', '#10b981',
@@ -1216,7 +1216,7 @@
                     '#1e293b'
                   ],
                   'circle-stroke-color': '#ffffff',
-                  'circle-stroke-width': 2
+                  'circle-stroke-width': 1.4
                 }
               }
             ]
