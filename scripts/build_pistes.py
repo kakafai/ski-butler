@@ -12,7 +12,7 @@ RESORT_RADIUS = {
     "sahoro": (0.024, 0.030),
     "bankei": (0.016, 0.020), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
     "zao": (0.030, 0.038), "nekoma": (0.028, 0.018), "arai": (0.038, 0.045),
-    "suginohara": (0.036, 0.042), "madarao": (0.024, 0.032), "mtt": (0.024, 0.030),
+    "suginohara": (0.032, 0.030), "madarao": (0.024, 0.032), "mtt": (0.024, 0.030),
     "shiga": (0.052, 0.060), "yunding": (0.028, 0.036), "beidahu": (0.032, 0.040),
     "songhua": (0.030, 0.038), "yongpyong": (0.032, 0.040),
 }
@@ -20,7 +20,7 @@ EXCLUDE_BY_RESORT = {
     "niseko": ["moiwa", "weiss", "asahigaoka", "chisenupuri", "旭ヶ丘", "モイワ"],
     "moiwa": ["annupuri", "hirafu", "hanazono", "niseko village", "アンヌプリ", "dream quad", "jumbo", "ドリーム", "ジャンボ"],
     "appi": ["セントラル第5", "central fifth", "ザイラー第2", "sailer second"],
-    "zao": ["katta", "刈田"],
+    "zao": ["katta", "刈田", "liza", "ライザ"], 
     "nekoma": ["第1ペア", "第2ペア", "第3ペア", "第1ロマンス", "第2ロマンス", "第3ロマンス", "磐梯山", "bandai ropeway", "inawashiro", "urabandai"],
     "suginohara": ["akakura", "ikenotaira", "赤倉", "池の平"],
     "madarao": ["1st pair", "2nd pair", "第1ペア", "第2ペア", "tangram", "タングラム"],
@@ -47,7 +47,7 @@ def normalize_lift_name(name):
     s = re.sub(r"([A-Za-z])#(\d+)", r"\1 #\2", s)
     s = re.sub(r"\s*-\s*\d+\s*Person\b", "", s, flags=re.I)
     if s == s.upper(): s = s.title()
-    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Life 22", "Lift 22").replace("뉴레드", "뉴레드, New Red")
+    s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Life 22", "Lift 22").replace("뉴레드", "뉴레드, New Red").replace("Chou #1", "Chuo #1").replace("山麓線, 1 Zao Ropeway Sanchosen", "山麓線, 1 Zao Ropeway Sanrokusen")
     return re.sub(r"\s+", " ", s).strip()
 
 def load_resorts():

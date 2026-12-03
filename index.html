@@ -304,13 +304,13 @@
     }
     .lift-area-title:first-child { margin-top: 0; }
     .lift-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: grid; grid-template-columns: 1fr 82px 64px; align-items: center; gap: 8px;
       padding: 8px 10px; background: var(--surface-2); border-radius: 10px; margin-bottom: 5px;
       font-size: 12.5px;
     }
-    .lift-name { flex: 1; font-weight: 600; }
-    .lift-hours { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .lift-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .lift-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lift-hours { font-size: 11px; color: var(--muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    .lift-pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; text-align: center; }
     .lift-pill.open { background: rgba(234, 88, 12, 0.2); color: #fb923c; }
     .lift-pill.standby { background: rgba(21, 128, 61, 0.22); color: #bef264; }
     .lift-pill.closed { background: rgba(148, 163, 184, 0.18); color: #94a3b8; }
@@ -349,10 +349,7 @@
         <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
         <button id="langEn" onclick="setLang('en')">EN</button>
       </div>
-      <div class="seg">
-        <button id="unitMetric" class="active" onclick="setUnit('metric')">公制 °C</button>
-        <button id="unitImperial" onclick="setUnit('imperial')">英制 °F</button>
-      </div>
+
       <button class="refresh-btn" id="refreshBtn" onclick="fetchAllData(); loadLiftStatus();">
         <span class="spin">↻</span>
         <span id="refreshLabel">刷新</span>
@@ -614,7 +611,7 @@
 
     let state = {
       lang: localStorage.getItem('sb_lang') || 'zh',
-      unit: localStorage.getItem('sb_unit') || 'metric',
+      unit: 'metric',
       filter: FILTERS.some(f => f.id === localStorage.getItem('sb_filter')) ? localStorage.getItem('sb_filter') : 'hokkaido',
       resortId: RESORTS.some(r => r.id === localStorage.getItem('sb_resort')) ? localStorage.getItem('sb_resort') : 'niseko',
       rider: localStorage.getItem('sb_rider') || 'men',
@@ -834,13 +831,7 @@
       if (mapInstance) renderMapMarkers();
     }
 
-    function setUnit(u) {
-      state.unit = u; localStorage.setItem('sb_unit', u);
-      document.getElementById('unitMetric').classList.toggle('active', u === 'metric');
-      document.getElementById('unitImperial').classList.toggle('active', u === 'imperial');
-      if (state.data) renderAll();
-      if (mapInstance) renderMapMarkers();
-    }
+    function setUnit() { state.unit = 'metric'; }
 
     function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
@@ -1733,8 +1724,7 @@
 
     document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
     document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
-    document.getElementById('unitMetric').classList.toggle('active', state.unit === 'metric');
-    document.getElementById('unitImperial').classList.toggle('active', state.unit === 'imperial');
+
     document.getElementById('riderMen').classList.toggle('active', state.rider === 'men');
     document.getElementById('riderWomen').classList.toggle('active', state.rider === 'women');
     async function loadLiftStatus() {
@@ -1764,6 +1754,9 @@
       }
 
       let openCnt = 0, standbyCnt = 0, totalCnt = 0;
+      const fmtLiftName = nm => r.country === 'JP'
+        ? (nm || '').replace(/\b(?:1st|First)\b/gi, '#1').replace(/\b(?:2nd|Second)\b/gi, '#2').replace(/\b(?:3rd|Third)\b/gi, '#3').replace(/\b([4-9])th\b/gi, '#$1').replace(/\s+#/g, ' #').replace(/\s+/g, ' ').trim()
+        : (nm || '');
       const htmlAreas = entry.areas.map(a => {
         const rows = a.lifts.map(l => {
           const st = effectiveLiftStatus(l, r);
@@ -1771,8 +1764,8 @@
           if (st === 'open') openCnt++;
           else if (st === 'standby') standbyCnt++;
           const stText = st === 'open' ? (isEn ? 'Open' : '運行中') : st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : (isEn ? 'Closed' : '停運');
-          const hrHtml = (l.hours && l.hours !== '--:--') ? `<span class="lift-hours">${l.hours}</span>` : '';
-          return `<div class="lift-row"><span class="lift-name">${l.name}</span>${hrHtml}<span class="lift-pill ${st}">${stText}</span></div>`;
+          const hrHtml = `<span class="lift-hours">${(l.hours && l.hours !== '--:--') ? l.hours : ''}</span>`;
+          return `<div class="lift-row"><span class="lift-name">${fmtLiftName(l.name)}</span>${hrHtml}<span class="lift-pill ${st}">${stText}</span></div>`;
         }).join('');
         return `<div class="lift-area-title">${a.area}</div>${rows}`;
       }).join('');

@@ -131,6 +131,10 @@ def normalize_lift_name(name):
         return exact_map[s]
     s = re.sub(r"\b(\w+)\s+\1\b", r"\1", s, flags=re.I)
     s = re.sub(r"\bNo\.?\s*(\d+)\b", r"#\1", s, flags=re.I)
+    s = re.sub(r"\b(?:1st|First)\b", "#1", s, flags=re.I)
+    s = re.sub(r"\b(?:2nd|Second)\b", "#2", s, flags=re.I)
+    s = re.sub(r"\b(?:3rd|Third)\b", "#3", s, flags=re.I)
+    s = re.sub(r"\b([4-9])th\b", r"#\1", s, flags=re.I)
     s = re.sub(r"([A-Za-z])#(\d+)", r"\1 #\2", s)
     s = re.sub(r"\s*-\s*\d+\s*Person\b", "", s, flags=re.I)
     if s == s.upper():
@@ -600,10 +604,12 @@ def parse_shiga():
             cur_area = txt.rstrip(".").title()
             cur_lifts = []
             continue
-        if cur_area and ("Lift" in txt or "Gondola" in txt) and ("Opening Hours" in txt or any(k in txt for k in ["Closed", "Open", "Operating", "Not Operating"])):
+        if cur_area and ("Lift" in txt or "Gondola" in txt) and ("Opening Hours" in txt or any(k in txt for k in ["Closed", "Open", "Operating", "Not Operating", "Coming Soon", "Weather Pending"])):
+            if any(k in txt.lower() for k in ["course", "gelende", "connection", "beginner", "intermediate", "advanced"]):
+                continue
             st = infer_status(txt.replace("Opening Hours", ""))
             hrs = extract_hours(txt)
-            clean_name = re.sub(r"^\d+[A-Z]?\s*(Closed|Not Operating|Operating|Open)\s*", "", txt, flags=re.I)
+            clean_name = re.sub(r"^\d+(?:-[a-z]+|[A-Z])?\s*(?:Coming Soon|Weather Pending|Partially Open|Not Operating|Operating|Closed|Open)\s*", "", txt, flags=re.I)
             clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
             if clean_name and len(clean_name) > 2:
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
