@@ -602,7 +602,11 @@ def parse_shiga():
         if txt.endswith("SKI AREA") or txt.endswith("SKI AREA."):
             if cur_area and cur_lifts:
                 areas.append({"area": cur_area, "lifts": cur_lifts})
-            cur_area = txt.rstrip(".").title()
+            area_title = txt.rstrip(".").title()
+            if any(k in area_title.lower() for k in ["kumanoyu", "yokoteyama", "shibutoge"]):
+                cur_area = None
+            else:
+                cur_area = area_title
             cur_lifts = []
             continue
         if cur_area and ("Lift" in txt or "Gondola" in txt) and ("Opening Hours" in txt or any(k in txt for k in ["Closed", "Open", "Operating", "Not Operating", "Coming Soon", "Weather Pending"])):

@@ -13,16 +13,18 @@ RESORT_RADIUS = {
     "bankei": (0.016, 0.020), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
     "zao": (0.030, 0.038), "nekoma": (0.028, 0.018), "arai": (0.038, 0.045),
     "suginohara": (0.032, 0.030), "madarao": (0.024, 0.032), "mtt": (0.024, 0.030),
-    "shiga": (0.085, 0.065), "yunding": (0.028, 0.036), "beidahu": (0.032, 0.040),
+    "shiga": (0.042, 0.060), "yunding": (0.028, 0.036), "beidahu": (0.032, 0.040),
     "songhua": (0.030, 0.038), "yongpyong": (0.032, 0.040),
 }
 EXCLUDE_BY_RESORT = {
     "niseko": ["moiwa", "weiss", "asahigaoka", "chisenupuri", "旭ヶ丘", "モイワ"],
     "moiwa": ["annupuri", "hirafu", "hanazono", "niseko village", "アンヌプリ", "dream quad", "jumbo", "ドリーム", "ジャンボ"],
     "appi": ["セントラル第5", "central fifth", "ザイラー第2", "sailer second"],
+    "kiroro": ["asari #1", "朝里第１", "朝里第1"],
+    "sahoro": ["#4 lift", "第4リフト"],
     "zao": ["katta", "刈田", "liza", "ライザ"], 
     "nekoma": ["第1ペア", "第2ペア", "第3ペア", "第1ロマンス", "第2ロマンス", "第3ロマンス", "磐梯山", "bandai ropeway", "inawashiro", "urabandai", "hoshino resorts nekoma mountain", "星野リゾート 猫魔スキー場"],
-    "suginohara": ["akakura", "ikenotaira", "赤倉", "池の平", "hotel a course"],
+    "suginohara": ["akakura", "ikenotaira", "赤倉", "池の平", "hotel a course", "kaname", "カナメ"],
     "madarao": ["1st pair", "2nd pair", "第1ペア", "第2ペア", "tangram", "タングラム", "momo downhill", "anzu downhill", "budosawa", "budodani"],
     "bankei": ["moiwayama", "藻岩山"],
     "tenguyama": ["asarigawa", "朝里川", "onze"],
@@ -148,9 +150,11 @@ def point_allowed(rid, pt):
         return False
     if rid == "nekoma" and lon > 140.054:
         return False
-    if rid == "suginohara" and (lon > 138.152 or lat > 36.878):
+    if rid == "suginohara" and (lon > 138.152 or lat > 36.8770):
         return False
     if rid == "madarao" and lon < 138.270:
+        return False
+    if rid == "shiga" and lat < 36.705:
         return False
     return True
 
