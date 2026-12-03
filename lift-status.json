@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 15:30 JST",
+  "updatedAt": "2026-12-03 15:42 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -89,7 +89,7 @@
           "lifts": [
             {
               "name": "Ace Gondola",
-              "status": "open",
+              "status": "closed",
               "hours": "8:30–15:30"
             },
             {
@@ -104,7 +104,7 @@
             },
             {
               "name": "Ace Quad Lift #3",
-              "status": "open",
+              "status": "closed",
               "hours": "8:40–15:30"
             },
             {
@@ -144,7 +144,7 @@
             },
             {
               "name": "Hanazono Lift #1",
-              "status": "open",
+              "status": "closed",
               "hours": "8:30–15:30"
             },
             {
@@ -162,55 +162,55 @@
       ]
     },
     "furano": {
-      "source": "https://www.princehotels.co.jp/ski/furano/informations/snowreport",
+      "source": "https://furapuri.com/ski/",
       "areas": [
         {
           "area": "Furano Ski Resort",
           "lifts": [
             {
               "name": "Furano Ropeway",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:30–15:00"
             },
             {
               "name": "Furano Downhill Swift #1",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–16:00"
             },
             {
               "name": "Downhill Romance #2",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:40–15:00"
             },
             {
               "name": "Downhill Romance #3",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–16:00"
             },
             {
               "name": "Prince Romance",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–16:00"
             },
             {
               "name": "Kitanomine Gondola",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–16:00"
             },
             {
               "name": "Kitanomine Swift #1",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:30–16:00"
             },
             {
               "name": "Kitanomine Romance #2",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "8:45–16:00"
             },
             {
               "name": "Link Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "9:00–16:00"
             }
           ]
         }
@@ -338,23 +338,18 @@
               "hours": "--:--"
             },
             {
-              "name": "Asari #1 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
               "name": "Asari #2 Express",
               "status": "closed",
               "hours": "--:--"
             },
             {
               "name": "Yoichi #1 Express",
-              "status": "open",
+              "status": "closed",
               "hours": "9:00–15:30"
             },
             {
               "name": "Yoichi #2 Lift",
-              "status": "open",
+              "status": "closed",
               "hours": "9:15–15:30"
             },
             {
@@ -374,7 +369,7 @@
             },
             {
               "name": "Family Lift",
-              "status": "open",
+              "status": "closed",
               "hours": "9:00–15:30"
             },
             {
@@ -399,7 +394,7 @@
             },
             {
               "name": "Panorama #2",
-              "status": "open",
+              "status": "standby",
               "hours": "9:00–15:30"
             },
             {
@@ -989,7 +984,7 @@
             },
             {
               "name": "Yakebitaiyama 4th Romance Lift",
-              "status": "open",
+              "status": "closed",
               "hours": "--:--"
             }
           ]
@@ -999,12 +994,12 @@
           "lifts": [
             {
               "name": "Okushiga Kogen Gondola",
-              "status": "open",
+              "status": "closed",
               "hours": "--:--"
             },
             {
               "name": "Okushiga Kogen 1st",
-              "status": "open",
+              "status": "closed",
               "hours": "--:--"
             },
             {
@@ -1014,7 +1009,7 @@
             },
             {
               "name": "Okushiga Kogen 3rd Rapid",
-              "status": "open",
+              "status": "closed",
               "hours": "--:--"
             },
             {
@@ -1039,7 +1034,7 @@
             },
             {
               "name": "Kumanoyu 2nd Pair B",
-              "status": "open",
+              "status": "closed",
               "hours": "08:30–16:30"
             },
             {
@@ -1079,7 +1074,7 @@
             },
             {
               "name": "Yokoteyama 4th",
-              "status": "open",
+              "status": "closed",
               "hours": "08:45–16:10"
             },
             {
