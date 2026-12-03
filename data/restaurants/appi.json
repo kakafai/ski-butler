@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.97050, 40.00100] },
+      "properties": {
+        "name": "Appi Plaza Food Court & 八幡平",
+        "zone": "Appi Plaza Base",
+        "locationZh": "Appi Plaza（Appi Gondola 山腳基地）",
+        "locationEn": "Appi Plaza (Appi Gondola Base)",
+        "hours": "10:30–17:00 (週末部分至 19:30)",
+        "hoursEn": "10:30–17:00 (Wknds -19:30)",
+        "seats": 800,
+        "mustEatZh": "🥇 盛岡冷麵（郷土料理八幡平）· 安比牧場高達芝士溫玉燒咖喱 · 牛筋拉麵",
+        "mustEatEn": "🥇 Morioka Reimen (Cold Noodles) · Appi Gouda Baked Cheese Curry · Beef Tendon Ramen",
+        "commentZh": "東北最大規模山腳美食廣場，必試岩手三大麵之一「盛岡冷麵」，仲有酒店總廚監修嘅安比牧場高達芝士燒咖喱同牛筋拉麵。",
+        "commentEn": "Massive base food hall featuring岩手's famous Morioka Reimen noodles, Appi farm Gouda baked cheese curry, and beef tendon ramen.",
+        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.96028, 39.97816] },
+      "properties": {
+        "name": "Little Rabbit (リトルラビット)",
+        "zone": "Summit / Mid",
+        "locationZh": "Appi Gondola 山頂站",
+        "locationEn": "Appi Gondola Summit Station",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 120,
+        "mustEatZh": "安比高原鮮奶蒙布朗軟雪糕 (Mont Blanc Soft) · 漢堡 · 咖喱",
+        "mustEatEn": "Appi Milk Mont Blanc Soft Serve · Burgers · Curry",
+        "commentZh": "山頂站歇腳點，除咗漢堡同咖喱，即場擠絲嘅安比高原鮮奶「蒙布朗軟雪糕」係全場人氣打卡甜品。",
+        "commentEn": "Summit refuel spot serving burgers and curry, plus its viral freshly piped Appi Milk Mont Blanc soft serve.",
+        "sourceUrl": "https://www.appi.co.jp/snow-mountain-resort/food/"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [142.32526, 43.32779] },
+      "properties": {
+        "name": "Restaurant Downhill",
+        "zone": "Furano Summit",
+        "locationZh": "富良野纜車山頂站（Furano Ropeway 上站）",
+        "locationEn": "Furano Ropeway Top Station",
+        "hours": "10:00–14:30",
+        "hoursEn": "10:00–14:30",
+        "seats": 220,
+        "mustEatZh": "北海道炸雞咖喱 (Zangi Curry) · 1kg 巨無霸薯條 · 炸雞烏冬／蕎麥麵",
+        "mustEatEn": "Zangi Fried Chicken Curry · 1kg French Fries · Chicken Tempura Soba/Udon",
+        "commentZh": "坐富良野纜車直達山頂，可以一邊望雪景一邊食地道北海道炸雞（Zangi）咖喱同熱湯麵；食客讚價錢比山腳酒店親民，1kg 薯條最啱一班人 share。",
+        "commentEn": "Top-of-the-ropeway cafeteria praised for affordable slope-side lunches—Hokkaido Zangi curry, hot soba/udon, and shareable 1kg fries.",
+        "sourceUrl": "https://wanderlog.com/place/details/11220075/restaurant-downhill"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [142.35344, 43.32547] },
+      "properties": {
+        "name": "Furano Ropeway Base Dining",
+        "zone": "Furano Zone Base",
+        "locationZh": "富良野纜車山腳（New Furano Prince 旁）",
+        "locationEn": "Furano Ropeway Base (by Prince Hotel)",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 300,
+        "mustEatZh": "富良野拉麵 · 日式咖喱 · 北海道乳製品甜品",
+        "mustEatEn": "Furano Ramen · Japanese Curry · Hokkaido Dairy Sweets",
+        "commentZh": "Furano Zone 山腳基地，滑完夜場或搭完纜車落嚟最方便歇腳食拉麵同咖喱。",
+        "commentEn": "Convenient Furano Zone base stop right by the ropeway and Prince Hotel for ramen, curry, and warm breaks.",
+        "sourceUrl": "https://www.princehotels.co.jp/ski/furano/winter/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [142.36011, 43.34390] },
+      "properties": {
+        "name": "Kitanomine Terminal Dining",
+        "zone": "Kitanomine Base",
+        "locationZh": "北之峰纜車站（Kitanomine Gondola 山腳）",
+        "locationEn": "Kitanomine Gondola Base Terminal",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 240,
+        "mustEatZh": "味噌拉麵 · 炸豬排飯 · 富良野湯咖喱（周邊步行可達）",
+        "mustEatEn": "Miso Ramen · Katsudon · Furano Soup Curry nearby",
+        "commentZh": "北之峰區主基地，附近仲有富良野出名嘅湯咖喱名店同蕎麥麵屋，想食地道餐廳揀北之峰落腳最就腳。",
+        "commentEn": "Kitanomine Zone base hub with easy access to classic ski-lodge bowls and renowned local Furano soup curry and soba spots.",
+        "sourceUrl": "https://japanskiexperience.com/furano/restaurants/"
+      }
+    }
+  ]
+}

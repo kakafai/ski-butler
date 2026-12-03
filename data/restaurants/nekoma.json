@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.03711, 37.60326] },
+      "properties": {
+        "name": "The Rider's (ザ・ライダーズ)",
+        "zone": "South Mid-Mountain",
+        "locationZh": "南區山腰（Black Valley Express 旁）",
+        "locationEn": "South Mid-Mountain (by Black Valley Express)",
+        "hours": "11:00–14:00 (飲品小食 9:00–15:00)",
+        "hoursEn": "11:00–14:00 (Drinks 9:00–15:00)",
+        "seats": 120,
+        "mustEatZh": "🥇 招牌 Rider's 牛肉漢堡 · 精釀啤酒",
+        "mustEatEn": "🥇 Signature Rider's Burger · Craft Beer",
+        "commentZh": "官網重點推介山腰漢堡店，2025/26 季全新升級多汁牛肉漢堡配精釀啤酒，店內仲有桌球檯同小型滑板坡道，氣氛最潮。",
+        "commentEn": "Nekoma's signature mid-mountain burger & craft beer hangout—newly upgraded Rider's Burger, plus pool tables and a mini skate ramp inside.",
+        "sourceUrl": "https://www.nekoma.co.jp/food/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.03397, 37.58699] },
+      "properties": {
+        "name": "磐梯食堂 (Bandai Shokudo)",
+        "zone": "South Base",
+        "locationZh": "南區 Resort Center WEST 1F（Alts Express 旁）",
+        "locationEn": "South Resort Center WEST 1F",
+        "hours": "11:00–14:00 (部分日子 16:00– 有晚市)",
+        "hoursEn": "11:00–14:00",
+        "seats": 450,
+        "mustEatZh": "會津名物磐梯醬汁豬排丼 (Source Katsudon) · 香辣炸豬排咖喱",
+        "mustEatEn": "Aizu Bandai Sauce Katsudon · Spicy Katsu Curry",
+        "commentZh": "南區最大食堂，必試福島會津靈魂美食「甜辣醬汁炸豬排丼」，同大份量微辣炸豬排咖喱。",
+        "commentEn": "Main South Base dining hall featuring Aizu's soul food—Bandai Sauce Katsudon—alongside hearty spicy katsu curry.",
+        "sourceUrl": "https://www.nekoma.co.jp/food/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [140.03755, 37.62635] },
+      "properties": {
+        "name": "猫魔食堂 (Nekoma Shokudo)",
+        "zone": "North Base",
+        "locationZh": "北區山腳（Friendly Cat Express 旁）",
+        "locationEn": "North Base (by Friendly Cat Express)",
+        "hours": "11:00–14:00",
+        "hoursEn": "11:00–14:00",
+        "seats": 280,
+        "mustEatZh": "🥇 兩食塩味豬排丼（可加高湯變茶漬飯）· 泡菜豚肉拉麵",
+        "mustEatEn": "🥇 Dual-Style Salt Katsudon (w/ Dashi Broth) · Pork Kimchi Ramen",
+        "commentZh": "北區主食堂，招牌「塩味炸豬排丼」食到一半可以淋熱高湯變身茶漬飯，極受滑雪客歡迎；凍天食碗泡菜豚肉拉麵即刻暖晒。",
+        "commentEn": "North Base cafeteria famous for its Salt Katsudon (pour hot dashi halfway for ochazuke style) and warming pork kimchi ramen.",
+        "sourceUrl": "https://www.nekoma.co.jp/food/"
+      }
+    }
+  ]
+}

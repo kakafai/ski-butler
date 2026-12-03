@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [142.80780, 43.17400] },
+      "properties": {
+        "name": "Restaurant Formalhaut (フォーマルハウト)",
+        "zone": "Ski Center Base",
+        "locationZh": "佐幌雪場基地 2F（Sahoro Gondola 旁）",
+        "locationEn": "Sahoro Base 2F (by Sahoro Gondola)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 320,
+        "mustEatZh": "🥇 十勝名物特製豚丼 (¥1,500) · 咖喱飯 · 拉麵",
+        "mustEatEn": "🥇 Tokachi Specialty Pork Bowl (¥1,500) · Curry · Ramen",
+        "commentZh": "由酒店廚師團隊掌廚嘅主食堂，水準比一般雪場餐廳高，必食十勝名物秘製甜醬炭燒豚丼（¥1,500）。",
+        "commentEn": "Run by the resort hotel's kitchen team—famous for authentic Tokachi-style Pork Bowl (¥1,500) with rich house tare sauce.",
+        "sourceUrl": "https://sahoro-resort.com/winter/ski/gere-shoku"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [142.81148, 43.16700] },
+      "properties": {
+        "name": "Hana-Mori-Kuma (花森熊)",
+        "zone": "Sahoro Hotel",
+        "locationZh": "Sahoro Resort Hotel 內（#1 Lift 山腳）",
+        "locationEn": "Inside Sahoro Resort Hotel (#1 Lift Base)",
+        "hours": "11:30–15:00",
+        "hoursEn": "11:30–15:00",
+        "seats": 90,
+        "mustEatZh": "十勝芝士火鍋 (Cheese Fondue) · 現烤 Pizza · 甜品",
+        "mustEatEn": "Tokachi Cheese Fondue · Fresh Pizza · Desserts",
+        "commentZh": "酒店內洋食 Cafe 餐廳，適合想坐得舒服啲嘆熱辣辣芝士火鍋、Pizza 同十勝甜品。",
+        "commentEn": "Cozy hotel cafe-restaurant offering hot Tokachi cheese fondue, pizzas, and sweets.",
+        "sourceUrl": "https://skiski.jp/snowcomi/2018-068/"
+      }
+    }
+  ]
+}

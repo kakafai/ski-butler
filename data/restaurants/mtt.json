@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.94975, 36.81820] },
+      "properties": {
+        "name": "View Terrace Tenjin (ビューテラスてんじん)",
+        "zone": "Tenjindaira Summit",
+        "locationZh": "谷川岳纜車天神平站旁（1,319m）",
+        "locationEn": "By Tanigawadake Ropeway Top Station (1,319m)",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 240,
+        "mustEatZh": "🥇 菇菌湯 (キノコ汁) · 味噌關東煮 · 谷川岳名水咖啡／啫喱 · 咖喱／蕎麥麵",
+        "mustEatEn": "🥇 Wild Mushroom Soup (Kinoko-jiru) · Miso Oden · Mt. Tanigawa Coffee",
+        "commentZh": "天神平山上唯一主餐廳（自助取餐），直望白毛門連峰絕景；4travel 食客一致推「菇菌湯」勁好飲，咖啡用谷川岳山泉水沖泡。",
+        "commentEn": "The sole mountaintop cafeteria at Tenjindaira with dramatic views of Mt. Shirakemon. Reviewers strongly recommend the wild mushroom soup and spring-water coffee.",
+        "sourceUrl": "https://4travel.jp/dm_shisetsu/10973851"
+      }
+    }
+  ]
+}

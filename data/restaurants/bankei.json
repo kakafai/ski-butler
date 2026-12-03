@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [141.27853, 43.03045] },
+      "properties": {
+        "name": "Berg Hutte (ベルクヒュッテ)",
+        "zone": "Center Lodge 2F",
+        "locationZh": "Center Lodge 2F（Center Triple 旁）",
+        "locationEn": "Center Lodge 2F (by Center Triple)",
+        "hours": "11:00–20:00 (週末至 18:00)",
+        "hoursEn": "11:00–20:00 (Wknds -18:00)",
+        "seats": 160,
+        "mustEatZh": "自家製免治肉咖喱 · 味噌拉麵 · 芝士蛋糕",
+        "mustEatEn": "Homemade Keema Curry · Miso Ramen · Cheesecake",
+        "commentZh": "盤溪 Center Lodge 2 樓木屋風 Cafe，食評讚氣氛靚兼咖喱香濃唔算太辣，夜場時段一樣有得食（留意逢星期二休息）。",
+        "commentEn": "Cozy 2F lodge cafe right at Bankei base; reviewers praise the flavorful curry and cheesecake, open into night-skiing hours (closed Tuesdays).",
+        "sourceUrl": "https://www.bankei.co.jp/restaurant/berghutte/"
+      }
+    }
+  ]
+}

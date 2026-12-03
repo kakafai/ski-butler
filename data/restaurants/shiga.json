@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.53511, 36.76637] },
+      "properties": {
+        "name": "La Stella Alpina & 奧志賀高原",
+        "zone": "Okushiga Base",
+        "locationZh": "奧志賀 Gondola 山腳（Grand Phenix / 奧志賀酒店）",
+        "locationEn": "Okushiga Gondola Base (Grand Phenix)",
+        "hours": "11:30–14:00 (LO)",
+        "hoursEn": "11:30–14:00 (LO)",
+        "seats": 160,
+        "mustEatZh": "米蘭風千層麵 (Lasagna) · 奧志賀雙層岩魚三文魚丼 · 炭燒信州大鱒",
+        "mustEatEn": "Milanese Lasagna · Okushiga Salmon & Char Bowl · Grilled Trout",
+        "commentZh": "BEAMS 雜誌推介必食意式千層麵就喺 Grand Phenix 內；隔離奧志賀高原酒店嘅雙層岩魚＋信州三文魚丼亦極豪華足料。",
+        "commentEn": "Home to Grand Phenix's acclaimed Milanese lasagna (featured by BEAMS) and Okushiga Hotel's lavish two-layer Shinshu salmon & char rice bowl.",
+        "sourceUrl": "https://www.beams.co.jp/special/beams_sports/contents/2273/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.50799, 36.73015] },
+      "properties": {
+        "name": "レストランたかま & 銀嶺 (Takama / Ginrei)",
+        "zone": "Takamagahara",
+        "locationZh": "高天ヶ原雪道旁（Takamagahara #2 附近）",
+        "locationEn": "Takamagahara Slope Base",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 220,
+        "mustEatZh": "🥇 銀嶺巨無霸炸雞定食 (¥1,100) · 信州蘋果甜品 Pizza · 志賀高原 Pale Ale 生啤",
+        "mustEatEn": "🥇 Ginrei Mega Karaage Set (¥1,100) · Shinshu Apple Pizza · Shiga Kogen Beer",
+        "commentZh": "高天ヶ原區兩大名店：銀嶺 10 幾件炸雞山定食僅 ¥1,100 性價比爆燈；たかま 必飲本地志賀高原 Pale Ale 生啤配 14:00 限定蘋果 Pizza。",
+        "commentEn": "Two Takamagahara favorites: Ginrei's ¥1,100 mega-karaage set and Takama's wood-fired pizzas, gelato, and fresh Shiga Kogen Pale Ale on tap.",
+        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.51358, 36.73858] },
+      "properties": {
+        "name": "ロッキー & レストラン一の瀬",
+        "zone": "Ichinose",
+        "locationZh": "一の瀬 Family / 第2 Pair 旁",
+        "locationEn": "Ichinose Family / #2 Pair Base",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 240,
+        "mustEatZh": "ロッキー招牌蛋包飯 · 炸豬排咖喱 (¥1,000) · 焦糖牛油雪糕 Crepe",
+        "mustEatEn": "Rocky Omurice · Katsu Curry (¥1,000) · Sugar Butter Ice Cream Crepe",
+        "commentZh": "志賀中央樞紐位置，食完飯即刻接駁去燒額山或高天ヶ原；食客讚炸豬排咖喱平靚正兼焦糖牛油脆皮 Crepe 好味。",
+        "commentEn": "Central Ichinose hub right between Yakebitaiyama and Takamagahara—popular for ¥1,000 katsu curry, Rocky's omurice, and crispy butter crepes.",
+        "sourceUrl": "https://retty.me/area/PRE20/ARE82/SUB55706/LND29330/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.49625, 36.71252] },
+      "properties": {
+        "name": "山の駅 & アスペン志賀 (Yama no Eki / Aspen)",
+        "zone": "Giant / Hasuike",
+        "locationZh": "Giant / 蓮池基地（Giant Pair 旁）",
+        "locationEn": "Giant / Hasuike Base (by Giant Pair)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 300,
+        "mustEatZh": "信州山賊燒咖喱 (¥1,300) · 信州米豚炸豬排定食 · 手工蘋果批配蘋果批啤酒",
+        "mustEatEn": "Shinshu Sanzoku-yaki Curry (¥1,300) · Rice-Fed Pork Katsu · Apple Pie Beer",
+        "commentZh": "Giant 雪道山腳嘅アスペン手工蘋果批同「蘋果批啤酒」口碑極高；山の駅嘅信州山賊燒（大塊炸雞扒）咖喱份量十足。",
+        "commentEn": "At Giant & Hasuike base: Aspen Shiga is famous for homemade apple pie and apple pie beer, while Yama-no-eki serves huge Shinshu Sanzoku-yaki curry.",
+        "sourceUrl": "https://swiss-inn.shigakogen-info.com/lunch_gourmet/"
+      }
+    }
+  ]
+}

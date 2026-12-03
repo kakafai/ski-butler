@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.14950, 36.99475] },
+      "properties": {
+        "name": "Sky Restaurant ZEN (スカイレストラン ZEN)",
+        "zone": "Zendana Station",
+        "locationZh": "膳棚站 1F/B1（Arai Gondola 上站）",
+        "locationEn": "Zendana Station 1F/B1 (Arai Gondola Top)",
+        "hours": "10:30–15:00",
+        "hoursEn": "10:30–15:00",
+        "seats": 456,
+        "mustEatZh": "妙高拉麵 · 日式咖喱 · 西式簡餐與甜品",
+        "mustEatEn": "Myoko Ramen · Japanese Curry · Western Mains",
+        "commentZh": "位於 Gondola 山頂站（456 席），大窗望到妙高群山絕景，滑 Freeride 區／膳棚吊椅中間唔使落山腳直接喺度食飯。",
+        "commentEn": "Large 456-seat mountaintop dining hall at the Arai Gondola summit station with panoramic Myoko views—ideal when lapping Zendana & Freeride zones.",
+        "sourceUrl": "https://travel.rakuten.co.jp/HOTEL/164639/CUSTOM/GW164639190725150606.html"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.18020, 36.99084] },
+      "properties": {
+        "name": "Gondola Restaurant Village & Bakery",
+        "zone": "Village Base",
+        "locationZh": "Village Station 1F（Arai Gondola 下站）",
+        "locationEn": "Village Station 1F (Arai Gondola Base)",
+        "hours": "11:00–15:00 (LO 14:30 · QR 落單)",
+        "hoursEn": "11:00–15:00 (LO 14:30 · QR Order)",
+        "seats": 139,
+        "mustEatZh": "韓式辣湯／創作料理 · 烤肉丼 · Arai 棟現烤漢堡與肉腸包",
+        "mustEatEn": "Korean-Inspired Mains · Yakiniku Bowl · Bakery Burgers & Sausage Dogs",
+        "commentZh": "山腳 Gondola 站美食廣場（支援 QR Code 落單），旁邊酒店區仲有自家烘焙店（20 款現烤麵包漢堡）同正宗韓式一隻雞鍋。",
+        "commentEn": "Base food court at the gondola terminal with QR ordering, plus nearby resort bakery burgers and Lotte's signature Korean dining options.",
+        "sourceUrl": "https://www.lottehotel.com/arai-resort/ja/dining/gondola-restaurant-village"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.28478, 36.85041] },
+      "properties": {
+        "name": "TROIS CINQ 斑尾 (トワサンク)",
+        "zone": "Madarao Base",
+        "locationZh": "斑尾雪場中心（Super Quad 下站旁）",
+        "locationEn": "Madarao Center (by Super Quad Base)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 260,
+        "mustEatZh": "🥇 招牌現烤蘋果批 (Apple Pie) · 三軒豚炸豬排咖喱 (¥1,450)",
+        "mustEatEn": "🥇 Signature Apple Pie · Sangen Pork Katsu Curry (¥1,450)",
+        "commentZh": "斑尾中心人氣最高餐廳（全場廣播狂推蘋果批），Retty 食評讚午市套餐送自選配菜夠抵食，必加點熱蘋果批作甜品。",
+        "commentEn": "Madarao's most popular base lodge—famous for its warm Apple Pie and Sangen pork katsu curry lunch sets with selectable sides.",
+        "sourceUrl": "https://retty.me/area/PRE20/ARE82/SUB8202/LND22869/PUR45/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.28003, 36.84633] },
+      "properties": {
+        "name": "Restaurant Tirol (レストランチロル)",
+        "zone": "Mid-Mountain",
+        "locationZh": "斑尾山腰（#2 / #3 Lift 交匯處）",
+        "locationEn": "Mid-Mountain (by #2 & #3 Lifts)",
+        "hours": "10:30–15:00",
+        "hoursEn": "10:30–15:00",
+        "seats": 180,
+        "mustEatZh": "日式拿坡里意粉 (Napolitan) · 肉醬意粉 · 牛扒簡餐",
+        "mustEatEn": "Japanese Napolitan Pasta · Bolognese · Steak Plates",
+        "commentZh": "滑樹林粉雪之間最就腳嘅山腰木屋，Retty 食評讚經典昭和風拿坡里意粉穩定好味、暖身唔會中伏。",
+        "commentEn": "Cozy mid-mountain lodge praised for comforting, reliable plates like classic Japanese Napolitan and meat-sauce pasta between tree runs.",
+        "sourceUrl": "https://retty.me/area/PRE20/ARE82/SUB8202/LND22869/PUR45/"
+      }
+    }
+  ]
+}
