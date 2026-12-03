@@ -3,18 +3,18 @@ from pathlib import Path
 
 OUT_DIR = Path("data/pistes")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-HEADERS = {"User-Agent": "SkiButlerStaticBuilder/3.0 (+https://kakafai.github.io/ski-butler/)"}
+HEADERS = {"User-Agent": "SkiButlerStaticBuilder/4.0 (+https://kakafai.github.io/ski-butler/)"}
 
 RESORT_RADIUS = {
-    "rusutsu": (0.032, 0.042), "teine": (0.025, 0.032), "kokusai": (0.018, 0.024),
-    "moiwa": (0.014, 0.018), "niseko": (0.030, 0.038), "furano": (0.026, 0.034),
-    "tomamu": (0.024, 0.032), "kamui": (0.020, 0.026), "kiroro": (0.025, 0.032),
-    "sahoro": (0.020, 0.026), "asahidake": (0.020, 0.026), "kurodake": (0.022, 0.028),
-    "bankei": (0.015, 0.020), "tenguyama": (0.014, 0.018), "appi": (0.028, 0.036),
-    "zao": (0.034, 0.042), "nekoma": (0.034, 0.042), "arai": (0.022, 0.028),
-    "suginohara": (0.020, 0.026), "madarao": (0.022, 0.028), "mtt": (0.016, 0.022),
-    "shiga": (0.048, 0.056), "yunding": (0.024, 0.032), "beidahu": (0.028, 0.036),
-    "songhua": (0.026, 0.034), "yongpyong": (0.028, 0.036),
+    "rusutsu": (0.036, 0.046), "teine": (0.028, 0.036), "kokusai": (0.024, 0.030),
+    "moiwa": (0.016, 0.020), "niseko": (0.034, 0.042), "furano": (0.030, 0.038),
+    "tomamu": (0.028, 0.036), "kamui": (0.024, 0.030), "kiroro": (0.028, 0.036),
+    "sahoro": (0.024, 0.030), "asahidake": (0.028, 0.036), "kurodake": (0.026, 0.032),
+    "bankei": (0.018, 0.024), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
+    "zao": (0.038, 0.046), "nekoma": (0.036, 0.044), "arai": (0.030, 0.038),
+    "suginohara": (0.024, 0.030), "madarao": (0.024, 0.032), "mtt": (0.024, 0.030),
+    "shiga": (0.052, 0.060), "yunding": (0.028, 0.036), "beidahu": (0.032, 0.040),
+    "songhua": (0.030, 0.038), "yongpyong": (0.032, 0.040),
 }
 EXCLUDE_BY_RESORT = {
     "niseko": ["moiwa", "weiss", "asahigaoka", "chisenupuri", "旭ヶ丘", "モイワ"],
@@ -51,7 +51,7 @@ def load_resorts():
     resorts = []
     for m in re.finditer(r"\{\s*id:\s*'([^']+)'[^}]*?country:\s*'([^']+)'[^}]*?lat:\s*([0-9.\-]+),\s*lon:\s*([0-9.\-]+)", html):
         rid, lat, lon = m.group(1), float(m.group(3)), float(m.group(4))
-        dlat, dlon = RESORT_RADIUS.get(rid, (0.045, 0.058))
+        dlat, dlon = RESORT_RADIUS.get(rid, (0.048, 0.062))
         resorts.append({"id": rid, "min_lat": lat - dlat, "max_lat": lat + dlat, "min_lon": lon - dlon, "max_lon": lon + dlon, "pistes": [], "lifts": [], "stations": []})
     return resorts
 
@@ -63,6 +63,22 @@ def download_json(url):
 def round_coords(coords):
     return [[round(pt[0], 5), round(pt[1], 5)] for pt in coords if len(pt) >= 2]
 
+def extract_lines(geom):
+    gtype = geom.get("type")
+    c = geom.get("coordinates") or []
+    if gtype == "LineString" and len(c) >= 2:
+        return [c]
+    if gtype == "MultiLineString":
+        return [seg for seg in c if len(seg) >= 2]
+    return []
+
+def any_point_in_box(lines, r):
+    for seg in lines:
+        for pt in seg:
+            if len(pt) >= 2 and r["min_lon"] <= pt[0] <= r["max_lon"] and r["min_lat"] <= pt[1] <= r["max_lat"]:
+                return True
+    return False
+
 def is_excluded(rid, props):
     ex = EXCLUDE_BY_RESORT.get(rid, [])
     if not ex: return False
@@ -71,43 +87,45 @@ def is_excluded(rid, props):
 
 resorts = load_resorts()
 for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
-    geom = feat.get("geometry") or {}
-    if geom.get("type") != "LineString": continue
+    lines = extract_lines(feat.get("geometry") or {})
+    if not lines: continue
     props = feat.get("properties") or {}
-    uses = props.get("uses") or []
-    if uses and "downhill" not in uses: continue
-    c = geom.get("coordinates") or []
-    if len(c) < 2: continue
-    lon, lat = c[0][0], c[0][1]
-    raw_diff = (props.get("difficulty") or "easy").lower()
-    level = "red" if raw_diff == "intermediate" else "black" if raw_diff in {"advanced", "expert"} else "orange" if raw_diff == "freeride" else "green"
-    rc = None
+    uses = set(props.get("uses") or [])
+    if uses and not (uses & {"downhill", "backcountry"}): continue
+    raw_diff = (props.get("difficulty") or ("freeride" if "backcountry" in uses else "easy")).lower()
+    level = "red" if raw_diff == "intermediate" else "black" if raw_diff in {"advanced", "expert"} else "orange" if raw_diff in {"freeride", "extreme"} else "green"
+    rc_list = None
     for r in resorts:
-        if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"] and not is_excluded(r["id"], props):
-            if rc is None: rc = round_coords(c)
-            r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
+        if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
+            if rc_list is None:
+                rc_list = [round_coords(seg) for seg in lines]
+            for rc in rc_list:
+                if len(rc) >= 2:
+                    r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
 
 for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").get("features", []):
-    geom = feat.get("geometry") or {}
-    if geom.get("type") != "LineString": continue
+    lines = extract_lines(feat.get("geometry") or {})
+    if not lines: continue
     props = feat.get("properties") or {}
     ltype = (props.get("liftType") or "chair_lift").lower()
     if ltype in {"magic_carpet", "rope_tow"}: continue
-    c = geom.get("coordinates") or []
-    if len(c) < 2: continue
-    lon, lat = c[0][0], c[0][1]
-    rc = None
+    rc_list = None
     for r in resorts:
-        if r["min_lat"] <= lat <= r["max_lat"] and r["min_lon"] <= lon <= r["max_lon"] and not is_excluded(r["id"], props):
-            if rc is None: rc = round_coords(c)
+        if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
+            if rc_list is None:
+                rc_list = [round_coords(seg) for seg in lines]
             name = normalize_lift_name(props.get("name") or ltype)
             kind = "gondola" if ltype in {"gondola", "cable_car", "mixed_lift", "funicular", "funitel"} else "chair"
-            r["lifts"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": name, "kind": kind, "aerialway": ltype, "liveStatus": "unknown"}})
-            r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
-            r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+            for rc in rc_list:
+                if len(rc) >= 2:
+                    r["lifts"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": name, "kind": kind, "aerialway": ltype, "liveStatus": "unknown"}})
+                    r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+                    r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
 
 for r in resorts:
-    if not r["pistes"] and not r["lifts"]: continue
+    if not r["pistes"] and not r["lifts"]:
+        print(f"⚠️ {r['id']}: 0 runs, 0 lifts")
+        continue
     bundle = {"pistes": {"type": "FeatureCollection", "features": r["pistes"]}, "lifts": {"type": "FeatureCollection", "features": r["lifts"]}, "stations": {"type": "FeatureCollection", "features": r["stations"]}}
     (OUT_DIR / f"{r['id']}.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"✅ {r['id']}: {len(r['pistes'])} runs, {len(r['lifts'])} lifts")
