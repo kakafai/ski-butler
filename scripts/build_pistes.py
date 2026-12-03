@@ -1,13 +1,13 @@
-import json, re, urllib.request
+import json, math, re, urllib.request
 from pathlib import Path
 
 OUT_DIR = Path("data/pistes")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-HEADERS = {"User-Agent": "SkiButlerStaticBuilder/4.0 (+https://kakafai.github.io/ski-butler/)"}
+HEADERS = {"User-Agent": "SkiButlerStaticBuilder/5.0 (+https://kakafai.github.io/ski-butler/)"}
 
 RESORT_RADIUS = {
-    "rusutsu": (0.036, 0.046), "teine": (0.028, 0.036), "kokusai": (0.024, 0.030),
-    "moiwa": (0.016, 0.020), "niseko": (0.034, 0.042), "furano": (0.030, 0.038),
+    "rusutsu": (0.042, 0.052), "teine": (0.028, 0.036), "kokusai": (0.024, 0.030),
+    "moiwa": (0.016, 0.020), "niseko": (0.034, 0.042), "furano": (0.035, 0.044),
     "tomamu": (0.028, 0.036), "kamui": (0.024, 0.030), "kiroro": (0.028, 0.036),
     "sahoro": (0.024, 0.030), "asahidake": (0.028, 0.036), "kurodake": (0.026, 0.032),
     "bankei": (0.018, 0.024), "tenguyama": (0.016, 0.022), "appi": (0.032, 0.040),
@@ -63,13 +63,79 @@ def download_json(url):
 def round_coords(coords):
     return [[round(pt[0], 5), round(pt[1], 5)] for pt in coords if len(pt) >= 2]
 
-def extract_lines(geom):
+def _resample_path(pts, k):
+    if len(pts) < 2:
+        return [pts[0]] * k if pts else []
+    dists = [0.0]
+    for idx in range(1, len(pts)):
+        dists.append(dists[-1] + math.hypot(pts[idx][0] - pts[idx - 1][0], pts[idx][1] - pts[idx - 1][1]))
+    total = dists[-1]
+    if total == 0:
+        return [pts[0]] * k
+    out, j = [], 0
+    for s in range(k):
+        target = total * s / (k - 1)
+        while j < len(dists) - 2 and dists[j + 1] < target:
+            j += 1
+        seg_len = dists[j + 1] - dists[j]
+        t = (target - dists[j]) / seg_len if seg_len > 0 else 0.0
+        out.append([pts[j][0] + t * (pts[j + 1][0] - pts[j][0]), pts[j][1] + t * (pts[j + 1][1] - pts[j][1])])
+    return out
+
+def polygon_to_centerline(ring):
+    pts = [[p[0], p[1]] for p in ring if len(p) >= 2]
+    if len(pts) >= 2 and pts[0] == pts[-1]:
+        pts.pop()
+    n = len(pts)
+    if n < 3:
+        return []
+    cos_lat = max(0.1, math.cos(math.radians(sum(p[1] for p in pts) / n)))
+    step = max(1, n // 120)
+    cand = list(range(0, n, step))
+    best_d2, bi, bj = -1.0, 0, n // 2
+    for a_idx in range(len(cand)):
+        i = cand[a_idx]
+        x1, y1 = pts[i][0] * cos_lat, pts[i][1]
+        for b_idx in range(a_idx + 1, len(cand)):
+            j = cand[b_idx]
+            dx, dy = pts[j][0] * cos_lat - x1, pts[j][1] - y1
+            d2 = dx * dx + dy * dy
+            if d2 > best_d2:
+                best_d2, bi, bj = d2, i, j
+    if best_d2 <= 0:
+        return []
+    side_a, idx = [], bi
+    while True:
+        side_a.append(pts[idx])
+        if idx == bj: break
+        idx = (idx + 1) % n
+    side_b, idx = [], bi
+    while True:
+        side_b.append(pts[idx])
+        if idx == bj: break
+        idx = (idx - 1) % n
+    approx_m = math.sqrt(best_d2) * 111000.0
+    k = max(5, min(18, int(approx_m / 80.0) + 2))
+    ra, rb = _resample_path(side_a, k), _resample_path(side_b, k)
+    return [[(ra[m][0] + rb[m][0]) / 2.0, (ra[m][1] + rb[m][1]) / 2.0] for m in range(k)]
+
+def extract_lines(geom, allow_polygon=False):
     gtype = geom.get("type")
     c = geom.get("coordinates") or []
     if gtype == "LineString" and len(c) >= 2:
         return [c]
     if gtype == "MultiLineString":
         return [seg for seg in c if len(seg) >= 2]
+    if allow_polygon and gtype == "Polygon" and c:
+        cl = polygon_to_centerline(c[0])
+        return [cl] if len(cl) >= 2 else []
+    if allow_polygon and gtype == "MultiPolygon":
+        out = []
+        for poly in c:
+            if poly:
+                cl = polygon_to_centerline(poly[0])
+                if len(cl) >= 2: out.append(cl)
+        return out
     return []
 
 def any_point_in_box(lines, r):
@@ -87,7 +153,7 @@ def is_excluded(rid, props):
 
 resorts = load_resorts()
 for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
-    lines = extract_lines(feat.get("geometry") or {})
+    lines = extract_lines(feat.get("geometry") or {}, allow_polygon=True)
     if not lines: continue
     props = feat.get("properties") or {}
     uses = set(props.get("uses") or [])
@@ -104,7 +170,7 @@ for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").g
                     r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
 
 for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").get("features", []):
-    lines = extract_lines(feat.get("geometry") or {})
+    lines = extract_lines(feat.get("geometry") or {}, allow_polygon=False)
     if not lines: continue
     props = feat.get("properties") or {}
     ltype = (props.get("liftType") or "chair_lift").lower()
