@@ -910,7 +910,24 @@
       }
     }
 
-    function calcUphillBearing(r) {
+    function calcUphillBearing(r, bundle) {
+      // Compute true uphill camera bearing from actual lift vectors (bottom station -> top station)
+      const lifts = bundle && bundle.lifts && bundle.lifts.features;
+      if (lifts && lifts.length) {
+        let sx = 0, sy = 0;
+        const cosLat = Math.cos(r.lat * Math.PI / 180);
+        lifts.forEach(f => {
+          const c = f.geometry && f.geometry.coordinates;
+          if (!c || c.length < 2) return;
+          if (Math.abs(c[0][0] - r.lon) > 0.045 || Math.abs(c[0][1] - r.lat) > 0.035) return;
+          const dx = (c[c.length - 1][0] - c[0][0]) * cosLat;
+          const dy = c[c.length - 1][1] - c[0][1];
+          if (Math.hypot(dx, dy) > 1e-5) { sx += dx; sy += dy; }
+        });
+        if (Math.hypot(sx, sy) > 1e-5) {
+          return ((Math.atan2(sx, sy) * 180 / Math.PI) + 360) % 360;
+        }
+      }
       if (r.baseLat == null || r.baseLon == null) return 0;
       const dLon = (r.lon - r.baseLon) * Math.PI / 180;
       const lat1 = r.baseLat * Math.PI / 180;
@@ -924,8 +941,8 @@
     function fitResortBounds(bundle, animate = true) {
       if (!pisteMapInstance || !pisteMapReady) return;
       const r = getResort();
-      const bearing = pisteMode === '3d' ? calcUphillBearing(r) : 0;
-      const pitch = pisteMode === '3d' ? 46 : 0;
+      const bearing = pisteMode === '3d' ? calcUphillBearing(r, bundle) : 0;
+      const pitch = pisteMode === '3d' ? 44 : 0;
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
         if (!fc || !fc.features) return;
