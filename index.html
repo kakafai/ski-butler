@@ -308,6 +308,19 @@
     .lift-swatch.open { background: repeating-linear-gradient(90deg, #ea580c 0 4px, #fdba74 4px 8px); }
     .lift-swatch.standby { background: repeating-linear-gradient(90deg, #15803d 0 4px, #bef264 4px 8px); }
     .lift-swatch.closed { background: #64748b; }
+    .rest-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; border: 1.5px solid #ffffff; }
+    .rest-list { display: flex; flex-direction: column; gap: 9px; }
+    .rest-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; cursor: pointer; transition: border-color 0.15s ease; }
+    .rest-item:active { border-color: rgba(245, 158, 11, 0.6); }
+    .rest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .rest-name { font-size: 13.5px; font-weight: 800; color: var(--gold); }
+    .rest-zone { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(245, 158, 11, 0.16); color: #fbbf24; white-space: nowrap; }
+    .rest-meta { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+    .rest-must { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.45; margin-bottom: 5px; }
+    .rest-comment { font-size: 11.5px; color: #b8c4c0; line-height: 1.48; }
+    .rest-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 11px; }
+    .rest-locate { color: var(--emerald); font-weight: 700; }
+    .rest-src { color: var(--muted); text-decoration: none; }
     .lift-area-title {
       font-size: 12px; font-weight: 700; color: var(--emerald);
       margin: 12px 0 6px; letter-spacing: 0.4px;
@@ -480,9 +493,17 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
+      </div>
+
+      <div class="card" id="restaurantCard" style="display:none;">
+        <div class="card-header">
+          <h3 class="card-title" id="restCardTitle">雪場餐廳與必食推介</h3>
+          <span class="badge warn" id="restCountBadge">--</span>
+        </div>
+        <div class="rest-list" id="restaurantList"></div>
       </div>
 
       <div class="card" id="liftStatusCard">
@@ -590,7 +611,7 @@
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
-        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
+        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', restCardTitle: '雪場餐廳與必食推介', restLegendText: '餐廳', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
         mapCardTitle: '亞太雪場分佈地圖', mapCountBadge: '24 個雪場',
         zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
@@ -608,7 +629,7 @@
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
-        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
+        resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'On-Mountain Dining & Must-Eats', restLegendText: 'Dining', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
         mapCardTitle: 'Asia Resort Map', mapCountBadge: '24 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
@@ -839,6 +860,7 @@
       document.getElementById('langEn').classList.toggle('active', l === 'en');
       applyStaticLabels(); renderFilters(); renderResortChips();
       if (state.data) renderAll();
+      renderRestaurantCard(restaurantGeoCache[state.resortId] || null);
       if (mapInstance) renderMapMarkers();
     }
 
@@ -848,6 +870,7 @@
       state.resortId = id; localStorage.setItem('sb_resort', id);
       renderResortChips();
       renderLiftStatus();
+      loadResortRestaurants();
       syncOfficialMapBtn();
       if (mapInstance) renderMapMarkers();
       if (pisteMapInstance) updatePisteMap();
@@ -901,6 +924,8 @@
     let pisteMode = '3d';
     let pisteMapReady = false;
     const pisteGeoCache = {};
+    const restaurantGeoCache = {};
+    let activeRestPopup = null;
 
     function setPisteMode(mode) {
       const r = getResort();
@@ -1320,6 +1345,93 @@
       document.getElementById('pisteBadge').textContent = isEn ? `${pCnt} Runs · ${lCnt} Lifts` : `${pCnt} 雪道 · ${lCnt} 纜車`;
     }
 
+    async function fetchResortRestaurants(r) {
+      if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
+      try {
+        const res = await fetch(`./data/restaurants/${r.id}.json?t=${Date.now()}`);
+        if (res.ok) {
+          const fc = await res.json();
+          restaurantGeoCache[r.id] = fc;
+          return fc;
+        }
+      } catch {}
+      restaurantGeoCache[r.id] = null;
+      return null;
+    }
+
+    function showRestaurantPopup(props, lngLat) {
+      if (!pisteMapInstance) return;
+      const isEn = state.lang === 'en';
+      if (activeRestPopup) activeRestPopup.remove();
+      const loc = isEn ? props.locationEn : props.locationZh;
+      const hrs = isEn ? (props.hoursEn || props.hours) : props.hours;
+      const must = isEn ? props.mustEatEn : props.mustEatZh;
+      const cmt = isEn ? props.commentEn : props.commentZh;
+      activeRestPopup = new maplibregl.Popup({ offset: 10, maxWidth: '280px' })
+        .setLngLat(lngLat)
+        .setHTML(`<div class="ml-pop-title">🍴 ${props.name} <span style="font-weight:600;color:#fbbf24;font-size:11px;">(${props.zone})</span></div><div class="ml-pop-sub" style="margin-bottom:5px;">${loc} · ${hrs}</div><div style="font-size:11.5px;line-height:1.45;color:#eef3f1;margin-bottom:4px;"><strong>${isEn ? 'Must-Eat:' : '必食：'}</strong>${must}</div><div style="font-size:11px;line-height:1.4;color:#9db0aa;">${cmt}</div>`)
+        .addTo(pisteMapInstance);
+    }
+
+    function focusRestaurant(idx) {
+      const r = getResort();
+      const fc = restaurantGeoCache[r.id];
+      if (!fc || !fc.features || !fc.features[idx]) return;
+      const feat = fc.features[idx];
+      const coords = feat.geometry.coordinates;
+      if (pisteMode === 'official') setPisteMode('3d');
+      document.getElementById('pisteMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (pisteMapInstance && pisteMapReady) {
+        pisteMapInstance.easeTo({ center: coords, zoom: 14.6, duration: 550 });
+        showRestaurantPopup(feat.properties, coords);
+      }
+    }
+
+    function renderRestaurantCard(fc) {
+      const card = document.getElementById('restaurantCard');
+      const list = document.getElementById('restaurantList');
+      const badge = document.getElementById('restCountBadge');
+      const legItem = document.getElementById('restLegendItem');
+      if (!card || !list) return;
+      if (!fc || !fc.features || !fc.features.length) {
+        card.style.display = 'none';
+        if (legItem) legItem.style.display = 'none';
+        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
+          pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: [] });
+        }
+        return;
+      }
+      const isEn = state.lang === 'en';
+      card.style.display = 'block';
+      if (legItem) legItem.style.display = 'inline-flex';
+      badge.textContent = isEn ? `${fc.features.length} Spots` : `${fc.features.length} 間`;
+      list.innerHTML = fc.features.map((f, idx) => {
+        const p = f.properties;
+        return `<div class="rest-item" onclick="focusRestaurant(${idx})">
+          <div class="rest-head">
+            <span class="rest-name">🍴 ${p.name}</span>
+            <span class="rest-zone">${p.zone}</span>
+          </div>
+          <div class="rest-meta">${isEn ? p.locationEn : p.locationZh} · ${isEn ? (p.hoursEn || p.hours) : p.hours} · ${p.seats}${isEn ? ' seats' : ' 席'}</div>
+          <div class="rest-must">${isEn ? 'Must-Eat: ' : '必食：'}${isEn ? p.mustEatEn : p.mustEatZh}</div>
+          <div class="rest-comment">${isEn ? p.commentEn : p.commentZh}</div>
+          <div class="rest-actions">
+            <span class="rest-locate">📍 ${isEn ? 'Locate on Map' : '喺地圖定位'}</span>
+            ${p.sourceUrl ? `<a class="rest-src" href="${p.sourceUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Source ↗' : '官網/食評 ↗'}</a>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+      if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
+        pisteMapInstance.getSource('ski-restaurants').setData(fc);
+      }
+    }
+
+    async function loadResortRestaurants() {
+      const r = getResort();
+      const fc = await fetchResortRestaurants(r);
+      if (getResort().id === r.id) renderRestaurantCard(fc);
+    }
+
     function initPisteMap() {
       syncOfficialMapBtn();
       if (typeof maplibregl === 'undefined') return;
@@ -1348,7 +1460,8 @@
               hillshade: demSource,
               'ski-pistes': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+              'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
             sky: {
@@ -1496,6 +1609,35 @@
                   'text-halo-color': '#0f172a',
                   'text-halo-width': 2.0
                 }
+              },
+              {
+                id: 'restaurant-pins',
+                type: 'circle',
+                source: 'ski-restaurants',
+                paint: {
+                  'circle-radius': 7.5,
+                  'circle-color': '#f59e0b',
+                  'circle-stroke-color': '#ffffff',
+                  'circle-stroke-width': 2.2
+                }
+              },
+              {
+                id: 'restaurant-labels',
+                type: 'symbol',
+                source: 'ski-restaurants',
+                layout: {
+                  'text-field': ['concat', '🍴 ', ['get', 'name']],
+                  'text-size': 11.5,
+                  'text-font': ['Open Sans Semibold'],
+                  'text-offset': [0, -1.4],
+                  'text-anchor': 'bottom',
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#ffffff',
+                  'text-halo-color': '#78350f',
+                  'text-halo-width': 2.2
+                }
               }
             ]
           }
@@ -1506,6 +1648,16 @@
         pisteMapInstance.on('load', () => {
           pisteMapReady = true;
           updatePisteMap();
+        });
+
+        ['restaurant-pins', 'restaurant-labels'].forEach(layerId => {
+          pisteMapInstance.on('click', layerId, e => {
+            const f = e.features && e.features[0];
+            if (!f) return;
+            showRestaurantPopup(f.properties, f.geometry.coordinates);
+          });
+          pisteMapInstance.on('mouseenter', layerId, () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
+          pisteMapInstance.on('mouseleave', layerId, () => { pisteMapInstance.getCanvas().style.cursor = ''; });
         });
 
         pisteMapInstance.on('click', 'lift-lines', e => {
@@ -1558,7 +1710,7 @@
         pitch: pisteMode === '3d' ? 54 : 0,
         bearing: pisteMode === '3d' ? -15 : 0
       });
-      const bundle = await fetchResortSkiVectors(r);
+      const [bundle] = await Promise.all([fetchResortSkiVectors(r), loadResortRestaurants()]);
       if (bundle) {
         applyPisteGeoData(bundle);
         fitResortBounds(bundle, true);
@@ -1628,7 +1780,7 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','liftCardTitle','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => document.getElementById(id).textContent = t[id]);
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
@@ -1893,7 +2045,7 @@
       }, { passive: true });
     })();
 
-    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
+    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants();
   </script>
 </body>
 </html>
