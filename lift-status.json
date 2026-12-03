@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 13:32 JST",
+  "updatedAt": "2026-12-03 14:45 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -584,21 +584,6 @@
             },
             {
               "name": "Pair Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "asahidake": {
-      "source": "https://asahidake.hokkaido.jp/en/",
-      "areas": [
-        {
-          "area": "Asahidake",
-          "lifts": [
-            {
-              "name": "Daisetsuzan Asahidake Ropeway",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1244,26 +1229,6 @@
             },
             {
               "name": "Lift #15",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "kurodake": {
-      "source": "https://www.rinyu.co.jp/kurodake/",
-      "areas": [
-        {
-          "area": "Kurodake",
-          "lifts": [
-            {
-              "name": "Daisetsuzan Sounkyo Kurodake Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurodake Pair Lift",
               "status": "closed",
               "hours": "--:--"
             }
