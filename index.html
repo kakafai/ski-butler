@@ -35,9 +35,15 @@
       margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
       min-height: 100vh; display: flex; justify-content: center;
       padding: env(safe-area-inset-top, 12px) 12px calc(env(safe-area-inset-bottom, 20px) + 24px);
+      -webkit-overflow-scrolling: touch;
     }
 
     .app { width: 100%; max-width: 460px; }
+    .ptr-bar {
+      height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      gap: 6px; font-size: 12px; font-weight: 700; color: var(--emerald);
+      transition: height 0.18s ease, opacity 0.18s ease; opacity: 0;
+    }
 
     .topbar { display: flex; align-items: center; justify-content: space-between; padding: 6px 2px 10px; }
     .avatar-wrap { display: flex; align-items: center; gap: 10px; }
@@ -334,6 +340,7 @@
 </head>
 <body>
   <div class="app">
+    <div class="ptr-bar" id="ptrBar">↻ 放開重新整理</div>
     <div class="topbar">
       <div class="avatar-wrap">
         <div class="avatar">🏂</div>
@@ -1832,6 +1839,43 @@
       const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
       body.innerHTML = htmlAreas + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}${srcLink}</p>`;
     }
+
+    (function initPullToRefresh() {
+      let startY = 0, pulling = false, triggered = false;
+      const bar = document.getElementById('ptrBar');
+      if (!bar) return;
+      window.addEventListener('touchstart', e => {
+        if (window.scrollY > 2 || e.touches.length !== 1) return;
+        if (e.target.closest('#pisteMap, #skiMap, .resort-scroll, .hourly-strip, .filter-row')) return;
+        startY = e.touches[0].clientY;
+        pulling = true; triggered = false;
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (!pulling) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { bar.style.height = '0px'; bar.style.opacity = '0'; return; }
+        if (window.scrollY <= 0 && dy > 10) {
+          const h = Math.min(46, Math.round(dy * 0.45));
+          bar.style.height = h + 'px';
+          bar.style.opacity = Math.min(1, dy / 60).toFixed(2);
+          triggered = dy >= 75;
+          bar.textContent = triggered
+            ? (state.lang === 'en' ? '↻ Release to reload' : '↻ 放開重新整理')
+            : (state.lang === 'en' ? '↓ Pull to reload' : '↓ 繼續下拉更新');
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (!pulling) return;
+        pulling = false;
+        if (triggered) {
+          bar.textContent = state.lang === 'en' ? '↻ Reloading…' : '↻ 更新中…';
+          bar.style.height = '38px';
+          setTimeout(() => location.reload(), 120);
+        } else {
+          bar.style.height = '0px'; bar.style.opacity = '0';
+        }
+      }, { passive: true });
+    })();
 
     applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
   </script>
