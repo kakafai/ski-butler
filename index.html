@@ -2399,7 +2399,7 @@
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': ['match', ['get', 'level'], 'double_black', '#ef4444', 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
-                  'line-width': ['case', ['==', ['get', 'level'], 'double_black'], ['interpolate', ['linear'], ['zoom'], 11, 4.2, 15, 7.6], ['interpolate', ['linear'], ['zoom'], 11, 3.2, 15, 6.2]]
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'level'], 'double_black'], 4.2, 3.2], 15, ['case', ['==', ['get', 'level'], 'double_black'], 7.6, 6.2]]
                 }
               },
               {
@@ -2417,7 +2417,7 @@
                     'double_black', '#09090b',
                     '#16a34a'
                   ],
-                  'line-width': ['case', ['==', ['get', 'level'], 'double_black'], ['interpolate', ['linear'], ['zoom'], 11, 2.5, 15, 4.6], ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]]
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'level'], 'double_black'], 2.5, 2.0], 15, ['case', ['==', ['get', 'level'], 'double_black'], 4.6, 3.8]]
                 }
               },
               {
