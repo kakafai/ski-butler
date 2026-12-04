@@ -148,6 +148,12 @@
 
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
     .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; gap: 8px; }
+    .card-header.collapsible { cursor: pointer; user-select: none; }
+    .card-head-right { display: inline-flex; align-items: center; gap: 6px; }
+    .collapse-arrow { font-size: 12px; color: var(--muted); transition: transform 0.2s ease; display: inline-block; }
+    .card.collapsed .card-header { margin-bottom: 0; }
+    .card.collapsed .card-body-collapse { display: none; }
+    .card.collapsed .collapse-arrow { transform: rotate(-90deg); }
     .card-title { font-size: 14px; font-weight: 700; margin: 0; }
     .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--emerald-bg); color: var(--emerald); white-space: nowrap; }
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--gold); }
@@ -535,25 +541,29 @@
       </div>
 
       <div class="card" id="routesCard" style="display:none;">
-        <div class="card-header">
+        <div class="card-header collapsible" onclick="toggleCardCollapse('routesCard')">
           <h3 class="card-title" id="routesCardTitle">必滑風景路線 · Gate 入口</h3>
-          <span class="badge" id="routesCountBadge">--</span>
+          <span class="card-head-right"><span class="badge" id="routesCountBadge">--</span><span class="collapse-arrow">▾</span></span>
         </div>
-        <div class="alert-card" id="routesWxBanner" style="display:none;margin-bottom:10px;">
-          <div class="alert-title" id="routesWxTitle"></div>
-          <div class="alert-body" id="routesWxBody"></div>
+        <div class="card-body-collapse">
+          <div class="alert-card" id="routesWxBanner" style="display:none;margin-bottom:10px;">
+            <div class="alert-title" id="routesWxTitle"></div>
+            <div class="alert-body" id="routesWxBody"></div>
+          </div>
+          <div class="filter-row" id="routeFilterRow" style="display:none;margin-bottom:10px;"></div>
+          <div class="route-list" id="routesList"></div>
         </div>
-        <div class="filter-row" id="routeFilterRow" style="display:none;margin-bottom:10px;"></div>
-        <div class="route-list" id="routesList"></div>
       </div>
 
       <div class="card" id="restaurantCard" style="display:none;">
-        <div class="card-header">
+        <div class="card-header collapsible" onclick="toggleCardCollapse('restaurantCard')">
           <h3 class="card-title" id="restCardTitle">雪場餐廳 · 咖啡 · 酒吧</h3>
-          <span class="badge warn" id="restCountBadge">--</span>
+          <span class="card-head-right"><span class="badge warn" id="restCountBadge">--</span><span class="collapse-arrow">▾</span></span>
         </div>
-        <div class="filter-row" id="restFilterRow" style="display:none;margin-bottom:10px;"></div>
-        <div class="rest-list" id="restaurantList"></div>
+        <div class="card-body-collapse">
+          <div class="filter-row" id="restFilterRow" style="display:none;margin-bottom:10px;"></div>
+          <div class="rest-list" id="restaurantList"></div>
+        </div>
       </div>
     </section>
 
@@ -1607,6 +1617,11 @@
     let activeRouteId = null;
     let hasMapHighlight = false;
 
+    function toggleCardCollapse(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('collapsed');
+    }
+
     function syncClearBtn() {
       const btn = document.getElementById('pmClearBtn');
       if (!btn) return;
@@ -2048,7 +2063,7 @@
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.52, 13.5, 0.72, 15.5, 0.90],
                   'icon-allow-overlap': true,
                   'icon-ignore-placement': true,
-                  'text-field': ['get', 'code'],
+                  'text-field': ['case', ['==', ['get', 'kind'], 'gate'], ['get', 'code'], ''],
                   'text-size': 10,
                   'text-font': ['Open Sans Semibold'],
                   'text-offset': [0, 1.35],
