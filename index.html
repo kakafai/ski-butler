@@ -2961,7 +2961,6 @@
           if (tel.valid && tel.maxDeg >= 8 && tel.steepPt) setSteepPin(tel.steepPt, tel.maxDeg);
           else setSteepPin(null);
         });
-        });
         pisteMapInstance.on('mouseenter', pLayerId, () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
         pisteMapInstance.on('mouseleave', pLayerId, () => { pisteMapInstance.getCanvas().style.cursor = ''; });
         });
