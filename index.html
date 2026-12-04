@@ -513,7 +513,10 @@
             <button id="pmBtn2d" onclick="setPisteMode('2d')">2D 俯視</button>
             <button id="pmBtnOfficial" style="display:none;" onclick="setPisteMode('official')">官方地圖</button>
           </div>
-          <button class="map-zoom-btn" id="pmResetBtn" onclick="resetPisteCamera()">↻ 重置視角</button>
+          <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+            <button class="map-zoom-btn" id="pmClearBtn" style="display:none;border-color:rgba(253,224,71,0.5);color:#fde047;" onclick="clearRouteHighlight()">✕ 清除標示</button>
+            <button class="map-zoom-btn" id="pmResetBtn" onclick="resetPisteCamera()">↻ 重置視角</button>
+          </div>
         </div>
         <div id="pisteMap"></div>
         <div class="official-map-wrap" id="officialMapWrap">
@@ -1002,6 +1005,7 @@
         mapEl.style.display = 'none';
         offEl.style.display = 'block';
         resetBtn.style.display = 'none';
+        syncClearBtn();
         const info = OFFICIAL_TRAIL_MAPS[r.id];
         const imgEl = document.getElementById('officialMapImg');
         const linkEl = document.getElementById('officialMapLink');
@@ -1036,6 +1040,7 @@
         mapEl.style.display = 'block';
         offEl.style.display = 'none';
         resetBtn.style.display = 'inline-block';
+        syncClearBtn();
         if (pisteMapInstance && pisteMapReady) {
           pisteMapInstance.resize();
           fitResortBounds(pisteGeoCache[r.id], true);
@@ -1580,6 +1585,14 @@
     const routeGeoCache = {};
     let routeFilter = 'all';
     let activeRouteId = null;
+    let hasMapHighlight = false;
+
+    function syncClearBtn() {
+      const btn = document.getElementById('pmClearBtn');
+      if (!btn) return;
+      btn.textContent = state.lang === 'en' ? '✕ Clear' : '✕ 清除標示';
+      btn.style.display = (hasMapHighlight && pisteMode !== 'official') ? 'inline-block' : 'none';
+    }
 
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
@@ -1597,6 +1610,8 @@
 
     function clearRouteHighlight(skipRender = false) {
       activeRouteId = null;
+      hasMapHighlight = false;
+      syncClearBtn();
       closeMapPopup();
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
@@ -1627,10 +1642,24 @@
           const nm = (f.properties.name || '').toLowerCase();
           if (rt.pisteMatch.some(k => nm.includes(k.toLowerCase()))) hiFeats.push(f);
         });
+        // Auto-bridge unnamed connector segments whose endpoints touch matched runs
+        const ptKey = pt => `${pt[0].toFixed(4)},${pt[1].toFixed(4)}`;
+        const endPts = new Set();
+        hiFeats.forEach(f => {
+          const c = f.geometry.coordinates;
+          if (c && c.length >= 2) { endPts.add(ptKey(c[0])); endPts.add(ptKey(c[c.length - 1])); }
+        });
+        bundle.pistes.features.forEach(f => {
+          if (f.properties.name || hiFeats.includes(f)) return;
+          const c = f.geometry.coordinates;
+          if (c && c.length >= 2 && endPts.has(ptKey(c[0])) && endPts.has(ptKey(c[c.length - 1]))) hiFeats.push(f);
+        });
       }
       if (pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: hiFeats });
       }
+      hasMapHighlight = hiFeats.length > 0;
+      syncClearBtn();
       if (hiFeats.length) {
         let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
         hiFeats.forEach(f => {
@@ -1748,6 +1777,8 @@
     async function loadResortRoutes() {
       routeFilter = 'all';
       activeRouteId = null;
+      hasMapHighlight = false;
+      syncClearBtn();
       closeMapPopup();
       const r = getResort();
       const data = await fetchResortRoutes(r);
@@ -2183,6 +2214,9 @@
       Object.entries(t.tabs).forEach(([k, v]) => { const el = document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = v; });
       ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
+      const rst = document.getElementById('pmResetBtn');
+      if (rst) rst.textContent = state.lang === 'en' ? '↻ Reset' : '↻ 重置視角';
+      syncClearBtn();
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`
         : `${r.regionEn} · ${r.baseEn} · ${r.nameEn}`;
@@ -2473,6 +2507,8 @@
         if (pisteMapInstance.getSource('ski-route-highlight')) {
           pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [feat] });
         }
+        hasMapHighlight = true;
+        syncClearBtn();
         const coords = feat.geometry.coordinates || [];
         let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
         coords.forEach(pt => {
