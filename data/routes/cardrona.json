@@ -1,0 +1,359 @@
+{
+  "resortId": "cardrona",
+  "routes": [
+    {
+      "id": "cardrona-highway89",
+      "category": "scenic",
+      "badgeZh": "⚡ 1.3km 招牌寬道",
+      "badgeEn": "⚡ 1.3km Wide Red",
+      "level": "red",
+      "levelZh": "中級 · 1,315m · Whitestar / McDougall's",
+      "levelEn": "Intermediate · 1,315m · Main Basin",
+      "nameZh": "Cardrona 招牌寬闊壓雪道 · Highway 89",
+      "nameEn": "Wide Main Basin Cruiser · Highway 89",
+      "liftZh": "McDougall's Chondola / Whitestar Express",
+      "liftEn": "McDougall's Chondola / Whitestar Express",
+      "highlightZh": "超寬闊、坡度穩定嘅中級主打道，雪況極穩定，最適合大彎刻滑同熱身。",
+      "highlightEn": "Ultra-wide, consistent intermediate groomer ideal for big carving turns.",
+      "returnZh": "直落山腳接 McDougall's Chondola（吊廂＋吊椅混合）。",
+      "returnEn": "Drops straight to McDougall's Chondola base.",
+      "pisteMatch": [
+        "Highway 89"
+      ],
+      "focusCoords": [
+        168.95149,
+        -44.86099
+      ],
+      "path": [
+        [
+          168.94479,
+          -44.85665
+        ],
+        [
+          168.94531,
+          -44.85685
+        ],
+        [
+          168.94602,
+          -44.85706
+        ],
+        [
+          168.94653,
+          -44.85739
+        ],
+        [
+          168.94736,
+          -44.85752
+        ],
+        [
+          168.94783,
+          -44.85807
+        ],
+        [
+          168.94819,
+          -44.85863
+        ],
+        [
+          168.94854,
+          -44.85917
+        ],
+        [
+          168.94898,
+          -44.8598
+        ],
+        [
+          168.94909,
+          -44.86004
+        ],
+        [
+          168.94937,
+          -44.86028
+        ],
+        [
+          168.94977,
+          -44.86074
+        ],
+        [
+          168.95068,
+          -44.86108
+        ],
+        [
+          168.95149,
+          -44.86099
+        ],
+        [
+          168.95237,
+          -44.86082
+        ],
+        [
+          168.95319,
+          -44.86075
+        ],
+        [
+          168.95365,
+          -44.86077
+        ],
+        [
+          168.95437,
+          -44.8609
+        ],
+        [
+          168.95503,
+          -44.86104
+        ],
+        [
+          168.9555,
+          -44.86114
+        ],
+        [
+          168.95619,
+          -44.86147
+        ],
+        [
+          168.95692,
+          -44.86179
+        ],
+        [
+          168.957,
+          -44.86186
+        ],
+        [
+          168.95703,
+          -44.86189
+        ],
+        [
+          168.9572,
+          -44.86222
+        ],
+        [
+          168.95721,
+          -44.8623
+        ],
+        [
+          168.95715,
+          -44.8624
+        ]
+      ]
+    },
+    {
+      "id": "cardrona-skyline",
+      "category": "scenic",
+      "badgeZh": "📸 1.2km 山脊海景",
+      "badgeEn": "📸 1.2km Ridge View",
+      "level": "green",
+      "levelZh": "初級 · 1,230m · Captain's Basin",
+      "levelEn": "Beginner · 1,230m · Captain's Basin",
+      "nameZh": "山頂全景脊線緩坡 · Skyline",
+      "nameEn": "Summit Ridge Panorama · Skyline",
+      "liftZh": "Captain's Express",
+      "liftEn": "Captain's Express",
+      "highlightZh": "沿山頂脊線俯瞰整個 Cardrona 山谷，接 Captain's Basin 陽光雪碗最舒服。",
+      "highlightEn": "Scenic ridge-line green run sweeping across Captain's Basin.",
+      "returnZh": "落 Captain's Pizzeria 餐廳旁接 Captain's Express。",
+      "returnEn": "Finishes right beside Captain's Pizzeria & Express lift.",
+      "pisteMatch": [
+        "Skyline"
+      ],
+      "focusCoords": [
+        168.94671,
+        -44.87403
+      ],
+      "path": [
+        [
+          168.94387,
+          -44.86767
+        ],
+        [
+          168.94373,
+          -44.86808
+        ],
+        [
+          168.94355,
+          -44.86847
+        ],
+        [
+          168.94342,
+          -44.86879
+        ],
+        [
+          168.94347,
+          -44.86903
+        ],
+        [
+          168.94368,
+          -44.86935
+        ],
+        [
+          168.9438,
+          -44.86953
+        ],
+        [
+          168.94395,
+          -44.86981
+        ],
+        [
+          168.94416,
+          -44.87022
+        ],
+        [
+          168.94438,
+          -44.87059
+        ],
+        [
+          168.94478,
+          -44.87111
+        ],
+        [
+          168.94513,
+          -44.87155
+        ],
+        [
+          168.94564,
+          -44.87222
+        ],
+        [
+          168.9461,
+          -44.87265
+        ],
+        [
+          168.94646,
+          -44.87302
+        ],
+        [
+          168.9466,
+          -44.87327
+        ],
+        [
+          168.94657,
+          -44.87349
+        ],
+        [
+          168.94655,
+          -44.87376
+        ],
+        [
+          168.94671,
+          -44.87403
+        ],
+        [
+          168.94686,
+          -44.87411
+        ],
+        [
+          168.94706,
+          -44.87422
+        ],
+        [
+          168.9475,
+          -44.8743
+        ],
+        [
+          168.94805,
+          -44.87423
+        ],
+        [
+          168.94847,
+          -44.87413
+        ],
+        [
+          168.94865,
+          -44.87403
+        ],
+        [
+          168.94867,
+          -44.87388
+        ],
+        [
+          168.94861,
+          -44.8737
+        ],
+        [
+          168.94836,
+          -44.87345
+        ],
+        [
+          168.94793,
+          -44.87321
+        ],
+        [
+          168.94772,
+          -44.87303
+        ],
+        [
+          168.94759,
+          -44.87281
+        ],
+        [
+          168.94762,
+          -44.87266
+        ],
+        [
+          168.94784,
+          -44.87257
+        ],
+        [
+          168.94818,
+          -44.8725
+        ],
+        [
+          168.94843,
+          -44.87244
+        ],
+        [
+          168.94853,
+          -44.87243
+        ],
+        [
+          168.94878,
+          -44.87247
+        ]
+      ]
+    },
+    {
+      "id": "cardrona-soho",
+      "category": "gate",
+      "badgeZh": "❄️ Soho Basin 新粉雪碗",
+      "badgeEn": "❄️ Soho Basin Pow",
+      "level": "orange",
+      "levelZh": "中至高級 · 1,894m · Soho / Willows",
+      "levelEn": "Int-Adv · 1,894m · Soho / Willows",
+      "nameZh": "Soho Basin & Big Willow's 背山粉雪區",
+      "nameEn": "Soho Basin & Big Willow's Powder Zone",
+      "liftZh": "Soho Express / Willows Quad",
+      "liftEn": "Soho Express / Willows Quad",
+      "highlightZh": "Cardrona 擴建後成為全新西蘭最大雪場嘅核心亮點，背陽面雪質極乾爽，粉雪日必衝。",
+      "highlightEn": "Cardrona's expanded south-facing powder basin—dry snow and long ungroomed lines.",
+      "gateId": "cardrona-soho-gate",
+      "pisteMatch": [
+        "Big Willow"
+      ],
+      "focusCoords": [
+        168.93854,
+        -44.87689
+      ]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            168.94479,
+            -44.85665
+          ]
+        },
+        "properties": {
+          "id": "cardrona-soho-gate",
+          "kind": "tree",
+          "code": "SOHO",
+          "nameZh": "Soho Basin / Willows 粉雪區",
+          "nameEn": "Soho Basin / Willows Powder",
+          "elev": "1,860m"
+        }
+      }
+    ]
+  }
+}

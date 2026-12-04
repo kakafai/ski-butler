@@ -1,0 +1,401 @@
+{
+  "resortId": "remarkables",
+  "routes": [
+    {
+      "id": "rem-calypso",
+      "category": "scenic",
+      "badgeZh": "📸 2.1km 湖景長道",
+      "badgeEn": "📸 2.1km Lake View",
+      "level": "red",
+      "levelZh": "中級 · 2,140m · Curvey Basin",
+      "levelEn": "Intermediate · 2,140m · Curvey Basin",
+      "nameZh": "Curvey Basin 全景中級長滑 · Calypso",
+      "nameEn": "Curvey Basin Scenic Run · Calypso",
+      "liftZh": "Curvey Basin Express",
+      "liftEn": "Curvey Basin Express",
+      "highlightZh": "The Remarkables 最長壓雪中級主道，俯瞰瓦卡蒂普湖與皇后鎮，坡度流暢極適合走刃。",
+      "highlightEn": "The Remarkables' longest intermediate cruiser with sweeping Lake Wakatipu panoramas.",
+      "returnZh": "直返主山腳接 Sugar Bowl 或 Curvey Basin Express。",
+      "returnEn": "Returns to base for Sugar Bowl or Curvey Basin Express.",
+      "pisteMatch": [
+        "Calypso"
+      ],
+      "focusCoords": [
+        168.81154,
+        -45.05523
+      ],
+      "path": [
+        [
+          168.80661,
+          -45.06003
+        ],
+        [
+          168.80545,
+          -45.05972
+        ],
+        [
+          168.80377,
+          -45.05933
+        ],
+        [
+          168.80314,
+          -45.05906
+        ],
+        [
+          168.80275,
+          -45.05886
+        ],
+        [
+          168.80266,
+          -45.0587
+        ],
+        [
+          168.80272,
+          -45.05811
+        ],
+        [
+          168.8032,
+          -45.05777
+        ],
+        [
+          168.80376,
+          -45.05757
+        ],
+        [
+          168.80419,
+          -45.05756
+        ],
+        [
+          168.80441,
+          -45.05755
+        ],
+        [
+          168.80503,
+          -45.05754
+        ],
+        [
+          168.80584,
+          -45.05754
+        ],
+        [
+          168.80623,
+          -45.05759
+        ],
+        [
+          168.80654,
+          -45.05751
+        ],
+        [
+          168.80683,
+          -45.05733
+        ],
+        [
+          168.80746,
+          -45.05701
+        ],
+        [
+          168.80796,
+          -45.05682
+        ],
+        [
+          168.80831,
+          -45.05669
+        ],
+        [
+          168.80879,
+          -45.05646
+        ],
+        [
+          168.80939,
+          -45.05625
+        ],
+        [
+          168.80965,
+          -45.05624
+        ],
+        [
+          168.81001,
+          -45.05627
+        ],
+        [
+          168.81032,
+          -45.05614
+        ],
+        [
+          168.81056,
+          -45.05587
+        ],
+        [
+          168.81088,
+          -45.05578
+        ],
+        [
+          168.81109,
+          -45.0557
+        ],
+        [
+          168.81119,
+          -45.05565
+        ],
+        [
+          168.81121,
+          -45.05557
+        ],
+        [
+          168.81095,
+          -45.05547
+        ],
+        [
+          168.81054,
+          -45.05544
+        ],
+        [
+          168.81058,
+          -45.05533
+        ],
+        [
+          168.81101,
+          -45.05518
+        ],
+        [
+          168.81154,
+          -45.05523
+        ],
+        [
+          168.81182,
+          -45.05534
+        ],
+        [
+          168.81201,
+          -45.05551
+        ],
+        [
+          168.81235,
+          -45.05585
+        ],
+        [
+          168.81261,
+          -45.05607
+        ],
+        [
+          168.81285,
+          -45.05622
+        ],
+        [
+          168.81311,
+          -45.05632
+        ],
+        [
+          168.81333,
+          -45.05644
+        ],
+        [
+          168.814,
+          -45.05694
+        ],
+        [
+          168.81429,
+          -45.05718
+        ],
+        [
+          168.81464,
+          -45.05745
+        ],
+        [
+          168.81481,
+          -45.05757
+        ],
+        [
+          168.81488,
+          -45.05762
+        ],
+        [
+          168.81494,
+          -45.05762
+        ],
+        [
+          168.81498,
+          -45.0576
+        ],
+        [
+          168.81499,
+          -45.05756
+        ],
+        [
+          168.81492,
+          -45.05746
+        ],
+        [
+          168.81483,
+          -45.05726
+        ],
+        [
+          168.81472,
+          -45.05705
+        ],
+        [
+          168.81459,
+          -45.05681
+        ],
+        [
+          168.81434,
+          -45.05637
+        ],
+        [
+          168.81411,
+          -45.0559
+        ],
+        [
+          168.81385,
+          -45.05545
+        ],
+        [
+          168.8138,
+          -45.05538
+        ],
+        [
+          168.81366,
+          -45.05519
+        ],
+        [
+          168.81359,
+          -45.05504
+        ],
+        [
+          168.81357,
+          -45.0549
+        ],
+        [
+          168.8136,
+          -45.05483
+        ],
+        [
+          168.81361,
+          -45.05467
+        ],
+        [
+          168.81358,
+          -45.05451
+        ],
+        [
+          168.81349,
+          -45.05432
+        ],
+        [
+          168.8134,
+          -45.05423
+        ],
+        [
+          168.81347,
+          -45.05407
+        ],
+        [
+          168.81347,
+          -45.054
+        ]
+      ]
+    },
+    {
+      "id": "rem-homeward",
+      "category": "scenic",
+      "badgeZh": "🏔 經典滑出路線",
+      "badgeEn": "🏔 Homeward Run",
+      "level": "black",
+      "levelZh": "高級 · 1,180m · 望湖大斜坡",
+      "levelEn": "Advanced · 1,180m · Lake View",
+      "nameZh": "皇后鎮絕景滑出線 · Homeward Bound",
+      "nameEn": "Iconic Lake Descent · Homeward Bound",
+      "liftZh": "Shadow Basin 頂站切入",
+      "liftEn": "Top of Shadow Basin",
+      "highlightZh": "面向皇后鎮同機場跑道嘅經典落山線，落底後搭免費接駁巴返 Base（收場前必滑一次）。",
+      "highlightEn": "Dramatic alpine descent facing Queenstown & Lake Wakatipu—catch the shuttle back up from the road.",
+      "pisteMatch": [
+        "Homeward Bound"
+      ],
+      "focusCoords": [
+        168.80616,
+        -45.04934
+      ],
+      "path": [
+        [
+          168.80557,
+          -45.05404
+        ],
+        [
+          168.80442,
+          -45.0534
+        ],
+        [
+          168.80284,
+          -45.05272
+        ],
+        [
+          168.80197,
+          -45.05201
+        ],
+        [
+          168.80616,
+          -45.04934
+        ],
+        [
+          168.80787,
+          -45.04773
+        ],
+        [
+          168.80771,
+          -45.0471
+        ],
+        [
+          168.80798,
+          -45.04647
+        ]
+      ]
+    },
+    {
+      "id": "rem-alta-chute",
+      "category": "gate",
+      "badgeZh": "🟠 Shadow Basin 野雪",
+      "badgeEn": "🟠 Shadow Chutes",
+      "level": "orange",
+      "levelZh": "高級 · 1,943m · Alta Chute / Shadow Basin",
+      "levelEn": "Expert · 1,943m · Shadow Basin",
+      "nameZh": "Shadow Basin & Alta Chute 陡槽粉雪區",
+      "nameEn": "Shadow Basin & Alta Chute Zone",
+      "liftZh": "Shadow Basin Chair 頂站",
+      "liftEn": "Top of Shadow Basin Chair",
+      "highlightZh": "The Remarkables 標誌性高山岩槽粉雪區，登頂 Lookout 仲可以 360° 打卡瓦卡蒂普湖與南阿爾卑斯山。",
+      "highlightEn": "Signature alpine chutes & bowls off Shadow Basin—hike to the Lookout for 360° Southern Alps views.",
+      "gateId": "rem-shadow-gate",
+      "pisteMatch": [
+        "Alta Chute"
+      ],
+      "focusCoords": [
+        168.81435,
+        -45.06169
+      ]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            168.80661,
+            -45.06003
+          ]
+        },
+        "properties": {
+          "id": "rem-shadow-gate",
+          "kind": "gate",
+          "code": "SHDW",
+          "nameZh": "Shadow Basin / Alta Chute 入口",
+          "nameEn": "Shadow Basin / Alta Chute Entry",
+          "elev": "1,943m"
+        }
+      }
+    ]
+  }
+}

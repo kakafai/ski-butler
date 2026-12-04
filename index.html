@@ -601,13 +601,14 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title" id="mapCardTitle">亞太雪場分佈地圖</h3>
-          <span class="badge" id="mapCountBadge">24 個雪場</span>
+          <span class="badge" id="mapCountBadge">29 個雪場</span>
         </div>
         <div class="map-zoom-row">
           <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">亞太全覽</button>
           <button class="map-zoom-btn" onclick="zoomMap('hokkaido')" id="zHok">北海道</button>
           <button class="map-zoom-btn" onclick="zoomMap('honshu')" id="zHon">日本本州</button>
           <button class="map-zoom-btn" onclick="zoomMap('cnkr')" id="zCnKr">中韓</button>
+          <button class="map-zoom-btn" onclick="zoomMap('nz')" id="zNz">紐西蘭</button>
           <button class="map-zoom-btn" onclick="zoomMap('europe')" id="zEu" style="display:none;">歐洲</button>
           <button class="map-zoom-btn" onclick="zoomMap('current')" id="zCur">定位目前</button>
         </div>
@@ -652,14 +653,22 @@
       { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7517, lon: 126.7145, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON KOREA ---
-      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' }
+      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
+
+      // --- NEW ZEALAND SOUTH ISLAND (BIG 5) ---
+      { id: 'coronet', tags: ['nz'], ikon: true, country: 'NZ', regionZh: '皇后鎮', regionEn: 'Queenstown', nameZh: 'Coronet Peak', nameEn: 'Coronet Peak', baseZh: 'Queenstown', baseEn: 'Queenstown', commuteZh: '皇后鎮自駕全柏油山路約 20 分鐘（降雪日須帶雪鏈）；週三五有夜滑', commuteEn: '~20 min sealed road from Queenstown (carry chains on snow days); night ski Wed/Fri', lat: -44.9269, lon: 168.7361, baseLat: -45.0312, baseLon: 168.6626, summitElev: 1649, baseElev: 1187, townElev: 310, tz: 'Pacific/Auckland', camUrl: 'https://www.coronetpeak.co.nz/weather-report' },
+      { id: 'remarkables', tags: ['nz'], ikon: true, country: 'NZ', regionZh: '皇后鎮', regionEn: 'Queenstown', nameZh: 'The Remarkables', nameEn: 'The Remarkables', baseZh: 'Queenstown', baseEn: 'Queenstown', commuteZh: '皇后鎮約 40 分鐘（後段高山彎路降雪日強制雪鏈，或搭官方雪巴）；望瓦卡蒂普湖景', commuteEn: '~40 min from Queenstown (chains mandatory on snow days, or Ski Bus); Lake Wakatipu views', lat: -45.0542, lon: 168.8147, baseLat: -45.0312, baseLon: 168.6626, summitElev: 1943, baseElev: 1585, townElev: 310, tz: 'Pacific/Auckland', camUrl: 'https://www.theremarkables.co.nz/weather-report' },
+      { id: 'cardrona', tags: ['nz'], ikon: false, country: 'NZ', regionZh: '瓦納卡', regionEn: 'Wānaka', nameZh: 'Cardrona', nameEn: 'Cardrona Alpine Resort', baseZh: 'Wānaka', baseEn: 'Wānaka', commuteZh: 'Wānaka 約 40 分鐘／皇后鎮經 Crown Range 約 60 分鐘；新西蘭最大雪場兼最強公園', commuteEn: '~40 min from Wānaka / 60 min Queenstown via Crown Range; NZ largest ski area & parks', lat: -44.8736, lon: 168.9489, baseLat: -44.7000, baseLon: 169.1321, summitElev: 1894, baseElev: 1260, townElev: 300, tz: 'Pacific/Auckland', camUrl: 'https://cardrona-treblecone.com/snow-report' },
+      { id: 'treblecone', tags: ['nz'], ikon: false, country: 'NZ', regionZh: '瓦納卡', regionEn: 'Wānaka', nameZh: 'Treble Cone', nameEn: 'Treble Cone', baseZh: 'Wānaka', baseEn: 'Wānaka', commuteZh: 'Wānaka 約 35 分鐘（未鋪裝碎石山路須帶雪鏈）；700m 南島最大落差＋瓦納卡湖景', commuteEn: '~35 min from Wānaka (unsealed mountain road, carry chains); 700m vertical & Lake Wānaka views', lat: -44.6345, lon: 168.8967, baseLat: -44.7000, baseLon: 169.1321, summitElev: 1960, baseElev: 1260, townElev: 300, tz: 'Pacific/Auckland', camUrl: 'https://cardrona-treblecone.com/snow-report' },
+      { id: 'mthutt', tags: ['nz'], ikon: true, country: 'NZ', regionZh: '坎特伯雷', regionEn: 'Canterbury', nameZh: 'Mt Hutt', nameEn: 'Mt Hutt', baseZh: 'Methven', baseEn: 'Methven', commuteZh: 'Methven 上山約 35 分鐘／基督城約 90 分鐘；2,086m 高海拔雪期最長，大風日留意開山公告', commuteEn: '~35 min from Methven / 90 min Christchurch; 2,086m summit, check morning wind/road report', lat: -43.4970, lon: 171.5370, baseLat: -43.6333, baseLon: 171.6500, summitElev: 2086, baseElev: 1438, townElev: 320, tz: 'Pacific/Auckland', camUrl: 'https://www.mthutt.co.nz/weather-report' }
     ];
 
     // Hokkaido (12) placed BEFORE Ikon Japan (8)
     const FILTERS = [
-      { id: 'all', zh: '全部 (24)', en: 'All (24)' },
+      { id: 'all', zh: '全部 (29)', en: 'All (29)' },
       { id: 'hokkaido', zh: '北海道 (12)', en: 'Hokkaido (12)' },
       { id: 'ikon-jp', zh: 'Ikon 日本本州 (8)', en: 'Ikon Honshu (8)' },
+      { id: 'nz', zh: '紐西蘭 (5)', en: 'New Zealand (5)' },
       { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
       { id: 'ikon-kr', zh: 'Ikon 韓國 (1)', en: 'Ikon KR (1)' }
     ];
@@ -674,9 +683,9 @@
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
         resortSpecsTitle: '雪場資料與今日雪質', camLinksTitle: '即時開道狀態與官方 Webcam', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
-        mapCardTitle: '亞太雪場分佈地圖', mapCountBadge: '24 個雪場',
-        zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
-        legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
+        mapCardTitle: '亞太雪場分佈地圖', mapCountBadge: '29 個雪場',
+        zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
+        legIkon: 'Ikon Pass 雪場', legHok: '其他精選雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
         snow24: '今日預計降雪', snowLine: '雪線高度', snowRatio: '預估雪水比',
         visibility: '能見度', roadFreeze: '路面結冰風險', vertical: '有效落差',
@@ -692,9 +701,9 @@
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
-        mapCardTitle: 'Asia Resort Map', mapCountBadge: '24 Resorts',
-        zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
-        legIkon: 'Ikon Pass Resort', legHok: 'Other Hokkaido', switchHere: 'Switch to Resort',
+        mapCardTitle: 'Asia-Pacific Resort Map', mapCountBadge: '29 Resorts',
+        zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
+        legIkon: 'Ikon Pass Resort', legHok: 'Other Resorts', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
         snow24: 'Today Snowfall', snowLine: 'Snow Line', snowRatio: 'Snow Ratio',
         visibility: 'Visibility', roadFreeze: 'Black Ice Risk', vertical: 'Vertical Drop',
@@ -776,6 +785,11 @@
       beidahu: 'https://en.beidahu.com/',
       songhua: 'https://www.seibuprince.com/lake-songhua-ski-resort',
       yongpyong: 'https://www.yongpyong.co.kr/zh-TW/skiNboard/openStatusBoard.do',
+      coronet: 'https://www.coronetpeak.co.nz/weather-report',
+      remarkables: 'https://www.theremarkables.co.nz/weather-report',
+      cardrona: 'https://cardrona-treblecone.com/snow-report',
+      treblecone: 'https://cardrona-treblecone.com/snow-report',
+      mthutt: 'https://www.mthutt.co.nz/weather-report',
       chamonix: 'https://en.chamonix.com/informations-remontees-mecaniques-en-temps-reel',
       megeve: 'https://www.evasionmontblanc.com/#meteo',
       zermatt: 'https://zermatt.swiss/en/info/lifts-pistes',
@@ -1011,7 +1025,12 @@
       yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
       beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
       songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
-      yongpyong: { url: 'https://www.yongpyong.co.kr/zh-TW/skiNboard/slopeMap.do', capZh: '韓國龍平官方雪道圖與 PDF 入口', capEn: 'Mona Yongpyong Official Trail Map' }
+      yongpyong: { url: 'https://www.yongpyong.co.kr/zh-TW/skiNboard/slopeMap.do', capZh: '韓國龍平官方雪道圖與 PDF 入口', capEn: 'Mona Yongpyong Official Trail Map' },
+      coronet: { url: 'https://www.coronetpeak.co.nz/mountain-info', capZh: 'Coronet Peak 官方雪道圖與山岳資訊', capEn: 'Coronet Peak Official Trail Map' },
+      remarkables: { url: 'https://www.theremarkables.co.nz/mountain-info', capZh: 'The Remarkables 官方雪道圖與山岳資訊', capEn: 'The Remarkables Official Trail Map' },
+      cardrona: { url: 'https://cardrona-treblecone.com/mountains/maps', capZh: 'Cardrona 官方雪道圖（連 Soho Basin）', capEn: 'Cardrona Official Trail Map' },
+      treblecone: { url: 'https://cardrona-treblecone.com/mountains/maps', capZh: 'Treble Cone 官方雪道圖', capEn: 'Treble Cone Official Trail Map' },
+      mthutt: { url: 'https://www.mthutt.co.nz/mountain-info', capZh: 'Mt Hutt 官方雪道圖與山岳資訊', capEn: 'Mt Hutt Official Trail Map' }
     };
 
     let pisteMode = '3d';
@@ -2292,12 +2311,13 @@
       if (zone === 'hokkaido') mapInstance.setView([43.1, 141.7], 7);
       else if (zone === 'honshu') mapInstance.setView([37.8, 139.3], 7);
       else if (zone === 'cnkr') mapInstance.setView([40.8, 124.0], 5);
+      else if (zone === 'nz') mapInstance.setView([-44.3, 170.0], 7);
       else if (zone === 'europe') mapInstance.setView([45.8, 8.2], 6);
       else if (zone === 'current') {
         const r = getResort();
         mapInstance.setView([r.lat, r.lon], 10);
       } else {
-        mapInstance.setView([39.5, 131.0], 4);
+        mapInstance.setView([8.0, 145.0], 2);
       }
     }
 
@@ -2306,7 +2326,7 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => { const el = document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = v; });
-      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zNz','zEu','zCur','legIkon','legHok']
         .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
       const rst = document.getElementById('pmResetBtn');
       if (rst) rst.textContent = state.lang === 'en' ? '↻ Reset' : '↻ 重置視角';
@@ -2490,7 +2510,7 @@
 
       document.getElementById('wxModelTitle').textContent = isEn ? 'Weather Models & Cross-Check' : '氣象模型與交叉核對';
       document.getElementById('wxModelBadge').textContent = mTag;
-      const sfUrl = r.country === 'JP' ? 'https://www.snow-forecast.com/countries/Japan/resorts' : 'https://www.snow-forecast.com/';
+      const sfUrl = r.country === 'JP' ? 'https://www.snow-forecast.com/countries/Japan/resorts' : r.country === 'NZ' ? 'https://www.snow-forecast.com/countries/New-Zealand/resorts' : 'https://www.snow-forecast.com/';
       const wxCross = [
         { titleZh: 'Snow-Forecast 多海拔降雪預報', titleEn: 'Snow-Forecast Multi-Elevation', subZh: '核對山頂／山腰／山腳 6 日雪量與 Freezing Level', subEn: 'Cross-check top/mid/base 6-day snow & freezing level', url: sfUrl },
         { titleZh: 'Windy 即時風速與降雪雷達', titleEn: 'Windy Live Wind & Snow Radar', subZh: '對比 ECMWF / GFS 雲帶與山頂陣風', subEn: 'Compare ECMWF / GFS snow accumulation & gusts', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
