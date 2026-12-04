@@ -2,11 +2,13 @@ import gzip
 import html
 import json
 import re
+import ssl
 import subprocess
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
+UNVERIFIED_SSL = ssl._create_unverified_context()
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -38,12 +40,17 @@ JP_SOURCES = {
 
 
 def fetch_bytes(url):
-    try:
-        req = urllib.request.Request(url, headers=HEADERS)
-        raw = urllib.request.urlopen(req, timeout=25).read()
-    except Exception:
+    req = urllib.request.Request(url, headers=HEADERS)
+    raw = None
+    for ctx in (None, UNVERIFIED_SSL):
+        try:
+            raw = urllib.request.urlopen(req, context=ctx, timeout=25).read()
+            break
+        except Exception:
+            continue
+    if raw is None:
         raw = subprocess.check_output([
-            "curl", "-fsSL", "--max-time", "25",
+            "curl", "-fkSSL", "--max-time", "25",
             "-A", HEADERS["User-Agent"],
             "-H", f"Accept: {HEADERS['Accept']}",
             "-H", f"Accept-Language: {HEADERS['Accept-Language']}",

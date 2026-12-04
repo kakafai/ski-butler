@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03 22:31 JST",
+  "updatedAt": "2026-12-04 10:15 JST",
   "resorts": {
     "niseko": {
       "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
@@ -19,7 +19,7 @@
             },
             {
               "name": "Jumbo Quad #1",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–16:00"
             },
             {
@@ -49,17 +49,17 @@
             },
             {
               "name": "Upper Village Gondola",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–16:00"
             },
             {
               "name": "Village Express",
-              "status": "closed",
+              "status": "open",
               "hours": "8:45–16:00"
             },
             {
               "name": "Community Chair",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–16:00"
             },
             {
@@ -89,7 +89,7 @@
           "lifts": [
             {
               "name": "Ace Gondola",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–15:30"
             },
             {
@@ -104,7 +104,7 @@
             },
             {
               "name": "Ace Quad Lift #3",
-              "status": "closed",
+              "status": "open",
               "hours": "8:40–15:30"
             },
             {
@@ -144,17 +144,17 @@
             },
             {
               "name": "Hanazono Lift #1",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–15:30"
             },
             {
               "name": "Hanazono Lift #2",
-              "status": "closed",
+              "status": "open",
               "hours": "8:40–15:00"
             },
             {
               "name": "Hanazono Lift #3",
-              "status": "closed",
+              "status": "open",
               "hours": "8:40–15:00"
             }
           ]
@@ -229,7 +229,7 @@
             },
             {
               "name": "West #1 Quad",
-              "status": "closed",
+              "status": "open",
               "hours": "09:00–15:45"
             },
             {
@@ -284,7 +284,7 @@
           "lifts": [
             {
               "name": "Isola Gondola",
-              "status": "closed",
+              "status": "open",
               "hours": "09:15–15:30"
             },
             {
@@ -319,7 +319,7 @@
             },
             {
               "name": "Isola #5 Pair Lift",
-              "status": "closed",
+              "status": "open",
               "hours": "09:20–15:30"
             }
           ]
@@ -344,12 +344,12 @@
             },
             {
               "name": "Yoichi #1 Express",
-              "status": "closed",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
               "name": "Yoichi #2 Lift",
-              "status": "closed",
+              "status": "open",
               "hours": "9:15–15:30"
             },
             {
@@ -369,12 +369,12 @@
             },
             {
               "name": "Family Lift",
-              "status": "closed",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
               "name": "Gateway Express",
-              "status": "closed",
+              "status": "open",
               "hours": "8:30–16:15"
             }
           ]
@@ -394,17 +394,17 @@
             },
             {
               "name": "Panorama #2",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
               "name": "Summit Express",
-              "status": "standby",
-              "hours": "9:00–15:15"
+              "status": "open",
+              "hours": "9:00–15:30"
             },
             {
               "name": "Paradise",
-              "status": "closed",
+              "status": "open",
               "hours": "9:00–16:00"
             }
           ]
@@ -594,7 +594,7 @@
           "lifts": [
             {
               "name": "UNKAI Gondola",
-              "status": "closed",
+              "status": "open",
               "hours": "--:--"
             },
             {
@@ -619,7 +619,7 @@
             },
             {
               "name": "Nipo Chair",
-              "status": "closed",
+              "status": "open",
               "hours": "--:--"
             }
           ]
@@ -849,8 +849,8 @@
           "lifts": [
             {
               "name": "Takamagahara #2",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "08:30–16:20"
             },
             {
               "name": "Takamagahara #3",
@@ -894,8 +894,8 @@
             },
             {
               "name": "Ichinose #2 Pair B Lift",
-              "status": "closed",
-              "hours": "08:30–16:00"
+              "status": "open",
+              "hours": "08:30–16:20"
             },
             {
               "name": "Ichinose #3",
@@ -949,8 +949,8 @@
             },
             {
               "name": "Yakebitaiyama #4 Romance Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "08:30–16:00"
             }
           ]
         },
