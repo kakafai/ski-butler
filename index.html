@@ -335,7 +335,9 @@
     .route-warn { margin-top: 7px; padding: 7px 9px; border-radius: 9px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 11.2px; line-height: 1.45; color: #fcd34d; }
     .route-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
     .route-btn { border: none; background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+    .route-btn.active { background: var(--emerald); color: #08201b; border-color: var(--emerald); }
     .route-card.offpiste .route-btn { background: rgba(234, 88, 12, 0.18); color: #fb923c; border-color: rgba(234, 88, 12, 0.4); }
+    .route-card.offpiste .route-btn.active { background: #ea580c; color: #ffffff; border-color: #ea580c; }
     .lift-area-title {
       font-size: 12px; font-weight: 700; color: var(--emerald);
       margin: 12px 0 6px; letter-spacing: 0.4px;
@@ -378,7 +380,7 @@
         <div class="avatar"><img src="./icon.jpeg" alt="滑雪大管家" /></div>
         <div class="title-group">
           <h1 id="appTitle">滑雪大管家</h1>
-          <div class="status-line" id="statusLine">載入實時雪況中…</div>
+          <div class="status-line" id="statusLine">載入即時雪況中…</div>
         </div>
       </div>
     </div>
@@ -389,9 +391,9 @@
         <button id="langEn" onclick="setLang('en')">EN</button>
       </div>
 
-      <button class="refresh-btn" id="refreshBtn" onclick="fetchAllData(); loadLiftStatus();">
+      <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()">
         <span class="spin">↻</span>
-        <span id="refreshLabel">刷新</span>
+        <span id="refreshLabel">更新</span>
       </button>
     </div>
 
@@ -402,14 +404,14 @@
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')" id="tabOverview">總覽</button>
       <button class="tab-btn" data-tab="weather" onclick="switchTab('weather')" id="tabWeather">天氣</button>
       <button class="tab-btn" data-tab="resort" onclick="switchTab('resort')" id="tabResort">雪場</button>
-      <button class="tab-btn" data-tab="routes" onclick="switchTab('routes')" id="tabRoutes">路線</button>
+      <button class="tab-btn" data-tab="lifts" onclick="switchTab('lifts')" id="tabLifts">纜車</button>
       <button class="tab-btn" data-tab="map" onclick="switchTab('map')" id="tabMap">地圖</button>
     </div>
 
     <section class="panel active" id="panel-overview">
       <div class="verdict-card caution" id="verdictCard">
         <div class="verdict-route" id="verdictRoute">--</div>
-        <h2 class="verdict-headline" id="verdictHeadline">正在分析實時雪況…</h2>
+        <h2 class="verdict-headline" id="verdictHeadline">正在分析即時雪況…</h2>
         <ul class="verdict-bullets" id="verdictBullets"></ul>
         <div class="verdict-footer" id="verdictFooter"></div>
       </div>
@@ -444,7 +446,7 @@
     <section class="panel" id="panel-weather">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="wxCompareTitle">山頂 vs 山下實時對比</h3>
+          <h3 class="card-title" id="wxCompareTitle">山頂 vs 山下即時對比</h3>
           <span class="badge" id="snowRatioBadge">雪水比 --</span>
         </div>
         <div class="grid-2" id="wxCompareGrid"></div>
@@ -467,30 +469,7 @@
       </div>
     </section>
 
-    <section class="panel" id="panel-routes">
-      <div class="alert-card" id="routesWxBanner" style="display:none;">
-        <div class="alert-title" id="routesWxTitle"></div>
-        <div class="alert-body" id="routesWxBody"></div>
-      </div>
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title" id="routesCardTitle">最佳風景路線 · 道外／Gate</h3>
-          <span class="badge" id="routesCountBadge">--</span>
-        </div>
-        <div class="filter-row" id="routeFilterRow" style="display:none;margin-bottom:10px;"></div>
-        <div class="route-list" id="routesList"></div>
-      </div>
-    </section>
-
     <section class="panel" id="panel-resort">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title" id="resortSpecsTitle">雪場參數與今日雪質</h3>
-          <span class="badge" id="resortElevBadge">--</span>
-        </div>
-        <div class="grid-2" id="resortSpecsGrid"></div>
-      </div>
-
       <div class="card">
         <div class="card-header">
           <h3 class="card-title" id="pisteCardTitle">3D 地形雪道與纜車圖</h3>
@@ -515,17 +494,22 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span>🟠 道外</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
-        <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
+        <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
 
-      <div class="card" id="liftStatusCard">
+      <div class="card" id="routesCard" style="display:none;">
         <div class="card-header">
-          <h3 class="card-title" id="liftCardTitle">實時纜車與吊椅狀態</h3>
-          <span class="badge" id="liftSummaryBadge">--</span>
+          <h3 class="card-title" id="routesCardTitle">必滑風景路線 · Gate 入口</h3>
+          <span class="badge" id="routesCountBadge">--</span>
         </div>
-        <div id="liftStatusBody"></div>
+        <div class="alert-card" id="routesWxBanner" style="display:none;margin-bottom:10px;">
+          <div class="alert-title" id="routesWxTitle"></div>
+          <div class="alert-body" id="routesWxBody"></div>
+        </div>
+        <div class="filter-row" id="routeFilterRow" style="display:none;margin-bottom:10px;"></div>
+        <div class="route-list" id="routesList"></div>
       </div>
 
       <div class="card" id="restaurantCard" style="display:none;">
@@ -536,10 +520,28 @@
         <div class="filter-row" id="restFilterRow" style="display:none;margin-bottom:10px;"></div>
         <div class="rest-list" id="restaurantList"></div>
       </div>
+    </section>
+
+    <section class="panel" id="panel-lifts">
+      <div class="card" id="liftStatusCard">
+        <div class="card-header">
+          <h3 class="card-title" id="liftCardTitle">即時纜車與吊椅狀態</h3>
+          <span class="badge" id="liftSummaryBadge">--</span>
+        </div>
+        <div id="liftStatusBody"></div>
+      </div>
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="camLinksTitle">實時開道狀態與官方 Webcam</h3>
+          <h3 class="card-title" id="resortSpecsTitle">雪場資料與今日雪質</h3>
+          <span class="badge" id="resortElevBadge">--</span>
+        </div>
+        <div class="grid-2" id="resortSpecsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="camLinksTitle">即時開道狀態與官方 Webcam</h3>
         </div>
         <div class="link-list" id="camLinks"></div>
       </div>
@@ -571,49 +573,36 @@
   <script>
     const RESORTS = [
       // --- HOKKAIDO (12: Ikon first, then Rusutsu, Teine, Kokusai, Moiwa, then by size) ---
-      { id: 'niseko', tags: ['hokkaido'], ikon: true, country: 'JP', nameZh: '二世古 Niseko', nameEn: 'Niseko United', baseZh: '俱知安 / Hirafu', baseEn: 'Kutchan / Hirafu', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'furano', tags: ['hokkaido'], ikon: true, country: 'JP', nameZh: '富良野 Furano', nameEn: 'Furano', baseZh: '富良野市區', baseEn: 'Furano Town', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '留壽都 Rusutsu', nameEn: 'Rusutsu', baseZh: '留壽都村', baseEn: 'Rusutsu Village', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌手稻 Teine', nameEn: 'Sapporo Teine', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌國際 Kokusai', nameEn: 'Sapporo Kokusai', baseZh: '定山溪 / 札幌', baseEn: 'Jozankei / Sapporo', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0710, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉 / Annupuri', baseEn: 'Konbu / Annupuri', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8520, lon: 140.6310, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠村', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川市區', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7030, lon: 142.2050, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '喜樂樂 Kiroro', nameEn: 'Kiroro', baseZh: '小樽 / 赤井川', baseEn: 'Otaru / Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得町', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '札幌盤溪 Bankei', nameEn: 'Sapporo Bankei', baseZh: '札幌市區', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0286, lon: 141.2785, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', nameZh: '小樽天狗山 Tenguyama', nameEn: 'Otaru Tenguyama', baseZh: '小樽市區', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'niseko', tags: ['hokkaido'], ikon: true, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '二世古 Niseko', nameEn: 'Niseko United', baseZh: '俱知安', baseEn: 'Kutchan', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'furano', tags: ['hokkaido'], ikon: true, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '富良野 Furano', nameEn: 'Furano', baseZh: '富良野', baseEn: 'Furano', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '留壽都 Rusutsu', nameEn: 'Rusutsu', baseZh: '留壽都', baseEn: 'Rusutsu', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'teine', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '札幌手稻 Teine', nameEn: 'Sapporo Teine', baseZh: '札幌', baseEn: 'Sapporo', commuteZh: '札幌市區出發約 40 分鐘，冬奧賽道坡度夠、視野望石狩灣', commuteEn: '~40 min from Sapporo; Olympic runs with Ishikari Bay views', lat: 43.0790, lon: 141.1920, baseLat: 43.1200, baseLon: 141.2430, summitElev: 1023, baseElev: 340, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kokusai', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '札幌國際 Kokusai', nameEn: 'Sapporo Kokusai', baseZh: '定山溪', baseEn: 'Jozankei', commuteZh: '札幌出發約 60 分鐘、定山溪約 25 分鐘；降雪量冠絕札幌周邊', commuteEn: '~60 min from Sapporo / 25 min Jozankei; heaviest snow near Sapporo', lat: 43.0720, lon: 141.0710, baseLat: 42.9670, baseLon: 141.1630, summitElev: 1100, baseElev: 630, townElev: 320, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉', baseEn: 'Konbu Onsen', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8520, lon: 140.6310, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7030, lon: 142.2050, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '喜樂樂 Kiroro', nameEn: 'Kiroro', baseZh: '赤井川', baseEn: 'Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '札幌盤溪 Bankei', nameEn: 'Sapporo Bankei', baseZh: '札幌', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0286, lon: 141.2785, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '小樽天狗山 Tenguyama', nameEn: 'Otaru Tenguyama', baseZh: '小樽', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
 
       // --- IKON JAPAN (HONSHU / TOHOKU — NORTH TO SOUTH) ---
-      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '盛岡 / 安比', baseEn: 'Morioka / Appi', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 39.9845, lon: 140.9639, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形市 / 溫泉街', baseEn: 'Yamagata / Zao', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1600, lon: 140.4060, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '貓魔 Nekoma', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
-      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '上越妙高站', baseEn: 'Joetsumyoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9884, lon: 138.1602, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
-      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原站', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8642, lon: 138.1350, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
-      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山站', baseEn: 'Iiyama Stn', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'mtt', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '天神平 Mt.T', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上溫泉', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
-      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', nameZh: '志賀高原 Shiga Kogen', nameEn: 'Shiga Kogen', baseZh: '湯田中 / 山下', baseEn: 'Yudanaka', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
+      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '岩手縣', regionEn: 'Iwate', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '八幡平', baseEn: 'Hachimantai', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 39.9845, lon: 140.9639, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '山形縣', regionEn: 'Yamagata', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形', baseEn: 'Yamagata', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1600, lon: 140.4060, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '福島縣', regionEn: 'Fukushima', nameZh: '貓魔 Nekoma', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://en.nekoma.co.jp/' },
+      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '妙高', baseEn: 'Myoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9884, lon: 138.1602, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snowstash.com/japan/chubu/lotte-arai/snow-cams' },
+      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8642, lon: 138.1350, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://myoko.bona.jp/myoko/about.html' },
+      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山', baseEn: 'Iiyama', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'mtt', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '群馬縣', regionEn: 'Gunma', nameZh: '天神平 Mt.T', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.japow-now.com/en/livecams' },
+      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原 Shiga Kogen', nameEn: 'Shiga Kogen', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '國道 292 號上山約 35–45 分鐘，冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min), snow tires or chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://www.shigakogen.gr.jp/english/live/index.html' },
 
       // --- IKON CHINA ---
-      { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮縣城 / 太子城', baseEn: 'Chongli / Taizicheng', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
-      { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林北大湖 Beidahu', nameEn: 'Beidahu', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4145, lon: 126.6084, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市區', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7517, lon: 126.7145, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '河北省', regionEn: 'Hebei', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮', baseEn: 'Chongli', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
+      { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林北大湖 Beidahu', nameEn: 'Beidahu', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4145, lon: 126.6084, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7517, lon: 126.7145, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON KOREA ---
-      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌 / 珍富站', baseEn: 'Pyeongchang / Jinbu', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
-
-      // --- IKON EUROPE (hidden for now) ---
-      /*
-      { id: 'chamonix', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '霞慕尼 Chamonix', nameEn: 'Chamonix Mont-Blanc', baseZh: '霞慕尼鎮', baseEn: 'Chamonix Town', commuteZh: '日內瓦機場約 75 分鐘；各雪區靠免費雪巴串連，高山區極度視乎風速', commuteEn: '~75 min from Geneva; free valley bus links areas, watch high-alpine wind', lat: 45.9237, lon: 6.8694, baseLat: 45.9237, baseLon: 6.8694, summitElev: 3275, baseElev: 1035, townElev: 1035, tz: 'Europe/Paris', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'megeve', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '梅傑夫 Megève', nameEn: 'Megève', baseZh: '梅傑夫村', baseEn: 'Megève Village', commuteZh: '日內瓦機場約 1 小時；林間雪道居多，能見度比高海拔冰川雪場穩陣', commuteEn: '~1 hr from Geneva; tree-lined pistes hold better visibility in storms', lat: 45.8567, lon: 6.6176, baseLat: 45.8567, baseLon: 6.6176, summitElev: 2350, baseElev: 1113, townElev: 1113, tz: 'Europe/Paris', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'zermatt', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '策馬特 Zermatt', nameEn: 'Zermatt Matterhorn', baseZh: '策馬特鎮 (無車鎮)', baseEn: 'Zermatt (Car-Free)', commuteZh: '自駕須停 Täsch 轉火車 12 分鐘入鎮；3,883m 冰川區防風保暖極關鍵', commuteEn: 'Park at Täsch + 12-min train; 3,883m glacier requires serious wind gear', lat: 45.9383, lon: 7.7297, baseLat: 46.0207, baseLon: 7.7491, summitElev: 3883, baseElev: 1620, townElev: 1608, tz: 'Europe/Zurich', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'stmoritz', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '聖莫里茨 St. Moritz', nameEn: 'St. Moritz', baseZh: '聖莫里茨鎮', baseEn: 'St. Moritz', commuteZh: '蘇黎世約 3 小時（火車或自駕過 Julier Pass 留意大雪封路）', commuteEn: '~3 hrs from Zurich; watch snow closures on Julier Pass', lat: 46.5060, lon: 9.8110, baseLat: 46.4908, baseLon: 9.8355, summitElev: 3303, baseElev: 1720, townElev: 1822, tz: 'Europe/Zurich', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'ischgl', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '伊施格爾 Ischgl', nameEn: 'Ischgl', baseZh: '伊施格爾村', baseEn: 'Ischgl Village', commuteZh: '因斯布魯克約 75 分鐘；跨境連通瑞士 Samnaun，高海拔雪況極穩', commuteEn: '~75 min from Innsbruck; cross-border link to Samnaun, snow-sure', lat: 46.9760, lon: 10.3120, baseLat: 47.0128, baseLon: 10.2925, summitElev: 2872, baseElev: 1377, townElev: 1377, tz: 'Europe/Vienna', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'kitzbuehel', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '基茨比厄爾 Kitzbühel', nameEn: 'Kitzbühel', baseZh: '基茨比厄爾鎮', baseEn: 'Kitzbühel Town', commuteZh: '因斯布魯克／薩爾茨堡約 75 分鐘；經典 Streif 世界盃賽道所在地', commuteEn: '~75 min from Innsbruck/Salzburg; home of the legendary Streif run', lat: 47.4190, lon: 12.3570, baseLat: 47.4492, baseLon: 12.3919, summitElev: 2000, baseElev: 800, townElev: 762, tz: 'Europe/Vienna', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'dolomiti', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '多洛米蒂 Dolomiti', nameEn: 'Dolomiti Superski', baseZh: 'Val Gardena', baseEn: 'Val Gardena', commuteZh: '威尼斯／因斯布魯克約 2–2.5 小時；Sella Ronda 環線留意末班纜車時間', commuteEn: '~2–2.5 hrs from Venice/Innsbruck; watch last-lift cutoffs on Sella Ronda', lat: 46.5405, lon: 11.8550, baseLat: 46.5560, baseLon: 11.7560, summitElev: 3269, baseElev: 1236, townElev: 1563, tz: 'Europe/Rome', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'aosta', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '奧斯塔山谷 Aosta', nameEn: "Valle d'Aosta", baseZh: '奧斯塔 / Cervinia', baseEn: 'Aosta / Cervinia', commuteZh: '都靈機場約 90 分鐘；涵蓋 Cervinia（可跨境連策馬特）與 Courmayeur', commuteEn: '~90 min from Turin; includes Cervinia (links to Zermatt) & Courmayeur', lat: 45.9340, lon: 7.6300, baseLat: 45.7370, baseLon: 7.3200, summitElev: 3480, baseElev: 1224, townElev: 583, tz: 'Europe/Rome', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'grandvalira', tags: ['ikon-eu'], ikon: true, country: 'EU', nameZh: '安道爾 Grandvalira', nameEn: 'Grandvalira Resorts', baseZh: 'Soldeu / Pas de la Casa', baseEn: 'Soldeu / Andorra', commuteZh: '巴塞隆拿或圖盧茲車程約 3 小時；比利牛斯山脈陽光充足、雪道寬闊', commuteEn: '~3 hrs from Barcelona/Toulouse; sunny Pyrenees cruiser terrain', lat: 42.5420, lon: 1.7330, baseLat: 42.5760, baseLon: 1.6670, summitElev: 2640, baseElev: 1710, townElev: 1710, tz: 'Europe/Andorra', camUrl: 'https://www.ikonpass.com/en/destinations' }
-      */
+      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' }
     ];
 
     // Hokkaido (12) placed BEFORE Ikon Japan (8)
@@ -627,31 +616,31 @@
 
     const I18N = {
       zh: {
-        appTitle: '滑雪大管家', refresh: '刷新',
-        tabs: { overview: '總覽', weather: '天氣', resort: '雪場', routes: '路線', map: '地圖' },
+        appTitle: '滑雪大管家', refresh: '更新',
+        tabs: { overview: '總覽', weather: '天氣', resort: '雪場', lifts: '纜車', map: '地圖' },
         layerCardTitle: '今日雪鏡鏡片推薦 · ANON M4S', riderMen: '男裝', riderWomen: '女裝',
-        wxCompareTitle: '山頂 vs 山下實時對比',
+        wxCompareTitle: '山頂 vs 山下即時對比',
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
-        roadCardTitle: '上山路況與交通入口', routesCardTitle: '最佳風景路線 · 道外／Gate',
-        resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
+        roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
+        resortSpecsTitle: '雪場資料與今日雪質', camLinksTitle: '即時開道狀態與官方 Webcam', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
         mapCardTitle: '亞太雪場分佈地圖', mapCountBadge: '24 個雪場',
         zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '北海道其他雪場', switchHere: '切換到此雪場',
-        summit: '山頂', town: '山下駐地', feelsLike: '體感', gusts: '陣風',
+        summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
         snow24: '今日預計降雪', snowLine: '雪線高度', snowRatio: '預估雪水比',
         visibility: '能見度', roadFreeze: '路面結冰風險', vertical: '有效落差',
-        elevation: '雪場海拔', surface: '推算雪質', verdictTag: '出發判決', updatedAt: '數據更新於',
-        basis: '判決依據：Open-Meteo 分海拔實時氣象 · 山頂陣風 · 24h 降雪 · 體感低溫 · 能見度'
+        elevation: '雪場海拔', surface: '推算雪質', verdictTag: '出發建議', updatedAt: '資料更新於',
+        basis: '依據：Open-Meteo 分海拔即時氣象 · 山頂陣風 · 24h 降雪 · 體感低溫 · 能見度'
       },
       en: {
-        appTitle: 'Ski Butler', refresh: 'Refresh',
-        tabs: { overview: 'Overview', weather: 'Weather', resort: 'Resort', routes: 'Routes', map: 'Map' },
+        appTitle: 'Ski Butler', refresh: 'Update',
+        tabs: { overview: 'Overview', weather: 'Weather', resort: 'Resort', lifts: 'Lifts', map: 'Map' },
         layerCardTitle: 'Goggle Lens Pick · ANON M4S', riderMen: 'Men', riderWomen: 'Women',
         wxCompareTitle: 'Summit vs Base Live',
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
-        roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Off-Piste & Gates',
+        roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
         mapCardTitle: 'Asia Resort Map', mapCountBadge: '24 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
@@ -1083,6 +1072,7 @@
     }
 
     function resetPisteCamera() {
+      clearRouteHighlight();
       const r = getResort();
       fitResortBounds(pisteGeoCache[r.id], true);
     }
@@ -1554,6 +1544,7 @@
 
     const routeGeoCache = {};
     let routeFilter = 'all';
+    let activeRouteId = null;
     let activeGatePopup = null;
 
     async function fetchResortRoutes(r) {
@@ -1570,9 +1561,18 @@
       return null;
     }
 
+    function clearRouteHighlight(skipRender = false) {
+      activeRouteId = null;
+      if (activeGatePopup) { activeGatePopup.remove(); activeGatePopup = null; }
+      if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-route-highlight')) {
+        pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
+      }
+      if (!skipRender) renderRoutesPanel(routeGeoCache[state.resortId] || null, true);
+    }
+
     function setRouteFilter(f) {
       routeFilter = f;
-      renderRoutesPanel(routeGeoCache[state.resortId] || null);
+      renderRoutesPanel(routeGeoCache[state.resortId] || null, true);
     }
 
     function showGatePopup(props, lngLat) {
@@ -1586,12 +1586,17 @@
         .setLngLat(lngLat)
         .setHTML(`<div class="ml-pop-title">${icon} ${nm} <span style="color:#fbbf24;font-size:11px;">${props.elev || ''}</span></div><div style="font-size:11.5px;line-height:1.45;color:#d5dfdc;margin-top:4px;">${nt}</div>`)
         .addTo(pisteMapInstance);
+      activeGatePopup.on('close', () => {
+        activeGatePopup = null;
+        if (activeRouteId) clearRouteHighlight();
+      });
     }
 
     function highlightRouteOnMap(rt) {
       if (!pisteMapInstance || !pisteMapReady || !rt) return;
       const r = getResort();
       const bundle = pisteGeoCache[r.id];
+      const bearing = pisteMode === '3d' ? calcUphillBearing(r, bundle) : 0;
       const hiFeats = [];
       if (bundle && bundle.pistes && rt.pisteMatch && rt.pisteMatch.length) {
         bundle.pistes.features.forEach(f => {
@@ -1602,8 +1607,33 @@
       if (pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: hiFeats });
       }
-      if (rt.focusCoords) {
-        pisteMapInstance.easeTo({ center: rt.focusCoords, zoom: rt.focusZoom || 14.3, pitch: pisteMode === '3d' ? 50 : 0, duration: 650 });
+      if (hiFeats.length) {
+        let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+        hiFeats.forEach(f => {
+          (f.geometry.coordinates || []).forEach(pt => {
+            if (pt[0] < minLon) minLon = pt[0];
+            if (pt[0] > maxLon) maxLon = pt[0];
+            if (pt[1] < minLat) minLat = pt[1];
+            if (pt[1] > maxLat) maxLat = pt[1];
+          });
+        });
+        if (isFinite(minLon)) {
+          pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
+            padding: { top: 55, bottom: 55, left: 45, right: 45 },
+            pitch: pisteMode === '3d' ? 38 : 0,
+            bearing,
+            maxZoom: 14.5,
+            duration: 650
+          });
+        }
+      } else if (rt.focusCoords) {
+        pisteMapInstance.easeTo({
+          center: rt.focusCoords,
+          zoom: 14.5,
+          pitch: pisteMode === '3d' ? 36 : 0,
+          bearing,
+          duration: 650
+        });
       }
       const rData = routeGeoCache[r.id];
       if (rt.gateId && rData && rData.gates) {
@@ -1616,6 +1646,10 @@
           .setLngLat(rt.focusCoords)
           .setHTML(`<div class="ml-pop-title">${isEn ? rt.nameEn : rt.nameZh}</div><div class="ml-pop-sub">${isEn ? rt.levelEn : rt.levelZh}</div><div style="font-size:11.5px;line-height:1.42;color:#d5dfdc;margin-top:4px;">${isEn ? rt.highlightEn : rt.highlightZh}</div>`)
           .addTo(pisteMapInstance);
+        activeGatePopup.on('close', () => {
+          activeGatePopup = null;
+          if (activeRouteId) clearRouteHighlight();
+        });
       }
     }
 
@@ -1624,74 +1658,81 @@
       const data = routeGeoCache[r.id];
       if (!data || !data.routes || !data.routes[idx]) return;
       const rt = data.routes[idx];
-      switchTab('resort');
+      if (activeRouteId === rt.id) {
+        clearRouteHighlight();
+        return;
+      }
+      activeRouteId = rt.id;
+      renderRoutesPanel(data, true);
       if (pisteMode === 'official') setPisteMode('3d');
-      setTimeout(() => {
-        const mapEl = document.getElementById('pisteMap');
-        if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (pisteMapReady && pisteGeoCache[r.id]) highlightRouteOnMap(rt);
-        else setTimeout(() => highlightRouteOnMap(rt), 600);
-      }, 120);
+      const mapEl = document.getElementById('pisteMap');
+      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (pisteMapReady && pisteGeoCache[r.id]) highlightRouteOnMap(rt);
+      else setTimeout(() => highlightRouteOnMap(rt), 450);
     }
 
-    function renderRoutesPanel(data) {
+    function renderRoutesPanel(data, keepHighlight = false) {
+      const card = document.getElementById('routesCard');
       const list = document.getElementById('routesList');
       const badge = document.getElementById('routesCountBadge');
       const filterRow = document.getElementById('routeFilterRow');
       const wxBanner = document.getElementById('routesWxBanner');
-      if (!list || !badge) return;
-      const r = getResort(), isEn = state.lang === 'en';
+      if (!card || !list || !badge) return;
+      const isEn = state.lang === 'en';
+      if (!data || !data.routes || !data.routes.length) {
+        card.style.display = 'none';
+        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
+          pisteMapInstance.getSource('ski-gates').setData({ type: 'FeatureCollection', features: [] });
+          if (!keepHighlight && pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
+        }
+        return;
+      }
+      card.style.display = 'block';
       if (wxBanner && state.data && state.data.summit) {
         const sCur = state.data.summit.current;
         const maxGust = Math.max(sCur.wind_gusts_10m || 0, state.data.summit.daily.wind_gusts_10m_max[0] || 0);
         const visM = state.data.summit.hourly.visibility ? state.data.summit.hourly.visibility[0] : 10000;
         if (maxGust >= 40 || visM < 2500) {
           wxBanner.style.display = 'block';
-          document.getElementById('routesWxTitle').textContent = isEn ? '⚠ Off-Piste & Summit Wind/Vis Alert' : '⚠ 山頂風雪／道外警戒提醒';
+          document.getElementById('routesWxTitle').textContent = isEn ? '⚠ Summit Wind / Visibility Alert' : '⚠ 山頂風雪／能見度提醒';
           document.getElementById('routesWxBody').textContent = isEn
-            ? `Summit gusts ${fmtWind(maxGust)} · Visibility ${fmtVis(visM)} — exercise extra caution in tree zones & BC gates.`
+            ? `Summit gusts ${fmtWind(maxGust)} · Visibility ${fmtVis(visM)} — use caution near tree zones & BC gates.`
             : `目前山頂陣風 ${fmtWind(maxGust)} · 能見度 ${fmtVis(visM)} — 進樹林區／出界 Gate 務必評估風險並戴頭盔與雪崩裝備。`;
         } else {
           wxBanner.style.display = 'none';
         }
       }
-      if (!data || !data.routes || !data.routes.length) {
-        badge.textContent = isEn ? 'Coming Soon' : '籌備中';
-        if (filterRow) filterRow.style.display = 'none';
-        list.innerHTML = `<p class="note-text">${isEn
-          ? `${r.nameEn} scenic & off-piste route cards are being curated (Sapporo Teine is live as our first prototype — switch to Teine to preview!).`
-          : `${r.nameZh} 嘅風景與道外／Gate 路線攻略陸續補齊中（目前「札幌手稻 Teine」已率先上線示範版，可切換去手稻預覽效果）。`}</p><div style="margin-top:10px;"><button class="route-btn" onclick="switchTab('resort')">${isEn ? '🗺 View 3D Piste Map' : '🗺 返回 3D 雪道圖'}</button></div>`;
-        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
-          pisteMapInstance.getSource('ski-gates').setData({ type: 'FeatureCollection', features: [] });
-          if (pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
-        }
-        return;
-      }
       const scCnt = data.routes.filter(x => x.category === 'scenic').length;
-      const opCnt = data.routes.filter(x => x.category === 'offpiste').length;
+      const gtCnt = data.routes.filter(x => x.category === 'gate').length;
       if (filterRow) {
         filterRow.style.display = 'flex';
         const opts = [
           { id: 'all', zh: `全部 (${data.routes.length})`, en: `All (${data.routes.length})` },
-          { id: 'scenic', zh: `📸 風景／必滑 (${scCnt})`, en: `📸 Scenic (${scCnt})` },
-          { id: 'offpiste', zh: `🌲 道外／Gate (${opCnt})`, en: `🌲 Off-Piste / Gate (${opCnt})` }
+          { id: 'scenic', zh: `📸 風景路線 (${scCnt})`, en: `📸 Scenic (${scCnt})` },
+          { id: 'gate', zh: `🟠 Gate／樹林簡介 (${gtCnt})`, en: `🟠 Gates / Trees (${gtCnt})` }
         ];
         filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${routeFilter === o.id ? 'active' : ''}" onclick="setRouteFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
       }
       const indexed = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => routeFilter === 'all' || rt.category === routeFilter);
-      badge.textContent = isEn ? `${indexed.length} Routes` : `${indexed.length} 條路線`;
+      badge.textContent = isEn ? `${indexed.length} Picks` : `${indexed.length} 項`;
       list.innerHTML = indexed.map(({ rt, idx }) => {
-        const isOp = rt.category === 'offpiste';
-        return `<div class="route-card ${isOp ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isOp ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isEn ? 'Highlight:' : '亮點：'}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div><div class="route-step"><strong>${isEn ? 'Exit / Loop:' : '回程：'}</strong>${isEn ? rt.returnEn : rt.returnZh}</div>${(isEn ? rt.warningEn : rt.warningZh) ? `<div class="route-warn">⚠️ ${isEn ? rt.warningEn : rt.warningZh}</div>` : ''}<div class="route-actions"><button class="route-btn" onclick="focusRouteOnMap(${idx})">📍 ${isEn ? 'Highlight on 3D Map' : '喺 3D 地圖高亮'}</button></div></div>`;
+        const isGate = rt.category === 'gate';
+        const isActive = activeRouteId === rt.id;
+        const btnLabel = isActive
+          ? (isEn ? '✕ Clear Highlight' : '✕ 清除標示')
+          : (isGate ? (isEn ? '📍 Locate Gate on Map' : '📍 喺地圖定位入口') : (isEn ? '📍 Show on 3D Map' : '📍 喺 3D 地圖標示'));
+        return `<div class="route-card ${isGate ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isGate ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isGate ? (isEn ? 'Overview:' : '簡介：') : (isEn ? 'Highlight:' : '亮點：')}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div>${(isEn ? rt.returnEn : rt.returnZh) ? `<div class="route-step"><strong>${isEn ? 'Loop:' : '回程：'}</strong>${isEn ? rt.returnEn : rt.returnZh}</div>` : ''}<div class="route-actions"><button class="route-btn ${isActive ? 'active' : ''}" onclick="focusRouteOnMap(${idx})">${btnLabel}</button></div></div>`;
       }).join('');
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
         pisteMapInstance.getSource('ski-gates').setData(data.gates || { type: 'FeatureCollection', features: [] });
-        if (pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
+        if (!keepHighlight && pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
       }
     }
 
     async function loadResortRoutes() {
       routeFilter = 'all';
+      activeRouteId = null;
+      if (activeGatePopup) { activeGatePopup.remove(); activeGatePopup = null; }
       const r = getResort();
       const data = await fetchResortRoutes(r);
       if (getResort().id === r.id) renderRoutesPanel(data);
@@ -2141,12 +2182,21 @@
       const t = I18N[state.lang], r = getResort();
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
-      Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
+      Object.entries(t.tabs).forEach(([k, v]) => { const el = document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = v; });
       ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
         .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
       document.getElementById('statusLine').textContent = state.lang === 'zh'
-        ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
-        : `On duty · ${r.baseEn} → ${r.nameEn}`;
+        ? `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`
+        : `${r.regionEn} · ${r.baseEn} · ${r.nameEn}`;
+    }
+
+    async function manualRefresh() {
+      await Promise.all([fetchAllData(), loadLiftStatus()]);
+      const lbl = document.getElementById('refreshLabel');
+      if (lbl) {
+        lbl.textContent = state.lang === 'en' ? 'Updated ✓' : '已更新 ✓';
+        setTimeout(() => { lbl.textContent = I18N[state.lang].refresh; }, 1200);
+      }
     }
 
     async function fetchAllData() {
@@ -2210,7 +2260,7 @@
       }
 
       document.getElementById('verdictCard').className = `verdict-card ${level}`;
-      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.baseEn} → ${r.nameEn}` : `${r.baseZh} → ${r.nameZh}`} · ${t.verdictTag}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
+      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
       const bullets = isEn ? [
@@ -2220,7 +2270,7 @@
       ] : [
         `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
         `山頂最大陣風 <strong>${fmtWind(maxGust)}</strong>，${maxGust >= 45 ? '高處纜車有機會減速或停運' : '纜車運行風險低'}`,
-        `山下駐地 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
+        `山下市鎮 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
       ];
       document.getElementById('verdictBullets').innerHTML = bullets.map(b => `<li><span class="dot">·</span><span>${b}</span></li>`).join('');
       const timeStr = state.lastUpdated.toLocaleTimeString(isEn ? 'en-US' : 'zh-HK', { hour: '2-digit', minute: '2-digit' });
@@ -2230,7 +2280,7 @@
       document.getElementById('alertCard').className = `alert-card ${hasAlert ? '' : 'ok'}`;
       if (offline) {
         document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline Preview Mode' : '⚠ 離線預覽模式';
-        document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Refresh when online.' : '目前無法連線至 Open-Meteo，以下為示範數據；連網後按「刷新」即取實時雪況。';
+        document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Update when online.' : '目前無法連線至 Open-Meteo，以下為示範資料；連線後按「更新」即可取得即時雪況。';
       } else if (hasAlert) {
         document.getElementById('alertTitle').textContent = isEn ? '⚠ Mountain Weather Advisory' : '⚠ 山地氣象提醒';
         const rs = [];
@@ -2293,8 +2343,8 @@
         ? `https://www.amap.com/`
         : `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
       const roadLinks = [
-        { titleZh: r.country === 'CN' ? '高德地圖實時路況' : 'Google Maps 實時上山路況', titleEn: r.country === 'CN' ? 'Amap Live Traffic' : 'Google Maps Live Route', subZh: `查看往 ${r.nameZh} 沿途塞車與封路`, subEn: `Check live drive time to ${r.nameEn}`, url: mapUrl },
-        { titleZh: 'Windy 實時風速與雷達回波', titleEn: 'Windy Live Wind & Snow Radar', subZh: '查看山頂陣風與暴雪雲帶移動', subEn: 'Live gusts & snow radar overlay', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
+        { titleZh: r.country === 'CN' ? '高德地圖即時路況' : 'Google Maps 即時上山路況', titleEn: r.country === 'CN' ? 'Amap Live Traffic' : 'Google Maps Live Route', subZh: `查看往 ${r.nameZh} 沿途塞車與封路`, subEn: `Check live drive time to ${r.nameEn}`, url: mapUrl },
+        { titleZh: 'Windy 即時風速與雷達回波', titleEn: 'Windy Live Wind & Snow Radar', subZh: '查看山頂陣風與暴雪雲帶移動', subEn: 'Live gusts & snow radar overlay', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
       ];
       document.getElementById('roadLinks').innerHTML = roadLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
 
@@ -2305,16 +2355,16 @@
         <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>`;
 
       const camLinks = [
-        { titleZh: `${r.nameZh} 官方實時開道與纜車狀態`, titleEn: `${r.nameEn} Official Live Lifts & Runs`, subZh: JP_LIFT_URLS[r.id] ? '直達雪場官網查看當日已開放雪道與運行纜車' : '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: JP_LIFT_URLS[r.id] ? 'Open official resort live lift & trail status page' : 'Check open pistes & lifts on SkiResort.info', url: JP_LIFT_URLS[r.id] || `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` },
-                ...(r.id === 'beidahu' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖`, titleEn: `${r.nameEn} Official Trail Map`, subZh: '開啟北大湖官方雪道圖與參數頁', subEn: 'Open Beidahu official trail map', url: 'https://www.beidahu.com/about/6.html' }] : r.id === 'songhua' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖 (PDF)`, titleEn: `${r.nameEn} Official Trail Map (PDF)`, subZh: '開啟松花湖官方全山雪道圖 PDF', subEn: 'Open Lake Songhua official trail map PDF', url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf' }] : []),
+        { titleZh: `${r.nameZh} 官方即時開道與纜車狀態`, titleEn: `${r.nameEn} Official Live Lifts & Runs`, subZh: JP_LIFT_URLS[r.id] ? '直達雪場官網查看當日已開放雪道與運行纜車' : '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: JP_LIFT_URLS[r.id] ? 'Open official resort live lift & trail status page' : 'Check open pistes & lifts on SkiResort.info', url: JP_LIFT_URLS[r.id] || `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` },
+                ...(r.id === 'beidahu' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖`, titleEn: `${r.nameEn} Official Trail Map`, subZh: '開啟北大湖官方雪道圖與資料頁', subEn: 'Open Beidahu official trail map', url: 'https://www.beidahu.com/about/6.html' }] : r.id === 'songhua' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖 (PDF)`, titleEn: `${r.nameEn} Official Trail Map (PDF)`, subZh: '開啟松花湖官方全山雪道圖 PDF', subEn: 'Open Lake Songhua official trail map PDF', url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf' }] : []),
         { titleZh: `${r.nameZh} OpenSkiMap 全山互動雪道圖`, titleEn: `${r.nameEn} OpenSkiMap Interactive Trails`, subZh: '點擊查看每條雪道名稱、坡度與海拔落差', subEn: 'Tap runs for trail names, pitch & elevation profile', url: `https://openskimap.org/#13.5/${r.lat}/${r.lon}` },
-        { titleZh: `${r.nameZh} 實時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面', subEn: 'Check live mountain views & status', url: r.camUrl }
+        { titleZh: `${r.nameZh} 即時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面', subEn: 'Check live mountain views & status', url: r.camUrl }
       ];
       if (r.ikon) {
         camLinks.push({ titleZh: 'Ikon Pass 官方雪場權益頁', titleEn: 'Ikon Pass Official Destinations', subZh: '確認 26/27 季天數、預約與 Blackout 日期', subEn: 'Check 26/27 pass access & reservations', url: 'https://www.ikonpass.com/en/destinations' });
       }
       document.getElementById('camLinks').innerHTML = camLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
-      renderRoutesPanel(routeGeoCache[state.resortId] || null);
+      renderRoutesPanel(routeGeoCache[state.resortId] || null, true);
     }
 
     document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
@@ -2339,11 +2389,11 @@
 
       if (!entry || !entry.areas || !entry.areas.length) {
         if (jpUrl) {
-          badge.textContent = isEn ? 'Official Live' : '官方實時';
-          body.innerHTML = `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方實時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '此雪場暫未開季或需於官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>`;
+          badge.textContent = isEn ? 'Official Live' : '官方即時';
+          body.innerHTML = `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方即時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '此雪場暫未開季或需於官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>`;
         } else {
           badge.textContent = isEn ? 'JP Only' : '僅支援日本';
-          body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts are currently enabled for Japanese resorts only. Check the links below for this resort.' : '實時纜車自動同步目前專注於日本雪場；此地區請使用下方連結查閱。'}</p>`;
+          body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts are currently enabled for Japanese resorts only. Check the links below for this resort.' : '即時纜車自動同步目前專注於日本雪場；此地區請使用下方連結查閱。'}</p>`;
         }
         return;
       }
