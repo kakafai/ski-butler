@@ -75,31 +75,6 @@
         "commentEn": "Cozy retro café and late-night bar spinning vintage vinyl records with draft beer, coffee, and warming curry.",
         "sourceUrl": "https://zaoonsen3.wordpress.com/2023/02/27/zao-onsen-cafe-and-restaurant-guide/"
       }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          140.3951,
-          38.1643
-        ]
-      },
-      "properties": {
-        "name": "Otochaya",
-        "category": "cafe-bar",
-        "zone": "Zao Base · Café & Craft Beer",
-        "locationZh": "藏王溫泉 935-24（中央纜車山腳附近）",
-        "locationEn": "935-24 Zao Onsen (Near Central Ropeway)",
-        "hours": "11:30–20:00（週五至日 09:00 起）",
-        "hoursEn": "11:30–20:00 (09:00 Fri–Sun)",
-        "seats": 45,
-        "mustEatZh": "山形本地精釀啤酒 · 手沖咖啡 · 日式刨冰與定食",
-        "mustEatEn": "Local Craft Beer · Specialty Coffee · Kakigori & Meals",
-        "commentZh": "主打山形本地精釀啤酒同咖啡嘅文青茶屋，空間寬敞，滑完雪歎杯 Craft Beer 最寫意。",
-        "commentEn": "Local craft-beer & café spot near Central Ropeway serving regional brews, coffee, and warm meals.",
-        "sourceUrl": "https://zaoonsen3.wordpress.com/2023/02/27/zao-onsen-cafe-and-restaurant-guide/"
-      }
     }
   ]
 }
