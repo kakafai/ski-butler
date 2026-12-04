@@ -2772,52 +2772,68 @@
       "nameEn": "Gate 7 (Ee-sawa Gate · Annupuri)",
       "liftZh": "Jumbo Pair #2 落車處右側（790m）",
       "liftEn": "Top of Jumbo Pair #2, skier's right (790m)",
-      "highlightZh": "通往 Ee-sawa 疏林碗，滑行後可接返安努普利或藻岩方向；嚴禁越繩滑入下方湯之澤（Yu-no-Sawa）永久禁區。",
-      "highlightEn": "Access to Ee-sawa trees toward Moiwa/Annupuri. Strictly prohibited to enter the Yu-no-Sawa permanent off-limits zone below.",
+      "highlightZh": "位於安努普利中段（S字道／白樺道西側），進入 Ee-sawa 天然半管疏林谷，滑到底可切返 Merchen／Junior 道回安努普利山腳；切勿越界滑入雪場東南側湯之澤永久禁區。",
+      "highlightEn": "Mid-Annupuri gate (skier's right of S-ji / Shirakaba) into the mellow Ee-sawa natural half-pipe glades; exits back onto Merchen/Junior to Annupuri Base. Never enter Yu-no-Sawa off-limits zone.",
       "gateId": "niseko-g7",
       "focusCoords": [
-        140.65867,
-        42.85951
+        140.6562,
+        42.8601
       ],
-      "returnZh": "↩ 返場方向：靠右切返 Annupuri 山腳（避開湯之澤禁區）",
-      "returnEn": "↩ Return: Cut back to Annupuri Base (avoid Yu-no-Sawa below)",
+      "returnZh": "↩ 建議路線：沿 Ee-sawa 疏林谷滑下，切返 Merchen／Junior 回 Annupuri 山腳",
+      "returnEn": "↩ Suggested line: Ride Ee-sawa glade gully and rejoin Merchen/Junior to Annupuri Base",
       "zonePoly": [
         [
-          140.65867,
-          42.85951
+          140.6562,
+          42.8601
         ],
         [
-          140.6525,
-          42.8588
+          140.6528,
+          42.8606
         ],
         [
           140.6472,
-          42.8548
+          42.8582
         ],
         [
-          140.6485,
-          42.8505
+          140.6438,
+          42.855
         ],
         [
-          140.6535,
-          42.8538
+          140.6456,
+          42.8541
         ],
         [
-          140.65867,
-          42.85951
+          140.65,
+          42.8551
+        ],
+        [
+          140.6523,
+          42.8568
+        ],
+        [
+          140.6562,
+          42.8601
         ]
       ],
       "returnPath": [
         [
-          140.652,
-          42.8555
+          140.6562,
+          42.8601
         ],
         [
-          140.649,
-          42.8515
+          140.6522,
+          42.8591
         ],
         [
-          140.6479,
+          140.6474,
+          42.8566
+        ],
+        [
+          140.6455,
+          42.8535
+        ],
+        [
+          140.6477,
           42.8482
         ]
       ]
@@ -2841,8 +2857,8 @@
         140.65955,
         42.86387
       ],
-      "returnZh": "↩ 返場方向：沿大澤前景樹林直落 Annupuri Base",
-      "returnEn": "↩ Return: Ride foreground Osawa trees back to Annupuri Base",
+      "returnZh": "↩ 建議路線：沿大澤前景樹林滑下，切返 Annupuri 山腳",
+      "returnEn": "↩ Suggested line: Ride foreground Osawa trees back to Annupuri Base",
       "zonePoly": [
         [
           140.65955,
@@ -2850,19 +2866,19 @@
         ],
         [
           140.6535,
-          42.8632
+          42.8648
         ],
         [
           140.6478,
-          42.8582
+          42.8612
         ],
         [
-          140.6495,
-          42.8542
+          140.6488,
+          42.8576
         ],
         [
-          140.6552,
-          42.8592
+          140.6558,
+          42.8602
         ],
         [
           140.65955,
@@ -2871,15 +2887,23 @@
       ],
       "returnPath": [
         [
-          140.6532,
-          42.8598
+          140.65955,
+          42.86387
         ],
         [
-          140.6498,
-          42.8548
+          140.6534,
+          42.8618
         ],
         [
-          140.6479,
+          140.6492,
+          42.8582
+        ],
+        [
+          140.6458,
+          42.8535
+        ],
+        [
+          140.6477,
           42.8482
         ]
       ]
@@ -3401,8 +3425,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.65867,
-            42.85951
+            140.6562,
+            42.8601
           ]
         },
         "properties": {
@@ -3412,47 +3436,63 @@
           "nameZh": "Gate 7（Ee-sawa Gate · 安努普利）",
           "nameEn": "Gate 7 (Ee-sawa Gate · Annupuri)",
           "elev": "790m",
-          "noteZh": "Ee-sawa 閘口；嚴禁進入下方湯之澤永久禁區。",
-          "noteEn": "Ee-sawa gate; never enter Yu-no-Sawa off-limits area.",
-          "returnLabelZh": "↩ 返場方向：靠右切返 Annupuri 山腳（避開湯之澤禁區）",
-          "returnLabelEn": "↩ Return: Cut back to Annupuri Base (avoid Yu-no-Sawa below)",
+          "noteZh": "S字道／白樺道西側 Ee-sawa 天然半管疏林谷；切勿誤入東南側湯之澤永久禁區。",
+          "noteEn": "Ee-sawa natural half-pipe glades (skier's right of S-ji); never enter Yu-no-Sawa off-limits area.",
+          "returnLabelZh": "↩ 建議路線：沿 Ee-sawa 疏林谷滑下，切返 Merchen／Junior 回 Annupuri 山腳",
+          "returnLabelEn": "↩ Suggested line: Ride Ee-sawa glade gully and rejoin Merchen/Junior to Annupuri Base",
           "zonePoly": [
             [
-              140.65867,
-              42.85951
+              140.6562,
+              42.8601
             ],
             [
-              140.6525,
-              42.8588
+              140.6528,
+              42.8606
             ],
             [
               140.6472,
-              42.8548
+              42.8582
             ],
             [
-              140.6485,
-              42.8505
+              140.6438,
+              42.855
             ],
             [
-              140.6535,
-              42.8538
+              140.6456,
+              42.8541
             ],
             [
-              140.65867,
-              42.85951
+              140.65,
+              42.8551
+            ],
+            [
+              140.6523,
+              42.8568
+            ],
+            [
+              140.6562,
+              42.8601
             ]
           ],
           "returnPath": [
             [
-              140.652,
-              42.8555
+              140.6562,
+              42.8601
             ],
             [
-              140.649,
-              42.8515
+              140.6522,
+              42.8591
             ],
             [
-              140.6479,
+              140.6474,
+              42.8566
+            ],
+            [
+              140.6455,
+              42.8535
+            ],
+            [
+              140.6477,
               42.8482
             ]
           ]
@@ -3476,8 +3516,8 @@
           "elev": "950m",
           "noteZh": "大澤下段閘口；只滑前景樹林、勿橫切對面雪簷。",
           "noteEn": "Lower Osawa gate; stick to foreground trees only.",
-          "returnLabelZh": "↩ 返場方向：沿大澤前景樹林直落 Annupuri Base",
-          "returnLabelEn": "↩ Return: Ride foreground Osawa trees back to Annupuri Base",
+          "returnLabelZh": "↩ 建議路線：沿大澤前景樹林滑下，切返 Annupuri 山腳",
+          "returnLabelEn": "↩ Suggested line: Ride foreground Osawa trees back to Annupuri Base",
           "zonePoly": [
             [
               140.65955,
@@ -3485,19 +3525,19 @@
             ],
             [
               140.6535,
-              42.8632
+              42.8648
             ],
             [
               140.6478,
-              42.8582
+              42.8612
             ],
             [
-              140.6495,
-              42.8542
+              140.6488,
+              42.8576
             ],
             [
-              140.6552,
-              42.8592
+              140.6558,
+              42.8602
             ],
             [
               140.65955,
@@ -3506,15 +3546,23 @@
           ],
           "returnPath": [
             [
-              140.6532,
-              42.8598
+              140.65955,
+              42.86387
             ],
             [
-              140.6498,
-              42.8548
+              140.6534,
+              42.8618
             ],
             [
-              140.6479,
+              140.6492,
+              42.8582
+            ],
+            [
+              140.6458,
+              42.8535
+            ],
+            [
+              140.6477,
               42.8482
             ]
           ]

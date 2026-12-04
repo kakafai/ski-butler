@@ -1573,17 +1573,53 @@
       collectLines(bundle.lifts, 0.00024);
       if (!isFinite(minLon)) return { areaPoly: null, trees: { type: 'FeatureCollection', features: [] } };
 
-      const bPadLon = 0.0048, bPadLat = 0.0038;
-      const areaPoly = {
-        type: 'Polygon',
-        coordinates: [[
+      const hullPts = [];
+      for (let s = 0; s < segs.length; s++) {
+        hullPts.push([segs[s][0], segs[s][1]], [segs[s][2], segs[s][3]]);
+      }
+      const computeConvexHull = pts => {
+        if (pts.length < 3) return null;
+        const p = pts.slice().sort((a, b) => a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]);
+        const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+        const lower = [];
+        for (let i = 0; i < p.length; i++) {
+          while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p[i]) <= 0) lower.pop();
+          lower.push(p[i]);
+        }
+        const upper = [];
+        for (let i = p.length - 1; i >= 0; i--) {
+          while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p[i]) <= 0) upper.pop();
+          upper.push(p[i]);
+        }
+        upper.pop(); lower.pop();
+        return lower.concat(upper);
+      };
+      const rawHull = computeConvexHull(hullPts);
+      let hullRing;
+      if (rawHull && rawHull.length >= 3) {
+        const cx = rawHull.reduce((a, b) => a + b[0], 0) / rawHull.length;
+        const cy = rawHull.reduce((a, b) => a + b[1], 0) / rawHull.length;
+        const cosL = Math.cos(r.lat * Math.PI / 180);
+        const padDeg = 0.0028;
+        hullRing = rawHull.map(pt => {
+          const dx = (pt[0] - cx) * cosL, dy = pt[1] - cy;
+          const len = Math.max(1e-5, Math.hypot(dx, dy));
+          return [pt[0] + (dx / len) * (padDeg / cosL), pt[1] + (dy / len) * padDeg];
+        });
+        hullRing.push(hullRing[0]);
+      } else {
+        const bPadLon = 0.0042, bPadLat = 0.0034;
+        hullRing = [
           [minLon - bPadLon, minLat - bPadLat],
           [maxLon + bPadLon, minLat - bPadLat],
           [maxLon + bPadLon, maxLat + bPadLat],
           [minLon - bPadLon, maxLat + bPadLat],
           [minLon - bPadLon, minLat - bPadLat]
-        ]]
-      };
+        ];
+      }
+      const areaPoly = { type: 'Polygon', coordinates: [hullRing] };
+      const outerWorld = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
+      const maskPoly = { type: 'Polygon', coordinates: [outerWorld, hullRing.slice().reverse()] };
 
       // Deterministic seeded PRNG per resort for stable, organic clustered forests
       let seed = 2166136261;
@@ -1660,7 +1696,7 @@
           properties: { icon }
         });
       }
-      return { areaPoly, trees: { type: 'FeatureCollection', features: treeFeats } };
+      return { areaPoly, maskPoly, trees: { type: 'FeatureCollection', features: treeFeats } };
     }
 
     function applyPisteGeoData(bundle) {
@@ -1677,14 +1713,13 @@
       pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
       pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
 
-      const { areaPoly, trees } = buildResortTreesAndBounds(r, bundle);
+      const { areaPoly, maskPoly, trees } = buildResortTreesAndBounds(r, bundle);
       if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(trees);
-      if (areaPoly) {
-        try {
-          pisteMapInstance.setFilter('building-footprint', ['within', areaPoly]);
-          pisteMapInstance.setFilter('building-outline', ['within', areaPoly]);
-          pisteMapInstance.setFilter('building-3d', ['all', ['!=', ['get', 'hide_3d'], true], ['within', areaPoly]]);
-        } catch {}
+      if (pisteMapInstance.getSource('ski-resort-area')) {
+        pisteMapInstance.getSource('ski-resort-area').setData(areaPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: areaPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
+      }
+      if (pisteMapInstance.getSource('ski-resort-mask')) {
+        pisteMapInstance.getSource('ski-resort-mask').setData(maskPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: maskPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
       }
 
       const isEn = state.lang === 'en';
@@ -1733,9 +1768,13 @@
     function showRestaurantPopup(props, lngLat) {
       const isEn = state.lang === 'en';
       const icon = restCategoryIcon(props.category);
+      const loc = isEn ? (props.locationEn || '') : (props.locationZh || '');
+      const hrs = isEn ? (props.hoursEn || props.hours || '') : (props.hours || '');
+      const seats = props.seats ? `${props.seats}${isEn ? ' seats' : ' 席'}` : '';
+      const meta = [loc, hrs, seats].filter(Boolean).join(' · ');
       const must = isEn ? (props.mustEatEn || '') : (props.mustEatZh || '');
       setSteepPin(null); setTapHighlight(null);
-      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div>${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}`);
+      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${meta ? `<div class="ml-pop-sub" style="margin-top:4px;">${meta}</div>` : ''}${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;font-weight:600;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}`);
     }
 
     function scrollToMapCard() {
@@ -1768,6 +1807,7 @@
         setFocusPin(coords);
         hasMapHighlight = true;
         syncClearBtn();
+        showRestaurantPopup(feat.properties, coords);
         pisteMapInstance.easeTo({ center: coords, zoom: 15.2, duration: 550 });
       }
     }
@@ -2024,15 +2064,30 @@
         });
       }
       closeMapPopup();
-      if (gFeat) {
-        setFocusPin(gFeat.geometry.coordinates);
+      const isEn = state.lang === 'en';
+      if (gFeat || (zPoly && zPoly.length >= 4) || (rPath && rPath.length >= 2)) {
+        const gProps = gFeat ? gFeat.properties : {
+          id: rt.id, kind: 'gate', nameZh: rt.nameZh, nameEn: rt.nameEn,
+          noteZh: rt.highlightZh, noteEn: rt.highlightEn,
+          returnLabelZh: rt.returnZh, returnLabelEn: rt.returnEn,
+          zonePoly: zPoly, returnPath: rPath
+        };
+        const gCoords = gFeat ? gFeat.geometry.coordinates : (rt.focusCoords || [r.lon, r.lat]);
+        setFocusPin(gCoords);
         hasMapHighlight = true;
         syncClearBtn();
-        if ((zPoly && zPoly.length >= 4) || (rPath && rPath.length >= 2)) {
-          showGatePopup(gFeat.properties, gFeat.geometry.coordinates, true);
-        }
+        showGatePopup(gProps, gCoords, true);
       } else {
         setFocusPin(null);
+        const nm = isEn ? rt.nameEn : rt.nameZh;
+        const lv = isEn ? rt.levelEn : rt.levelZh;
+        const lift = isEn ? rt.liftEn : rt.liftZh;
+        const hi = isEn ? rt.highlightEn : rt.highlightZh;
+        const ret = isEn ? rt.returnEn : rt.returnZh;
+        let kmTotal = 0;
+        hiFeats.forEach(f => { kmTotal += calcLineKm(f.geometry && f.geometry.coordinates); });
+        const kmPill = kmTotal >= 0.15 ? `<span style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(94,234,212,0.16);color:#5eead4;">${kmTotal.toFixed(1)} km</span>` : '';
+        openMapPopup(rt.focusCoords || [r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>${nm}</span>${kmPill}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${lv ? `<div class="ml-pop-sub" style="margin-top:4px;">${lv}</div>` : ''}${lift ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;"><strong style="color:#5eead4;">${isEn ? 'Lift: ' : '搭車：'}</strong>${lift}</div>` : ''}${hi ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;line-height:1.45;">${hi}</div>` : ''}${ret ? `<div class="ml-pop-sub" style="margin-top:4px;color:#93c5fd;"><strong style="color:#38bdf8;">${isEn ? 'Loop: ' : '回程：'}</strong>${ret}</div>` : ''}`);
       }
     }
 
@@ -2084,18 +2139,34 @@
           wxBanner.style.display = 'none';
         }
       }
-      const scCnt = data.routes.filter(x => x.category === 'scenic').length;
-      const gtCnt = data.routes.filter(x => x.category === 'gate').length;
-      if (filterRow) {
-        filterRow.style.display = 'flex';
-        const opts = [
-          { id: 'all', zh: `全部 (${data.routes.length})`, en: `All (${data.routes.length})` },
-          { id: 'scenic', zh: `📸 風景路線 (${scCnt})`, en: `📸 Scenic (${scCnt})` },
-          { id: 'gate', zh: `🟠 Gate／樹林簡介 (${gtCnt})`, en: `🟠 Gates / Trees (${gtCnt})` }
-        ];
-        filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${routeFilter === o.id ? 'active' : ''}" onclick="setRouteFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+      const isJp = getResort().country === 'JP';
+      const allowedRoutes = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => isJp || rt.category !== 'gate');
+      const rTitle = document.getElementById('routesCardTitle');
+      if (rTitle) rTitle.textContent = isJp ? (isEn ? 'Scenic Runs · Gate Info' : '必滑風景路線 · Gate 入口') : (isEn ? 'Must-Ski Scenic Runs' : '必滑風景路線');
+      if (!allowedRoutes.length) {
+        card.style.display = 'none';
+        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
+          pisteMapInstance.getSource('ski-gates').setData({ type: 'FeatureCollection', features: [] });
+        }
+        return;
       }
-      const indexed = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => routeFilter === 'all' || rt.category === routeFilter);
+      const scCnt = allowedRoutes.filter(({ rt }) => rt.category === 'scenic').length;
+      const gtCnt = allowedRoutes.filter(({ rt }) => rt.category === 'gate').length;
+      if (!isJp && routeFilter === 'gate') routeFilter = 'all';
+      if (filterRow) {
+        if (isJp && gtCnt > 0) {
+          filterRow.style.display = 'flex';
+          const opts = [
+            { id: 'all', zh: `全部 (${allowedRoutes.length})`, en: `All (${allowedRoutes.length})` },
+            { id: 'scenic', zh: `📸 風景路線 (${scCnt})`, en: `📸 Scenic (${scCnt})` },
+            { id: 'gate', zh: `🟠 Gate／樹林簡介 (${gtCnt})`, en: `🟠 Gates / Trees (${gtCnt})` }
+          ];
+          filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${routeFilter === o.id ? 'active' : ''}" onclick="setRouteFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+        } else {
+          filterRow.style.display = 'none';
+        }
+      }
+      const indexed = allowedRoutes.filter(({ rt }) => routeFilter === 'all' || rt.category === routeFilter);
       badge.textContent = isEn ? `${indexed.length} Picks` : `${indexed.length} 項`;
       list.innerHTML = indexed.map(({ rt, idx }) => {
         const isGate = rt.category === 'gate';
@@ -2106,7 +2177,7 @@
         return `<div class="route-card ${isGate ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isGate ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isGate ? (isEn ? 'Overview:' : '簡介：') : (isEn ? 'Highlight:' : '亮點：')}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div>${(isEn ? rt.returnEn : rt.returnZh) ? `<div class="route-step"><strong>${isEn ? 'Loop:' : '回程：'}</strong>${isEn ? rt.returnEn : rt.returnZh}</div>` : ''}<div class="route-actions"><button class="route-btn ${isActive ? 'active' : ''}" onclick="focusRouteOnMap(${idx})">${btnLabel}</button></div></div>`;
       }).join('');
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
-        pisteMapInstance.getSource('ski-gates').setData(data.gates || { type: 'FeatureCollection', features: [] });
+        pisteMapInstance.getSource('ski-gates').setData((isJp && data.gates) ? data.gates : { type: 'FeatureCollection', features: [] });
         if (!keepHighlight && pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
       }
     }
@@ -2162,7 +2233,9 @@
               'ski-gate-return': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-steep-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-trees': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-tap-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+              'ski-tap-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-resort-mask': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-resort-area': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
             sky: {
@@ -2186,14 +2259,43 @@
                 }
               },
               {
+                id: 'resort-area-mask',
+                type: 'fill',
+                source: 'ski-resort-mask',
+                paint: {
+                  'fill-color': '#9eb6cc',
+                  'fill-opacity': 0.42
+                }
+              },
+              {
+                id: 'resort-area-fill',
+                type: 'fill',
+                source: 'ski-resort-area',
+                paint: {
+                  'fill-color': '#ffffff',
+                  'fill-opacity': 0.16
+                }
+              },
+              {
+                id: 'resort-area-outline',
+                type: 'line',
+                source: 'ski-resort-area',
+                paint: {
+                  'line-color': '#0284c7',
+                  'line-width': 2.0,
+                  'line-dasharray': [3.5, 2.0],
+                  'line-opacity': 0.65
+                }
+              },
+              {
                 id: 'building-footprint',
                 type: 'fill',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 12.2,
+                minzoom: 12.0,
                 paint: {
                   'fill-color': '#8fa4ba',
-                  'fill-opacity': 0.55
+                  'fill-opacity': 0.58
                 }
               },
               {
@@ -2201,11 +2303,11 @@
                 type: 'line',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 12.2,
+                minzoom: 12.0,
                 paint: {
                   'line-color': '#475569',
                   'line-width': 1.0,
-                  'line-opacity': 0.78
+                  'line-opacity': 0.8
                 }
               },
               {
@@ -2213,10 +2315,10 @@
                 type: 'fill-extrusion',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 12.8,
+                minzoom: 12.2,
                 filter: ['!=', ['get', 'hide_3d'], true],
                 paint: {
-                  'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#94a8bd'],
+                  'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#8fa4ba'],
                   'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
                   'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
                   'fill-extrusion-opacity': 0.92,
@@ -2241,42 +2343,6 @@
                 }
               },
               {
-                id: 'tap-highlight-line',
-                type: 'line',
-                source: 'ski-tap-highlight',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#f59e0b',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 15, 12],
-                  'line-opacity': 0.78,
-                  'line-blur': 1.2
-                }
-              },
-              {
-                id: 'route-highlight-glow',
-                type: 'line',
-                source: 'ski-route-highlight',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#0f172a',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7.5, 15, 11.5],
-                  'line-dasharray': [0.15, 2.0],
-                  'line-opacity': 0.65
-                }
-              },
-              {
-                id: 'route-highlight-line',
-                type: 'line',
-                source: 'ski-route-highlight',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#fde047',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.8, 15, 7.6],
-                  'line-dasharray': [0.15, 2.0],
-                  'line-opacity': 0.98
-                }
-              },
-              {
                 id: 'gate-zone-fill',
                 type: 'fill',
                 source: 'ski-gate-zone',
@@ -2290,40 +2356,21 @@
                 type: 'line',
                 source: 'ski-gate-zone',
                 paint: {
-                  'line-color': ['case', ['==', ['get', 'kind'], 'tree'], '#4ade80', '#fbbf24'],
+                  'line-color': ['case', ['==', ['get', 'kind'], 'tree'], '#4ade80', '#f59e0b'],
                   'line-width': 2.2,
                   'line-dasharray': [2, 1.5]
                 }
               },
               {
-                id: 'gate-return-line',
+                id: 'tap-highlight-line',
                 type: 'line',
-                source: 'ski-gate-return',
+                source: 'ski-tap-highlight',
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
-                  'line-color': '#38bdf8',
-                  'line-width': 3.5,
-                  'line-dasharray': [2, 1.5],
-                  'line-opacity': 0.95
-                }
-              },
-              {
-                id: 'gate-return-arrows',
-                type: 'symbol',
-                source: 'ski-gate-return',
-                layout: {
-                  'symbol-placement': 'line',
-                  'symbol-spacing': 55,
-                  'text-field': '▶',
-                  'text-size': 12,
-                  'text-font': ['Open Sans Semibold'],
-                  'text-keep-upright': false,
-                  'text-allow-overlap': true
-                },
-                paint: {
-                  'text-color': '#e0f2fe',
-                  'text-halo-color': '#0c4a6e',
-                  'text-halo-width': 1.8
+                  'line-color': '#f59e0b',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 15, 12],
+                  'line-opacity': 0.78,
+                  'line-blur': 1.2
                 }
               },
               {
@@ -2351,6 +2398,84 @@
                     '#16a34a'
                   ],
                   'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]
+                }
+              },
+              {
+                id: 'piste-hit',
+                type: 'line',
+                source: 'ski-pistes',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#000000',
+                  'line-width': 20,
+                  'line-opacity': 0.0
+                }
+              },
+              {
+                id: 'route-highlight-glow',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#0f172a',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 6.8, 15, 10.5],
+                  'line-dasharray': [1.4, 1.2],
+                  'line-opacity': 0.85
+                }
+              },
+              {
+                id: 'route-highlight-line',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#fde047',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.0, 15, 6.4],
+                  'line-dasharray': [1.4, 1.2],
+                  'line-opacity': 1.0
+                }
+              },
+              {
+                id: 'gate-return-glow',
+                type: 'line',
+                source: 'ski-gate-return',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#ffffff',
+                  'line-width': 6.8,
+                  'line-dasharray': [1.6, 1.3],
+                  'line-opacity': 0.92
+                }
+              },
+              {
+                id: 'gate-return-line',
+                type: 'line',
+                source: 'ski-gate-return',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#0284c7',
+                  'line-width': 4.0,
+                  'line-dasharray': [1.6, 1.3],
+                  'line-opacity': 1.0
+                }
+              },
+              {
+                id: 'gate-return-arrows',
+                type: 'symbol',
+                source: 'ski-gate-return',
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 52,
+                  'text-field': '▶',
+                  'text-size': 12.5,
+                  'text-font': ['Open Sans Semibold'],
+                  'text-keep-upright': false,
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#ffffff',
+                  'text-halo-color': '#0369a1',
+                  'text-halo-width': 2.0
                 }
               },
               {
@@ -2394,6 +2519,17 @@
                   ],
                   'line-dasharray': [1.6, 1.6],
                   'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 3.6, 2.6]
+                }
+              },
+              {
+                id: 'lift-hit',
+                type: 'line',
+                source: 'ski-lifts',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#000000',
+                  'line-width': 18,
+                  'line-opacity': 0.0
                 }
               },
               {
@@ -2468,11 +2604,12 @@
                 type: 'circle',
                 source: 'ski-focus-pin',
                 paint: {
-                  'circle-radius': 24,
-                  'circle-color': '#38bdf8',
-                  'circle-opacity': 0.28,
-                  'circle-stroke-width': 3,
-                  'circle-stroke-color': '#fde047'
+                  'circle-radius': 13,
+                  'circle-color': '#14b8a6',
+                  'circle-opacity': 0.22,
+                  'circle-stroke-width': 1.8,
+                  'circle-stroke-color': '#ffffff',
+                  'circle-stroke-opacity': 0.9
                 }
               },
               {
@@ -2782,7 +2919,7 @@
           pisteMapInstance.on('mouseleave', layerId, () => { pisteMapInstance.getCanvas().style.cursor = ''; });
         });
 
-        ['lift-lines', 'lift-station-icons'].forEach(layerId => {
+        ['lift-lines', 'lift-hit', 'lift-station-icons'].forEach(layerId => {
           pisteMapInstance.on('click', layerId, e => {
             if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels'] }).length) return;
             const f = e.features && e.features[0];
@@ -2793,8 +2930,9 @@
           pisteMapInstance.on('mouseleave', layerId, () => { pisteMapInstance.getCanvas().style.cursor = ''; });
         });
 
-        pisteMapInstance.on('click', 'piste-lines', e => {
-          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels', 'lift-lines', 'lift-station-icons'] }).length) return;
+        ['piste-lines', 'piste-hit'].forEach(pLayerId => {
+        pisteMapInstance.on('click', pLayerId, e => {
+          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels', 'lift-lines', 'lift-hit', 'lift-station-icons'] }).length) return;
           const f = e.features && e.features[0];
           if (!f) return;
           const isEn = state.lang === 'en';
@@ -2823,8 +2961,10 @@
           if (tel.valid && tel.maxDeg >= 8 && tel.steepPt) setSteepPin(tel.steepPt, tel.maxDeg);
           else setSteepPin(null);
         });
-        pisteMapInstance.on('mouseenter', 'piste-lines', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
-        pisteMapInstance.on('mouseleave', 'piste-lines', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
+        });
+        pisteMapInstance.on('mouseenter', pLayerId, () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
+        pisteMapInstance.on('mouseleave', pLayerId, () => { pisteMapInstance.getCanvas().style.cursor = ''; });
+        });
       } else {
         updatePisteMap();
       }
