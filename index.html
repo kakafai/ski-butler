@@ -321,6 +321,21 @@
     .rest-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 11px; }
     .rest-locate { color: var(--emerald); font-weight: 700; }
     .rest-src { color: var(--muted); text-decoration: none; }
+    .route-list { display: flex; flex-direction: column; gap: 10px; }
+    .route-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px; }
+    .route-card.offpiste { border-color: rgba(245, 158, 11, 0.34); background: linear-gradient(160deg, rgba(234, 88, 12, 0.08), var(--surface-2) 55%); }
+    .route-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .route-name { font-size: 13.8px; font-weight: 800; color: var(--text); line-height: 1.35; }
+    .route-badge { flex: 0 0 auto; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--emerald-bg); color: var(--emerald); white-space: nowrap; }
+    .route-badge.offpiste { background: rgba(234, 88, 12, 0.2); color: #fb923c; }
+    .route-meta { font-size: 11.2px; color: var(--muted); margin-bottom: 7px; }
+    .route-step { font-size: 12px; line-height: 1.5; color: #d5dfdc; margin-bottom: 4px; }
+    .route-step strong { color: var(--emerald); font-weight: 700; }
+    .route-card.offpiste .route-step strong { color: #fbbf24; }
+    .route-warn { margin-top: 7px; padding: 7px 9px; border-radius: 9px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28); font-size: 11.2px; line-height: 1.45; color: #fcd34d; }
+    .route-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 9px; }
+    .route-btn { border: none; background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(94, 234, 212, 0.35); font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+    .route-card.offpiste .route-btn { background: rgba(234, 88, 12, 0.18); color: #fb923c; border-color: rgba(234, 88, 12, 0.4); }
     .lift-area-title {
       font-size: 12px; font-weight: 700; color: var(--emerald);
       margin: 12px 0 6px; letter-spacing: 0.4px;
@@ -386,8 +401,8 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')" id="tabOverview">總覽</button>
       <button class="tab-btn" data-tab="weather" onclick="switchTab('weather')" id="tabWeather">天氣</button>
-      <button class="tab-btn" data-tab="road" onclick="switchTab('road')" id="tabRoad">路況</button>
       <button class="tab-btn" data-tab="resort" onclick="switchTab('resort')" id="tabResort">雪場</button>
+      <button class="tab-btn" data-tab="routes" onclick="switchTab('routes')" id="tabRoutes">路線</button>
       <button class="tab-btn" data-tab="map" onclick="switchTab('map')" id="tabMap">地圖</button>
     </div>
 
@@ -413,6 +428,16 @@
           </div>
         </div>
         <div class="layer-list" id="layerList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" id="roadCardTitle">上山路況與交通入口</h3>
+          <span class="badge" id="roadRiskBadge">--</span>
+        </div>
+        <div class="grid-2" id="roadMetrics"></div>
+        <p class="note-text" id="roadAdvice" style="margin-top: 12px;"></p>
+        <div class="link-list" id="roadLinks" style="margin-top: 11px;"></div>
       </div>
     </section>
 
@@ -442,21 +467,18 @@
       </div>
     </section>
 
-    <section class="panel" id="panel-road">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title" id="roadCardTitle">上山路況與風險評估</h3>
-          <span class="badge" id="roadRiskBadge">--</span>
-        </div>
-        <div class="grid-2" id="roadMetrics"></div>
-        <p class="note-text" id="roadAdvice" style="margin-top: 12px;"></p>
+    <section class="panel" id="panel-routes">
+      <div class="alert-card" id="routesWxBanner" style="display:none;">
+        <div class="alert-title" id="routesWxTitle"></div>
+        <div class="alert-body" id="routesWxBody"></div>
       </div>
-
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="roadLinksTitle">實時路況與交通入口</h3>
+          <h3 class="card-title" id="routesCardTitle">最佳風景路線 · 道外／Gate</h3>
+          <span class="badge" id="routesCountBadge">--</span>
         </div>
-        <div class="link-list" id="roadLinks"></div>
+        <div class="filter-row" id="routeFilterRow" style="display:none;margin-bottom:10px;"></div>
+        <div class="route-list" id="routesList"></div>
       </div>
     </section>
 
@@ -606,12 +628,12 @@
     const I18N = {
       zh: {
         appTitle: '滑雪大管家', refresh: '刷新',
-        tabs: { overview: '總覽', weather: '天氣', road: '路況', resort: '雪場', map: '地圖' },
+        tabs: { overview: '總覽', weather: '天氣', resort: '雪場', routes: '路線', map: '地圖' },
         layerCardTitle: '今日雪鏡鏡片推薦 · ANON M4S', riderMen: '男裝', riderWomen: '女裝',
         wxCompareTitle: '山頂 vs 山下實時對比',
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
-        roadCardTitle: '上山路況與風險評估', roadLinksTitle: '實時路況與交通入口',
+        roadCardTitle: '上山路況與交通入口', routesCardTitle: '最佳風景路線 · 道外／Gate',
         resortSpecsTitle: '雪場參數與今日雪質', camLinksTitle: '實時開道狀態與官方 Webcam', liftCardTitle: '實時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線向量雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
         mapCardTitle: '亞太雪場分佈地圖', mapCountBadge: '24 個雪場',
         zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zEu: '歐洲', zCur: '定位目前',
@@ -624,12 +646,12 @@
       },
       en: {
         appTitle: 'Ski Butler', refresh: 'Refresh',
-        tabs: { overview: 'Overview', weather: 'Weather', road: 'Road', resort: 'Resort', map: 'Map' },
+        tabs: { overview: 'Overview', weather: 'Weather', resort: 'Resort', routes: 'Routes', map: 'Map' },
         layerCardTitle: 'Goggle Lens Pick · ANON M4S', riderMen: 'Men', riderWomen: 'Women',
         wxCompareTitle: 'Summit vs Base Live',
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
-        roadCardTitle: 'Mountain Road & Access Risk', roadLinksTitle: 'Live Road & Access Links',
+        roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Off-Piste & Gates',
         resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
         mapCardTitle: 'Asia Resort Map', mapCountBadge: '24 Resorts',
         zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zEu: 'Europe', zCur: 'Current',
@@ -862,6 +884,7 @@
       applyStaticLabels(); renderFilters(); renderResortChips();
       if (state.data) renderAll();
       renderRestaurantCard(restaurantGeoCache[state.resortId] || null);
+      renderRoutesPanel(routeGeoCache[state.resortId] || null);
       if (mapInstance) renderMapMarkers();
     }
 
@@ -872,6 +895,7 @@
       renderResortChips();
       renderLiftStatus();
       loadResortRestaurants();
+      loadResortRoutes();
       syncOfficialMapBtn();
       if (mapInstance) renderMapMarkers();
       if (pisteMapInstance) updatePisteMap();
@@ -1113,34 +1137,44 @@
       const r = getResort();
       const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
       if (!entry || !entry.areas || !liftName) return 'unknown';
-      const preNorm = s => (s || '')
-        .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
-        .toLowerCase()
-        .replace(/羊蹄|yotei/g, 'west')
-        .replace(/サホロ/g, 'sahoro ')
-        .replace(/ペアリフト|ペア/g, ' pair ')
-        .replace(/ゴンドラ/g, ' gondola ')
-        .replace(/ロープウェ[イー]?/g, ' ropeway ')
-        .replace(/エ[クキ]スプレス/g, ' express ')
-        .replace(/\bace family quad #?1\b/g, 'ace family quad')
-        .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
-        .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
-        .replace(/\b(?:1st|first)\b/g, ' 1 ')
-        .replace(/\b(?:2nd|second)\b/g, ' 2 ')
-        .replace(/\b(?:3rd|third)\b/g, ' 3 ')
-        .replace(/\b([4-9])th\b/g, ' $1 ')
-        .replace(/\bsixth\b/g, ' 6 ')
-        .replace(/\bseventh\b/g, ' 7 ')
-        .replace(/\beighth\b/g, ' 8 ')
-        .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
+      const preNorm = s => {
+        let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+        if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
+        return t.toLowerCase()
+          .replace(/羊蹄|yotei/g, 'west')
+          .replace(/サホロ/g, 'sahoro ')
+          .replace(/ペアリフト|ペア/g, ' pair ')
+          .replace(/ゴンドラ/g, ' gondola ')
+          .replace(/ロープウェ[イー]?/g, ' ropeway ')
+          .replace(/エ[クキ]スプレス/g, ' express ')
+          .replace(/\bace family quad #?1\b/g, 'ace family quad')
+          .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
+          .replace(/\bmarchen\s*#?1\b/g, 'marchen')
+          .replace(/\btenjintoge\b/g, 'tenjin touge')
+          .replace(/\bline\s+([ab])\b/g, ' $1 ')
+          .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
+          .replace(/\b(?:1st|first)\b/g, ' 1 ')
+          .replace(/\b(?:2nd|second)\b/g, ' 2 ')
+          .replace(/\b(?:3rd|third)\b/g, ' 3 ')
+          .replace(/\b([4-9])th\b/g, ' $1 ')
+          .replace(/\bsixth\b/g, ' 6 ')
+          .replace(/\bseventh\b/g, ' 7 ')
+          .replace(/\beighth\b/g, ' 8 ')
+          .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
+      };
       const isGondola = s => /\b(gondola|ropeway|cable|cabin)\b/.test(preNorm(s));
       const isPair = s => /\bpair\b/.test(preNorm(s));
       const getNums = s => (preNorm(s).match(/\d+/g) || []).join(',');
-      const coreWords = s => preNorm(s)
-        .replace(/\b(gondola|ropeway|cable|chairlift|chair|pair|quad|triple|single|sixpack|hooded|lift|express|swift|high-speed|high|speed|person|no)\b/g, ' ')
-        .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
-        .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/)
-        .filter(Boolean);
+      const coreWords = s => {
+        const p = preNorm(s);
+        const stripped = p
+          .replace(/\b(gondola|ropeway|cable|chairlift|chair|pair|quad|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line)\b/g, ' ')
+          .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
+          .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/)
+          .filter(Boolean);
+        if (stripped.length) return stripped;
+        return p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
+      };
       const tokenKey = s => {
         const w = coreWords(s);
         if (isPair(s) && w.every(t => /^\d+$/.test(t))) w.push('pair');
@@ -1161,7 +1195,7 @@
           if (tokenKey(l.name) === tt || normKey(l.name) === tn) return effectiveLiftStatus(l, r);
         }
       }
-      // Pass 2: Subset word match ONLY when gondola-type & digit-set match and no distinguishing modifier conflicts
+      // Pass 2: Subset word match ONLY when gondola-type & digit-set match, shorter side has a real word (not pure number), and no distinguishing modifier conflicts
       const distinctMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair']);
       for (const al of aliases) {
         const tg = isGondola(al), tnum = getNums(al), tw = new Set(coreWords(al));
@@ -1171,6 +1205,7 @@
           const lw = new Set(coreWords(l.name));
           if (!lw.size) continue;
           const [small, big] = tw.size <= lw.size ? [tw, lw] : [lw, tw];
+          if (![...small].some(w => !/^\d+$/.test(w))) continue;
           const allIn = [...small].every(w => big.has(w));
           const extraMod = [...big].some(w => !small.has(w) && distinctMods.has(w));
           if (allIn && !extraMod) return effectiveLiftStatus(l, r);
@@ -1517,6 +1552,151 @@
       if (getResort().id === r.id) renderRestaurantCard(fc);
     }
 
+    const routeGeoCache = {};
+    let routeFilter = 'all';
+    let activeGatePopup = null;
+
+    async function fetchResortRoutes(r) {
+      if (r.id in routeGeoCache) return routeGeoCache[r.id];
+      try {
+        const res = await fetch(`./data/routes/${r.id}.json?t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          routeGeoCache[r.id] = data;
+          return data;
+        }
+      } catch {}
+      routeGeoCache[r.id] = null;
+      return null;
+    }
+
+    function setRouteFilter(f) {
+      routeFilter = f;
+      renderRoutesPanel(routeGeoCache[state.resortId] || null);
+    }
+
+    function showGatePopup(props, lngLat) {
+      if (!pisteMapInstance) return;
+      const isEn = state.lang === 'en';
+      if (activeGatePopup) activeGatePopup.remove();
+      const nm = isEn ? props.nameEn : props.nameZh;
+      const nt = isEn ? props.noteEn : props.noteZh;
+      const icon = props.kind === 'gate' ? '🟠' : '🌲';
+      activeGatePopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
+        .setLngLat(lngLat)
+        .setHTML(`<div class="ml-pop-title">${icon} ${nm} <span style="color:#fbbf24;font-size:11px;">${props.elev || ''}</span></div><div style="font-size:11.5px;line-height:1.45;color:#d5dfdc;margin-top:4px;">${nt}</div>`)
+        .addTo(pisteMapInstance);
+    }
+
+    function highlightRouteOnMap(rt) {
+      if (!pisteMapInstance || !pisteMapReady || !rt) return;
+      const r = getResort();
+      const bundle = pisteGeoCache[r.id];
+      const hiFeats = [];
+      if (bundle && bundle.pistes && rt.pisteMatch && rt.pisteMatch.length) {
+        bundle.pistes.features.forEach(f => {
+          const nm = (f.properties.name || '').toLowerCase();
+          if (rt.pisteMatch.some(k => nm.includes(k.toLowerCase()))) hiFeats.push(f);
+        });
+      }
+      if (pisteMapInstance.getSource('ski-route-highlight')) {
+        pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: hiFeats });
+      }
+      if (rt.focusCoords) {
+        pisteMapInstance.easeTo({ center: rt.focusCoords, zoom: rt.focusZoom || 14.3, pitch: pisteMode === '3d' ? 50 : 0, duration: 650 });
+      }
+      const rData = routeGeoCache[r.id];
+      if (rt.gateId && rData && rData.gates) {
+        const g = rData.gates.features.find(f => f.properties.id === rt.gateId);
+        if (g) showGatePopup(g.properties, g.geometry.coordinates);
+      } else if (rt.focusCoords) {
+        const isEn = state.lang === 'en';
+        if (activeGatePopup) activeGatePopup.remove();
+        activeGatePopup = new maplibregl.Popup({ offset: 10, maxWidth: '270px' })
+          .setLngLat(rt.focusCoords)
+          .setHTML(`<div class="ml-pop-title">${isEn ? rt.nameEn : rt.nameZh}</div><div class="ml-pop-sub">${isEn ? rt.levelEn : rt.levelZh}</div><div style="font-size:11.5px;line-height:1.42;color:#d5dfdc;margin-top:4px;">${isEn ? rt.highlightEn : rt.highlightZh}</div>`)
+          .addTo(pisteMapInstance);
+      }
+    }
+
+    function focusRouteOnMap(idx) {
+      const r = getResort();
+      const data = routeGeoCache[r.id];
+      if (!data || !data.routes || !data.routes[idx]) return;
+      const rt = data.routes[idx];
+      switchTab('resort');
+      if (pisteMode === 'official') setPisteMode('3d');
+      setTimeout(() => {
+        const mapEl = document.getElementById('pisteMap');
+        if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (pisteMapReady && pisteGeoCache[r.id]) highlightRouteOnMap(rt);
+        else setTimeout(() => highlightRouteOnMap(rt), 600);
+      }, 120);
+    }
+
+    function renderRoutesPanel(data) {
+      const list = document.getElementById('routesList');
+      const badge = document.getElementById('routesCountBadge');
+      const filterRow = document.getElementById('routeFilterRow');
+      const wxBanner = document.getElementById('routesWxBanner');
+      if (!list || !badge) return;
+      const r = getResort(), isEn = state.lang === 'en';
+      if (wxBanner && state.data && state.data.summit) {
+        const sCur = state.data.summit.current;
+        const maxGust = Math.max(sCur.wind_gusts_10m || 0, state.data.summit.daily.wind_gusts_10m_max[0] || 0);
+        const visM = state.data.summit.hourly.visibility ? state.data.summit.hourly.visibility[0] : 10000;
+        if (maxGust >= 40 || visM < 2500) {
+          wxBanner.style.display = 'block';
+          document.getElementById('routesWxTitle').textContent = isEn ? '⚠ Off-Piste & Summit Wind/Vis Alert' : '⚠ 山頂風雪／道外警戒提醒';
+          document.getElementById('routesWxBody').textContent = isEn
+            ? `Summit gusts ${fmtWind(maxGust)} · Visibility ${fmtVis(visM)} — exercise extra caution in tree zones & BC gates.`
+            : `目前山頂陣風 ${fmtWind(maxGust)} · 能見度 ${fmtVis(visM)} — 進樹林區／出界 Gate 務必評估風險並戴頭盔與雪崩裝備。`;
+        } else {
+          wxBanner.style.display = 'none';
+        }
+      }
+      if (!data || !data.routes || !data.routes.length) {
+        badge.textContent = isEn ? 'Coming Soon' : '籌備中';
+        if (filterRow) filterRow.style.display = 'none';
+        list.innerHTML = `<p class="note-text">${isEn
+          ? `${r.nameEn} scenic & off-piste route cards are being curated (Sapporo Teine is live as our first prototype — switch to Teine to preview!).`
+          : `${r.nameZh} 嘅風景與道外／Gate 路線攻略陸續補齊中（目前「札幌手稻 Teine」已率先上線示範版，可切換去手稻預覽效果）。`}</p><div style="margin-top:10px;"><button class="route-btn" onclick="switchTab('resort')">${isEn ? '🗺 View 3D Piste Map' : '🗺 返回 3D 雪道圖'}</button></div>`;
+        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
+          pisteMapInstance.getSource('ski-gates').setData({ type: 'FeatureCollection', features: [] });
+          if (pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
+        }
+        return;
+      }
+      const scCnt = data.routes.filter(x => x.category === 'scenic').length;
+      const opCnt = data.routes.filter(x => x.category === 'offpiste').length;
+      if (filterRow) {
+        filterRow.style.display = 'flex';
+        const opts = [
+          { id: 'all', zh: `全部 (${data.routes.length})`, en: `All (${data.routes.length})` },
+          { id: 'scenic', zh: `📸 風景／必滑 (${scCnt})`, en: `📸 Scenic (${scCnt})` },
+          { id: 'offpiste', zh: `🌲 道外／Gate (${opCnt})`, en: `🌲 Off-Piste / Gate (${opCnt})` }
+        ];
+        filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${routeFilter === o.id ? 'active' : ''}" onclick="setRouteFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+      }
+      const indexed = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => routeFilter === 'all' || rt.category === routeFilter);
+      badge.textContent = isEn ? `${indexed.length} Routes` : `${indexed.length} 條路線`;
+      list.innerHTML = indexed.map(({ rt, idx }) => {
+        const isOp = rt.category === 'offpiste';
+        return `<div class="route-card ${isOp ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isOp ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isEn ? 'Highlight:' : '亮點：'}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div><div class="route-step"><strong>${isEn ? 'Exit / Loop:' : '回程：'}</strong>${isEn ? rt.returnEn : rt.returnZh}</div>${(isEn ? rt.warningEn : rt.warningZh) ? `<div class="route-warn">⚠️ ${isEn ? rt.warningEn : rt.warningZh}</div>` : ''}<div class="route-actions"><button class="route-btn" onclick="focusRouteOnMap(${idx})">📍 ${isEn ? 'Highlight on 3D Map' : '喺 3D 地圖高亮'}</button></div></div>`;
+      }).join('');
+      if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
+        pisteMapInstance.getSource('ski-gates').setData(data.gates || { type: 'FeatureCollection', features: [] });
+        if (pisteMapInstance.getSource('ski-route-highlight')) pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
+      }
+    }
+
+    async function loadResortRoutes() {
+      routeFilter = 'all';
+      const r = getResort();
+      const data = await fetchResortRoutes(r);
+      if (getResort().id === r.id) renderRoutesPanel(data);
+    }
+
     function initPisteMap() {
       syncOfficialMapBtn();
       if (typeof maplibregl === 'undefined') return;
@@ -1546,7 +1726,9 @@
               'ski-pistes': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+              'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-route-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-gates': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
             sky: {
@@ -1707,6 +1889,50 @@
                 }
               },
               {
+                id: 'route-highlight-glow',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#38bdf8',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 9, 15, 14],
+                  'line-opacity': 0.45,
+                  'line-blur': 3
+                }
+              },
+              {
+                id: 'route-highlight-line',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#fde047',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.2, 15, 6.5]
+                }
+              },
+              {
+                id: 'gate-pins',
+                type: 'symbol',
+                source: 'ski-gates',
+                layout: {
+                  'icon-image': ['match', ['get', 'kind'], 'gate', 'gate-icon', 'tree-icon'],
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.52, 13.5, 0.72, 15.5, 0.90],
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true,
+                  'text-field': ['get', 'code'],
+                  'text-size': 10,
+                  'text-font': ['Open Sans Semibold'],
+                  'text-offset': [0, 1.35],
+                  'text-anchor': 'top',
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#ffffff',
+                  'text-halo-color': ['match', ['get', 'kind'], 'gate', '#9a3412', '#14532d'],
+                  'text-halo-width': 2.0
+                }
+              },
+              {
                 id: 'restaurant-labels',
                 type: 'symbol',
                 source: 'ski-restaurants',
@@ -1766,9 +1992,25 @@
             ctx.beginPath(); ctx.arc(38, 32, 4.5, -Math.PI / 2, Math.PI / 2); ctx.stroke();
             ctx.beginPath(); ctx.arc(25, 20, 4, 0, Math.PI * 2); ctx.arc(31, 19, 4.5, 0, Math.PI * 2); ctx.arc(35, 21, 3.5, 0, Math.PI * 2); ctx.fill();
           }), { pixelRatio: 2 });
+          pisteMapInstance.addImage('gate-icon', mkBadge('#ea580c', ctx => {
+            ctx.lineWidth = 3.6;
+            ctx.beginPath(); ctx.moveTo(21, 44); ctx.lineTo(21, 20); ctx.moveTo(43, 44); ctx.lineTo(43, 20); ctx.moveTo(18, 22); ctx.lineTo(46, 22); ctx.moveTo(21, 31); ctx.lineTo(43, 31); ctx.stroke();
+          }), { pixelRatio: 2 });
+          pisteMapInstance.addImage('tree-icon', mkBadge('#15803d', ctx => {
+            ctx.beginPath(); ctx.moveTo(32, 14); ctx.lineTo(44, 30); ctx.lineTo(37, 30); ctx.lineTo(46, 42); ctx.lineTo(18, 42); ctx.lineTo(27, 30); ctx.lineTo(20, 30); ctx.closePath(); ctx.fill();
+            ctx.fillRect(29, 42, 6, 7);
+          }), { pixelRatio: 2 });
           pisteMapReady = true;
           updatePisteMap();
         });
+
+        pisteMapInstance.on('click', 'gate-pins', e => {
+          const f = e.features && e.features[0];
+          if (!f) return;
+          showGatePopup(f.properties, f.geometry.coordinates);
+        });
+        pisteMapInstance.on('mouseenter', 'gate-pins', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
+        pisteMapInstance.on('mouseleave', 'gate-pins', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
 
         ['restaurant-pins', 'restaurant-labels'].forEach(layerId => {
           pisteMapInstance.on('click', layerId, e => {
@@ -1830,7 +2072,7 @@
         pitch: pisteMode === '3d' ? 54 : 0,
         bearing: pisteMode === '3d' ? -15 : 0
       });
-      const [bundle] = await Promise.all([fetchResortSkiVectors(r), loadResortRestaurants()]);
+      const [bundle] = await Promise.all([fetchResortSkiVectors(r), loadResortRestaurants(), loadResortRoutes()]);
       if (bundle) {
         applyPisteGeoData(bundle);
         fitResortBounds(bundle, true);
@@ -1900,8 +2142,8 @@
       document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('refreshLabel').textContent = t.refresh;
       Object.entries(t.tabs).forEach(([k, v]) => document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)).textContent = v);
-      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','roadLinksTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
-        .forEach(id => document.getElementById(id).textContent = t[id]);
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','camLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zEu','zCur','legIkon','legHok']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
       document.getElementById('statusLine').textContent = state.lang === 'zh'
         ? `值班中 · 駐地 ${r.baseZh} → ${r.nameZh}`
         : `On duty · ${r.baseEn} → ${r.nameEn}`;
@@ -2072,6 +2314,7 @@
         camLinks.push({ titleZh: 'Ikon Pass 官方雪場權益頁', titleEn: 'Ikon Pass Official Destinations', subZh: '確認 26/27 季天數、預約與 Blackout 日期', subEn: 'Check 26/27 pass access & reservations', url: 'https://www.ikonpass.com/en/destinations' });
       }
       document.getElementById('camLinks').innerHTML = camLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+      renderRoutesPanel(routeGeoCache[state.resortId] || null);
     }
 
     document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
@@ -2165,7 +2408,7 @@
       }, { passive: true });
     })();
 
-    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants();
+    applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants(); loadResortRoutes();
   </script>
 </body>
 </html>
