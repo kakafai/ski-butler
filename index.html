@@ -847,13 +847,7 @@
             ? `Cloud cover ${cloud}% · Bright visibility → Low-VLT lens to cut snow glare`
             : `山頂雲量 ${cloud}% · 光線充足 → 用深色晴天鏡抗雪面反光`);
 
-      const cats = [
-        { cat: 'S4', pct: '4–8%', icon: 'sunny', lbl: 'SUNNY' },
-        { cat: 'S3', pct: '10–18%', icon: 'sunny', lbl: 'SUNNY' },
-        { cat: 'S2', pct: '20–42%', icon: 'variable', lbl: 'VARIABLE' },
-        { cat: 'S1', pct: '44–80%', icon: 'cloudy', lbl: 'CLOUDY' },
-        { cat: 'S0', pct: '82–100%', icon: 'cloudy', lbl: 'CLOUDY' }
-      ];
+
 
       const feels = sCur.apparent_temperature != null ? sCur.apparent_temperature : (sCur.temperature_2m || -8);
       let baseTxt, midTxt;
@@ -863,7 +857,7 @@
           midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Zip' : 'icebreaker Merino 300 RealFleece Descender（重磅鎖溫）';
         } else if (feels <= -8) {
           baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
-          midTxt = isEn ? 'TNF Besar Fleece (NF0A88R8)' : 'TNF Besar Fleece (NF0A88R8)（中厚抓絨）';
+          midTxt = isEn ? 'TNF Besar Fleece' : 'TNF Besar Fleece（中厚抓絨）';
         } else if (feels <= -2) {
           baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
           midTxt = isEn ? 'Montbell Climaplus 100 Fleece Jacket' : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
@@ -877,7 +871,7 @@
           midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Hoodie' : 'icebreaker Merino 300 RealFleece Descender 連帽中層（重磅保暖）';
         } else if (feels <= -6) {
           baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
-          midTxt = isEn ? 'TNF Besar Fleece (NF0A88R8) (or icebreaker 300 Hoodie)' : 'TNF Besar Fleece (NF0A88R8)（中厚抓絨，怕冷可改著 icebreaker 300）';
+          midTxt = isEn ? 'TNF Besar Fleece (or icebreaker 300 Hoodie)' : 'TNF Besar Fleece（中厚抓絨，怕冷可改著 icebreaker 300）';
         } else if (feels <= 0) {
           baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
           midTxt = isEn ? 'Montbell Climaplus 100 Fleece Jacket' : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
@@ -897,16 +891,7 @@
             <div class="goggle-reason">${reason}</div>
           </div>
         </div>
-        <div class="vlt-scale">
-          ${cats.map(c => `
-            <div class="vlt-cell ${c.cat === catCode ? 'active' : ''}">
-              <div class="vlt-cat">${c.cat}</div>
-              <div class="vlt-pct">${c.pct}</div>
-              <div class="vlt-svg">${anonWeatherSvg(c.icon, 22)}</div>
-              <div class="vlt-lbl">${c.lbl}</div>
-            </div>`).join('')}
-        </div>
-        <div class="layer-row" style="margin-top:4px;">
+        <div class="layer-row">
           <div class="layer-tag">${isEn ? 'Base' : '打底層'}</div>
           <div class="layer-desc">${baseTxt}<div class="layer-sub">${isEn ? `Summit feels ${fmtTemp(feels)}` : `山頂體感 ${fmtTemp(feels)}`}</div></div>
         </div>
