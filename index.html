@@ -1502,6 +1502,16 @@
       openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${props.name}</div>`);
     }
 
+    function scrollToMapCard() {
+      const mapEl = document.getElementById('pisteMap');
+      const target = (mapEl && mapEl.closest('.card')) || mapEl;
+      if (!target) return;
+      requestAnimationFrame(() => {
+        const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 10);
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    }
+
     function setFocusPin(coords) {
       if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-focus-pin')) return;
       pisteMapInstance.getSource('ski-focus-pin').setData(coords
@@ -1516,7 +1526,7 @@
       const feat = fc.features[idx];
       const coords = feat.geometry.coordinates;
       if (pisteMode === 'official') setPisteMode('3d');
-      document.getElementById('pisteMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollToMapCard();
       if (pisteMapInstance && pisteMapReady) {
         closeMapPopup();
         setFocusPin(coords);
@@ -1682,19 +1692,21 @@
           });
         });
         if (isFinite(minLon)) {
-          pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
-            padding: { top: 55, bottom: 55, left: 45, right: 45 },
-            pitch: pisteMode === '3d' ? 38 : 0,
+          const padLon = Math.max(0.0012, (maxLon - minLon) * 0.22);
+          const padLat = Math.max(0.0012, (maxLat - minLat) * 0.22);
+          pisteMapInstance.fitBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]], {
+            padding: { top: 82, bottom: 64, left: 52, right: 52 },
+            pitch: pisteMode === '3d' ? 28 : 0,
             bearing,
-            maxZoom: 14.5,
+            maxZoom: 13.8,
             duration: 650
           });
         }
       } else if (rt.focusCoords) {
         pisteMapInstance.easeTo({
           center: rt.focusCoords,
-          zoom: 14.5,
-          pitch: pisteMode === '3d' ? 36 : 0,
+          zoom: 14.2,
+          pitch: pisteMode === '3d' ? 30 : 0,
           bearing,
           duration: 650
         });
@@ -1723,10 +1735,9 @@
       activeRouteId = rt.id;
       renderRoutesPanel(data, true);
       if (pisteMode === 'official') setPisteMode('3d');
-      const mapEl = document.getElementById('pisteMap');
-      if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (pisteMapReady && pisteGeoCache[r.id]) highlightRouteOnMap(rt);
-      else setTimeout(() => highlightRouteOnMap(rt), 450);
+      scrollToMapCard();
+      if (pisteMapReady && pisteGeoCache[r.id]) setTimeout(() => highlightRouteOnMap(rt), 120);
+      else setTimeout(() => highlightRouteOnMap(rt), 480);
     }
 
     function renderRoutesPanel(data, keepHighlight = false) {
@@ -2542,18 +2553,19 @@
           if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
         });
         if (isFinite(minLon)) {
-          pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
-            padding: { top: 60, bottom: 60, left: 50, right: 50 },
-            pitch: pisteMode === '3d' ? 38 : 0, bearing, maxZoom: 14.8, duration: 650
+          const padLon = Math.max(0.001, (maxLon - minLon) * 0.2);
+          const padLat = Math.max(0.001, (maxLat - minLat) * 0.2);
+          pisteMapInstance.fitBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]], {
+            padding: { top: 80, bottom: 64, left: 52, right: 52 },
+            pitch: pisteMode === '3d' ? 28 : 0, bearing, maxZoom: 14.0, duration: 650
           });
         }
         closeMapPopup();
         setFocusPin(null);
       };
       setTimeout(() => {
-        const mapEl = document.getElementById('pisteMap');
-        if (mapEl) mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        if (pisteMapReady && pisteGeoCache[r.id]) focus();
+        scrollToMapCard();
+        if (pisteMapReady && pisteGeoCache[r.id]) setTimeout(focus, 120);
         else setTimeout(focus, 550);
       }, 120);
     }
