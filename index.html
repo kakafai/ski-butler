@@ -568,7 +568,7 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>⚫ 高級</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span>◆◆ 雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
@@ -1425,7 +1425,8 @@
           const rawDiff = (tags['piste:difficulty'] || 'easy').toLowerCase();
           let level = 'green';
           if (rawDiff === 'intermediate') level = 'red';
-          else if (['advanced', 'expert'].includes(rawDiff)) level = 'black';
+          else if (['expert', 'extreme'].includes(rawDiff)) level = 'double_black';
+          else if (rawDiff === 'advanced') level = 'black';
           else if (rawDiff === 'freeride') level = 'orange';
           pistes.push({
             type: 'Feature',
@@ -1702,7 +1703,11 @@
     function applyPisteGeoData(bundle) {
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
-      bundle.pistes.features.forEach(f => { f.properties.label = formatMapLabel(f.properties.name, r.country); });
+      bundle.pistes.features.forEach(f => {
+        f.properties.label = formatMapLabel(f.properties.name, r.country);
+        const rd = (f.properties.rawDiff || '').toLowerCase();
+        if (rd === 'expert' || rd === 'extreme') f.properties.level = 'double_black';
+      });
       bundle.lifts.features.forEach(f => {
         f.properties.liveStatus = matchLiveLiftStatus(f.properties.name);
         f.properties.label = formatMapLabel(f.properties.name, r.country);
@@ -2377,16 +2382,18 @@
                 id: 'piste-casing',
                 type: 'line',
                 source: 'ski-pistes',
+                filter: ['!=', ['get', 'level'], 'orange'],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
-                  'line-color': ['match', ['get', 'level'], 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.2, 15, 6.2]
+                  'line-color': ['match', ['get', 'level'], 'double_black', '#ef4444', 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
+                  'line-width': ['case', ['==', ['get', 'level'], 'double_black'], ['interpolate', ['linear'], ['zoom'], 11, 4.2, 15, 7.6], ['interpolate', ['linear'], ['zoom'], 11, 3.2, 15, 6.2]]
                 }
               },
               {
                 id: 'piste-lines',
                 type: 'line',
                 source: 'ski-pistes',
+                filter: ['!=', ['get', 'level'], 'orange'],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': [
@@ -2394,16 +2401,30 @@
                     'green', '#16a34a',
                     'red', '#dc2626',
                     'black', '#111827',
-                    'orange', '#ea580c',
+                    'double_black', '#09090b',
                     '#16a34a'
                   ],
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]
+                  'line-width': ['case', ['==', ['get', 'level'], 'double_black'], ['interpolate', ['linear'], ['zoom'], 11, 2.5, 15, 4.6], ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]]
+                }
+              },
+              {
+                id: 'piste-double-black-stripe',
+                type: 'line',
+                source: 'ski-pistes',
+                filter: ['==', ['get', 'level'], 'double_black'],
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#ffffff',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 1.0, 15, 1.8],
+                  'line-dasharray': [1.6, 1.6],
+                  'line-opacity': 0.92
                 }
               },
               {
                 id: 'piste-hit',
                 type: 'line',
                 source: 'ski-pistes',
+                filter: ['!=', ['get', 'level'], 'orange'],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#000000',
@@ -2565,7 +2586,7 @@
                 type: 'symbol',
                 source: 'ski-pistes',
                 minzoom: 12.2,
-                filter: ['!=', ['get', 'label'], ''],
+                filter: ['all', ['!=', ['get', 'label'], ''], ['!=', ['get', 'level'], 'orange']],
                 layout: {
                   'symbol-placement': 'line',
                   'symbol-spacing': 220,
@@ -2945,7 +2966,8 @@
           const lvMap = {
             green: { dot: '🟢', zh: '初級', en: 'Beginner', col: '#22c55e' },
             red: { dot: '🔴', zh: '中級', en: 'Intermediate', col: '#ef4444' },
-            black: { dot: '⚫', zh: '高級', en: 'Advanced', col: '#94a3b8' },
+            black: { dot: '◆', zh: '高級（黑鑽）', en: 'Black Diamond', col: '#94a3b8' },
+            double_black: { dot: '◆◆', zh: '專家（雙黑鑽）', en: 'Double Black', col: '#f43f5e' },
             orange: { dot: '🟠', zh: '野雪', en: 'Freeride', col: '#f97316' }
           };
           const li = lvMap[lv] || lvMap.green;

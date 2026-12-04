@@ -2461,32 +2461,36 @@
         140.66054,
         42.86641
       ],
-      "returnZh": "↩ 建議路線：由 G1 滑入 Osawa 疏林，接 Merchen／Junior 返 Annupuri Gondola 下站",
-      "returnEn": "↩ Suggested line: From G1 through Osawa trees, rejoin Merchen/Junior to Annupuri Gondola base",
+      "returnZh": "↩ 建議路線：由 G1 滑入 Osawa 中段闊樹林，接 Merchen／Junior 道返山腳",
+      "returnEn": "↩ Suggested line: From G1 through mid-Osawa wide trees to Merchen/Junior",
       "zonePoly": [
         [
           140.66054,
           42.86641
         ],
         [
-          140.6545,
-          42.8658
+          140.6542,
+          42.8668
         ],
         [
-          140.6485,
-          42.8615
+          140.6476,
+          42.8618
         ],
         [
-          140.6468,
-          42.8562
+          140.6438,
+          42.8555
+        ],
+        [
+          140.6458,
+          42.8532
         ],
         [
           140.6502,
-          42.8548
+          42.8565
         ],
         [
           140.6562,
-          42.8608
+          42.8618
         ],
         [
           140.66054,
@@ -2499,20 +2503,16 @@
           42.86641
         ],
         [
-          140.6545,
-          42.8632
+          140.6542,
+          42.8642
         ],
         [
-          140.6492,
-          42.8588
+          140.6486,
+          42.8598
         ],
         [
           140.6458,
           42.8535
-        ],
-        [
-          140.64796,
-          42.84759
         ]
       ]
     },
@@ -2535,28 +2535,40 @@
         140.66101,
         42.86865
       ],
-      "returnZh": "↩ 建議路線：由 G2 滑入大澤／中尾根，沿谷底出口接返 Annupuri Gondola 下站",
-      "returnEn": "↩ Suggested line: From G2 via Osawa/Center Ridge gully back to Annupuri Gondola base",
+      "returnZh": "↩ 建議路線：由 G2 高位橫切中尾根（Naka-one）入大碗，接 Merchen／Dream #1 返山腳",
+      "returnEn": "↩ Suggested line: From G2 traverse high onto Naka-one/Back Bowl to Merchen/Dream #1",
       "zonePoly": [
         [
           140.66101,
           42.86865
         ],
         [
-          140.6538,
-          42.8712
+          140.6542,
+          42.8722
         ],
         [
-          140.6492,
-          42.8672
+          140.6472,
+          42.8682
+        ],
+        [
+          140.6435,
+          42.8602
+        ],
+        [
+          140.6448,
+          42.8538
+        ],
+        [
+          140.6482,
+          42.8565
         ],
         [
           140.6525,
-          42.8625
+          42.8635
         ],
         [
           140.6588,
-          42.8648
+          42.8662
         ],
         [
           140.66101,
@@ -2569,20 +2581,20 @@
           42.86865
         ],
         [
-          140.6542,
-          42.867
+          140.6545,
+          42.8702
         ],
         [
-          140.6502,
-          42.861
+          140.6488,
+          42.8668
         ],
         [
-          140.6462,
-          42.8538
+          140.6458,
+          42.8602
         ],
         [
-          140.64796,
-          42.84759
+          140.6452,
+          42.8542
         ]
       ]
     },
@@ -2605,28 +2617,36 @@
         140.66237,
         42.87185
       ],
-      "returnZh": "↩ 建議路線：由 G3 沿東尾根滑下，靠右接返 Hanazono Quad #3 下站",
-      "returnEn": "↩ Suggested line: From G3 down East Ridge, stay skier's right to Hanazono Quad #3 base",
+      "returnZh": "↩ 建議路線：由 G3 登頂方向切入東尾根（Higashi-One）開闊粉雪坡，直落 Hanazono #3 下站",
+      "returnEn": "↩ Suggested line: From G3 via summit ridge onto wide East Ridge down to Hanazono #3 base",
       "zonePoly": [
         [
           140.66237,
           42.87185
         ],
         [
-          140.6575,
+          140.6578,
           42.8768
         ],
         [
           140.6638,
-          42.8825
+          42.8828
+        ],
+        [
+          140.6725,
+          42.8828
+        ],
+        [
+          140.6776,
+          42.8796
         ],
         [
           140.6712,
-          42.8808
+          42.8772
         ],
         [
-          140.6672,
-          42.8736
+          140.6665,
+          42.8742
         ],
         [
           140.66237,
@@ -2639,12 +2659,16 @@
           42.87185
         ],
         [
-          140.6648,
-          42.8778
+          140.6602,
+          42.8758
         ],
         [
-          140.6712,
-          42.8802
+          140.6645,
+          42.8808
+        ],
+        [
+          140.6718,
+          42.8812
         ],
         [
           140.67703,
@@ -2671,8 +2695,8 @@
         140.6634,
         42.87245
       ],
-      "returnZh": "↩ 建議路線：由 G4 經藤原之澤下段直落 Hanazono Quad #3 下站",
-      "returnEn": "↩ Suggested line: From G4 via lower Fujiwara-no-Sawa gully to Hanazono Quad #3 base",
+      "returnZh": "↩ 建議路線：由 G4 直入藤原之澤（Fujiwara-no-Sawa）主谷，滑落 Hanazono #3 下站",
+      "returnEn": "↩ Suggested line: From G4 straight down central Fujiwara-no-Sawa gully to Hanazono #3 base",
       "zonePoly": [
         [
           140.6634,
@@ -2680,19 +2704,23 @@
         ],
         [
           140.6652,
-          42.8792
+          42.8778
         ],
         [
-          140.6742,
-          42.8835
+          140.6722,
+          42.8808
         ],
         [
-          140.6798,
-          42.8805
+          140.6778,
+          42.8796
         ],
         [
-          140.6708,
-          42.8742
+          140.6745,
+          42.8762
+        ],
+        [
+          140.6688,
+          42.8738
         ],
         [
           140.6634,
@@ -2705,12 +2733,12 @@
           42.87245
         ],
         [
-          140.6682,
-          42.8778
+          140.6672,
+          42.8768
         ],
         [
-          140.6736,
-          42.8798
+          140.6725,
+          42.8788
         ],
         [
           140.67703,
@@ -2737,8 +2765,8 @@
         140.66731,
         42.87307
       ],
-      "returnZh": "↩ 建議路線：由 G5 靠右穿過花園樹林，沿 Hanazono #3 吊椅下方返下站",
-      "returnEn": "↩ Suggested line: From G5 keep skier's right through trees under Hanazono #3 Chair to its base",
+      "returnZh": "↩ 建議路線：由 G5 靠右穿過花園疏林，沿 Hanazono #3 吊椅下方直返下站",
+      "returnEn": "↩ Suggested line: From G5 keep skier's right through spaced trees under Hanazono #3 Chair",
       "zonePoly": [
         [
           140.66731,
@@ -2746,19 +2774,23 @@
         ],
         [
           140.6695,
-          42.8795
+          42.8768
         ],
         [
-          140.678,
-          42.8845
+          140.6752,
+          42.8802
         ],
         [
-          140.683,
-          42.882
+          140.6782,
+          42.8792
         ],
         [
           140.6762,
-          42.8764
+          42.8752
+        ],
+        [
+          140.6718,
+          42.8732
         ],
         [
           140.66731,
@@ -2771,12 +2803,12 @@
           42.87307
         ],
         [
-          140.6715,
-          42.8768
+          140.6722,
+          42.8748
         ],
         [
-          140.6752,
-          42.8788
+          140.6762,
+          42.8772
         ],
         [
           140.67703,
@@ -2803,8 +2835,8 @@
         140.65867,
         42.85951
       ],
-      "returnZh": "↩ 建議路線：由 G7 沿 Ee-sawa 橙色野雪天然半管直落 Annupuri Gondola 下站",
-      "returnEn": "↩ Suggested line: From G7 down Ee-sawa freeride half-pipe straight to Annupuri Gondola base",
+      "returnZh": "↩ 建議路線：由 G7 沿 Ee-sawa 天然半管野雪谷直落 Annupuri Gondola 下站",
+      "returnEn": "↩ Suggested line: From G7 down Ee-sawa natural half-pipe gully straight to Annupuri Gondola base",
       "zonePoly": [
         [
           140.65867,
@@ -2824,14 +2856,14 @@
         ],
         [
           140.6502,
-          42.8478
+          42.8476
         ],
         [
-          140.64796,
-          42.84759
+          140.6476,
+          42.8473
         ],
         [
-          140.6496,
+          140.6494,
           42.8498
         ],
         [
@@ -2913,28 +2945,36 @@
         140.65955,
         42.86387
       ],
-      "returnZh": "↩ 建議路線：由 G8 滑入大澤前景樹林，接 Merchen／Junior 返 Annupuri Gondola 下站",
-      "returnEn": "↩ Suggested line: From G8 through lower Osawa trees, rejoin Merchen/Junior to Annupuri Gondola base",
+      "returnZh": "↩ 建議路線：由 G8 滑短程前景密林，提早切返 Merchen／Paradise 道回山腳",
+      "returnEn": "↩ Suggested line: From G8 ride short foreground trees, exit early onto Merchen/Paradise",
       "zonePoly": [
         [
           140.65955,
           42.86387
         ],
         [
-          140.6535,
-          42.8648
+          140.6542,
+          42.864
         ],
         [
-          140.6478,
-          42.8612
+          140.6492,
+          42.8602
         ],
         [
-          140.6488,
+          140.6468,
+          42.8555
+        ],
+        [
+          140.6485,
+          42.8546
+        ],
+        [
+          140.6528,
           42.8576
         ],
         [
-          140.6558,
-          42.8602
+          140.6566,
+          42.8608
         ],
         [
           140.65955,
@@ -2947,20 +2987,16 @@
           42.86387
         ],
         [
-          140.6534,
-          42.8618
+          140.6548,
+          42.8622
         ],
         [
-          140.6492,
-          42.8582
+          140.6508,
+          42.8592
         ],
         [
-          140.6458,
-          42.8535
-        ],
-        [
-          140.64796,
-          42.84759
+          140.6476,
+          42.8551
         ]
       ]
     },
@@ -2983,8 +3019,8 @@
         140.6774,
         42.8772
       ],
-      "returnZh": "↩ 建議路線：由 G9 穿過瀑布谷樹林，及早切出接 Hirafu Holiday 道返比羅夫山腳",
-      "returnEn": "↩ Suggested line: From G9 through waterfall glades, exit early onto Holiday Run to Hirafu base",
+      "returnZh": "↩ 建議路線：由 G9 穿過瀑布谷樹林，提早橫切出 Hirafu Holiday 道返山腳",
+      "returnEn": "↩ Suggested line: From G9 through waterfall glades, exit early onto Hirafu Holiday Run",
       "zonePoly": [
         [
           140.6774,
@@ -2992,19 +3028,19 @@
         ],
         [
           140.6795,
-          42.8742
+          42.8746
         ],
         [
-          140.6865,
-          42.8745
+          140.6868,
+          42.8752
         ],
         [
-          140.6905,
-          42.878
+          140.6872,
+          42.8778
         ],
         [
-          140.684,
-          42.8798
+          140.682,
+          42.8788
         ],
         [
           140.6774,
@@ -3017,20 +3053,12 @@
           42.8772
         ],
         [
-          140.6812,
+          140.6815,
           42.8766
         ],
         [
-          140.6852,
+          140.6858,
           42.8761
-        ],
-        [
-          140.6908,
-          42.874
-        ],
-        [
-          140.6975,
-          42.8662
         ]
       ]
     },
@@ -3053,31 +3081,35 @@
         140.66765,
         42.8659
       ],
-      "returnZh": "↩ 建議路線：由 G11 經水野之澤主谷，下段匯入壓雪道直返 Niseko Gondola 下站",
-      "returnEn": "↩ Suggested line: From G11 through Mizuno-no-Sawa gully onto groomers back to Niseko Gondola base",
+      "returnZh": "↩ 建議路線：由 G11 經水野之澤主谷直落 Niseko Gondola 下站",
+      "returnEn": "↩ Suggested line: From G11 down Mizuno-no-Sawa bowl straight to Niseko Gondola base",
       "zonePoly": [
         [
           140.66765,
           42.8659
         ],
         [
-          140.6732,
-          42.8635
+          140.6738,
+          42.8632
         ],
         [
-          140.6795,
-          42.8565
+          140.6805,
+          42.8558
         ],
         [
-          140.6815,
-          42.8505
+          140.6852,
+          42.8475
         ],
         [
-          140.6755,
-          42.852
+          140.6834,
+          42.8462
         ],
         [
-          140.6705,
+          140.6775,
+          42.8515
+        ],
+        [
+          140.6712,
           42.8595
         ],
         [
@@ -3091,8 +3123,8 @@
           42.8659
         ],
         [
-          140.6718,
-          42.862
+          140.672,
+          42.8618
         ],
         [
           140.6762,
@@ -3135,20 +3167,24 @@
           42.88258
         ],
         [
-          140.6855,
-          42.8875
+          140.6858,
+          42.8878
         ],
         [
-          140.6935,
-          42.89
+          140.6952,
+          42.8918
         ],
         [
-          140.696,
-          42.8865
+          140.7002,
+          42.892
         ],
         [
-          140.6895,
-          42.882
+          140.6992,
+          42.8895
+        ],
+        [
+          140.6902,
+          42.8822
         ],
         [
           140.68404,
@@ -3196,32 +3232,36 @@
           "elev": "1,050m",
           "noteZh": "Annupuri 西側樹林閘口；切勿落谷底，須帶雪崩三寶。",
           "noteEn": "Annupuri west trees; avoid valley bottom, avalanche kit required.",
-          "returnLabelZh": "↩ 建議路線：由 G1 滑入 Osawa 疏林，接 Merchen／Junior 返 Annupuri Gondola 下站",
-          "returnLabelEn": "↩ Suggested line: From G1 through Osawa trees, rejoin Merchen/Junior to Annupuri Gondola base",
+          "returnLabelZh": "↩ 建議路線：由 G1 滑入 Osawa 中段闊樹林，接 Merchen／Junior 道返山腳",
+          "returnLabelEn": "↩ Suggested line: From G1 through mid-Osawa wide trees to Merchen/Junior",
           "zonePoly": [
             [
               140.66054,
               42.86641
             ],
             [
-              140.6545,
-              42.8658
+              140.6542,
+              42.8668
             ],
             [
-              140.6485,
-              42.8615
+              140.6476,
+              42.8618
             ],
             [
-              140.6468,
-              42.8562
+              140.6438,
+              42.8555
+            ],
+            [
+              140.6458,
+              42.8532
             ],
             [
               140.6502,
-              42.8548
+              42.8565
             ],
             [
               140.6562,
-              42.8608
+              42.8618
             ],
             [
               140.66054,
@@ -3234,20 +3274,16 @@
               42.86641
             ],
             [
-              140.6545,
-              42.8632
+              140.6542,
+              42.8642
             ],
             [
-              140.6492,
-              42.8588
+              140.6486,
+              42.8598
             ],
             [
               140.6458,
               42.8535
-            ],
-            [
-              140.64796,
-              42.84759
             ]
           ]
         }
@@ -3270,28 +3306,40 @@
           "elev": "1,170m",
           "noteZh": "Annupuri 最高點閘口；通往山頂與 Back Bowl。",
           "noteEn": "Annupuri summit gate to Peak & Back Bowl.",
-          "returnLabelZh": "↩ 建議路線：由 G2 滑入大澤／中尾根，沿谷底出口接返 Annupuri Gondola 下站",
-          "returnLabelEn": "↩ Suggested line: From G2 via Osawa/Center Ridge gully back to Annupuri Gondola base",
+          "returnLabelZh": "↩ 建議路線：由 G2 高位橫切中尾根（Naka-one）入大碗，接 Merchen／Dream #1 返山腳",
+          "returnLabelEn": "↩ Suggested line: From G2 traverse high onto Naka-one/Back Bowl to Merchen/Dream #1",
           "zonePoly": [
             [
               140.66101,
               42.86865
             ],
             [
-              140.6538,
-              42.8712
+              140.6542,
+              42.8722
             ],
             [
-              140.6492,
-              42.8672
+              140.6472,
+              42.8682
+            ],
+            [
+              140.6435,
+              42.8602
+            ],
+            [
+              140.6448,
+              42.8538
+            ],
+            [
+              140.6482,
+              42.8565
             ],
             [
               140.6525,
-              42.8625
+              42.8635
             ],
             [
               140.6588,
-              42.8648
+              42.8662
             ],
             [
               140.66101,
@@ -3304,20 +3352,20 @@
               42.86865
             ],
             [
-              140.6542,
-              42.867
+              140.6545,
+              42.8702
             ],
             [
-              140.6502,
-              42.861
+              140.6488,
+              42.8668
             ],
             [
-              140.6462,
-              42.8538
+              140.6458,
+              42.8602
             ],
             [
-              140.64796,
-              42.84759
+              140.6452,
+              42.8542
             ]
           ]
         }
@@ -3340,28 +3388,36 @@
           "elev": "1,180m",
           "noteZh": "二世古山頂主閘口；通往東尾根、北斜面與 Back Bowl。",
           "noteEn": "Flagship summit gate to Peak, Higashi-One & North Face.",
-          "returnLabelZh": "↩ 建議路線：由 G3 沿東尾根滑下，靠右接返 Hanazono Quad #3 下站",
-          "returnLabelEn": "↩ Suggested line: From G3 down East Ridge, stay skier's right to Hanazono Quad #3 base",
+          "returnLabelZh": "↩ 建議路線：由 G3 登頂方向切入東尾根（Higashi-One）開闊粉雪坡，直落 Hanazono #3 下站",
+          "returnLabelEn": "↩ Suggested line: From G3 via summit ridge onto wide East Ridge down to Hanazono #3 base",
           "zonePoly": [
             [
               140.66237,
               42.87185
             ],
             [
-              140.6575,
+              140.6578,
               42.8768
             ],
             [
               140.6638,
-              42.8825
+              42.8828
+            ],
+            [
+              140.6725,
+              42.8828
+            ],
+            [
+              140.6776,
+              42.8796
             ],
             [
               140.6712,
-              42.8808
+              42.8772
             ],
             [
-              140.6672,
-              42.8736
+              140.6665,
+              42.8742
             ],
             [
               140.66237,
@@ -3374,12 +3430,16 @@
               42.87185
             ],
             [
-              140.6648,
-              42.8778
+              140.6602,
+              42.8758
             ],
             [
-              140.6712,
-              42.8802
+              140.6645,
+              42.8808
+            ],
+            [
+              140.6718,
+              42.8812
             ],
             [
               140.67703,
@@ -3406,8 +3466,8 @@
           "elev": "1,180m",
           "noteZh": "通往東尾根與藤原之澤；留意開閘時間與雪簷風險。",
           "noteEn": "Access to Higashi-One & Fujiwara-no-Sawa; watch cornices.",
-          "returnLabelZh": "↩ 建議路線：由 G4 經藤原之澤下段直落 Hanazono Quad #3 下站",
-          "returnLabelEn": "↩ Suggested line: From G4 via lower Fujiwara-no-Sawa gully to Hanazono Quad #3 base",
+          "returnLabelZh": "↩ 建議路線：由 G4 直入藤原之澤（Fujiwara-no-Sawa）主谷，滑落 Hanazono #3 下站",
+          "returnLabelEn": "↩ Suggested line: From G4 straight down central Fujiwara-no-Sawa gully to Hanazono #3 base",
           "zonePoly": [
             [
               140.6634,
@@ -3415,19 +3475,23 @@
             ],
             [
               140.6652,
-              42.8792
+              42.8778
             ],
             [
-              140.6742,
-              42.8835
+              140.6722,
+              42.8808
             ],
             [
-              140.6798,
-              42.8805
+              140.6778,
+              42.8796
             ],
             [
-              140.6708,
-              42.8742
+              140.6745,
+              42.8762
+            ],
+            [
+              140.6688,
+              42.8738
             ],
             [
               140.6634,
@@ -3440,12 +3504,12 @@
               42.87245
             ],
             [
-              140.6682,
-              42.8778
+              140.6672,
+              42.8768
             ],
             [
-              140.6736,
-              42.8798
+              140.6725,
+              42.8788
             ],
             [
               140.67703,
@@ -3472,8 +3536,8 @@
           "elev": "1,050m",
           "noteZh": "花園最高點閘口；G3/G4 關閉時切勿橫切東尾根。",
           "noteEn": "Hanazono top gate; avoid Higashi-One when G3/G4 closed.",
-          "returnLabelZh": "↩ 建議路線：由 G5 靠右穿過花園樹林，沿 Hanazono #3 吊椅下方返下站",
-          "returnLabelEn": "↩ Suggested line: From G5 keep skier's right through trees under Hanazono #3 Chair to its base",
+          "returnLabelZh": "↩ 建議路線：由 G5 靠右穿過花園疏林，沿 Hanazono #3 吊椅下方直返下站",
+          "returnLabelEn": "↩ Suggested line: From G5 keep skier's right through spaced trees under Hanazono #3 Chair",
           "zonePoly": [
             [
               140.66731,
@@ -3481,19 +3545,23 @@
             ],
             [
               140.6695,
-              42.8795
+              42.8768
             ],
             [
-              140.678,
-              42.8845
+              140.6752,
+              42.8802
             ],
             [
-              140.683,
-              42.882
+              140.6782,
+              42.8792
             ],
             [
               140.6762,
-              42.8764
+              42.8752
+            ],
+            [
+              140.6718,
+              42.8732
             ],
             [
               140.66731,
@@ -3506,12 +3574,12 @@
               42.87307
             ],
             [
-              140.6715,
-              42.8768
+              140.6722,
+              42.8748
             ],
             [
-              140.6752,
-              42.8788
+              140.6762,
+              42.8772
             ],
             [
               140.67703,
@@ -3538,8 +3606,8 @@
           "elev": "790m",
           "noteZh": "Annupuri 左側 Ee-sawa 橙色野雪谷入口；直落 Annupuri Gondola 下站，勿越界進湯之澤。",
           "noteEn": "Annupuri skier's left Ee-sawa freeride gully; funnels to Annupuri Gondola base (avoid Yu-no-Sawa).",
-          "returnLabelZh": "↩ 建議路線：由 G7 沿 Ee-sawa 橙色野雪天然半管直落 Annupuri Gondola 下站",
-          "returnLabelEn": "↩ Suggested line: From G7 down Ee-sawa freeride half-pipe straight to Annupuri Gondola base",
+          "returnLabelZh": "↩ 建議路線：由 G7 沿 Ee-sawa 天然半管野雪谷直落 Annupuri Gondola 下站",
+          "returnLabelEn": "↩ Suggested line: From G7 down Ee-sawa natural half-pipe gully straight to Annupuri Gondola base",
           "zonePoly": [
             [
               140.65867,
@@ -3559,14 +3627,14 @@
             ],
             [
               140.6502,
-              42.8478
+              42.8476
             ],
             [
-              140.64796,
-              42.84759
+              140.6476,
+              42.8473
             ],
             [
-              140.6496,
+              140.6494,
               42.8498
             ],
             [
@@ -3648,28 +3716,36 @@
           "elev": "950m",
           "noteZh": "大澤下段閘口；只滑前景樹林、勿橫切對面雪簷。",
           "noteEn": "Lower Osawa gate; stick to foreground trees only.",
-          "returnLabelZh": "↩ 建議路線：由 G8 滑入大澤前景樹林，接 Merchen／Junior 返 Annupuri Gondola 下站",
-          "returnLabelEn": "↩ Suggested line: From G8 through lower Osawa trees, rejoin Merchen/Junior to Annupuri Gondola base",
+          "returnLabelZh": "↩ 建議路線：由 G8 滑短程前景密林，提早切返 Merchen／Paradise 道回山腳",
+          "returnLabelEn": "↩ Suggested line: From G8 ride short foreground trees, exit early onto Merchen/Paradise",
           "zonePoly": [
             [
               140.65955,
               42.86387
             ],
             [
-              140.6535,
-              42.8648
+              140.6542,
+              42.864
             ],
             [
-              140.6478,
-              42.8612
+              140.6492,
+              42.8602
             ],
             [
-              140.6488,
+              140.6468,
+              42.8555
+            ],
+            [
+              140.6485,
+              42.8546
+            ],
+            [
+              140.6528,
               42.8576
             ],
             [
-              140.6558,
-              42.8602
+              140.6566,
+              42.8608
             ],
             [
               140.65955,
@@ -3682,20 +3758,16 @@
               42.86387
             ],
             [
-              140.6534,
-              42.8618
+              140.6548,
+              42.8622
             ],
             [
-              140.6492,
-              42.8582
+              140.6508,
+              42.8592
             ],
             [
-              140.6458,
-              42.8535
-            ],
-            [
-              140.64796,
-              42.84759
+              140.6476,
+              42.8551
             ]
           ]
         }
@@ -3718,8 +3790,8 @@
           "elev": "730m",
           "noteZh": "位於 Hanazono #2 與 Hirafu Holiday 之間瀑布谷；須及早切返雪道避免誤入深谷。",
           "noteEn": "Between Hanazono #2 and Hirafu Holiday; exit back to groomed run early before gully narrows.",
-          "returnLabelZh": "↩ 建議路線：由 G9 穿過瀑布谷樹林，及早切出接 Hirafu Holiday 道返比羅夫山腳",
-          "returnLabelEn": "↩ Suggested line: From G9 through waterfall glades, exit early onto Holiday Run to Hirafu base",
+          "returnLabelZh": "↩ 建議路線：由 G9 穿過瀑布谷樹林，提早橫切出 Hirafu Holiday 道返山腳",
+          "returnLabelEn": "↩ Suggested line: From G9 through waterfall glades, exit early onto Hirafu Holiday Run",
           "zonePoly": [
             [
               140.6774,
@@ -3727,19 +3799,19 @@
             ],
             [
               140.6795,
-              42.8742
+              42.8746
             ],
             [
-              140.6865,
-              42.8745
+              140.6868,
+              42.8752
             ],
             [
-              140.6905,
-              42.878
+              140.6872,
+              42.8778
             ],
             [
-              140.684,
-              42.8798
+              140.682,
+              42.8788
             ],
             [
               140.6774,
@@ -3752,20 +3824,12 @@
               42.8772
             ],
             [
-              140.6812,
+              140.6815,
               42.8766
             ],
             [
-              140.6852,
+              140.6858,
               42.8761
-            ],
-            [
-              140.6908,
-              42.874
-            ],
-            [
-              140.6975,
-              42.8662
             ]
           ]
         }
@@ -3788,31 +3852,35 @@
           "elev": "930m",
           "noteZh": "930m 水野之澤官方雪崩控管閘口；只限巡邏隊開放時進入。",
           "noteEn": "930m avalanche-controlled Mizuno-no-Sawa gate; patrol-supervised.",
-          "returnLabelZh": "↩ 建議路線：由 G11 經水野之澤主谷，下段匯入壓雪道直返 Niseko Gondola 下站",
-          "returnLabelEn": "↩ Suggested line: From G11 through Mizuno-no-Sawa gully onto groomers back to Niseko Gondola base",
+          "returnLabelZh": "↩ 建議路線：由 G11 經水野之澤主谷直落 Niseko Gondola 下站",
+          "returnLabelEn": "↩ Suggested line: From G11 down Mizuno-no-Sawa bowl straight to Niseko Gondola base",
           "zonePoly": [
             [
               140.66765,
               42.8659
             ],
             [
-              140.6732,
-              42.8635
+              140.6738,
+              42.8632
             ],
             [
-              140.6795,
-              42.8565
+              140.6805,
+              42.8558
             ],
             [
-              140.6815,
-              42.8505
+              140.6852,
+              42.8475
             ],
             [
-              140.6755,
-              42.852
+              140.6834,
+              42.8462
             ],
             [
-              140.6705,
+              140.6775,
+              42.8515
+            ],
+            [
+              140.6712,
               42.8595
             ],
             [
@@ -3826,8 +3894,8 @@
               42.8659
             ],
             [
-              140.6718,
-              42.862
+              140.672,
+              42.8618
             ],
             [
               140.6762,
@@ -3870,20 +3938,24 @@
               42.88258
             ],
             [
-              140.6855,
-              42.8875
+              140.6858,
+              42.8878
             ],
             [
-              140.6935,
-              42.89
+              140.6952,
+              42.8918
             ],
             [
-              140.696,
-              42.8865
+              140.7002,
+              42.892
             ],
             [
-              140.6895,
-              42.882
+              140.6992,
+              42.8895
+            ],
+            [
+              140.6902,
+              42.8822
             ],
             [
               140.68404,
