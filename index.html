@@ -1502,6 +1502,13 @@
       openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${props.name}</div>`);
     }
 
+    function setFocusPin(coords) {
+      if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-focus-pin')) return;
+      pisteMapInstance.getSource('ski-focus-pin').setData(coords
+        ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: coords }, properties: {} }] }
+        : { type: 'FeatureCollection', features: [] });
+    }
+
     function focusRestaurant(idx) {
       const r = getResort();
       const fc = restaurantGeoCache[r.id];
@@ -1511,8 +1518,11 @@
       if (pisteMode === 'official') setPisteMode('3d');
       document.getElementById('pisteMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (pisteMapInstance && pisteMapReady) {
-        pisteMapInstance.easeTo({ center: coords, zoom: 15.0, duration: 550 });
-        showRestaurantPopup(feat.properties, coords);
+        closeMapPopup();
+        setFocusPin(coords);
+        hasMapHighlight = true;
+        syncClearBtn();
+        pisteMapInstance.easeTo({ center: coords, zoom: 15.2, duration: 550 });
       }
     }
 
@@ -1613,6 +1623,7 @@
       hasMapHighlight = false;
       syncClearBtn();
       closeMapPopup();
+      setFocusPin(null);
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
       }
@@ -1688,13 +1699,15 @@
           duration: 650
         });
       }
+      closeMapPopup();
       const rData = routeGeoCache[r.id];
       if (rt.gateId && rData && rData.gates) {
         const g = rData.gates.features.find(f => f.properties.id === rt.gateId);
-        if (g) showGatePopup(g.properties, g.geometry.coordinates);
-      } else if (rt.focusCoords) {
-        const isEn = state.lang === 'en';
-        openMapPopup(rt.focusCoords, `<div class="ml-pop-title" style="margin:0;">${isEn ? rt.nameEn : rt.nameZh}</div>`);
+        setFocusPin(g ? g.geometry.coordinates : null);
+        hasMapHighlight = true;
+        syncClearBtn();
+      } else {
+        setFocusPin(null);
       }
     }
 
@@ -1816,6 +1829,7 @@
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-route-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-focus-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gates': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
@@ -1963,6 +1977,18 @@
                   'text-color': '#ffffff',
                   'text-halo-color': '#0f172a',
                   'text-halo-width': 2.0
+                }
+              },
+              {
+                id: 'focus-pin-glow',
+                type: 'circle',
+                source: 'ski-focus-pin',
+                paint: {
+                  'circle-radius': 24,
+                  'circle-color': '#38bdf8',
+                  'circle-opacity': 0.28,
+                  'circle-stroke-width': 3,
+                  'circle-stroke-color': '#fde047'
                 }
               },
               {
@@ -2521,10 +2547,8 @@
             pitch: pisteMode === '3d' ? 38 : 0, bearing, maxZoom: 14.8, duration: 650
           });
         }
-        const mid = coords[Math.floor(coords.length / 2)];
-        if (mid) {
-          openMapPopup(mid, `<div class="ml-pop-title" style="margin:0;">${liftTypeSvg(feat.properties.kind === 'gondola')} ${apiName}</div>`);
-        }
+        closeMapPopup();
+        setFocusPin(null);
       };
       setTimeout(() => {
         const mapEl = document.getElementById('pisteMap');
