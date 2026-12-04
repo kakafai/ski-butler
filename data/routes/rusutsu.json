@@ -13,13 +13,12 @@
       "nameEn": "Mt. Isola Signature Cruise · Isola Grand",
       "liftZh": "Isola Gondola（伊索拉纜車）",
       "liftEn": "Isola Gondola",
-      "highlightZh": "留壽都最長最代表性嘅 3km 山脊主道，標高 994m 起點可同時遠眺洞爺湖與羊蹄山，全程寬闊好滑。",
+      "highlightZh": "留壽都最長最代表性嘅 3km 山脊主道，標高 994m 起點可同時遠眺洞爺湖與羊蹄山。",
       "highlightEn": "Rusutsu's signature 3km ridge cruiser from the 994m summit with views of both Lake Toya and Mt. Yotei.",
       "returnZh": "直落 Isola Gondola 站底快速連刷。",
-      "returnEn": "Loops directly back to the Isola Gondola base.",
+      "returnEn": "Loops directly back to Isola Gondola base.",
       "pisteMatch": [
-        "Isola Grand",
-        "イゾラグランド"
+        "Isola Grand"
       ],
       "focusCoords": [
         140.9247,
@@ -397,12 +396,11 @@
       "liftZh": "Isola Gondola 或 Isola #3 Quad",
       "liftEn": "Isola Gondola or Isola #3 Quad",
       "highlightZh": "沿伊索拉南側山脊一路俯瞰洞爺湖與太平洋，地形起伏流暢，係留壽都風景最靚嘅中級爽滑道。",
-      "highlightEn": "Sweeping south-ridge intermediate cruiser overlooking Lake Toya and the Pacific with playful rolling terrain.",
+      "highlightEn": "Sweeping south-ridge intermediate cruiser overlooking Lake Toya and the Pacific.",
       "returnZh": "滑到底接 Isola #3 Quad 返伊索拉山頂。",
-      "returnEn": "Catch Isola #3 Quad at the bottom to return to the summit.",
+      "returnEn": "Catch Isola #3 Quad back to the summit.",
       "pisteMatch": [
-        "Heavenly View",
-        "ヘブンリー・ビュー"
+        "Heavenly View"
       ],
       "focusCoords": [
         140.93621,
@@ -772,6 +770,566 @@
       ]
     },
     {
+      "id": "rusutsu-furikozawa",
+      "category": "scenic",
+      "badgeZh": "🌲 2.2km 林間綠道",
+      "badgeEn": "🌲 2.2km Forest Green",
+      "level": "green",
+      "levelZh": "初級 · 2,200m · Mt. Isola",
+      "levelEn": "Beginner · 2,200m · Mt. Isola",
+      "nameZh": "伊索拉林間長滑 · Furikozawa Course",
+      "nameEn": "Isola Forest Cruise · Furikozawa",
+      "liftZh": "Isola Gondola 或 East Gondola #2 切入",
+      "liftEn": "Isola Gondola or via East Gondola #2",
+      "highlightZh": "貫穿伊索拉山谷底嘅 2.2km 溫和初級長道，新手都可以輕鬆去到留壽都最深處賞雪。",
+      "highlightEn": "Mellow 2.2km valley-floor green trail letting beginners explore the heart of Mt. Isola.",
+      "returnZh": "直達 Isola Gondola 站底返上山頂。",
+      "returnEn": "Arrives right at Isola Gondola base.",
+      "pisteMatch": [
+        "Furikozawa"
+      ],
+      "focusCoords": [
+        140.92036,
+        42.72859
+      ],
+      "path": [
+        [
+          140.91695,
+          42.71912
+        ],
+        [
+          140.91695,
+          42.71944
+        ],
+        [
+          140.91694,
+          42.71977
+        ],
+        [
+          140.91694,
+          42.7201
+        ],
+        [
+          140.91694,
+          42.72042
+        ],
+        [
+          140.91697,
+          42.72069
+        ],
+        [
+          140.91699,
+          42.72096
+        ],
+        [
+          140.91701,
+          42.72123
+        ],
+        [
+          140.91704,
+          42.7215
+        ],
+        [
+          140.91714,
+          42.72185
+        ],
+        [
+          140.91724,
+          42.72219
+        ],
+        [
+          140.91734,
+          42.72254
+        ],
+        [
+          140.91743,
+          42.72289
+        ],
+        [
+          140.91753,
+          42.72324
+        ],
+        [
+          140.91763,
+          42.72358
+        ],
+        [
+          140.91773,
+          42.72393
+        ],
+        [
+          140.9178,
+          42.7242
+        ],
+        [
+          140.91788,
+          42.72448
+        ],
+        [
+          140.91796,
+          42.72476
+        ],
+        [
+          140.91803,
+          42.72503
+        ],
+        [
+          140.91821,
+          42.72534
+        ],
+        [
+          140.9184,
+          42.72565
+        ],
+        [
+          140.91859,
+          42.72595
+        ],
+        [
+          140.91877,
+          42.72626
+        ],
+        [
+          140.91887,
+          42.72644
+        ],
+        [
+          140.91897,
+          42.72663
+        ],
+        [
+          140.91917,
+          42.72692
+        ],
+        [
+          140.91936,
+          42.7272
+        ],
+        [
+          140.91947,
+          42.72737
+        ],
+        [
+          140.91958,
+          42.72753
+        ],
+        [
+          140.91978,
+          42.72779
+        ],
+        [
+          140.91997,
+          42.72806
+        ],
+        [
+          140.92017,
+          42.72832
+        ],
+        [
+          140.92036,
+          42.72859
+        ],
+        [
+          140.92056,
+          42.72885
+        ],
+        [
+          140.92073,
+          42.72908
+        ],
+        [
+          140.92089,
+          42.72931
+        ],
+        [
+          140.92099,
+          42.72942
+        ],
+        [
+          140.92123,
+          42.72969
+        ],
+        [
+          140.92147,
+          42.72996
+        ],
+        [
+          140.9217,
+          42.73023
+        ],
+        [
+          140.92194,
+          42.7305
+        ],
+        [
+          140.92222,
+          42.73073
+        ],
+        [
+          140.92249,
+          42.73096
+        ],
+        [
+          140.92277,
+          42.73119
+        ],
+        [
+          140.92304,
+          42.73142
+        ],
+        [
+          140.92332,
+          42.73165
+        ],
+        [
+          140.92364,
+          42.73186
+        ],
+        [
+          140.92395,
+          42.73206
+        ],
+        [
+          140.92427,
+          42.73227
+        ],
+        [
+          140.92459,
+          42.73248
+        ],
+        [
+          140.92491,
+          42.73269
+        ],
+        [
+          140.92522,
+          42.73289
+        ],
+        [
+          140.92554,
+          42.7331
+        ],
+        [
+          140.92588,
+          42.73333
+        ],
+        [
+          140.92621,
+          42.73356
+        ],
+        [
+          140.92655,
+          42.73379
+        ],
+        [
+          140.92688,
+          42.73402
+        ],
+        [
+          140.92719,
+          42.73428
+        ],
+        [
+          140.9275,
+          42.73453
+        ],
+        [
+          140.92781,
+          42.73479
+        ],
+        [
+          140.92808,
+          42.73503
+        ],
+        [
+          140.92834,
+          42.73528
+        ],
+        [
+          140.92861,
+          42.73552
+        ],
+        [
+          140.92877,
+          42.73565
+        ],
+        [
+          140.92867,
+          42.73586
+        ],
+        [
+          140.92857,
+          42.73607
+        ]
+      ]
+    },
+    {
+      "id": "rusutsu-east-vivaldi",
+      "category": "scenic",
+      "badgeZh": "⚡ 東山招牌壓雪",
+      "badgeEn": "⚡ East Mtn Signature",
+      "level": "red",
+      "levelZh": "中級 · 2,050m · East Mtn",
+      "levelEn": "Intermediate · 2,050m · East Mtn",
+      "nameZh": "東山山頂暢滑 · East Vivaldi",
+      "nameEn": "East Mountain Cruiser · East Vivaldi",
+      "liftZh": "East Gondola #2（東山 2 號纜車）",
+      "liftEn": "East Gondola #2",
+      "highlightZh": "東山最具代表性嘅 2km 寬闊紅道，視野開揚、壓雪平整，由東山頂直落中轉站極順手。",
+      "highlightEn": "East Mountain's premier 2km wide intermediate run with crisp corduroy down to the mid-station hub.",
+      "returnZh": "直落 East Gondola #2 站底快速連刷。",
+      "returnEn": "Loops directly back to East Gondola #2.",
+      "pisteMatch": [
+        "East Vivaldi"
+      ],
+      "focusCoords": [
+        140.91021,
+        42.72751
+      ],
+      "path": [
+        [
+          140.91214,
+          42.71876
+        ],
+        [
+          140.91186,
+          42.71891
+        ],
+        [
+          140.91158,
+          42.71906
+        ],
+        [
+          140.9113,
+          42.71921
+        ],
+        [
+          140.91116,
+          42.71953
+        ],
+        [
+          140.91102,
+          42.71985
+        ],
+        [
+          140.91089,
+          42.72017
+        ],
+        [
+          140.91075,
+          42.72049
+        ],
+        [
+          140.91061,
+          42.72081
+        ],
+        [
+          140.91047,
+          42.72113
+        ],
+        [
+          140.91036,
+          42.72146
+        ],
+        [
+          140.91024,
+          42.7218
+        ],
+        [
+          140.91013,
+          42.72213
+        ],
+        [
+          140.91002,
+          42.72246
+        ],
+        [
+          140.9099,
+          42.7228
+        ],
+        [
+          140.90979,
+          42.72313
+        ],
+        [
+          140.90974,
+          42.7234
+        ],
+        [
+          140.90969,
+          42.72368
+        ],
+        [
+          140.90964,
+          42.72395
+        ],
+        [
+          140.90972,
+          42.72428
+        ],
+        [
+          140.9098,
+          42.7246
+        ],
+        [
+          140.90987,
+          42.72493
+        ],
+        [
+          140.90995,
+          42.72525
+        ],
+        [
+          140.91003,
+          42.72558
+        ],
+        [
+          140.91014,
+          42.72593
+        ],
+        [
+          140.91025,
+          42.72627
+        ],
+        [
+          140.91024,
+          42.72662
+        ],
+        [
+          140.91023,
+          42.7268
+        ],
+        [
+          140.91022,
+          42.72698
+        ],
+        [
+          140.91021,
+          42.72733
+        ],
+        [
+          140.91021,
+          42.72751
+        ],
+        [
+          140.9102,
+          42.72769
+        ],
+        [
+          140.91019,
+          42.72787
+        ],
+        [
+          140.91018,
+          42.72805
+        ],
+        [
+          140.91017,
+          42.7284
+        ],
+        [
+          140.91022,
+          42.72873
+        ],
+        [
+          140.91027,
+          42.72906
+        ],
+        [
+          140.91033,
+          42.72939
+        ],
+        [
+          140.91038,
+          42.72973
+        ],
+        [
+          140.91043,
+          42.73006
+        ],
+        [
+          140.91048,
+          42.73039
+        ],
+        [
+          140.91048,
+          42.73073
+        ],
+        [
+          140.91048,
+          42.73106
+        ],
+        [
+          140.91048,
+          42.7314
+        ],
+        [
+          140.91045,
+          42.73172
+        ],
+        [
+          140.91042,
+          42.73203
+        ],
+        [
+          140.91039,
+          42.73235
+        ],
+        [
+          140.91036,
+          42.73266
+        ],
+        [
+          140.91033,
+          42.73298
+        ],
+        [
+          140.9103,
+          42.73329
+        ],
+        [
+          140.91027,
+          42.73361
+        ],
+        [
+          140.91027,
+          42.73395
+        ],
+        [
+          140.91028,
+          42.73428
+        ],
+        [
+          140.91028,
+          42.73462
+        ],
+        [
+          140.91029,
+          42.73495
+        ],
+        [
+          140.91029,
+          42.73529
+        ],
+        [
+          140.9103,
+          42.73562
+        ],
+        [
+          140.9103,
+          42.73596
+        ],
+        [
+          140.91031,
+          42.73629
+        ],
+        [
+          140.91031,
+          42.73663
+        ]
+      ]
+    },
+    {
       "id": "rusutsu-rainbow",
       "category": "scenic",
       "badgeZh": "🌲 西山林間長滑",
@@ -784,12 +1342,11 @@
       "liftZh": "West Gondola（西山纜車）",
       "liftEn": "West Gondola",
       "highlightZh": "由西山山頂盤山而落嘅 2.1km 溫和林道，雪況柔和、人流比主區少，初學者亦可輕鬆享受森林滑雪。",
-      "highlightEn": "Gentle 2.1km winding forest cruiser down West Mountain — peaceful and ideal for warming up or beginners.",
+      "highlightEn": "Gentle 2.1km winding forest cruiser down West Mountain — peaceful and beginner-friendly.",
       "returnZh": "接 Family / White Lover 返酒店山腳或 West Gondola。",
       "returnEn": "Feeds into Family / White Lover back to the hotel base.",
       "pisteMatch": [
-        "Rainbow",
-        "レインボー"
+        "Rainbow"
       ],
       "focusCoords": [
         140.8931,
@@ -1109,13 +1666,13 @@
       "badgeEn": "🌲 In-Bounds Trees",
       "level": "orange",
       "levelZh": "994m Mt. Isola · 官方場內樹林",
-      "levelEn": "994m Mt. Isola · In-Bounds Sidecountry",
+      "levelEn": "994m Mt. Isola · In-Bounds Trees",
       "nameZh": "Heavenly Canyon & Isola 場內樹林區",
       "nameEn": "Heavenly Canyon & Isola Tree Zones",
       "liftZh": "Isola Gondola / Isola #3 Quad 落車處",
       "liftEn": "Top of Isola Gondola / Isola #3 Quad",
-      "highlightZh": "留壽都不設編號 BC Gate，但官方容許喺雪道之間嘅疏林區自由滑行；Heavenly 一帶粉雪極深，切記勿越過界線繩並留意谷底溪澗。",
-      "highlightEn": "Rusutsu allows in-bounds tree riding between marked runs (no numbered BC gates). Deep powder around Heavenly Canyon — respect boundary ropes and watch for creek beds.",
+      "highlightZh": "留壽都不設編號 BC Gate，但官方容許喺雪道之間疏林區自由滑行；Heavenly 一帶粉雪極深，切記勿越過界線繩並留意谷底溪澗。",
+      "highlightEn": "Rusutsu allows in-bounds tree riding between courses (no numbered BC gates). Respect boundary ropes and watch creek beds.",
       "gateId": "rusutsu-heavenly-trees",
       "focusCoords": [
         140.92355,
@@ -1123,19 +1680,39 @@
       ]
     },
     {
+      "id": "rusutsu-east-trees",
+      "category": "gate",
+      "badgeZh": "🌲 東山樹林簡介",
+      "badgeEn": "🌲 East Mtn Glades",
+      "level": "orange",
+      "levelZh": "868m East Mtn · 白樺疏林",
+      "levelEn": "868m East Mtn · Birch Glades",
+      "nameZh": "East Mountain 疏林粉雪區（Super East / Tignes 間）",
+      "nameEn": "East Mountain Glades (Super East / Tignes)",
+      "liftZh": "East Gondola #2 落車處",
+      "liftEn": "Top of East Gondola #2",
+      "highlightZh": "東山雪道之間嘅闊樹距白樺林，坡度比 Heavenly 溫和，係練樹林轉彎同追粉雪嘅極佳場內地形。",
+      "highlightEn": "Widely spaced birch glades between East Tignes and East Vivaldi — friendlier pitch for progressing tree riders.",
+      "gateId": "rusutsu-east-trees",
+      "focusCoords": [
+        140.91248,
+        42.71855
+      ]
+    },
+    {
       "id": "rusutsu-west-tree",
       "category": "gate",
-      "badgeZh": "🌲 場內樹林簡介",
-      "badgeEn": "🌲 In-Bounds Trees",
+      "badgeZh": "🌲 西山樹林簡介",
+      "badgeEn": "🌲 West Mtn Glades",
       "level": "orange",
-      "levelZh": "660m 西山疏林 · 非壓雪",
-      "levelEn": "660m West Mtn Glades · Ungroomed",
+      "levelZh": "660m 西山疏林 · 避風粉雪",
+      "levelEn": "660m West Mtn Glades · Sheltered",
       "nameZh": "West Mtn Tree Run（西山林間區）",
       "nameEn": "West Mountain Tree Run",
       "liftZh": "West Tiger Pair Lift 落車處",
       "liftEn": "Top of West Tiger Pair Lift",
       "highlightZh": "西山一側人少樹疏嘅隱世粉雪林，風大日 Isola 停開時係極佳避風替代選擇。",
-      "highlightEn": "Uncrowded, mellow-pitched birch glades on West Mountain — a reliable sheltered powder stash on windy days.",
+      "highlightEn": "Uncrowded, mellow-pitched glades on West Mountain — a reliable sheltered powder stash on windy days.",
       "gateId": "rusutsu-west-tree",
       "focusCoords": [
         140.89231,
@@ -1162,8 +1739,28 @@
           "nameZh": "Heavenly Canyon & Isola 場內樹林區",
           "nameEn": "Heavenly Canyon & Isola Tree Zones",
           "elev": "994m",
-          "noteZh": "官方場內雪道間疏林區；勿越界線繩，留意谷底溪流與樹洞。",
-          "noteEn": "In-bounds trees between courses; stay inside ropes and watch for creeks."
+          "noteZh": "官方場內雪道間疏林區；勿越界線繩，留意谷底溪流。",
+          "noteEn": "In-bounds trees between runs; stay inside ropes & watch creeks."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.91248,
+            42.71855
+          ]
+        },
+        "properties": {
+          "id": "rusutsu-east-trees",
+          "kind": "tree",
+          "code": "TREE",
+          "nameZh": "East Mountain 疏林粉雪區（Super East / Tignes 間）",
+          "nameEn": "East Mountain Glades (Super East / Tignes)",
+          "elev": "868m",
+          "noteZh": "東山寬樹距白樺林，適合進階練樹林粉雪。",
+          "noteEn": "Spacious East Mtn birch glades for progressing tree riders."
         }
       },
       {
@@ -1183,7 +1780,7 @@
           "nameEn": "West Mountain Tree Run",
           "elev": "660m",
           "noteZh": "西山疏林粉雪區，大風日最佳避風選擇；建議戴頭盔。",
-          "noteEn": "Sheltered West Mtn glades; great wind-day backup. Helmet recommended."
+          "noteEn": "Sheltered West Mtn glades; great wind-day backup."
         }
       }
     ]

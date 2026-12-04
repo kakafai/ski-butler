@@ -16,7 +16,7 @@
       "highlightZh": "比羅夫最受歡迎嘅寬闊初級長滑線，全程正面遠眺羊蹄山，坡度平順適合熱身同打卡。",
       "highlightEn": "Grand Hirafu's signature wide mellow cruiser with uninterrupted views of Mt. Yotei.",
       "returnZh": "直落 Hirafu 山腳接 Ace / King Gondola 返上山。",
-      "returnEn": "Ends at Hirafu base to catch Ace or King Gondola back up.",
+      "returnEn": "Ends at Hirafu base to catch Ace or King Gondola.",
       "pisteMatch": [
         "Holiday",
         "ホリデーコース"
@@ -593,21 +593,396 @@
       ]
     },
     {
+      "id": "niseko-super",
+      "category": "scenic",
+      "badgeZh": "⚡ 比羅夫高速中軸",
+      "badgeEn": "⚡ Hirafu Core Carve",
+      "level": "black",
+      "levelZh": "中至高級 · 2,500m · Grand Hirafu",
+      "levelEn": "Int-Advanced · 2,500m · Grand Hirafu",
+      "nameZh": "比羅夫核心高速線 · Center → Super Course",
+      "nameEn": "Hirafu Core Carve · Center → Super Course",
+      "liftZh": "Ace Gondola → Ace Pair #3",
+      "liftEn": "Ace Gondola → Ace Pair #3",
+      "highlightZh": "二世古最具代表性嘅寬闊紅黑壓雪中軸，視野開揚、雪質穩定，晨早第一轉刻滑極爽。",
+      "highlightEn": "Grand Hirafu's iconic central carving axis — wide, sustained pitch with crisp morning corduroy.",
+      "returnZh": "直落山腳接 Ace Gondola 快速連刷。",
+      "returnEn": "Drops straight to Ace Gondola base for fast laps.",
+      "pisteMatch": [
+        "Center",
+        "Super"
+      ],
+      "focusCoords": [
+        140.68347,
+        42.86649
+      ],
+      "path": [
+        [
+          140.66877,
+          42.86764
+        ],
+        [
+          140.66875,
+          42.86777
+        ],
+        [
+          140.66883,
+          42.86782
+        ],
+        [
+          140.66905,
+          42.8679
+        ],
+        [
+          140.66945,
+          42.86806
+        ],
+        [
+          140.66975,
+          42.86821
+        ],
+        [
+          140.67004,
+          42.86835
+        ],
+        [
+          140.67041,
+          42.86843
+        ],
+        [
+          140.67078,
+          42.8685
+        ],
+        [
+          140.67118,
+          42.86851
+        ],
+        [
+          140.67158,
+          42.86852
+        ],
+        [
+          140.67199,
+          42.86854
+        ],
+        [
+          140.67239,
+          42.86855
+        ],
+        [
+          140.67283,
+          42.86854
+        ],
+        [
+          140.67326,
+          42.86854
+        ],
+        [
+          140.6737,
+          42.86853
+        ],
+        [
+          140.67412,
+          42.86852
+        ],
+        [
+          140.67453,
+          42.86851
+        ],
+        [
+          140.67495,
+          42.8685
+        ],
+        [
+          140.6754,
+          42.86845
+        ],
+        [
+          140.67585,
+          42.8684
+        ],
+        [
+          140.67627,
+          42.86832
+        ],
+        [
+          140.67668,
+          42.86824
+        ],
+        [
+          140.67702,
+          42.86821
+        ],
+        [
+          140.67736,
+          42.86818
+        ],
+        [
+          140.6778,
+          42.8682
+        ],
+        [
+          140.67824,
+          42.86821
+        ],
+        [
+          140.67867,
+          42.86823
+        ],
+        [
+          140.67911,
+          42.86824
+        ],
+        [
+          140.67951,
+          42.86818
+        ],
+        [
+          140.6798,
+          42.86805
+        ],
+        [
+          140.68002,
+          42.86809
+        ],
+        [
+          140.68036,
+          42.86811
+        ],
+        [
+          140.6806,
+          42.86783
+        ],
+        [
+          140.68079,
+          42.86771
+        ],
+        [
+          140.68106,
+          42.86756
+        ],
+        [
+          140.68132,
+          42.86742
+        ],
+        [
+          140.68164,
+          42.86727
+        ],
+        [
+          140.68196,
+          42.86713
+        ],
+        [
+          140.68228,
+          42.86698
+        ],
+        [
+          140.6826,
+          42.86683
+        ],
+        [
+          140.68303,
+          42.86666
+        ],
+        [
+          140.68325,
+          42.86657
+        ],
+        [
+          140.68347,
+          42.86649
+        ],
+        [
+          140.6839,
+          42.86633
+        ],
+        [
+          140.68433,
+          42.86616
+        ],
+        [
+          140.68455,
+          42.86607
+        ],
+        [
+          140.68477,
+          42.86599
+        ],
+        [
+          140.6852,
+          42.86582
+        ],
+        [
+          140.6854,
+          42.86562
+        ],
+        [
+          140.6856,
+          42.86542
+        ],
+        [
+          140.68574,
+          42.86527
+        ],
+        [
+          140.68588,
+          42.86512
+        ],
+        [
+          140.68615,
+          42.86483
+        ],
+        [
+          140.68643,
+          42.86466
+        ],
+        [
+          140.68673,
+          42.8646
+        ],
+        [
+          140.68704,
+          42.86454
+        ],
+        [
+          140.68748,
+          42.86444
+        ],
+        [
+          140.68793,
+          42.86434
+        ],
+        [
+          140.6882,
+          42.86424
+        ],
+        [
+          140.68848,
+          42.86413
+        ],
+        [
+          140.68873,
+          42.864
+        ],
+        [
+          140.68897,
+          42.86387
+        ],
+        [
+          140.68923,
+          42.86367
+        ],
+        [
+          140.68949,
+          42.86347
+        ],
+        [
+          140.68978,
+          42.86327
+        ],
+        [
+          140.69007,
+          42.86307
+        ],
+        [
+          140.69029,
+          42.86291
+        ],
+        [
+          140.69051,
+          42.86275
+        ],
+        [
+          140.69086,
+          42.86255
+        ],
+        [
+          140.69116,
+          42.86241
+        ],
+        [
+          140.69148,
+          42.86234
+        ],
+        [
+          140.6918,
+          42.86226
+        ],
+        [
+          140.69221,
+          42.86221
+        ],
+        [
+          140.69262,
+          42.86217
+        ],
+        [
+          140.69295,
+          42.86213
+        ],
+        [
+          140.69313,
+          42.862
+        ],
+        [
+          140.69332,
+          42.86187
+        ],
+        [
+          140.69367,
+          42.86165
+        ],
+        [
+          140.69402,
+          42.86153
+        ],
+        [
+          140.69427,
+          42.86151
+        ],
+        [
+          140.69451,
+          42.86148
+        ],
+        [
+          140.69483,
+          42.86152
+        ],
+        [
+          140.69514,
+          42.86156
+        ],
+        [
+          140.69531,
+          42.86163
+        ],
+        [
+          140.69555,
+          42.86172
+        ],
+        [
+          140.69578,
+          42.86182
+        ]
+      ]
+    },
+    {
       "id": "niseko-silver-dream",
       "category": "scenic",
-      "badgeZh": "🌲 4.2km 花園長滑",
-      "badgeEn": "🌲 4.2km Hanazono",
+      "badgeZh": "🌲 4.3km 花園長滑",
+      "badgeEn": "🌲 4.3km Hanazono",
       "level": "red",
-      "levelZh": "初至中級 · 4,200m · Hanazono",
-      "levelEn": "Beginner-Int · 4,200m · Hanazono",
+      "levelZh": "初至中級 · 4,300m · Hanazono",
+      "levelEn": "Beginner-Int · 4,300m · Hanazono",
       "nameZh": "花園山頂林間長滑 · Youtei Sunset → Silver Dream",
       "nameEn": "Hanazono Forest Cruise · Youtei Sunset → Silver Dream",
       "liftZh": "Hanazono Quad #3（花園第 3 纜車）",
       "liftEn": "Hanazono Quad #3",
-      "highlightZh": "由花園山頂一氣呵成串連 Youtei Sunset、Mango Salad 同 Silver Dream，穿過靜謐白樺林滑足 4.2km。",
-      "highlightEn": "Continuous 4.2km summit-to-base cruise linking Youtei Sunset, Mango Salad, and Silver Dream through birch forests.",
+      "highlightZh": "由花園山頂一氣呵成串連 Youtei Sunset、Mango Salad 同 Silver Dream，穿過靜謐白樺林滑足 4.3km。",
+      "highlightEn": "Continuous 4.3km summit-to-base cruise linking Youtei Sunset, Mango Salad, and Silver Dream through birch forests.",
       "returnZh": "到 Hanazono Base 搭 Hanazono #1 Hooded Lift 返上山。",
-      "returnEn": "Loops back via Hanazono Hooded Lift #1 from Hanazono Base.",
+      "returnEn": "Loops back via Hanazono Hooded Lift #1.",
       "pisteMatch": [
         "Youtei Sunset",
         "Mango Salad",
@@ -1209,419 +1584,1062 @@
       ]
     },
     {
-      "id": "niseko-super",
+      "id": "niseko-village-superstition",
       "category": "scenic",
-      "badgeZh": "⚡ 高速壓雪",
-      "badgeEn": "⚡ Fast Groomer",
-      "level": "black",
-      "levelZh": "中至高級 · 2,500m · Grand Hirafu",
-      "levelEn": "Int-Advanced · 2,500m · Grand Hirafu",
-      "nameZh": "比羅夫核心高速線 · Center → Super Course",
-      "nameEn": "Hirafu Core Carve · Center → Super Course",
-      "liftZh": "Ace Gondola → Ace Pair #3",
-      "liftEn": "Ace Gondola → Ace Pair #3",
-      "highlightZh": "二世古最具代表性嘅寬闊紅黑壓雪中軸，視野開揚、雪質穩定，晨早第一轉刻滑極爽。",
-      "highlightEn": "Grand Hirafu's iconic central carving axis — wide, sustained pitch with crisp morning corduroy.",
-      "returnZh": "直落山腳接 Ace Gondola 快速連刷。",
-      "returnEn": "Drops straight to Ace Gondola base for fast laps.",
+      "badgeZh": "🏔 新雪谷村長紅道",
+      "badgeEn": "🏔 Village Long Red",
+      "level": "red",
+      "levelZh": "中級 · 1730m · Niseko Village",
+      "levelEn": "Intermediate · 1730m · Niseko Village",
+      "nameZh": "新雪谷村全景長滑 · Superstition → Misoshiru",
+      "nameEn": "Niseko Village Cruise · Superstition → Misoshiru",
+      "liftZh": "Niseko Gondola（新雪谷村吊廂）",
+      "liftEn": "Niseko Gondola",
+      "highlightZh": "貫穿 Niseko Village 全山嘅招牌長距離紅道，人流比比羅夫少、樹林環抱極有速度感。",
+      "highlightEn": "Niseko Village's signature top-to-bottom intermediate descent — quieter slopes framed by dense forest.",
+      "returnZh": "直落 Hilton 山腳接 Niseko Gondola 或 Banzai Chair。",
+      "returnEn": "Arrives at the Hilton base for Niseko Gondola.",
       "pisteMatch": [
-        "Center",
-        "Super",
-        "スーパーコース"
+        "Superstition",
+        "Misoshiru",
+        "Cruiser"
       ],
       "focusCoords": [
-        140.68347,
-        42.86649
+        140.67024,
+        42.85536
       ],
       "path": [
         [
-          140.66877,
-          42.86764
+          140.6676,
+          42.86212
         ],
         [
-          140.66875,
-          42.86777
+          140.66775,
+          42.86212
         ],
         [
-          140.66883,
-          42.86782
+          140.66784,
+          42.86212
         ],
         [
-          140.66905,
-          42.8679
+          140.66809,
+          42.86203
         ],
         [
-          140.66945,
-          42.86806
+          140.66835,
+          42.86194
         ],
         [
-          140.66975,
-          42.86821
+          140.66863,
+          42.86177
         ],
         [
-          140.67004,
-          42.86835
+          140.66892,
+          42.8616
         ],
         [
-          140.67041,
-          42.86843
+          140.66912,
+          42.86137
         ],
         [
-          140.67078,
-          42.8685
+          140.66932,
+          42.86114
         ],
         [
-          140.67118,
-          42.86851
+          140.66944,
+          42.86083
         ],
         [
-          140.67158,
-          42.86852
+          140.66957,
+          42.86052
         ],
         [
-          140.67199,
-          42.86854
+          140.66969,
+          42.86021
         ],
         [
-          140.67239,
-          42.86855
+          140.66982,
+          42.8599
         ],
         [
-          140.67283,
-          42.86854
+          140.66995,
+          42.85958
         ],
         [
-          140.67326,
-          42.86854
+          140.67,
+          42.85928
         ],
         [
-          140.6737,
-          42.86853
+          140.67005,
+          42.85898
         ],
         [
-          140.67412,
-          42.86852
+          140.67009,
+          42.85867
         ],
         [
-          140.67453,
-          42.86851
+          140.67014,
+          42.85837
         ],
         [
-          140.67495,
-          42.8685
+          140.67019,
+          42.85807
         ],
         [
-          140.6754,
-          42.86845
+          140.67023,
+          42.85776
         ],
         [
-          140.67585,
-          42.8684
+          140.67026,
+          42.85746
         ],
         [
-          140.67627,
-          42.86832
+          140.6703,
+          42.85715
         ],
         [
-          140.67668,
-          42.86824
+          140.67033,
+          42.85685
         ],
         [
-          140.67702,
-          42.86821
+          140.67037,
+          42.85654
         ],
         [
-          140.67736,
-          42.86818
+          140.67023,
+          42.85623
         ],
         [
-          140.6778,
-          42.8682
+          140.6701,
+          42.85591
         ],
         [
-          140.67824,
-          42.86821
+          140.67015,
+          42.85567
         ],
         [
-          140.67867,
-          42.86823
+          140.67024,
+          42.85536
         ],
         [
-          140.67911,
-          42.86824
+          140.67033,
+          42.85504
         ],
         [
-          140.67951,
-          42.86818
+          140.67054,
+          42.85477
         ],
         [
-          140.6798,
-          42.86805
+          140.67074,
+          42.85449
         ],
         [
-          140.68002,
-          42.86809
+          140.67095,
+          42.85422
         ],
         [
-          140.68036,
-          42.86811
+          140.67108,
+          42.85392
         ],
         [
-          140.6806,
-          42.86783
+          140.6712,
+          42.85362
         ],
         [
-          140.68079,
-          42.86771
+          140.67133,
+          42.85332
         ],
         [
-          140.68106,
-          42.86756
+          140.67146,
+          42.85302
         ],
         [
-          140.68132,
-          42.86742
+          140.67161,
+          42.85274
         ],
         [
-          140.68164,
-          42.86727
+          140.67175,
+          42.85246
         ],
         [
-          140.68196,
-          42.86713
+          140.6719,
+          42.85217
         ],
         [
-          140.68228,
-          42.86698
+          140.67204,
+          42.85189
         ],
         [
-          140.6826,
-          42.86683
+          140.67219,
+          42.85161
         ],
         [
-          140.68303,
-          42.86666
+          140.67241,
+          42.85137
         ],
         [
-          140.68325,
-          42.86657
+          140.67263,
+          42.85113
         ],
         [
-          140.68347,
-          42.86649
+          140.67286,
+          42.85095
         ],
         [
-          140.6839,
-          42.86633
+          140.67309,
+          42.85077
         ],
         [
-          140.68433,
-          42.86616
+          140.67332,
+          42.85059
         ],
         [
-          140.68455,
-          42.86607
+          140.67349,
+          42.85039
         ],
         [
-          140.68477,
-          42.86599
+          140.67366,
+          42.85019
         ],
         [
-          140.6852,
-          42.86582
+          140.67379,
+          42.84985
         ],
         [
-          140.6854,
-          42.86562
+          140.67392,
+          42.84951
         ],
         [
-          140.6856,
-          42.86542
+          140.67399,
+          42.84933
         ],
         [
-          140.68574,
-          42.86527
+          140.67406,
+          42.84916
         ],
         [
-          140.68588,
-          42.86512
+          140.67419,
+          42.84882
         ],
         [
-          140.68615,
-          42.86483
+          140.67439,
+          42.84852
         ],
         [
-          140.68643,
-          42.86466
-        ],
-        [
-          140.68673,
-          42.8646
-        ],
-        [
-          140.68704,
-          42.86454
-        ],
-        [
-          140.68748,
-          42.86444
-        ],
-        [
-          140.68793,
-          42.86434
-        ],
-        [
-          140.6882,
-          42.86424
-        ],
-        [
-          140.68848,
-          42.86413
-        ],
-        [
-          140.68873,
-          42.864
-        ],
-        [
-          140.68897,
-          42.86387
-        ],
-        [
-          140.68923,
-          42.86367
-        ],
-        [
-          140.68949,
-          42.86347
-        ],
-        [
-          140.68978,
-          42.86327
-        ],
-        [
-          140.69007,
-          42.86307
-        ],
-        [
-          140.69029,
-          42.86291
-        ],
-        [
-          140.69051,
-          42.86275
-        ],
-        [
-          140.69086,
-          42.86255
-        ],
-        [
-          140.69116,
-          42.86241
-        ],
-        [
-          140.69148,
-          42.86234
-        ],
-        [
-          140.6918,
-          42.86226
-        ],
-        [
-          140.69221,
-          42.86221
-        ],
-        [
-          140.69262,
-          42.86217
-        ],
-        [
-          140.69295,
-          42.86213
-        ],
-        [
-          140.69313,
-          42.862
-        ],
-        [
-          140.69332,
-          42.86187
-        ],
-        [
-          140.69367,
-          42.86165
-        ],
-        [
-          140.69402,
-          42.86153
-        ],
-        [
-          140.69427,
-          42.86151
-        ],
-        [
-          140.69451,
-          42.86148
-        ],
-        [
-          140.69483,
-          42.86152
-        ],
-        [
-          140.69514,
-          42.86156
-        ],
-        [
-          140.69531,
-          42.86163
-        ],
-        [
-          140.69555,
-          42.86172
-        ],
-        [
-          140.69578,
-          42.86182
+          140.67459,
+          42.84821
         ]
       ]
     },
     {
-      "id": "niseko-gate-3",
+      "id": "niseko-annupuri-panorama",
+      "category": "scenic",
+      "badgeZh": "📸 安努普利大闊道",
+      "badgeEn": "📸 Annupuri Wide",
+      "level": "green",
+      "levelZh": "初至中級 · 2,700m · Annupuri",
+      "levelEn": "Beginner-Int · 2,700m · Annupuri",
+      "nameZh": "安努普利超闊暢滑 · Panorama → Paradise → Junior",
+      "nameEn": "Annupuri Wide Cruiser · Panorama → Paradise → Junior",
+      "liftZh": "Niseko Annupuri Gondola（安努普利吊廂）",
+      "liftEn": "Niseko Annupuri Gondola",
+      "highlightZh": "安努普利最著名嘅超寬闊緩坡主軸，人少雪滑、完全無壓迫感，係練大彎刻滑同放鬆巡航天堂。",
+      "highlightEn": "Annupuri's famously wide, uncrowded cruising line — ideal for big sweeping turns and relaxed laps.",
+      "returnZh": "直落安努普利山腳接 Annupuri Gondola 或 Jumbo Quad #1。",
+      "returnEn": "Drops to Annupuri base right beside the Gondola.",
+      "pisteMatch": [
+        "Panorama",
+        "Paradise",
+        "Junior"
+      ],
+      "focusCoords": [
+        140.65121,
+        42.85563
+      ],
+      "path": [
+        [
+          140.66048,
+          42.86455
+        ],
+        [
+          140.66027,
+          42.86429
+        ],
+        [
+          140.66005,
+          42.86404
+        ],
+        [
+          140.65984,
+          42.86378
+        ],
+        [
+          140.65963,
+          42.86355
+        ],
+        [
+          140.65941,
+          42.86333
+        ],
+        [
+          140.6592,
+          42.8631
+        ],
+        [
+          140.65898,
+          42.86287
+        ],
+        [
+          140.6587,
+          42.86259
+        ],
+        [
+          140.65856,
+          42.86244
+        ],
+        [
+          140.65841,
+          42.8623
+        ],
+        [
+          140.65812,
+          42.86202
+        ],
+        [
+          140.65784,
+          42.86174
+        ],
+        [
+          140.65758,
+          42.86147
+        ],
+        [
+          140.65733,
+          42.8612
+        ],
+        [
+          140.65722,
+          42.8609
+        ],
+        [
+          140.65712,
+          42.8606
+        ],
+        [
+          140.65681,
+          42.86042
+        ],
+        [
+          140.6565,
+          42.86024
+        ],
+        [
+          140.65619,
+          42.86006
+        ],
+        [
+          140.65593,
+          42.85992
+        ],
+        [
+          140.65568,
+          42.85977
+        ],
+        [
+          140.65545,
+          42.85959
+        ],
+        [
+          140.65523,
+          42.85941
+        ],
+        [
+          140.6551,
+          42.85921
+        ],
+        [
+          140.65497,
+          42.859
+        ],
+        [
+          140.65483,
+          42.85886
+        ],
+        [
+          140.65468,
+          42.85871
+        ],
+        [
+          140.65454,
+          42.85856
+        ],
+        [
+          140.65439,
+          42.85842
+        ],
+        [
+          140.65415,
+          42.85819
+        ],
+        [
+          140.6539,
+          42.85797
+        ],
+        [
+          140.65366,
+          42.85774
+        ],
+        [
+          140.65342,
+          42.85757
+        ],
+        [
+          140.65319,
+          42.85741
+        ],
+        [
+          140.65296,
+          42.85726
+        ],
+        [
+          140.65274,
+          42.85712
+        ],
+        [
+          140.65251,
+          42.8569
+        ],
+        [
+          140.65229,
+          42.85667
+        ],
+        [
+          140.65267,
+          42.85683
+        ],
+        [
+          140.65306,
+          42.85699
+        ],
+        [
+          140.65344,
+          42.85715
+        ],
+        [
+          140.65323,
+          42.85709
+        ],
+        [
+          140.65302,
+          42.85694
+        ],
+        [
+          140.65265,
+          42.85678
+        ],
+        [
+          140.65229,
+          42.85667
+        ],
+        [
+          140.65214,
+          42.85652
+        ],
+        [
+          140.652,
+          42.85636
+        ],
+        [
+          140.65173,
+          42.85611
+        ],
+        [
+          140.65147,
+          42.85586
+        ],
+        [
+          140.65121,
+          42.85563
+        ],
+        [
+          140.65096,
+          42.85539
+        ],
+        [
+          140.65076,
+          42.85525
+        ],
+        [
+          140.65057,
+          42.85512
+        ],
+        [
+          140.65034,
+          42.85505
+        ],
+        [
+          140.65011,
+          42.85498
+        ],
+        [
+          140.64993,
+          42.85488
+        ],
+        [
+          140.64974,
+          42.85473
+        ],
+        [
+          140.64956,
+          42.85457
+        ],
+        [
+          140.64929,
+          42.85431
+        ],
+        [
+          140.64902,
+          42.85405
+        ],
+        [
+          140.64878,
+          42.85375
+        ],
+        [
+          140.64854,
+          42.85344
+        ],
+        [
+          140.6483,
+          42.85314
+        ],
+        [
+          140.64794,
+          42.8531
+        ],
+        [
+          140.64759,
+          42.85305
+        ],
+        [
+          140.64726,
+          42.85312
+        ],
+        [
+          140.64692,
+          42.85326
+        ],
+        [
+          140.64671,
+          42.8534
+        ],
+        [
+          140.64655,
+          42.85357
+        ],
+        [
+          140.64638,
+          42.85374
+        ],
+        [
+          140.6462,
+          42.85394
+        ],
+        [
+          140.64602,
+          42.85414
+        ],
+        [
+          140.64591,
+          42.85424
+        ],
+        [
+          140.64575,
+          42.85428
+        ],
+        [
+          140.64565,
+          42.85422
+        ],
+        [
+          140.64561,
+          42.85413
+        ],
+        [
+          140.64558,
+          42.85394
+        ],
+        [
+          140.64555,
+          42.85375
+        ],
+        [
+          140.64553,
+          42.85352
+        ],
+        [
+          140.64551,
+          42.85328
+        ],
+        [
+          140.6455,
+          42.85297
+        ],
+        [
+          140.6455,
+          42.85266
+        ],
+        [
+          140.64549,
+          42.85235
+        ],
+        [
+          140.64547,
+          42.85205
+        ],
+        [
+          140.64545,
+          42.85174
+        ],
+        [
+          140.64543,
+          42.85144
+        ],
+        [
+          140.64547,
+          42.85114
+        ],
+        [
+          140.6455,
+          42.85084
+        ],
+        [
+          140.64554,
+          42.85054
+        ],
+        [
+          140.64583,
+          42.85026
+        ],
+        [
+          140.6461,
+          42.84998
+        ],
+        [
+          140.64638,
+          42.8497
+        ],
+        [
+          140.64664,
+          42.84942
+        ],
+        [
+          140.6469,
+          42.84913
+        ],
+        [
+          140.64716,
+          42.84885
+        ],
+        [
+          140.64735,
+          42.84852
+        ],
+        [
+          140.64753,
+          42.84819
+        ],
+        [
+          140.64761,
+          42.84801
+        ],
+        [
+          140.6477,
+          42.84783
+        ]
+      ]
+    },
+    {
+      "id": "niseko-miharashi",
+      "category": "scenic",
+      "badgeZh": "❄️ 經典粉雪景觀",
+      "badgeEn": "❄️ Classic Pow Run",
+      "level": "black",
+      "levelZh": "中至高級 · 1,075m · Grand Hirafu",
+      "levelEn": "Int-Advanced · 1,075m · Grand Hirafu",
+      "nameZh": "比羅夫經典景觀粉雪 · Miharashi Course",
+      "nameEn": "Hirafu Classic Pow · Miharashi Course",
+      "liftZh": "King Gondola（國王吊廂）",
+      "liftEn": "King Gondola",
+      "highlightZh": "比羅夫左翼人氣最高嘅天然起伏雪道，兩側樹林積粉極深，同時望盡羊蹄山景。",
+      "highlightEn": "Beloved natural-terrain run on Hirafu's skier's left with deep side stashes and crisp Mt. Yotei views.",
+      "returnZh": "滑到底接 King Gondola 返中腹連刷。",
+      "returnEn": "Loops back via King Gondola.",
+      "pisteMatch": [
+        "Miharashi",
+        "見晴コース"
+      ],
+      "focusCoords": [
+        140.6876,
+        42.87063
+      ],
+      "path": [
+        [
+          140.68198,
+          42.8722
+        ],
+        [
+          140.68221,
+          42.87219
+        ],
+        [
+          140.6826,
+          42.87214
+        ],
+        [
+          140.68294,
+          42.87215
+        ],
+        [
+          140.68328,
+          42.87217
+        ],
+        [
+          140.68372,
+          42.87219
+        ],
+        [
+          140.68415,
+          42.87222
+        ],
+        [
+          140.68459,
+          42.87228
+        ],
+        [
+          140.68484,
+          42.87228
+        ],
+        [
+          140.68509,
+          42.87227
+        ],
+        [
+          140.68541,
+          42.87217
+        ],
+        [
+          140.68587,
+          42.87207
+        ],
+        [
+          140.68608,
+          42.87197
+        ],
+        [
+          140.68629,
+          42.87186
+        ],
+        [
+          140.68659,
+          42.87164
+        ],
+        [
+          140.68678,
+          42.87138
+        ],
+        [
+          140.68688,
+          42.87118
+        ],
+        [
+          140.68703,
+          42.87098
+        ],
+        [
+          140.68722,
+          42.87083
+        ],
+        [
+          140.6876,
+          42.87063
+        ],
+        [
+          140.68787,
+          42.87058
+        ],
+        [
+          140.68813,
+          42.8706
+        ],
+        [
+          140.68839,
+          42.87063
+        ],
+        [
+          140.68877,
+          42.87071
+        ],
+        [
+          140.68916,
+          42.87078
+        ],
+        [
+          140.68947,
+          42.87086
+        ],
+        [
+          140.68979,
+          42.87093
+        ],
+        [
+          140.6901,
+          42.87101
+        ],
+        [
+          140.69045,
+          42.87104
+        ],
+        [
+          140.69081,
+          42.87107
+        ],
+        [
+          140.69115,
+          42.87108
+        ],
+        [
+          140.69149,
+          42.8711
+        ],
+        [
+          140.69183,
+          42.87111
+        ],
+        [
+          140.69216,
+          42.87105
+        ],
+        [
+          140.69248,
+          42.87098
+        ],
+        [
+          140.69288,
+          42.87084
+        ],
+        [
+          140.69329,
+          42.8707
+        ],
+        [
+          140.69358,
+          42.8706
+        ],
+        [
+          140.69387,
+          42.87051
+        ]
+      ]
+    },
+    {
+      "id": "niseko-g1",
       "category": "gate",
-      "badgeZh": "🟠 BC Gate 簡介",
-      "badgeEn": "🟠 BC Gate Info",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
       "level": "orange",
-      "levelZh": "1,170m Peak Gate · Niseko Rules",
-      "levelEn": "1,170m Peak Gate · Niseko Rules",
-      "nameZh": "Niseko Gate 3（山頂 Peak Gate）",
-      "nameEn": "Niseko Gate 3 (Summit Peak Gate)",
-      "liftZh": "King Lift #4 落車處（Pizza Box）",
+      "levelZh": "1,050m Annupuri 西側 · L-ji Gate",
+      "levelEn": "1,050m Annupuri West · L-ji Gate",
+      "nameZh": "Gate 1（L-ji Gate · 安努普利）",
+      "nameEn": "Gate 1 (L-ji Gate · Annupuri)",
+      "liftZh": "Annupuri Gondola / Jumbo #3 落車處",
+      "liftEn": "Top of Annupuri Gondola / Jumbo #3",
+      "highlightZh": "通往安努普利西側前景樹林（Osawa 區）；切勿滑入谷底或對面雪簷坡面，須遵守 Niseko Rules 及帶雪崩三寶。",
+      "highlightEn": "Access to Annupuri's west foreground trees. Stay out of the valley bottom and opposite cornice slopes; full avalanche kit required.",
+      "gateId": "niseko-g1",
+      "focusCoords": [
+        140.66048,
+        42.86455
+      ]
+    },
+    {
+      "id": "niseko-g2",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "1,170m Annupuri 山頂 · Peak Gate",
+      "levelEn": "1,170m Annupuri Summit · Peak Gate",
+      "nameZh": "Gate 2（Annupuri Peak Gate）",
+      "nameEn": "Gate 2 (Annupuri Peak Gate)",
+      "liftZh": "Jumbo Pair #4 落車處",
+      "liftEn": "Top of Jumbo Pair #4",
+      "highlightZh": "安努普利最高點閘口，可登頂或橫切往 Back Bowl；橫切時須維持 1,150m 以上高度避開雪簷與雪崩谷。",
+      "highlightEn": "Top of Annupuri leading to the summit hike and Back Bowl. Stay above 1,150m when traversing; avalanche gear mandatory.",
+      "gateId": "niseko-g2",
+      "focusCoords": [
+        140.66156,
+        42.86883
+      ]
+    },
+    {
+      "id": "niseko-g3",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "1,180m Hirafu 山頂 · Peak Gate",
+      "levelEn": "1,180m Hirafu Summit · Peak Gate",
+      "nameZh": "Gate 3（Hirafu Peak Gate · 最經典）",
+      "nameEn": "Gate 3 (Hirafu Peak Gate)",
+      "liftZh": "King Lift #4（Pizza Box）落車處",
       "liftEn": "Top of King Lift #4 (Pizza Box)",
-      "highlightZh": "通往安努普利山頂（1,308m）及前後山粉雪碗嘅經典閘口；須遵守 Niseko Rules，帶備雪崩三寶並留意當日開閘狀態。",
-      "highlightEn": "Classic summit gate for the Mt. Annupuri hike and alpine bowls. Strictly follow Niseko Rules, carry avalanche gear, and check daily gate status.",
-      "gateId": "niseko-gate-3",
+      "highlightZh": "二世古最出名嘅登頂閘口，通往安努普利山頂（1,308m）、東尾根（Higashi-One）與北斜面大碗；須帶雪崩三寶並留意開閘狀態。",
+      "highlightEn": "Niseko's flagship summit gate for Mt. Annupuri (1,308m), Higashi-One, and North Face bowls. Check daily avalanche report & carry full kit.",
+      "gateId": "niseko-g3",
       "focusCoords": [
         140.66246,
         42.87167
       ]
     },
     {
-      "id": "niseko-gate-4",
+      "id": "niseko-g4",
       "category": "gate",
-      "badgeZh": "🟠 BC Gate 簡介",
-      "badgeEn": "🟠 BC Gate Info",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
       "level": "orange",
-      "levelZh": "1,070m 花園閘口 · Niseko Rules",
-      "levelEn": "1,070m Hanazono Gate · Niseko Rules",
-      "nameZh": "Niseko Gate 4（花園東面閘口）",
-      "nameEn": "Niseko Gate 4 (Hanazono East Gate)",
+      "levelZh": "1,180m 藤原之澤 · Fujiwara Gate",
+      "levelEn": "1,180m Fujiwara-no-Sawa · Fujiwara Gate",
+      "nameZh": "Gate 4（Fujiwara Gate · 東尾根）",
+      "nameEn": "Gate 4 (Fujiwara Gate · East Ridge)",
+      "liftZh": "King Lift #4 落車處往花園側橫切",
+      "liftEn": "Traverse skier's right from King Lift #4",
+      "highlightZh": "一般於 G3 開閘後 60 分鐘開放，直通東尾根與藤原之澤；關閘時嚴禁翻繩進入，雪簷崩落風險高。",
+      "highlightEn": "Typically opens 60 min after G3 for Higashi-One and Fujiwara-no-Sawa. High cornice hazard — never enter when closed.",
+      "gateId": "niseko-g4",
+      "focusCoords": [
+        140.6648,
+        42.8726
+      ]
+    },
+    {
+      "id": "niseko-g5",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "1,050m 花園山頂 · Hanazono Gate",
+      "levelEn": "1,050m Hanazono Top · Hanazono Gate",
+      "nameZh": "Gate 5（Hanazono Gate · 花園）",
+      "nameEn": "Gate 5 (Hanazono Gate)",
       "liftZh": "Hanazono Quad #3 落車處",
       "liftEn": "Top of Hanazono Quad #3",
-      "highlightZh": "花園最高點出界閘口，直通東面粉雪坡與深谷疏林；嚴禁於關閘或能見度低時進入，必須有雪崩裝備與同行隊友。",
-      "highlightEn": "Top of Hanazono leading to east-facing powder faces and glades. Never duck closed ropes; ride with partner and full avalanche kit.",
-      "gateId": "niseko-gate-4",
+      "highlightZh": "花園最高點出界閘口，通往東尾根下段粉雪坡；若上方 G3/G4 關閉代表雪簷極不穩定，切忌橫切上東尾根。",
+      "highlightEn": "Hanazono summit gate into lower Higashi-One. Avoid traversing onto Higashi-One whenever G3/G4 are closed due to unstable cornices.",
+      "gateId": "niseko-g5",
       "focusCoords": [
         140.66767,
         42.87309
+      ]
+    },
+    {
+      "id": "niseko-g7",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "790m Annupuri 下段 · Ee-sawa Gate",
+      "levelEn": "790m Lower Annupuri · Ee-sawa Gate",
+      "nameZh": "Gate 7（Ee-sawa Gate · 安努普利）",
+      "nameEn": "Gate 7 (Ee-sawa Gate · Annupuri)",
+      "liftZh": "Jumbo Quad #1 / S-ji 滑落右側",
+      "liftEn": "Skier's right off S-ji / Jumbo Quad #1",
+      "highlightZh": "通往 Ee-sawa 疏林碗，滑行後可接返安努普利或藻岩方向；嚴禁越繩滑入下方湯之澤（Yu-no-Sawa）永久禁區。",
+      "highlightEn": "Access to Ee-sawa trees toward Moiwa/Annupuri. Strictly prohibited to enter the Yu-no-Sawa permanent off-limits zone below.",
+      "gateId": "niseko-g7",
+      "focusCoords": [
+        140.65229,
+        42.85667
+      ]
+    },
+    {
+      "id": "niseko-g8",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "950m Annupuri 中段 · Hachi-ban Gate",
+      "levelEn": "950m Mid Annupuri · Hachi-ban Gate",
+      "nameZh": "Gate 8（Hachi-ban Gate · 大澤下段）",
+      "nameEn": "Gate 8 (Hachi-ban Gate · Lower Osawa)",
+      "liftZh": "Jumbo Pair #2 / #3 銜接",
+      "liftEn": "Accessed via Jumbo Pair #2 / #3",
+      "highlightZh": "進入大澤（Osawa）下段樹林區；只宜滑前景樹林，切勿橫切至對面雪簷峭壁（歷史雪崩多發點）。",
+      "highlightEn": "Access to lower Osawa trees. Stay in the foreground woods and never traverse to the opposite cornice wall.",
+      "gateId": "niseko-g8",
+      "focusCoords": [
+        140.65619,
+        42.86006
+      ]
+    },
+    {
+      "id": "niseko-g9",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "730m 花園北側 · Waterfall Gate",
+      "levelEn": "730m Hanazono North · Waterfall Gate",
+      "nameZh": "Gate 9（Waterfall Gate · 花園瀑布谷）",
+      "nameEn": "Gate 9 (Waterfall Gate · Hanazono)",
+      "liftZh": "Hanazono #1 / Symphony Gondola 銜接",
+      "liftEn": "Accessed via Hanazono #1 / Symphony Gondola",
+      "highlightZh": "花園北側深谷閘口，須待大雪完全覆蓋瀑布先會開放；滑行後務必及早切返雪道，避免誤入狹窄深谷受困。",
+      "highlightEn": "Opens only after deep snow buries the waterfall. Cut back toward the groomed course early before the gully narrows.",
+      "gateId": "niseko-g9",
+      "focusCoords": [
+        140.68404,
+        42.88559
+      ]
+    },
+    {
+      "id": "niseko-g11",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "1,050m 新雪谷村山頂 · Village Gate",
+      "levelEn": "1,050m Niseko Village Top · Village Gate",
+      "nameZh": "Gate 11（Niseko Village 山頂閘口）",
+      "nameEn": "Gate 11 (Niseko Village Gate)",
+      "liftZh": "Wonderland Chair 落車處",
+      "liftEn": "Top of Wonderland Chair",
+      "highlightZh": "新雪谷村最高點出界閘口，通往村後高山粉雪面；強風日 Wonderland 常關閉，入閘前務必核對當日雪崩情報。",
+      "highlightEn": "Top Niseko Village backcountry gate accessing upper alpine powder faces. Check daily gate status & avalanche info.",
+      "gateId": "niseko-g11",
+      "focusCoords": [
+        140.66229,
+        42.86926
+      ]
+    },
+    {
+      "id": "niseko-mizuno",
+      "category": "gate",
+      "badgeZh": "🌲 特別管理粉雪區",
+      "badgeEn": "🌲 Controlled Powder",
+      "level": "orange",
+      "levelZh": "920m 新雪谷村 · 特別管理區域",
+      "levelEn": "920m Niseko Village · Special Control Area",
+      "nameZh": "Mizuno no Sawa（水野之澤特別管理區）",
+      "nameEn": "Mizuno no Sawa (Special Control Area)",
+      "liftZh": "Niseko Gondola 落車處",
+      "liftEn": "Top of Niseko Gondola",
+      "highlightZh": "二世古唯一官方實施雪崩控管嘅深粉雪峽谷，視積雪穩定度不定時開放，開放時須依指示排隊分批滑行。",
+      "highlightEn": "Niseko's famed avalanche-controlled powder gully — opens intermittently when patrol deems snowpack stable.",
+      "gateId": "niseko-mizuno",
+      "focusCoords": [
+        140.66726,
+        42.86567
       ]
     },
     {
@@ -1637,7 +2655,7 @@
       "liftZh": "Hanazono Hooded Lift #1 落車處",
       "liftEn": "Top of Hanazono Hooded Lift #1",
       "highlightZh": "二世古人氣最高嘅場內白樺疏林區，樹距寬闊、天然枕頭起伏多，降雪日朝早必搶頭啖粉雪。",
-      "highlightEn": "Niseko's most famous in-bounds birch glades with wide spacing and playful pillows — prime first-tracks territory on storm days.",
+      "highlightEn": "Niseko's most famous in-bounds birch glades with wide spacing and playful pillows.",
       "gateId": "niseko-strawberry-fields",
       "focusCoords": [
         140.68404,
@@ -1653,19 +2671,79 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
+            140.66048,
+            42.86455
+          ]
+        },
+        "properties": {
+          "id": "niseko-g1",
+          "kind": "gate",
+          "code": "G1",
+          "nameZh": "Gate 1（L-ji Gate · 安努普利）",
+          "nameEn": "Gate 1 (L-ji Gate · Annupuri)",
+          "elev": "1,050m",
+          "noteZh": "Annupuri 西側樹林閘口；切勿落谷底，須帶雪崩三寶。",
+          "noteEn": "Annupuri west trees; avoid valley bottom, avalanche kit required."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.66156,
+            42.86883
+          ]
+        },
+        "properties": {
+          "id": "niseko-g2",
+          "kind": "gate",
+          "code": "G2",
+          "nameZh": "Gate 2（Annupuri Peak Gate）",
+          "nameEn": "Gate 2 (Annupuri Peak Gate)",
+          "elev": "1,170m",
+          "noteZh": "Annupuri 最高點閘口；通往山頂與 Back Bowl。",
+          "noteEn": "Annupuri summit gate to Peak & Back Bowl."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
             140.66246,
             42.87167
           ]
         },
         "properties": {
-          "id": "niseko-gate-3",
+          "id": "niseko-g3",
           "kind": "gate",
           "code": "G3",
-          "nameZh": "Niseko Gate 3（山頂 Peak Gate）",
-          "nameEn": "Niseko Gate 3 (Summit Peak Gate)",
-          "elev": "1,170m",
-          "noteZh": "通往山頂與大粉雪碗；須遵守 Niseko Rules 並帶備雪崩三寶。",
-          "noteEn": "Summit hike & alpine bowls; follow Niseko Rules and carry avalanche gear."
+          "nameZh": "Gate 3（Hirafu Peak Gate · 最經典）",
+          "nameEn": "Gate 3 (Hirafu Peak Gate)",
+          "elev": "1,180m",
+          "noteZh": "二世古山頂主閘口；通往東尾根、北斜面與 Back Bowl。",
+          "noteEn": "Flagship summit gate to Peak, Higashi-One & North Face."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.6648,
+            42.8726
+          ]
+        },
+        "properties": {
+          "id": "niseko-g4",
+          "kind": "gate",
+          "code": "G4",
+          "nameZh": "Gate 4（Fujiwara Gate · 東尾根）",
+          "nameEn": "Gate 4 (Fujiwara Gate · East Ridge)",
+          "elev": "1,180m",
+          "noteZh": "通往東尾根與藤原之澤；留意開閘時間與雪簷風險。",
+          "noteEn": "Access to Higashi-One & Fujiwara-no-Sawa; watch cornices."
         }
       },
       {
@@ -1678,14 +2756,114 @@
           ]
         },
         "properties": {
-          "id": "niseko-gate-4",
+          "id": "niseko-g5",
           "kind": "gate",
-          "code": "G4",
-          "nameZh": "Niseko Gate 4（花園東面閘口）",
-          "nameEn": "Niseko Gate 4 (Hanazono East Gate)",
-          "elev": "1,070m",
-          "noteZh": "花園最高點出界閘口；須遵守 Niseko Rules 及帶備雪崩裝備。",
-          "noteEn": "Top Hanazono backcountry gate; follow Niseko Rules with avalanche kit."
+          "code": "G5",
+          "nameZh": "Gate 5（Hanazono Gate · 花園）",
+          "nameEn": "Gate 5 (Hanazono Gate)",
+          "elev": "1,050m",
+          "noteZh": "花園最高點閘口；G3/G4 關閉時切勿橫切東尾根。",
+          "noteEn": "Hanazono top gate; avoid Higashi-One when G3/G4 closed."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.65229,
+            42.85667
+          ]
+        },
+        "properties": {
+          "id": "niseko-g7",
+          "kind": "gate",
+          "code": "G7",
+          "nameZh": "Gate 7（Ee-sawa Gate · 安努普利）",
+          "nameEn": "Gate 7 (Ee-sawa Gate · Annupuri)",
+          "elev": "790m",
+          "noteZh": "Ee-sawa 閘口；嚴禁進入下方湯之澤永久禁區。",
+          "noteEn": "Ee-sawa gate; never enter Yu-no-Sawa off-limits area."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.65619,
+            42.86006
+          ]
+        },
+        "properties": {
+          "id": "niseko-g8",
+          "kind": "gate",
+          "code": "G8",
+          "nameZh": "Gate 8（Hachi-ban Gate · 大澤下段）",
+          "nameEn": "Gate 8 (Hachi-ban Gate · Lower Osawa)",
+          "elev": "950m",
+          "noteZh": "大澤下段閘口；只滑前景樹林、勿橫切對面雪簷。",
+          "noteEn": "Lower Osawa gate; stick to foreground trees only."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.68404,
+            42.88559
+          ]
+        },
+        "properties": {
+          "id": "niseko-g9",
+          "kind": "gate",
+          "code": "G9",
+          "nameZh": "Gate 9（Waterfall Gate · 花園瀑布谷）",
+          "nameEn": "Gate 9 (Waterfall Gate · Hanazono)",
+          "elev": "730m",
+          "noteZh": "花園瀑布谷閘口；須及早切返雪道，慎防深谷受困。",
+          "noteEn": "Waterfall Gate; exit back to course early before gully narrows."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.66229,
+            42.86926
+          ]
+        },
+        "properties": {
+          "id": "niseko-g11",
+          "kind": "gate",
+          "code": "G11",
+          "nameZh": "Gate 11（Niseko Village 山頂閘口）",
+          "nameEn": "Gate 11 (Niseko Village Gate)",
+          "elev": "1,050m",
+          "noteZh": "新雪谷村山頂閘口；須遵守 Niseko Rules 及帶雪崩裝備。",
+          "noteEn": "Niseko Village summit gate; follow Niseko Rules with kit."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.66726,
+            42.86567
+          ]
+        },
+        "properties": {
+          "id": "niseko-mizuno",
+          "kind": "tree",
+          "code": "MZN",
+          "nameZh": "Mizuno no Sawa（水野之澤特別管理區）",
+          "nameEn": "Mizuno no Sawa (Special Control Area)",
+          "elev": "920m",
+          "noteZh": "官方雪崩控管深粉雪谷，只限開放時依巡邏隊指示進入。",
+          "noteEn": "Avalanche-controlled powder gully; enter only when officially open."
         }
       },
       {

@@ -4,137 +4,127 @@
     {
       "id": "furano-technical-sailer",
       "category": "scenic",
-      "badgeZh": "📸 大雪山全景",
-      "badgeEn": "📸 Daisetsuzan View",
+      "badgeZh": "📸 富良野全景長滑",
+      "badgeEn": "📸 Furano Panorama",
       "level": "red",
-      "levelZh": "中級 · Max 23° · 3,500m",
-      "levelEn": "Intermediate · Max 23° · 3,500m",
-      "nameZh": "山頂全景直落山腳 · Technical → Sailer",
-      "nameEn": "Summit-to-Base Panorama · Technical → Sailer",
-      "liftZh": "Furano Ropeway 轉 Downhill Romance #3（直達 1,074m 山頂）",
-      "liftEn": "Furano Ropeway to Downhill Romance #3 (1,074m summit)",
-      "highlightZh": "由富良野區最高點俯瞰富良野盆地同十勝岳連峰，順接寬闊壓雪 Sailer 一氣呵成滑到山腳，係練刻滑走刃同影大雪山全景嘅皇牌路線。",
-      "highlightEn": "Sweeping views of Furano Basin and the Tokachidake peaks from 1,074m, flowing directly into the wide, carving-friendly Sailer run to the base.",
-      "returnZh": "山腳直接搭 Furano Ropeway 或 Furano Downhill Swift #1 返山上。",
-      "returnEn": "Lap back via Furano Ropeway or Furano Downhill Swift #1.",
+      "levelZh": "初至中級 · 2,530m · Furano Zone",
+      "levelEn": "Beginner-Int · 2,530m · Furano Zone",
+      "nameZh": "山頂全景直落山腳 · Sailer Course",
+      "nameEn": "Summit-to-Base Panorama · Sailer Course",
+      "liftZh": "Furano Ropeway（富良野纜車）",
+      "liftEn": "Furano Ropeway",
+      "highlightZh": "由 900m 纜車山頂遠眺十勝岳連峰，一氣呵成滑足 2.5km 內陸乾粉寬道直返新富良野王子山腳。",
+      "highlightEn": "Sweeping views of the Tokachidake range on a continuous 2.5km dry-powder descent back to Furano base.",
+      "returnZh": "直落 Furano Ropeway 站底快速連刷。",
+      "returnEn": "Arrives right at Furano Ropeway base.",
       "pisteMatch": [
-        "Technical",
-        "テクニカル",
         "Sailer",
         "ザイラー"
       ],
       "focusCoords": [
-        142.33342,
-        43.3269
+        142.33931,
+        43.32517
       ],
       "path": [
         [
-          142.31925,
-          43.32432
-        ],
-        [
-          142.31919,
-          43.3244
-        ],
-        [
-          142.31915,
-          43.3246
-        ],
-        [
-          142.31915,
-          43.32471
-        ],
-        [
-          142.31921,
-          43.32489
-        ],
-        [
-          142.32,
-          43.32556
-        ],
-        [
-          142.32067,
-          43.32577
-        ],
-        [
-          142.32138,
-          43.32579
-        ],
-        [
-          142.32192,
-          43.3259
-        ],
-        [
-          142.32204,
-          43.32595
-        ],
-        [
-          142.32318,
-          43.32651
-        ],
-        [
-          142.32348,
-          43.32666
-        ],
-        [
-          142.32418,
-          43.3271
-        ],
-        [
-          142.32476,
-          43.32731
-        ],
-        [
-          142.32479,
-          43.32766
-        ],
-        [
-          142.32483,
-          43.32783
-        ],
-        [
-          142.32483,
-          43.32786
-        ],
-        [
-          142.32489,
-          43.32802
-        ],
-        [
           142.32504,
           43.32841
+        ],
+        [
+          142.32531,
+          43.32859
         ],
         [
           142.32558,
           43.32878
         ],
         [
+          142.32603,
+          43.32883
+        ],
+        [
           142.32649,
           43.32888
+        ],
+        [
+          142.32684,
+          43.32886
+        ],
+        [
+          142.32719,
+          43.32884
         ],
         [
           142.32754,
           43.32882
         ],
         [
+          142.32792,
+          43.32875
+        ],
+        [
+          142.32831,
+          43.32869
+        ],
+        [
+          142.3287,
+          43.32862
+        ],
+        [
           142.32908,
           43.32855
+        ],
+        [
+          142.32948,
+          43.32845
+        ],
+        [
+          142.32988,
+          43.32834
+        ],
+        [
+          142.33029,
+          43.32824
         ],
         [
           142.33069,
           43.32814
         ],
         [
+          142.33103,
+          43.32803
+        ],
+        [
+          142.33138,
+          43.32793
+        ],
+        [
+          142.33172,
+          43.32782
+        ],
+        [
           142.33206,
           43.32772
+        ],
+        [
+          142.33229,
+          43.32764
         ],
         [
           142.33251,
           43.32756
         ],
         [
+          142.33275,
+          43.32742
+        ],
+        [
           142.33299,
           43.32729
+        ],
+        [
+          142.3332,
+          43.32709
         ],
         [
           142.33342,
@@ -145,24 +135,72 @@
           43.32674
         ],
         [
+          142.33425,
+          43.32675
+        ],
+        [
+          142.33468,
+          43.32677
+        ],
+        [
           142.3351,
           43.32678
+        ],
+        [
+          142.33537,
+          43.32675
         ],
         [
           142.33563,
           43.32671
         ],
         [
+          142.33593,
+          43.32662
+        ],
+        [
           142.33623,
           43.32654
+        ],
+        [
+          142.33649,
+          43.32638
+        ],
+        [
+          142.33675,
+          43.32621
         ],
         [
           142.33701,
           43.32605
         ],
         [
+          142.33739,
+          43.3259
+        ],
+        [
+          142.33778,
+          43.32576
+        ],
+        [
+          142.33816,
+          43.32561
+        ],
+        [
+          142.33854,
+          43.32546
+        ],
+        [
+          142.33893,
+          43.32532
+        ],
+        [
           142.33931,
           43.32517
+        ],
+        [
+          142.33956,
+          43.3251
         ],
         [
           142.33981,
@@ -173,15 +211,43 @@
           43.32503
         ],
         [
+          142.3406,
+          43.32508
+        ],
+        [
+          142.34098,
+          43.32514
+        ],
+        [
           142.34137,
           43.32519
+        ],
+        [
+          142.34178,
+          43.32523
+        ],
+        [
+          142.3422,
+          43.32527
         ],
         [
           142.34261,
           43.32531
         ],
         [
+          142.34305,
+          43.32528
+        ],
+        [
           142.34348,
+          43.32524
+        ],
+        [
+          142.34396,
+          43.32524
+        ],
+        [
+          142.34444,
           43.32524
         ],
         [
@@ -193,16 +259,48 @@
           43.32522
         ],
         [
+          142.34544,
+          43.32526
+        ],
+        [
+          142.34584,
+          43.32529
+        ],
+        [
           142.34623,
           43.32533
+        ],
+        [
+          142.34655,
+          43.32541
         ],
         [
           142.34687,
           43.32548
         ],
         [
+          142.34725,
+          43.32566
+        ],
+        [
+          142.34762,
+          43.32583
+        ],
+        [
+          142.348,
+          43.32601
+        ],
+        [
+          142.34837,
+          43.32618
+        ],
+        [
           142.34875,
           43.32636
+        ],
+        [
+          142.349,
+          43.32641
         ],
         [
           142.34924,
@@ -213,6 +311,10 @@
           43.32647
         ],
         [
+          142.34994,
+          43.32645
+        ],
+        [
           142.3504,
           43.32643
         ],
@@ -221,12 +323,28 @@
           43.32636
         ],
         [
+          142.35113,
+          43.32624
+        ],
+        [
+          142.35147,
+          43.32613
+        ],
+        [
           142.35181,
           43.32601
         ],
         [
+          142.35213,
+          43.32579
+        ],
+        [
           142.35245,
           43.32558
+        ],
+        [
+          142.35268,
+          43.32547
         ],
         [
           142.3529,
@@ -237,122 +355,291 @@
           43.32528
         ],
         [
+          142.35354,
+          43.3253
+        ],
+        [
           142.35382,
           43.32532
         ]
       ]
     },
     {
-      "id": "furano-ladies-rinkan",
+      "id": "furano-spies-prince",
       "category": "scenic",
-      "badgeZh": "🏅 世界盃＋林間",
-      "badgeEn": "🏅 World Cup + Trees",
-      "level": "red",
-      "levelZh": "初中級 · Max 26° · 3,200m",
-      "levelEn": "Beg–Int · Max 26° · 3,200m",
-      "nameZh": "北之峰經典長滑 · Ladies Downhill → Rinkan",
-      "nameEn": "Kitanomine Classic · Ladies Downhill → Rinkan",
-      "liftZh": "Kitanomine Gondola（北之峰區 937m 山頂）",
-      "liftEn": "Kitanomine Gondola (937m Kitanomine summit)",
-      "highlightZh": "前半段係曾舉辦 FIS 世界盃嘅 Ladies Downhill 視野極開揚，中段無縫接入林間 Rinkan 舒緩長滑落山，景觀同節奏變化極佳。",
-      "highlightEn": "Starts on the wide former FIS World Cup Ladies Downhill before winding smoothly through the scenic tree-lined Rinkan course.",
-      "returnZh": "尾段接 Azeria／Family 返北之峰纜車站。",
-      "returnEn": "Finishes via Azeria / Family back to Kitanomine Gondola base.",
+      "badgeZh": "🎿 富良野寬道暢滑",
+      "badgeEn": "🎿 Wide Groomer",
+      "level": "green",
+      "levelZh": "初級 · 1,620m · Furano Zone",
+      "levelEn": "Beginner · 1,620m · Furano Zone",
+      "nameZh": "富良野寬道暢滑 · Spies → Prince",
+      "nameEn": "Furano Wide Cruise · Spies → Prince",
+      "liftZh": "Furano Downhill Swift #1（1 號高速）",
+      "liftEn": "Furano Downhill Swift #1",
+      "highlightZh": "坡度平順又夠闊嘅經典初級壓雪線，最適合熱身、練基礎走刃同親子輕鬆滑行。",
+      "highlightEn": "Wide, mellow groomed cruiser ideal for warming up, carving fundamentals, and families.",
+      "returnZh": "直返 Prince Romance / Ropeway 站底。",
+      "returnEn": "Returns straight to Prince Romance / Ropeway base.",
       "pisteMatch": [
-        "Ladies Downhill",
-        "レディースダウンヒル",
-        "Rinkan",
-        "林間"
+        "Spies",
+        "Prince"
       ],
       "focusCoords": [
-        142.33625,
-        43.34107
+        142.3463,
+        43.32278
       ],
       "path": [
         [
-          142.32618,
-          43.33693
+          142.3369,
+          43.32419
         ],
         [
-          142.32618,
-          43.33706
+          142.3373,
+          43.3241
         ],
         [
-          142.32624,
-          43.33716
+          142.33771,
+          43.324
         ],
         [
-          142.32637,
-          43.33722
+          142.33811,
+          43.32391
         ],
         [
-          142.32653,
-          43.33726
+          142.33852,
+          43.32384
         ],
         [
-          142.32736,
-          43.33752
+          142.33893,
+          43.32377
         ],
         [
-          142.3281,
-          43.33775
+          142.33935,
+          43.32371
         ],
         [
-          142.32894,
-          43.33791
+          142.33976,
+          43.32364
         ],
         [
-          142.32933,
-          43.33803
+          142.34017,
+          43.32357
         ],
         [
-          142.32948,
-          43.33809
+          142.3405,
+          43.32354
         ],
         [
-          142.3297,
-          43.3382
+          142.34083,
+          43.32351
         ],
         [
-          142.3298,
-          43.33827
+          142.34116,
+          43.32348
         ],
         [
-          142.33047,
-          43.3388
+          142.34155,
+          43.32348
         ],
         [
-          142.33065,
-          43.33889
+          142.34195,
+          43.32347
         ],
         [
-          142.33112,
-          43.33909
+          142.34234,
+          43.32347
         ],
         [
-          142.3315,
-          43.33921
+          142.34281,
+          43.32338
         ],
         [
-          142.33245,
-          43.33953
+          142.34327,
+          43.32328
         ],
         [
-          142.33367,
-          43.3399
+          142.34374,
+          43.32319
         ],
         [
-          142.3342,
-          43.34023
+          142.3441,
+          43.3231
         ],
         [
-          142.33516,
-          43.34103
+          142.34446,
+          43.32302
         ],
         [
-          142.33578,
-          43.34132
+          142.34482,
+          43.32293
         ],
+        [
+          142.34516,
+          43.32278
+        ],
+        [
+          142.34549,
+          43.32263
+        ],
+        [
+          142.34583,
+          43.32247
+        ],
+        [
+          142.34617,
+          43.32232
+        ],
+        [
+          142.34647,
+          43.32229
+        ],
+        [
+          142.34677,
+          43.32226
+        ],
+        [
+          142.34654,
+          43.32252
+        ],
+        [
+          142.3463,
+          43.32278
+        ],
+        [
+          142.34636,
+          43.32259
+        ],
+        [
+          142.34653,
+          43.32237
+        ],
+        [
+          142.34677,
+          43.32226
+        ],
+        [
+          142.34715,
+          43.32218
+        ],
+        [
+          142.34754,
+          43.32209
+        ],
+        [
+          142.34794,
+          43.32204
+        ],
+        [
+          142.34842,
+          43.32201
+        ],
+        [
+          142.34889,
+          43.32198
+        ],
+        [
+          142.34937,
+          43.32195
+        ],
+        [
+          142.34974,
+          43.32198
+        ],
+        [
+          142.35012,
+          43.32201
+        ],
+        [
+          142.35058,
+          43.32203
+        ],
+        [
+          142.35083,
+          43.32222
+        ],
+        [
+          142.35114,
+          43.32241
+        ],
+        [
+          142.35144,
+          43.32261
+        ],
+        [
+          142.35175,
+          43.3228
+        ],
+        [
+          142.35205,
+          43.323
+        ],
+        [
+          142.35236,
+          43.32319
+        ],
+        [
+          142.3526,
+          43.32337
+        ],
+        [
+          142.35261,
+          43.32338
+        ],
+        [
+          142.35272,
+          43.3235
+        ],
+        [
+          142.35283,
+          43.32366
+        ],
+        [
+          142.35298,
+          43.32393
+        ],
+        [
+          142.35313,
+          43.3242
+        ],
+        [
+          142.35328,
+          43.32447
+        ],
+        [
+          142.35335,
+          43.32464
+        ],
+        [
+          142.35337,
+          43.32481
+        ]
+      ]
+    },
+    {
+      "id": "furano-kitanomine-rinkan",
+      "category": "scenic",
+      "badgeZh": "🌲 北之峰林間長滑",
+      "badgeEn": "🌲 Kitanomine Forest",
+      "level": "green",
+      "levelZh": "初級 · 1,810m · Kitanomine Zone",
+      "levelEn": "Beginner · 1,810m · Kitanomine Zone",
+      "nameZh": "北之峰經典森林長滑 · Rinkan Course",
+      "nameEn": "Kitanomine Forest Cruise · Rinkan Course",
+      "liftZh": "Kitanomine Gondola（北之峰吊廂）",
+      "liftEn": "Kitanomine Gondola",
+      "highlightZh": "穿梭北之峰白樺林嘅 2.8km 溫和景觀線，避風保暖又靚景，滑到山腳直出北之峰市區。",
+      "highlightEn": "Sheltered 2.8km birch-forest descent down Kitanomine Zone right to the village base.",
+      "returnZh": "直返 Kitanomine Gondola 站底上山。",
+      "returnEn": "Arrives at Kitanomine Gondola base.",
+      "pisteMatch": [
+        "Rinkan",
+        "Azeria"
+      ],
+      "focusCoords": [
+        142.34088,
+        43.33726
+      ],
+      "path": [
         [
           142.33625,
           43.34107
@@ -364,6 +651,10 @@
         [
           142.33608,
           43.34082
+        ],
+        [
+          142.33617,
+          43.34065
         ],
         [
           142.33626,
@@ -390,6 +681,10 @@
           43.33961
         ],
         [
+          142.33587,
+          43.33946
+        ],
+        [
           142.33569,
           43.33931
         ],
@@ -402,8 +697,20 @@
           43.33918
         ],
         [
+          142.33627,
+          43.33922
+        ],
+        [
+          142.33665,
+          43.33925
+        ],
+        [
           142.33703,
           43.33929
+        ],
+        [
+          142.33744,
+          43.3393
         ],
         [
           142.33785,
@@ -412,6 +719,10 @@
         [
           142.33828,
           43.33932
+        ],
+        [
+          142.33855,
+          43.33929
         ],
         [
           142.33881,
@@ -434,20 +745,44 @@
           43.33873
         ],
         [
+          142.3393,
+          43.33848
+        ],
+        [
           142.33938,
           43.33824
+        ],
+        [
+          142.33951,
+          43.33807
         ],
         [
           142.33963,
           43.3379
         ],
         [
+          142.33992,
+          43.33773
+        ],
+        [
+          142.3402,
+          43.33757
+        ],
+        [
           142.34049,
           43.3374
         ],
         [
+          142.34088,
+          43.33726
+        ],
+        [
           142.34127,
           43.33712
+        ],
+        [
+          142.34152,
+          43.33705
         ],
         [
           142.34178,
@@ -458,36 +793,108 @@
           43.33697
         ],
         [
+          142.34249,
+          43.33702
+        ],
+        [
           142.34292,
           43.33707
+        ],
+        [
+          142.3433,
+          43.33716
+        ],
+        [
+          142.34368,
+          43.33725
         ],
         [
           142.34406,
           43.33734
         ],
         [
+          142.34446,
+          43.33743
+        ],
+        [
           142.34486,
           43.33753
+        ],
+        [
+          142.3452,
+          43.33765
+        ],
+        [
+          142.34555,
+          43.33777
         ],
         [
           142.34589,
           43.33789
         ],
         [
+          142.34623,
+          43.33801
+        ],
+        [
+          142.34656,
+          43.33814
+        ],
+        [
+          142.34689,
+          43.33826
+        ],
+        [
           142.34723,
           43.33838
+        ],
+        [
+          142.34766,
+          43.33845
+        ],
+        [
+          142.34808,
+          43.33852
+        ],
+        [
+          142.3485,
+          43.33858
         ],
         [
           142.34893,
           43.33865
         ],
         [
+          142.34935,
+          43.33872
+        ],
+        [
+          142.34976,
+          43.33879
+        ],
+        [
+          142.35018,
+          43.33887
+        ],
+        [
+          142.35059,
+          43.33894
+        ],
+        [
           142.35101,
           43.33901
         ],
         [
+          142.35125,
+          43.33919
+        ],
+        [
           142.3515,
           43.33936
+        ],
+        [
+          142.35181,
+          43.3394
         ],
         [
           142.35211,
@@ -504,256 +911,326 @@
       ]
     },
     {
-      "id": "furano-spies-carving",
+      "id": "furano-kitanomine-giant",
       "category": "scenic",
-      "badgeZh": "⛷️ 寬道刻滑",
-      "badgeEn": "⛷️ Wide Carving",
+      "badgeZh": "⚡ 北之峰高速紅線",
+      "badgeEn": "⚡ Kitanomine Fast",
       "level": "red",
-      "levelZh": "初中級 · Max 21° · 2,800m",
-      "levelEn": "Beg–Int · Max 21° · 2,800m",
-      "nameZh": "富良野寬道暢滑 · Spies → Prince",
-      "nameEn": "Furano Wide Groomer · Spies → Prince",
-      "liftZh": "Furano Ropeway（101 人大纜車）",
-      "liftEn": "Furano Ropeway (101-person aerial tram)",
-      "highlightZh": "落大纜車後沿 Spies 寬闊雪道一路暢快走刃，中下段坡度平緩、雪質乾爽，適合熱身或連刷高效率長距離。",
-      "highlightEn": "Wide, consistently pitched dry-powder groomer straight off the Ropeway — ideal for rhythmic carving and fast laps.",
-      "returnZh": "直達新富良野王子大飯店門前，可接 Prince Romance 或搭返大纜車。",
-      "returnEn": "Drops right to New Furano Prince Hotel base for Ropeway or Prince Romance laps.",
+      "levelZh": "中級 · 1,980m · Kitanomine Zone",
+      "levelEn": "Intermediate · 1,980m · Kitanomine Zone",
+      "nameZh": "北之峰招牌刻滑 · Giant → Lesson",
+      "nameEn": "Kitanomine Carve · Giant → Lesson",
+      "liftZh": "Kitanomine Gondola / Romance #2",
+      "liftEn": "Kitanomine Gondola / Romance #2",
+      "highlightZh": "北之峰中段最流暢嘅開揚紅綠連滑線，視野望盡富良野盆地與大雪山脈。",
+      "highlightEn": "Open, rhythmic intermediate-to-green run overlooking the Furano basin and Daisetsuzan peaks.",
+      "returnZh": "直落 Kitanomine Gondola 站底連刷。",
+      "returnEn": "Drops straight to Kitanomine Gondola base.",
       "pisteMatch": [
-        "Spies",
-        "スピース",
-        "Prince",
-        "プリンス"
+        "Giant",
+        "Lesson"
       ],
       "focusCoords": [
-        142.3369,
-        43.32419
+        142.34936,
+        43.34333
       ],
       "path": [
         [
-          142.32476,
-          43.32731
+          142.33726,
+          43.34184
         ],
         [
-          142.3251,
-          43.32729
+          142.33764,
+          43.34192
         ],
         [
-          142.32575,
-          43.32709
+          142.33802,
+          43.342
         ],
         [
-          142.32618,
-          43.3269
+          142.33841,
+          43.34207
         ],
         [
-          142.32645,
-          43.32676
+          142.33879,
+          43.34215
         ],
         [
-          142.32661,
-          43.32669
+          142.33917,
+          43.34223
         ],
         [
-          142.32687,
-          43.3266
+          142.33964,
+          43.34224
         ],
         [
-          142.32717,
-          43.32661
+          142.34012,
+          43.34226
         ],
         [
-          142.32744,
-          43.32671
+          142.34059,
+          43.34227
         ],
         [
-          142.32803,
-          43.32677
+          142.34107,
+          43.34228
         ],
         [
-          142.3287,
-          43.32686
+          142.34154,
+          43.34229
         ],
         [
-          142.32919,
-          43.32689
+          142.34201,
+          43.3423
         ],
         [
-          142.32992,
-          43.32673
+          142.34249,
+          43.34232
         ],
         [
-          142.33067,
-          43.32645
+          142.34296,
+          43.34233
         ],
         [
-          142.3311,
-          43.32614
+          142.34338,
+          43.34235
         ],
         [
-          142.33156,
-          43.32586
+          142.3438,
+          43.34236
         ],
         [
-          142.33199,
-          43.32572
+          142.34422,
+          43.34238
         ],
         [
-          142.33284,
-          43.32542
+          142.34463,
+          43.3424
         ],
         [
-          142.33504,
-          43.32467
+          142.34505,
+          43.34241
         ],
         [
-          142.33577,
-          43.32441
+          142.34547,
+          43.34243
         ],
         [
-          142.3369,
-          43.32419
+          142.34579,
+          43.34227
         ],
         [
-          142.33811,
-          43.32391
+          142.34585,
+          43.34251
         ],
         [
-          142.34017,
-          43.32357
+          142.34625,
+          43.34252
         ],
         [
-          142.34116,
-          43.32348
+          142.34666,
+          43.34252
         ],
         [
-          142.34234,
-          43.32347
+          142.34706,
+          43.34253
         ],
         [
-          142.34374,
-          43.32319
+          142.34745,
+          43.34265
         ],
         [
-          142.34482,
-          43.32293
+          142.34784,
+          43.34276
         ],
         [
-          142.34617,
-          43.32232
+          142.34823,
+          43.34288
         ],
         [
-          142.34677,
-          43.32226
+          142.34861,
+          43.34303
         ],
         [
-          142.3463,
-          43.32278
+          142.34898,
+          43.34318
         ],
         [
-          142.34636,
-          43.32259
+          142.34936,
+          43.34333
         ],
         [
-          142.34653,
-          43.32237
+          142.34973,
+          43.34348
         ],
         [
-          142.34677,
-          43.32226
+          142.35011,
+          43.34363
         ],
         [
-          142.34754,
-          43.32209
+          142.35049,
+          43.3437
         ],
         [
-          142.34794,
-          43.32204
+          142.35088,
+          43.34377
         ],
         [
-          142.34937,
-          43.32195
+          142.35126,
+          43.34384
         ],
         [
-          142.35012,
-          43.32201
+          142.35164,
+          43.34391
         ],
         [
-          142.35058,
-          43.32203
+          142.35209,
+          43.34399
         ],
         [
-          142.35083,
-          43.32222
+          142.35254,
+          43.34406
         ],
         [
-          142.35236,
-          43.32319
+          142.353,
+          43.34414
         ],
         [
-          142.3526,
-          43.32337
+          142.35345,
+          43.34422
         ],
         [
-          142.35261,
-          43.32338
+          142.3539,
+          43.34429
         ],
         [
-          142.35272,
-          43.3235
+          142.35435,
+          43.34437
         ],
         [
-          142.35283,
-          43.32366
+          142.35469,
+          43.34439
         ],
         [
-          142.35328,
-          43.32447
+          142.35502,
+          43.34442
         ],
         [
-          142.35335,
-          43.32464
+          142.35536,
+          43.34444
         ],
         [
-          142.35337,
-          43.32481
+          142.35576,
+          43.34433
+        ],
+        [
+          142.35598,
+          43.34418
+        ],
+        [
+          142.35625,
+          43.34396
+        ],
+        [
+          142.35653,
+          43.34373
+        ],
+        [
+          142.35687,
+          43.34363
+        ],
+        [
+          142.35721,
+          43.34354
+        ],
+        [
+          142.35764,
+          43.3435
+        ],
+        [
+          142.35807,
+          43.34346
+        ],
+        [
+          142.35836,
+          43.34345
+        ],
+        [
+          142.35877,
+          43.34352
+        ],
+        [
+          142.35917,
+          43.34359
+        ],
+        [
+          142.35958,
+          43.34367
+        ],
+        [
+          142.35999,
+          43.34374
+        ],
+        [
+          142.36011,
+          43.3439
         ]
       ]
     },
     {
-      "id": "furano-bc-gate",
+      "id": "furano-bc-furano",
       "category": "gate",
-      "badgeZh": "🟠 BC 入口簡介",
-      "badgeEn": "🟠 BC Access Info",
+      "badgeZh": "🟠 Furano BC 入口",
+      "badgeEn": "🟠 Furano BC Access",
       "level": "orange",
-      "levelZh": "1,074m 山頂指定出入口 · 出界野雪",
-      "levelEn": "1,074m Summit Access Point · Backcountry",
-      "nameZh": "富良野山頂 BC 指定出入口",
-      "nameEn": "Furano Summit Backcountry Access Point",
-      "liftZh": "Downhill Romance #3 落車點（山頂 1,074m）",
-      "liftEn": "Downhill Romance #3 top station (1,074m)",
-      "highlightZh": "官方規定離開管理區域必須經指定出入口、事前於巡邏隊提交登山屆並除板步行出界；須自備雪崩三寶，建議跟當地嚮導。",
-      "highlightEn": "Official resort rules require filing a climbing report at Ski Patrol, using designated access points with skis removed, and carrying full avalanche gear.",
-      "gateId": "furano-bc-gate",
+      "levelZh": "1,074m 富良野區 · 官方入口 #1–#3",
+      "levelEn": "1,074m Furano Zone · Access Points #1–#3",
+      "nameZh": "富良野區官方 BC 指定入口（#1–#3）",
+      "nameEn": "Furano Zone Official BC Access (#1–#3)",
+      "liftZh": "Downhill Romance #3 落車處（最高點）",
+      "liftEn": "Top of Downhill Romance #3 (Summit)",
+      "highlightZh": "富良野官方共設 6 個指定 BC 出入口；入閘前必須喺 Ropeway 或北之峰售票處填交一次性登山登記表，並帶齊雪崩三寶。",
+      "highlightEn": "Furano designates 6 official backcountry access points. Submit the one-time registration form at Ropeway/Kitanomine ticket office and carry avalanche gear.",
+      "gateId": "furano-bc-furano",
       "focusCoords": [
         142.31925,
         43.32432
       ]
     },
     {
+      "id": "furano-bc-kita",
+      "category": "gate",
+      "badgeZh": "🟠 北之峰 BC 入口",
+      "badgeEn": "🟠 Kitanomine BC",
+      "level": "orange",
+      "levelZh": "943m 北之峰區 · 官方入口 #4–#6",
+      "levelEn": "943m Kitanomine Zone · Access Points #4–#6",
+      "nameZh": "北之峰區官方 BC 指定入口（#4–#6）",
+      "nameEn": "Kitanomine Zone Official BC Access (#4–#6)",
+      "liftZh": "Kitanomine Gondola 落車處",
+      "liftEn": "Top of Kitanomine Gondola",
+      "highlightZh": "北之峰山頂邊界指定 BC 入口，出界即屬非管理野雪山域（救援須自費），務必先於北之峰售票處登記並結伴滑行。",
+      "highlightEn": "Kitanomine summit boundary access points into uncontrolled backcountry. Register at Kitanomine ticket office first; rescues are at rider's expense.",
+      "gateId": "furano-bc-kita",
+      "focusCoords": [
+        142.3265,
+        43.33698
+      ]
+    },
+    {
       "id": "furano-premium-zone",
       "category": "gate",
-      "badgeZh": "🌲 非壓雪粉雪區",
-      "badgeEn": "🌲 Ungroomed Powder",
+      "badgeZh": "❄️ 場內非壓雪粉雪",
+      "badgeEn": "❄️ In-Bounds Pow",
       "level": "orange",
-      "levelZh": "937m 北之峰山頂 · Max 29° 非壓雪",
-      "levelEn": "937m Kitanomine Summit · Max 29° Ungroomed",
+      "levelZh": "940m 北之峰山頂 · 官方非壓雪",
+      "levelEn": "940m Kitanomine Top · Ungroomed",
       "nameZh": "Premium Zone（場內官方非壓雪粉雪區）",
-      "nameEn": "Premium Zone (In-Bounds Ungroomed Powder)",
-      "liftZh": "Kitanomine Gondola 落車即達",
-      "liftEn": "Direct off Kitanomine Gondola top",
-      "highlightZh": "富良野場內最具代表性嘅非壓雪急坡（800m／落差 320m），乾粉日積雪極深、唔使出界都玩到極致粉雪；只限高級玩家。",
-      "highlightEn": "Furano's premier in-bounds ungroomed face (800m, 320m drop, 29° max) — deep inland dry powder without leaving resort boundaries. Experts only.",
+      "nameEn": "Premium Zone (Official Ungroomed Pow)",
+      "liftZh": "Kitanomine Gondola 落車處左側",
+      "liftEn": "Skier's left of Kitanomine Gondola top",
+      "highlightZh": "富良野場內最深內陸乾粉嘅官方非壓雪急坡，唔使出界都可以享受齊腰香檳粉雪。",
+      "highlightEn": "Furano's premier in-bounds ungroomed steep holding ultra-dry inland champagne powder.",
       "gateId": "furano-premium-zone",
       "focusCoords": [
         142.32618,
@@ -774,12 +1251,34 @@
           ]
         },
         "properties": {
-          "id": "furano-bc-gate",
+          "id": "furano-bc-furano",
           "kind": "gate",
-          "code": "GATE",
-          "nameZh": "富良野山頂 BC 出入口",
-          "nameEn": "Furano Summit BC Access",
-          "elev": "1,074m"
+          "code": "BC1-3",
+          "nameZh": "富良野區官方 BC 指定入口（#1–#3）",
+          "nameEn": "Furano Zone Official BC Access (#1–#3)",
+          "elev": "1,074m",
+          "noteZh": "富良野區 BC 入口（#1–#3）；必須先於售票處填表登記並帶雪崩三寶。",
+          "noteEn": "Furano Zone BC access (#1–#3); ticket-office registration & avalanche kit required."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            142.3265,
+            43.33698
+          ]
+        },
+        "properties": {
+          "id": "furano-bc-kita",
+          "kind": "gate",
+          "code": "BC4-6",
+          "nameZh": "北之峰區官方 BC 指定入口（#4–#6）",
+          "nameEn": "Kitanomine Zone Official BC Access (#4–#6)",
+          "elev": "943m",
+          "noteZh": "北之峰區 BC 入口（#4–#6）；先登記、帶雪崩三寶並結伴。",
+          "noteEn": "Kitanomine BC access (#4–#6); register first & ride with full kit."
         }
       },
       {
@@ -795,9 +1294,11 @@
           "id": "furano-premium-zone",
           "kind": "tree",
           "code": "POW",
-          "nameZh": "Premium Zone 非壓雪區",
-          "nameEn": "Premium Zone (Ungroomed)",
-          "elev": "937m"
+          "nameZh": "Premium Zone（場內官方非壓雪粉雪區）",
+          "nameEn": "Premium Zone (Official Ungroomed Pow)",
+          "elev": "940m",
+          "noteZh": "場內官方非壓雪粉雪區；建議中高級雪友戴頭盔滑行。",
+          "noteEn": "Official in-bounds ungroomed steep; advanced riders & helmet advised."
         }
       }
     ]

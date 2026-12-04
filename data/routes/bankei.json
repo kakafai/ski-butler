@@ -1,0 +1,520 @@
+{
+  "resortId": "bankei",
+  "routes": [
+    {
+      "id": "bankei-orange",
+      "category": "scenic",
+      "badgeZh": "🌙 札幌夜場主線",
+      "badgeEn": "🌙 Sapporo Night Main",
+      "level": "red",
+      "levelZh": "中級 · 840m · Orange 區",
+      "levelEn": "Intermediate · 840m · Orange Area",
+      "nameZh": "盤溪山頂全景主道 · Orange Course",
+      "nameEn": "Bankei Summit Main · Orange Course",
+      "liftZh": "Orange Pair Lift（橙色雙人纜車）",
+      "liftEn": "Orange Pair Lift",
+      "highlightZh": "由盤溪最高點 482m 直落山腳，開到夜晚 22:00 燈光充足，札幌市區 20 分鐘即達補滑夜場首選。",
+      "highlightEn": "Drops from Bankei's 482m summit with bright night-skiing lights open until 22:00 — just 20 min from downtown Sapporo.",
+      "returnZh": "直落山腳 Center Lodge 接 Orange Pair 連刷。",
+      "returnEn": "Loops directly back via Orange Pair Lift.",
+      "pisteMatch": [
+        "Orange"
+      ],
+      "focusCoords": [
+        141.27609,
+        43.02641
+      ],
+      "path": [
+        [
+          141.27666,
+          43.02428
+        ],
+        [
+          141.27666,
+          43.02413
+        ],
+        [
+          141.27686,
+          43.02403
+        ],
+        [
+          141.27702,
+          43.02402
+        ],
+        [
+          141.27727,
+          43.0241
+        ],
+        [
+          141.27741,
+          43.02423
+        ],
+        [
+          141.27747,
+          43.02447
+        ],
+        [
+          141.27749,
+          43.02465
+        ],
+        [
+          141.2775,
+          43.02484
+        ],
+        [
+          141.27749,
+          43.02514
+        ],
+        [
+          141.27742,
+          43.02544
+        ],
+        [
+          141.27716,
+          43.02564
+        ],
+        [
+          141.27692,
+          43.02578
+        ],
+        [
+          141.27667,
+          43.02593
+        ],
+        [
+          141.27648,
+          43.02605
+        ],
+        [
+          141.27628,
+          43.02618
+        ],
+        [
+          141.27609,
+          43.02641
+        ],
+        [
+          141.2759,
+          43.02664
+        ],
+        [
+          141.27588,
+          43.02672
+        ],
+        [
+          141.27582,
+          43.02694
+        ],
+        [
+          141.27576,
+          43.02717
+        ],
+        [
+          141.27578,
+          43.02747
+        ],
+        [
+          141.2757,
+          43.02774
+        ],
+        [
+          141.27587,
+          43.02796
+        ],
+        [
+          141.27605,
+          43.02817
+        ],
+        [
+          141.27638,
+          43.02842
+        ],
+        [
+          141.2767,
+          43.02866
+        ],
+        [
+          141.27685,
+          43.02891
+        ],
+        [
+          141.277,
+          43.02916
+        ],
+        [
+          141.27709,
+          43.0294
+        ],
+        [
+          141.27731,
+          43.02958
+        ],
+        [
+          141.27752,
+          43.02975
+        ],
+        [
+          141.27789,
+          43.02989
+        ]
+      ]
+    },
+    {
+      "id": "bankei-kurumi",
+      "category": "scenic",
+      "badgeZh": "🌲 溫和林間道",
+      "badgeEn": "🌲 Mellow Forest",
+      "level": "green",
+      "levelZh": "初級 · 950m · 西側林道",
+      "levelEn": "Beginner · 950m · West Trail",
+      "nameZh": "盤溪最長初級林道 · Kurumi Course",
+      "nameEn": "Bankei Longest Green · Kurumi Course",
+      "liftZh": "Orange Pair Lift",
+      "liftEn": "Orange Pair Lift",
+      "highlightZh": "盤溪最長嘅溫和初級林間道，坡度友善寬闊，非常適合新手練習轉彎。",
+      "highlightEn": "Bankei's longest mellow trail — forgiving gradient ideal for beginners and relaxed warm-ups.",
+      "returnZh": "接 West / Center 區返主屋。",
+      "returnEn": "Connects back to Center Lodge.",
+      "pisteMatch": [
+        "Kurumi"
+      ],
+      "focusCoords": [
+        141.27351,
+        43.02363
+      ],
+      "path": [
+        [
+          141.27666,
+          43.02413
+        ],
+        [
+          141.27653,
+          43.02435
+        ],
+        [
+          141.27614,
+          43.02453
+        ],
+        [
+          141.27589,
+          43.02457
+        ],
+        [
+          141.27563,
+          43.02462
+        ],
+        [
+          141.27532,
+          43.02468
+        ],
+        [
+          141.275,
+          43.02475
+        ],
+        [
+          141.27453,
+          43.02476
+        ],
+        [
+          141.27414,
+          43.02467
+        ],
+        [
+          141.27375,
+          43.02458
+        ],
+        [
+          141.2737,
+          43.02426
+        ],
+        [
+          141.27372,
+          43.02408
+        ],
+        [
+          141.27374,
+          43.0239
+        ],
+        [
+          141.27385,
+          43.02374
+        ],
+        [
+          141.27396,
+          43.02357
+        ],
+        [
+          141.27398,
+          43.02334
+        ],
+        [
+          141.27387,
+          43.0233
+        ],
+        [
+          141.27369,
+          43.02347
+        ],
+        [
+          141.27351,
+          43.02363
+        ],
+        [
+          141.27326,
+          43.02383
+        ],
+        [
+          141.27302,
+          43.02402
+        ],
+        [
+          141.27283,
+          43.02426
+        ],
+        [
+          141.27263,
+          43.0245
+        ],
+        [
+          141.27256,
+          43.02479
+        ],
+        [
+          141.27248,
+          43.02509
+        ],
+        [
+          141.2726,
+          43.02532
+        ],
+        [
+          141.27294,
+          43.02547
+        ],
+        [
+          141.27329,
+          43.02562
+        ],
+        [
+          141.27363,
+          43.02575
+        ],
+        [
+          141.27397,
+          43.02588
+        ],
+        [
+          141.27414,
+          43.02607
+        ],
+        [
+          141.2743,
+          43.02625
+        ],
+        [
+          141.27443,
+          43.02643
+        ],
+        [
+          141.27455,
+          43.02661
+        ],
+        [
+          141.27461,
+          43.02681
+        ],
+        [
+          141.27466,
+          43.02702
+        ]
+      ]
+    },
+    {
+      "id": "bankei-east-a",
+      "category": "scenic",
+      "badgeZh": "⚡ FIS 賽道急坡",
+      "badgeEn": "⚡ FIS Steep",
+      "level": "black",
+      "levelZh": "高級 · 540m · East 區",
+      "levelEn": "Advanced · 540m · East Area",
+      "nameZh": "東側高速陡坡 · East A Course",
+      "nameEn": "East Steep Face · East A",
+      "liftZh": "East Pair Lift（東側雙人纜車）",
+      "liftEn": "East Pair Lift",
+      "highlightZh": "盤溪最具挑戰性嘅高斜度賽道級雪面，鄰近 FIS 規格半管場，適合進階練急坡控制。",
+      "highlightEn": "Bankei's steepest advanced face right beside its FIS-spec halfpipe — great for steep-turn training.",
+      "returnZh": "直落 East Pair 站底連刷。",
+      "returnEn": "Loops directly via East Pair Lift.",
+      "pisteMatch": [
+        "East A"
+      ],
+      "focusCoords": [
+        141.2824,
+        43.02789
+      ],
+      "path": [
+        [
+          141.28117,
+          43.02632
+        ],
+        [
+          141.28122,
+          43.02635
+        ],
+        [
+          141.28126,
+          43.02642
+        ],
+        [
+          141.2814,
+          43.02658
+        ],
+        [
+          141.28153,
+          43.02678
+        ],
+        [
+          141.28166,
+          43.02698
+        ],
+        [
+          141.28182,
+          43.0272
+        ],
+        [
+          141.28198,
+          43.02742
+        ],
+        [
+          141.28208,
+          43.02752
+        ],
+        [
+          141.28233,
+          43.02756
+        ],
+        [
+          141.28248,
+          43.02758
+        ],
+        [
+          141.28252,
+          43.0276
+        ],
+        [
+          141.28245,
+          43.02764
+        ],
+        [
+          141.28231,
+          43.02772
+        ],
+        [
+          141.2824,
+          43.02789
+        ],
+        [
+          141.28247,
+          43.02813
+        ],
+        [
+          141.28256,
+          43.02843
+        ],
+        [
+          141.28267,
+          43.02875
+        ],
+        [
+          141.28278,
+          43.02907
+        ],
+        [
+          141.28284,
+          43.02931
+        ],
+        [
+          141.28268,
+          43.02948
+        ],
+        [
+          141.28252,
+          43.0296
+        ],
+        [
+          141.28235,
+          43.02968
+        ],
+        [
+          141.28212,
+          43.02979
+        ],
+        [
+          141.28203,
+          43.02991
+        ],
+        [
+          141.28204,
+          43.03008
+        ],
+        [
+          141.28201,
+          43.03021
+        ],
+        [
+          141.28193,
+          43.03026
+        ],
+        [
+          141.28186,
+          43.03021
+        ]
+      ]
+    },
+    {
+      "id": "bankei-rules",
+      "category": "gate",
+      "badgeZh": "ℹ️ 場界說明",
+      "badgeEn": "ℹ️ Boundary Info",
+      "level": "orange",
+      "levelZh": "482m 市區雪場 · 無官方 BC Gate",
+      "levelEn": "482m City Resort · No Official BC Gates",
+      "nameZh": "盤溪場界規定（專攻夜場／公園）",
+      "nameEn": "Bankei Boundary Rules (Night Ski / Park Focus)",
+      "liftZh": "Orange Pair 落車處",
+      "liftEn": "Top of Orange Pair Lift",
+      "highlightZh": "盤溪屬札幌市郊緊湊型雪場，不設官方 BC Gate，請於雪道範圍內滑行；主打高質夜場燈光同全尺寸半管公園。",
+      "highlightEn": "Compact city resort with no official BC gates — stay in-bounds and enjoy Sapporo's best night skiing & halfpipe.",
+      "gateId": "bankei-rules",
+      "focusCoords": [
+        141.27666,
+        43.02428
+      ]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            141.27666,
+            43.02428
+          ]
+        },
+        "properties": {
+          "id": "bankei-rules",
+          "kind": "tree",
+          "code": "INFO",
+          "nameZh": "盤溪場界規定（專攻夜場／公園）",
+          "nameEn": "Bankei Boundary Rules (Night Ski / Park Focus)",
+          "elev": "482m",
+          "noteZh": "市區雪場不設官方 BC Gate，請於雪道範圍內滑行。",
+          "noteEn": "No official BC gates; stay strictly on marked runs."
+        }
+      }
+    ]
+  }
+}

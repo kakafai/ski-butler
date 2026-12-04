@@ -13,13 +13,12 @@
       "nameEn": "Asari Summit Frost Panorama · Asari Panorama",
       "liftZh": "Kiroro Gondola（喜樂樂吊廂）",
       "liftEn": "Kiroro Gondola",
-      "highlightZh": "由 1,180m 朝里山頂「愛之鐘」出發，沿寬闊觀景林道俯瞰余市群山與積雪樹冰，滑足 3.3km 極致舒暢。",
-      "highlightEn": "Starts from the 1,180m Asari summit Bell of Love, winding 3.3km past frost-covered trees and sweeping mountain vistas.",
+      "highlightZh": "由 1,180m 朝里山頂「愛之鐘」出發，沿寬闊觀景林道俯瞰余市群山與積雪樹冰，滑足 3.3km。",
+      "highlightEn": "Starts from the 1,180m Asari summit Bell of Love, winding 3.3km past frost-covered trees and mountain vistas.",
       "returnZh": "中段可接 Yoichi #1B 直落 Mountain Center。",
       "returnEn": "Connects into Yoichi #1B down to Mountain Center.",
       "pisteMatch": [
-        "Asari Panorama",
-        "朝里パノラマ"
+        "Asari Panorama"
       ],
       "focusCoords": [
         141.01941,
@@ -445,6 +444,272 @@
       ]
     },
     {
+      "id": "kiroro-asari-dynamic",
+      "category": "scenic",
+      "badgeZh": "⚡ 朝里招牌紅黑線",
+      "badgeEn": "⚡ Asari Signature",
+      "level": "red",
+      "levelZh": "中至高級 · 1,820m · Asari Peak",
+      "levelEn": "Int-Advanced · 1,820m · Asari Peak",
+      "nameZh": "朝里高速寬道 · Asari Dynamic",
+      "nameEn": "Asari Fast Fall Line · Asari Dynamic",
+      "liftZh": "Kiroro Gondola（喜樂樂吊廂）",
+      "liftEn": "Kiroro Gondola",
+      "highlightZh": "喜樂樂最受高手歡迎嘅中高級長紅道，落差夠、雪面極乾爽，直落山腰接 Center Express 或直返山腳。",
+      "highlightEn": "Kiroro's favorite sustained red fall-line run holding ultra-dry snow from the upper Asari ridge.",
+      "returnZh": "直落接 Center A/B 返 Mountain Center。",
+      "returnEn": "Feeds into Center A/B back to Mountain Center.",
+      "pisteMatch": [
+        "Asari Dynamic"
+      ],
+      "focusCoords": [
+        141.00756,
+        43.06202
+      ],
+      "path": [
+        [
+          141.01722,
+          43.05929
+        ],
+        [
+          141.01677,
+          43.0594
+        ],
+        [
+          141.01633,
+          43.05951
+        ],
+        [
+          141.01599,
+          43.05961
+        ],
+        [
+          141.01566,
+          43.0597
+        ],
+        [
+          141.01532,
+          43.0598
+        ],
+        [
+          141.01506,
+          43.05998
+        ],
+        [
+          141.01485,
+          43.06024
+        ],
+        [
+          141.01463,
+          43.06051
+        ],
+        [
+          141.01441,
+          43.06077
+        ],
+        [
+          141.0142,
+          43.06103
+        ],
+        [
+          141.01402,
+          43.06118
+        ],
+        [
+          141.01384,
+          43.06132
+        ],
+        [
+          141.0136,
+          43.0614
+        ],
+        [
+          141.01337,
+          43.06148
+        ],
+        [
+          141.01294,
+          43.06148
+        ],
+        [
+          141.01261,
+          43.06144
+        ],
+        [
+          141.01228,
+          43.06139
+        ],
+        [
+          141.01183,
+          43.06129
+        ],
+        [
+          141.01138,
+          43.06119
+        ],
+        [
+          141.01112,
+          43.06119
+        ],
+        [
+          141.01086,
+          43.0612
+        ],
+        [
+          141.01045,
+          43.06129
+        ],
+        [
+          141.01004,
+          43.06138
+        ],
+        [
+          141.00962,
+          43.06146
+        ],
+        [
+          141.00921,
+          43.06155
+        ],
+        [
+          141.0088,
+          43.06164
+        ],
+        [
+          141.00839,
+          43.06173
+        ],
+        [
+          141.00805,
+          43.06185
+        ],
+        [
+          141.00781,
+          43.06193
+        ],
+        [
+          141.00756,
+          43.06202
+        ],
+        [
+          141.00727,
+          43.06219
+        ],
+        [
+          141.00699,
+          43.06236
+        ],
+        [
+          141.00672,
+          43.06257
+        ],
+        [
+          141.00646,
+          43.06278
+        ],
+        [
+          141.00619,
+          43.06299
+        ],
+        [
+          141.00596,
+          43.06317
+        ],
+        [
+          141.00573,
+          43.06335
+        ],
+        [
+          141.0055,
+          43.06353
+        ],
+        [
+          141.00529,
+          43.06382
+        ],
+        [
+          141.00507,
+          43.06411
+        ],
+        [
+          141.00485,
+          43.06443
+        ],
+        [
+          141.00463,
+          43.06475
+        ],
+        [
+          141.00452,
+          43.06491
+        ],
+        [
+          141.00441,
+          43.06508
+        ],
+        [
+          141.00419,
+          43.0654
+        ],
+        [
+          141.0043,
+          43.06564
+        ],
+        [
+          141.0044,
+          43.06588
+        ],
+        [
+          141.00451,
+          43.0661
+        ],
+        [
+          141.00463,
+          43.06631
+        ],
+        [
+          141.00458,
+          43.06659
+        ],
+        [
+          141.00453,
+          43.06687
+        ],
+        [
+          141.00435,
+          43.06717
+        ],
+        [
+          141.00416,
+          43.06747
+        ],
+        [
+          141.00391,
+          43.06771
+        ],
+        [
+          141.00366,
+          43.06794
+        ],
+        [
+          141.00337,
+          43.06814
+        ],
+        [
+          141.00308,
+          43.06834
+        ],
+        [
+          141.00276,
+          43.06848
+        ],
+        [
+          141.00243,
+          43.06862
+        ]
+      ]
+    },
+    {
       "id": "kiroro-nagamine",
       "category": "scenic",
       "badgeZh": "⚡ 2.8km 長峰連刷",
@@ -456,10 +721,10 @@
       "nameEn": "Nagamine Summit Cruise · Nagamine 2-C → Nagamine 1",
       "liftZh": "Nagamine #1 Express → Nagamine #2 Express",
       "liftEn": "Nagamine #1 Express → Nagamine #2 Express",
-      "highlightZh": "喜樂樂最受中高級雪友喜愛嘅流暢壓雪線，兩段高速纜車直上直落，雪質乾爽極適合高速刻滑。",
-      "highlightEn": "Kiroro's favorite intermediate carving line — dry, consistent snow served by two fast hooded quads.",
-      "returnZh": "直落 Mountain Center 接 Nagamine #1 或 Kiroro Gondola。",
-      "returnEn": "Finishes right at Mountain Center for Nagamine #1 or Gondola.",
+      "highlightZh": "長峰山兩段高速防風罩纜車直上直落，雪質乾爽平整，係高速大彎刻滑首選。",
+      "highlightEn": "Dry, consistent intermediate carving line served by two fast hooded quads on Mt. Nagamine.",
+      "returnZh": "直落 Mountain Center 接 Nagamine #1 或 Gondola。",
+      "returnEn": "Finishes right at Mountain Center.",
       "pisteMatch": [
         "Nagamine Course 2-C",
         "Nagamine Course 1"
@@ -824,12 +1089,11 @@
       "liftZh": "Yoichi #1 Express（余市第 1 高速纜車）",
       "liftEn": "Yoichi #1 Express",
       "highlightZh": "又闊又平順嘅 1.85km 初級主幹道，大雪日依然視野清晰，非常適合練活刃同新手進階。",
-      "highlightEn": "Generously wide 1.85km green cruiser with steady pitch — ideal for carving practice and progressing beginners.",
+      "highlightEn": "Generously wide 1.85km green cruiser with steady pitch — ideal for carving drills and progressing beginners.",
       "returnZh": "直落山腳接 Yoichi #1 Express 循環連刷。",
       "returnEn": "Loops seamlessly via Yoichi #1 Express.",
       "pisteMatch": [
-        "Yoichi Course 1-B",
-        "余市第1-B"
+        "Yoichi Course 1-B"
       ],
       "focusCoords": [
         140.99908,
@@ -1065,17 +1329,17 @@
     {
       "id": "kiroro-asari-gate",
       "category": "gate",
-      "badgeZh": "🟠 BC Gate 簡介",
-      "badgeEn": "🟠 BC Gate Info",
+      "badgeZh": "🟠 朝里 BC Gate",
+      "badgeEn": "🟠 Asari BC Gate",
       "level": "orange",
       "levelZh": "1,180m 朝里山頂 · 須登記入山",
       "levelEn": "1,180m Asari Peak · Registration Required",
-      "nameZh": "Kiroro Asari Peak BC Gate（朝里山頂閘口）",
+      "nameZh": "Asari Peak BC Gate（朝里山頂閘口）",
       "nameEn": "Kiroro Asari Peak BC Gate",
       "liftZh": "Kiroro Gondola 落車處",
       "liftEn": "Top of Kiroro Gondola",
-      "highlightZh": "喜樂樂降雪量冠絕北海道，山頂出界閘口直通深粉雪面；出界前須向 Kiroro Mountain Club 登記並帶齊雪崩三寶。",
-      "highlightEn": "Access to Kiroro's famously deep alpine backcountry. Requires Kiroro Mountain Club registration and full avalanche safety gear.",
+      "highlightZh": "喜樂樂豪雪區最高點出界閘口，通往朝里岳周邊深粉面；出界前須向 Kiroro Mountain Club 登記並帶齊雪崩三寶。",
+      "highlightEn": "Access to Kiroro's famously deep alpine backcountry. Requires Mountain Club registration and full avalanche kit.",
       "gateId": "kiroro-asari-gate",
       "focusCoords": [
         141.0267,
@@ -1083,19 +1347,39 @@
       ]
     },
     {
+      "id": "kiroro-nagamine-gate",
+      "category": "gate",
+      "badgeZh": "🟠 長峰 BC 出口",
+      "badgeEn": "🟠 Nagamine BC Exit",
+      "level": "orange",
+      "levelZh": "1,060m 長峰山頂 · 須登記入山",
+      "levelEn": "1,060m Nagamine Peak · Registration Required",
+      "nameZh": "Nagamine Peak BC Exit（長峰山頂閘口）",
+      "nameEn": "Kiroro Nagamine Peak BC Exit",
+      "liftZh": "Nagamine #2 Express 落車處",
+      "liftEn": "Top of Nagamine #2 Express",
+      "highlightZh": "長峰山頂官方出界點，連接長峰北側深粉樹林與山谷；必須先辦妥 Mountain Club 登記並結伴攜帶雪崩裝備。",
+      "highlightEn": "Official Nagamine summit backcountry exit into deep north-facing glades. Requires Mountain Club registration & avalanche gear.",
+      "gateId": "kiroro-nagamine-gate",
+      "focusCoords": [
+        141.01937,
+        43.07234
+      ]
+    },
+    {
       "id": "kiroro-powder-ride",
       "category": "gate",
-      "badgeZh": "🌲 官方粉雪林簡介",
-      "badgeEn": "🌲 Official Powder Zone",
+      "badgeZh": "🌲 官方 5 大樹林區",
+      "badgeEn": "🌲 5 Official Tree Zones",
       "level": "orange",
-      "levelZh": "760m 官方非壓雪林 · 須配戴臂章",
-      "levelEn": "760m Sanctioned Tree Zone · Armband Required",
-      "nameZh": "Powder Ride 官方場內非壓雪樹林區",
-      "nameEn": "Powder Ride (Official Off-Piste Zone)",
-      "liftZh": "Center Express / Yoichi #1 Express 銜接",
-      "liftEn": "Accessed via Center Express / Yoichi #1 Express",
-      "highlightZh": "喜樂樂官方管理嘅場內樹林粉雪區，入內前須於 Mountain Center 辦妥 Mountain Club 登記並領取臂章及配戴頭盔。",
-      "highlightEn": "Sanctioned in-bounds tree-skiing zones managed by Kiroro Mountain Club. Requires free registration, armband, and helmet.",
+      "levelZh": "760m Powder Ride + 4 Tree Run · 須領臂章",
+      "levelEn": "760m Powder Ride + 4 Tree Runs · Armband",
+      "nameZh": "Powder Ride + 4 大官方非壓雪樹林區",
+      "nameEn": "Powder Ride + 4 Official Tree Run Zones",
+      "liftZh": "Center / Yoichi / Nagamine 纜車銜接",
+      "liftEn": "Accessed via Center / Yoichi / Nagamine lifts",
+      "highlightZh": "喜樂樂官方管理嘅 5 大場內樹林粉雪區（Powder Ride、Powder Ridge、Orange Light、Barcode、Flashman），入內前須於 Mountain Center 免費登記領取臂章及配戴頭盔。",
+      "highlightEn": "Kiroro's 5 sanctioned in-bounds tree zones (Powder Ride + 4 Tree Runs). Requires free Mountain Club registration, armband, and helmet.",
       "gateId": "kiroro-powder-ride",
       "focusCoords": [
         141.00491,
@@ -1118,12 +1402,32 @@
         "properties": {
           "id": "kiroro-asari-gate",
           "kind": "gate",
-          "code": "GATE",
-          "nameZh": "Kiroro Asari Peak BC Gate（朝里山頂閘口）",
+          "code": "G-A",
+          "nameZh": "Asari Peak BC Gate（朝里山頂閘口）",
           "nameEn": "Kiroro Asari Peak BC Gate",
           "elev": "1,180m",
           "noteZh": "朝里山頂出界閘口；須事前登記並攜帶雪崩三寶。",
-          "noteEn": "Asari Peak backcountry gate; registration & avalanche gear required."
+          "noteEn": "Asari Peak BC gate; registration & avalanche gear required."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            141.01937,
+            43.07234
+          ]
+        },
+        "properties": {
+          "id": "kiroro-nagamine-gate",
+          "kind": "gate",
+          "code": "G-N",
+          "nameZh": "Nagamine Peak BC Exit（長峰山頂閘口）",
+          "nameEn": "Kiroro Nagamine Peak BC Exit",
+          "elev": "1,060m",
+          "noteZh": "長峰山頂出界閘口；須事前登記並帶雪崩三寶。",
+          "noteEn": "Nagamine summit BC exit; registration & avalanche kit required."
         }
       },
       {
@@ -1139,11 +1443,11 @@
           "id": "kiroro-powder-ride",
           "kind": "tree",
           "code": "TREE",
-          "nameZh": "Powder Ride 官方場內非壓雪樹林區",
-          "nameEn": "Powder Ride (Official Off-Piste Zone)",
+          "nameZh": "Powder Ride + 4 大官方非壓雪樹林區",
+          "nameEn": "Powder Ride + 4 Official Tree Run Zones",
           "elev": "760m",
-          "noteZh": "官方場內非壓雪樹林區；須於 Mountain Center 登記領取臂章。",
-          "noteEn": "Sanctioned in-bounds tree zone; Mountain Club armband & helmet required."
+          "noteZh": "官方 5 大場內非壓雪樹林區；須於 Mountain Center 領臂章及戴頭盔。",
+          "noteEn": "5 sanctioned in-bounds tree zones; Mountain Club armband & helmet required."
         }
       }
     ]
