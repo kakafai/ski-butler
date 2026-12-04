@@ -748,6 +748,26 @@
         140.63274,
         42.86229
       ]
+    },
+    {
+      "id": "moiwa-gate-10",
+      "category": "gate",
+      "badgeZh": "🟠 Niseko Rules",
+      "badgeEn": "🟠 Niseko Rules",
+      "level": "orange",
+      "levelZh": "760m 藻岩安別谷 · Anbetsu Gate",
+      "levelEn": "760m Anbetsu Valley · Anbetsu Gate",
+      "nameZh": "Gate 10（Anbetsu Gate · 藻岩深粉谷）",
+      "nameEn": "Gate 10 (Anbetsu Gate · Moiwa)",
+      "liftZh": "Quad Lift 滑落 Shirakaba Slope 邊界",
+      "liftEn": "Skier's left off Quad Lift / Shirakaba Slope",
+      "highlightZh": "藻岩第二個官方 Niseko Rules 閘口（760m）；積粉極深但谷底鄰近懸崖，切勿滑得太低以免難以折返雪道，須帶雪崩三寶及結伴。",
+      "highlightEn": "Moiwa's second official Niseko Rules gate (760m). Deep snow with cliffs at valley bottom — do not drop too low; full avalanche kit required.",
+      "gateId": "moiwa-gate-10",
+      "focusCoords": [
+        140.63572,
+        42.85933
+      ]
     }
   ],
   "gates": {
@@ -771,6 +791,26 @@
           "elev": "800m",
           "noteZh": "藻岩後山粉雪碗入口；須遵守 Niseko Rules 並帶備雪崩三寶。",
           "noteEn": "Moiwa Back Bowl gate; follow Niseko Rules with full avalanche gear."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.63572,
+            42.85933
+          ]
+        },
+        "properties": {
+          "id": "moiwa-gate-10",
+          "kind": "gate",
+          "code": "G10",
+          "nameZh": "Gate 10（Anbetsu Gate）",
+          "nameEn": "Gate 10 (Anbetsu Gate)",
+          "elev": "760m",
+          "noteZh": "藻岩深粉谷閘口；谷底鄰近懸崖，勿滑太低並須帶雪崩三寶。",
+          "noteEn": "Deep snow gate with valley-bottom cliffs; avalanche kit required."
         }
       }
     ]

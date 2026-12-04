@@ -641,6 +641,149 @@
       ]
     },
     {
+      "id": "tomamu-panorama-ridge",
+      "category": "scenic",
+      "badgeZh": "📸 1,239m 最高點全景",
+      "badgeEn": "📸 1,239m Summit View",
+      "level": "red",
+      "levelZh": "中級 · 820m · Powder Express 頂",
+      "levelEn": "Intermediate · 820m · Powder Express Top",
+      "nameZh": "星野最高點稜線景觀 · Panorama Ridge",
+      "nameEn": "Highest Summit Ridge · Panorama Ridge",
+      "liftZh": "Powder Express（星野最高點纜車）",
+      "liftEn": "Powder Express",
+      "highlightZh": "比霧冰平台再高一級！由 1,239m 全山最高點沿開揚稜線遠眺日高山脈，天氣晴朗時視野震撼。",
+      "highlightEn": "Starts above Frost Terrace at Tomamu's 1,239m summit ridge with sweeping panoramas of the Hidaka Mountains.",
+      "returnZh": "接 Silky Way / Silver Bell 返 Resort Center。",
+      "returnEn": "Connects into Silky Way / Silver Bell back to base.",
+      "pisteMatch": [
+        "Panorama Ridge",
+        "パノラマリッジ"
+      ],
+      "focusCoords": [
+        142.60212,
+        43.07916
+      ],
+      "path": [
+        [
+          142.59733,
+          43.07822
+        ],
+        [
+          142.59729,
+          43.07834
+        ],
+        [
+          142.59751,
+          43.0784
+        ],
+        [
+          142.59778,
+          43.07848
+        ],
+        [
+          142.59805,
+          43.07856
+        ],
+        [
+          142.59845,
+          43.07867
+        ],
+        [
+          142.59885,
+          43.07877
+        ],
+        [
+          142.59928,
+          43.07886
+        ],
+        [
+          142.59971,
+          43.07894
+        ],
+        [
+          142.60008,
+          43.07895
+        ],
+        [
+          142.60044,
+          43.07896
+        ],
+        [
+          142.60086,
+          43.07901
+        ],
+        [
+          142.60128,
+          43.07906
+        ],
+        [
+          142.6017,
+          43.07911
+        ],
+        [
+          142.60212,
+          43.07916
+        ],
+        [
+          142.6024,
+          43.07917
+        ],
+        [
+          142.60268,
+          43.07919
+        ],
+        [
+          142.60303,
+          43.07926
+        ],
+        [
+          142.60338,
+          43.07932
+        ],
+        [
+          142.60377,
+          43.07935
+        ],
+        [
+          142.60415,
+          43.07939
+        ],
+        [
+          142.6045,
+          43.07933
+        ],
+        [
+          142.60485,
+          43.07928
+        ],
+        [
+          142.6052,
+          43.07922
+        ],
+        [
+          142.60557,
+          43.07921
+        ],
+        [
+          142.60594,
+          43.07919
+        ],
+        [
+          142.60631,
+          43.07918
+        ],
+        [
+          142.60666,
+          43.07913
+        ],
+        [
+          142.60701,
+          43.07908
+        ]
+      ]
+    },
+    {
       "id": "tomamu-dragon-highway",
       "category": "scenic",
       "badgeZh": "⚡ 山脊高速紅道",

@@ -660,6 +660,68 @@
       ]
     },
     {
+      "id": "zao-yokokura-wall",
+      "category": "scenic",
+      "badgeZh": "🔥 38° 傳奇急壁",
+      "badgeEn": "🔥 38° Iconic Wall",
+      "level": "black",
+      "levelZh": "高級 · Max 38° · 橫倉區",
+      "levelEn": "Advanced · Max 38° · Yokokura",
+      "nameZh": "藏王名物絕壁 · 橫倉之壁（Max 38°）",
+      "nameEn": "Zao Iconic Steep · Yokokura Wall (38°)",
+      "liftZh": "Yokokura #1 Pair（橫倉 1 號）",
+      "liftEn": "Yokokura #1 Pair",
+      "highlightZh": "藏王最具傳奇色彩嘅 38° 陡壁，降雪日粉雪極深、放晴日挑戰性滿分，滑手必打卡地標。",
+      "highlightEn": "Zao's legendary 38-degree pitch — a bucket-list steep for advanced riders after fresh storms.",
+      "returnZh": "直落橫倉山腳接橫倉纜車返上山。",
+      "returnEn": "Drops straight to Yokokura base lift.",
+      "pisteMatch": [
+        "横倉の壁"
+      ],
+      "focusCoords": [
+        140.39962,
+        38.15373
+      ],
+      "path": [
+        [
+          140.39888,
+          38.15286
+        ],
+        [
+          140.39905,
+          38.15306
+        ],
+        [
+          140.39921,
+          38.15327
+        ],
+        [
+          140.39942,
+          38.1535
+        ],
+        [
+          140.39962,
+          38.15373
+        ],
+        [
+          140.39982,
+          38.15405
+        ],
+        [
+          140.39983,
+          38.15426
+        ],
+        [
+          140.39988,
+          38.15449
+        ],
+        [
+          140.39993,
+          38.15473
+        ]
+      ]
+    },
+    {
       "id": "zao-omori",
       "category": "scenic",
       "badgeZh": "🌲 2.5km 大森長滑",

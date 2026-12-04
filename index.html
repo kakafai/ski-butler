@@ -540,7 +540,7 @@
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
 
-      <div class="card" id="routesCard" style="display:none;">
+      <div class="card collapsed" id="routesCard" style="display:none;">
         <div class="card-header collapsible" onclick="toggleCardCollapse('routesCard')">
           <h3 class="card-title" id="routesCardTitle">必滑風景路線 · Gate 入口</h3>
           <span class="card-head-right"><span class="badge" id="routesCountBadge">--</span><span class="collapse-arrow">▾</span></span>
@@ -555,7 +555,7 @@
         </div>
       </div>
 
-      <div class="card" id="restaurantCard" style="display:none;">
+      <div class="card collapsed" id="restaurantCard" style="display:none;">
         <div class="card-header collapsible" onclick="toggleCardCollapse('restaurantCard')">
           <h3 class="card-title" id="restCardTitle">雪場餐廳 · 咖啡 · 酒吧</h3>
           <span class="card-head-right"><span class="badge warn" id="restCountBadge">--</span><span class="collapse-arrow">▾</span></span>
@@ -657,7 +657,7 @@
       zh: {
         appTitle: '滑雪大管家', refresh: '更新',
         tabs: { overview: '總覽', weather: '天氣', resort: '雪場', lifts: '纜車', map: '地圖' },
-        layerCardTitle: '今日雪鏡鏡片推薦 · ANON M4S', riderMen: '男裝', riderWomen: '女裝',
+        layerCardTitle: '今日穿搭與雪鏡推薦 · ANON M4S', riderMen: '男裝', riderWomen: '女裝',
         wxCompareTitle: '山頂 vs 山下即時對比',
         hourlyTitle: '未來 24 小時降雪與氣溫', dailyTitle: '未來 16 日降雪預報',
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
@@ -675,7 +675,7 @@
       en: {
         appTitle: 'Ski Butler', refresh: 'Update',
         tabs: { overview: 'Overview', weather: 'Weather', resort: 'Resort', lifts: 'Lifts', map: 'Map' },
-        layerCardTitle: 'Goggle Lens Pick · ANON M4S', riderMen: 'Men', riderWomen: 'Women',
+        layerCardTitle: 'Layers & Goggle Lens · ANON M4S', riderMen: 'Men', riderWomen: 'Women',
         wxCompareTitle: 'Summit vs Base Live',
         hourlyTitle: 'Next 24h Snowfall & Temp', dailyTitle: '16-Day Snow Forecast',
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
@@ -852,6 +852,35 @@
         { cat: 'S0', pct: '82–100%', icon: 'cloudy', lbl: 'CLOUDY' }
       ];
 
+      const feels = sCur.apparent_temperature != null ? sCur.apparent_temperature : (sCur.temperature_2m || -8);
+      let baseTxt, midTxt;
+      if (state.rider === 'men') {
+        if (feels <= -15) {
+          baseTxt = isEn ? 'icebreaker Oasis 200 Merino (Top + Bottom)' : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫首選）';
+          midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Zip' : 'icebreaker Merino 300 RealFleece Descender（重磅鎖溫）';
+        } else if (feels <= -8) {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+          midTxt = isEn ? 'TNF Besar Fleece (NF0A88R8)' : 'TNF Besar Fleece (NF0A88R8)（中厚抓絨）';
+        } else if (feels <= -2) {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+          midTxt = isEn ? 'Montbell Climaplus 100 Fleece Jacket' : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
+        } else {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip (Breathable)' : 'TNF X Smartwool 150 ¼-Zip（單穿排汗透氣）';
+          midTxt = isEn ? 'Skip mid-layer (or pack Montbell Climaplus 100)' : '可免中層（或袋住 Montbell Climaplus 100 備用）';
+        }
+      } else {
+        if (feels <= -12) {
+          baseTxt = isEn ? 'icebreaker Oasis 200 Merino (Top + Bottom)' : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫）';
+          midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Hoodie' : 'icebreaker Merino 300 RealFleece Descender 連帽中層（保暖防風）';
+        } else if (feels <= -6) {
+          baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+          midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Hoodie' : 'icebreaker Merino 300 RealFleece Descender 連帽中層（保暖防風）';
+        } else {
+          baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+          midTxt = isEn ? 'Optional: icebreaker 300 RealFleece Hoodie (open vents if warm)' : '體感尚算溫和，可視怕冷程度決定加唔加 icebreaker 300 連帽中層';
+        }
+      }
+
       document.getElementById('layerList').innerHTML = `
         <div class="goggle-hero">
           <div class="goggle-icon-box ${mode}">${anonWeatherSvg(mode, 38)}</div>
@@ -870,6 +899,14 @@
               <div class="vlt-svg">${anonWeatherSvg(c.icon, 22)}</div>
               <div class="vlt-lbl">${c.lbl}</div>
             </div>`).join('')}
+        </div>
+        <div class="layer-row" style="margin-top:4px;">
+          <div class="layer-tag">${isEn ? 'Base' : '打底層'}</div>
+          <div class="layer-desc">${baseTxt}<div class="layer-sub">${isEn ? `Summit feels ${fmtTemp(feels)}` : `山頂體感 ${fmtTemp(feels)}`}</div></div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-tag">${isEn ? 'Mid' : '中層保暖'}</div>
+          <div class="layer-desc">${midTxt}</div>
         </div>`;
     }
 

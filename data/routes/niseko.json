@@ -2608,35 +2608,15 @@
       "badgeZh": "🟠 Niseko Rules",
       "badgeEn": "🟠 Niseko Rules",
       "level": "orange",
-      "levelZh": "1,050m 新雪谷村山頂 · Village Gate",
-      "levelEn": "1,050m Niseko Village Top · Village Gate",
-      "nameZh": "Gate 11（Niseko Village 山頂閘口）",
-      "nameEn": "Gate 11 (Niseko Village Gate)",
-      "liftZh": "Wonderland Chair 落車處",
-      "liftEn": "Top of Wonderland Chair",
-      "highlightZh": "新雪谷村最高點出界閘口，通往村後高山粉雪面；強風日 Wonderland 常關閉，入閘前務必核對當日雪崩情報。",
-      "highlightEn": "Top Niseko Village backcountry gate accessing upper alpine powder faces. Check daily gate status & avalanche info.",
+      "levelZh": "930m 水野之澤特別管理區 · Niseko Village Gate",
+      "levelEn": "930m Mizuno-no-Sawa Controlled Area · Village Gate",
+      "nameZh": "Gate 11（Niseko Village · 水野之澤特別管理區）",
+      "nameEn": "Gate 11 (Niseko Village · Mizuno-no-Sawa)",
+      "liftZh": "Niseko Gondola 落車處（依巡邏隊開放指示進入）",
+      "liftEn": "Top of Niseko Gondola (enter under Patrol supervision)",
+      "highlightZh": "標高 930m，係進入「水野之澤特別管理區域（Mizuno-no-Sawa）」嘅唯一官方閘口；二世古官方實施雪崩控管，僅於雪崩風險低且巡邏隊開放時准許進入。",
+      "highlightEn": "Official 930m gate into the avalanche-controlled Mizuno-no-Sawa Limited Access Area — opens only when patrol deems avalanche risk low.",
       "gateId": "niseko-g11",
-      "focusCoords": [
-        140.66229,
-        42.86926
-      ]
-    },
-    {
-      "id": "niseko-mizuno",
-      "category": "gate",
-      "badgeZh": "🌲 特別管理粉雪區",
-      "badgeEn": "🌲 Controlled Powder",
-      "level": "orange",
-      "levelZh": "920m 新雪谷村 · 特別管理區域",
-      "levelEn": "920m Niseko Village · Special Control Area",
-      "nameZh": "Mizuno no Sawa（水野之澤特別管理區）",
-      "nameEn": "Mizuno no Sawa (Special Control Area)",
-      "liftZh": "Niseko Gondola 落車處",
-      "liftEn": "Top of Niseko Gondola",
-      "highlightZh": "二世古唯一官方實施雪崩控管嘅深粉雪峽谷，視積雪穩定度不定時開放，開放時須依指示排隊分批滑行。",
-      "highlightEn": "Niseko's famed avalanche-controlled powder gully — opens intermittently when patrol deems snowpack stable.",
-      "gateId": "niseko-mizuno",
       "focusCoords": [
         140.66726,
         42.86567
@@ -2831,39 +2811,19 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66229,
-            42.86926
+            140.66726,
+            42.86567
           ]
         },
         "properties": {
           "id": "niseko-g11",
           "kind": "gate",
           "code": "G11",
-          "nameZh": "Gate 11（Niseko Village 山頂閘口）",
-          "nameEn": "Gate 11 (Niseko Village Gate)",
-          "elev": "1,050m",
-          "noteZh": "新雪谷村山頂閘口；須遵守 Niseko Rules 及帶雪崩裝備。",
-          "noteEn": "Niseko Village summit gate; follow Niseko Rules with kit."
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            140.66726,
-            42.86567
-          ]
-        },
-        "properties": {
-          "id": "niseko-mizuno",
-          "kind": "tree",
-          "code": "MZN",
-          "nameZh": "Mizuno no Sawa（水野之澤特別管理區）",
-          "nameEn": "Mizuno no Sawa (Special Control Area)",
-          "elev": "920m",
-          "noteZh": "官方雪崩控管深粉雪谷，只限開放時依巡邏隊指示進入。",
-          "noteEn": "Avalanche-controlled powder gully; enter only when officially open."
+          "nameZh": "Gate 11（水野之澤特別管理區）",
+          "nameEn": "Gate 11 (Mizuno-no-Sawa Gate)",
+          "elev": "930m",
+          "noteZh": "930m 水野之澤官方雪崩控管閘口；只限巡邏隊開放時進入。",
+          "noteEn": "930m avalanche-controlled Mizuno-no-Sawa gate; patrol-supervised."
         }
       },
       {

@@ -1385,6 +1385,26 @@
         141.00491,
         43.06365
       ]
+    },
+    {
+      "id": "kiroro-family-gate",
+      "category": "gate",
+      "badgeZh": "🟠 Family BC Gate",
+      "badgeEn": "🟠 Family BC Gate",
+      "level": "orange",
+      "levelZh": "650m 山腳登高閘口 · 須登記入山",
+      "levelEn": "650m Base Hike Gate · Registration Required",
+      "nameZh": "Family Lift BC Gate（喜樂樂第 3 個官方閘口）",
+      "nameEn": "Kiroro Family Lift BC Gate",
+      "liftZh": "Family Lift 落車處（須自行徒步／貼皮登高）",
+      "liftEn": "Top of Family Lift (skinning / bootpack required)",
+      "highlightZh": "喜樂樂三大官方 BC 閘口中地勢最低但地形最頂級嘅出界入口，老手最愛由呢度貼皮上山刷無人深粉；須事前向 Mountain Club 登記並帶雪崩三寶。",
+      "highlightEn": "Kiroro's lowest but highest-reward official BC gate for touring/skinning laps. Requires Mountain Club registration & full avalanche kit.",
+      "gateId": "kiroro-family-gate",
+      "focusCoords": [
+        140.9899,
+        43.06482
+      ]
     }
   ],
   "gates": {
@@ -1448,6 +1468,26 @@
           "elev": "760m",
           "noteZh": "官方 5 大場內非壓雪樹林區；須於 Mountain Center 領臂章及戴頭盔。",
           "noteEn": "5 sanctioned in-bounds tree zones; Mountain Club armband & helmet required."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            140.9899,
+            43.06482
+          ]
+        },
+        "properties": {
+          "id": "kiroro-family-gate",
+          "kind": "gate",
+          "code": "G-F",
+          "nameZh": "Family Lift BC Gate",
+          "nameEn": "Family Lift BC Gate",
+          "elev": "650m",
+          "noteZh": "喜樂樂第 3 個官方 BC 閘口；貼皮登高深粉首選，須事前登記及帶雪崩三寶。",
+          "noteEn": "Kiroro's 3rd official BC gate; touring/avalanche kit & registration required."
         }
       }
     ]
