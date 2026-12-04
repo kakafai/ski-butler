@@ -2520,8 +2520,8 @@
       document.getElementById('resortSpecsGrid').innerHTML = `
         <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
         <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>
-        <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Summit Depth' : '推算山頂積雪'}</div><div class="metric-val">${sDepth}</div><div class="metric-sub">${isEn ? 'Summit' : '山頂'} ${fmtElev(r.summitElev)}</div></div>
-        <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Base Depth' : '推算山腳積雪'}</div><div class="metric-val">${bDepth}</div><div class="metric-sub">${isEn ? 'Base' : '山腳'} ${fmtElev(r.townElev)}</div></div>`;
+        <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Summit Depth' : '推算山頂積雪'}</div><div class="metric-val">${sDepth}</div></div>
+        <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Base Depth' : '推算山腳積雪'}</div><div class="metric-val">${bDepth}</div></div>`;
 
       const camLinks = [
         { titleZh: `${r.nameZh} 官方即時開道與纜車狀態`, titleEn: `${r.nameEn} Official Live Lifts & Runs`, subZh: JP_LIFT_URLS[r.id] ? '直達雪場官網查看當日已開放雪道與運行纜車' : '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: JP_LIFT_URLS[r.id] ? 'Open official resort live lift & trail status page' : 'Check open pistes & lifts on SkiResort.info', url: JP_LIFT_URLS[r.id] || `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` },
