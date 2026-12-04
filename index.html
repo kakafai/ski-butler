@@ -1867,6 +1867,30 @@
                 }
               },
               {
+                id: 'route-highlight-glow',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#f59e0b',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 16, 15, 26],
+                  'line-opacity': 0.55,
+                  'line-blur': 7
+                }
+              },
+              {
+                id: 'route-highlight-line',
+                type: 'line',
+                source: 'ski-route-highlight',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#fde047',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 9.5, 15, 15],
+                  'line-opacity': 0.95,
+                  'line-blur': 1.5
+                }
+              },
+              {
                 id: 'piste-casing',
                 type: 'line',
                 source: 'ski-pistes',
@@ -2013,28 +2037,6 @@
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.44, 13.5, 0.62, 15.5, 0.80],
                   'icon-allow-overlap': true,
                   'icon-ignore-placement': true
-                }
-              },
-              {
-                id: 'route-highlight-glow',
-                type: 'line',
-                source: 'ski-route-highlight',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#38bdf8',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 9, 15, 14],
-                  'line-opacity': 0.45,
-                  'line-blur': 3
-                }
-              },
-              {
-                id: 'route-highlight-line',
-                type: 'line',
-                source: 'ski-route-highlight',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#fde047',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.2, 15, 6.5]
                 }
               },
               {
