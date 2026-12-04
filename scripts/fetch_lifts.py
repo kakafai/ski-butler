@@ -39,8 +39,11 @@ JP_SOURCES = {
 }
 
 
-def fetch_bytes(url):
-    req = urllib.request.Request(url, headers=HEADERS)
+def fetch_bytes(url, lang=None):
+    hdrs = dict(HEADERS)
+    if lang == "ja":
+        hdrs["Accept-Language"] = "ja-JP,ja;q=0.9,en;q=0.5"
+    req = urllib.request.Request(url, headers=hdrs)
     raw = None
     for ctx in (None, UNVERIFIED_SSL):
         try:
@@ -51,9 +54,9 @@ def fetch_bytes(url):
     if raw is None:
         raw = subprocess.check_output([
             "curl", "-fkSSL", "--max-time", "25",
-            "-A", HEADERS["User-Agent"],
-            "-H", f"Accept: {HEADERS['Accept']}",
-            "-H", f"Accept-Language: {HEADERS['Accept-Language']}",
+            "-A", hdrs["User-Agent"],
+            "-H", f"Accept: {hdrs['Accept']}",
+            "-H", f"Accept-Language: {hdrs['Accept-Language']}",
             url,
         ])
     if raw[:2] == b"\x1f\x8b":
@@ -61,12 +64,12 @@ def fetch_bytes(url):
     return raw
 
 
-def fetch_json(url):
-    return json.loads(fetch_bytes(url).decode("utf-8", errors="ignore"))
+def fetch_json(url, lang=None):
+    return json.loads(fetch_bytes(url, lang=lang).decode("utf-8", errors="ignore"))
 
 
-def fetch_html(url):
-    return fetch_bytes(url).decode("utf-8", errors="ignore")
+def fetch_html(url, lang=None):
+    return fetch_bytes(url, lang=lang).decode("utf-8", errors="ignore")
 
 
 def strip_tags(s):
@@ -90,7 +93,7 @@ def infer_status(text):
         "not operating", "suspension of operations", "temporarily suspended",
         "suspended", "suspend", "closed", "close", "coming soon",
         "opening soon", "open soon", "scheduled maintenance",
-        "運休", "営業終了", "休止", "閉鎖", "見合わせ"
+        "運休", "営業終了", "営業時間外", "休止", "閉鎖", "見合わせ"
     ]):
         return "closed"
     if any(k in low for k in [
@@ -198,28 +201,36 @@ def parse_by_known_names(url, area_title, known_lifts, window_size=2):
     return {"source": url, "areas": areas}
 
 
+def fetch_yukiyama_lifts(sid, exclude_ids=(), name_map=None):
+    api_url = f"https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId={sid}"
+    data = fetch_json(api_url)
+    lifts = []
+    for item in data.get("results", []):
+        lid = item.get("id")
+        if lid in exclude_ids:
+            continue
+        name = (name_map or {}).get(lid) or (item.get("name") or "").strip()
+        if not name:
+            continue
+        st_raw = (item.get("status") or "").upper()
+        if st_raw in {"OPEN", "OPERATING", "RUNNING"}:
+            st = "open"
+        elif any(k in st_raw for k in ["SLOW", "STANDBY", "DELAY", "HOLD", "PREP", "PARTIAL"]):
+            st = "standby"
+        else:
+            st = "closed"
+        s_t = (item.get("start_time") or "").strip()
+        e_t = (item.get("end_time") or "").strip()
+        hours = f"{s_t}–{e_t}" if s_t and e_t else "--:--"
+        lifts.append({"name": name, "status": st, "hours": hours})
+    return lifts
+
+
 def parse_niseko():
     url = JP_SOURCES["niseko"]
     areas = []
     for area_name, sid in [("Annupuri", 393), ("Niseko Village", 394), ("Grand Hirafu", 390), ("Hanazono", 379)]:
-        api_url = f"https://web-api.yukiyama.biz/web-api/latest-facility/backward?facilityType=lift&lang=en&skiareaId={sid}"
-        data = fetch_json(api_url)
-        lifts = []
-        for item in data.get("results", []):
-            name = (item.get("name") or "").strip()
-            if not name:
-                continue
-            st_raw = (item.get("status") or "").upper()
-            if st_raw in {"OPEN", "OPERATING", "RUNNING"}:
-                st = "open"
-            elif any(k in st_raw for k in ["SLOW", "STANDBY", "DELAY", "HOLD", "PREP", "PARTIAL"]):
-                st = "standby"
-            else:
-                st = "closed"
-            s_t = (item.get("start_time") or "").strip()
-            e_t = (item.get("end_time") or "").strip()
-            hours = f"{s_t}–{e_t}" if s_t and e_t else "--:--"
-            lifts.append({"name": name, "status": st, "hours": hours})
+        lifts = fetch_yukiyama_lifts(sid)
         if lifts:
             areas.append({"area": area_name, "lifts": lifts})
     return {"source": url, "areas": areas}
@@ -309,37 +320,30 @@ def parse_furano():
         ("Kitanomine Romance #2", ["kitanomine romance", "北の峰第2"]),
         ("Link Lift", ["link lift", "連絡リフト"]),
     ]
-    # Primary: furapuri.com/ski/data.json (real-time JSON backing furapuri.com/ski/)
+    # Primary: furapuri.com/ski/data.json (lgrs array: status 0 = OPEN, 1 = CLOSED, 2 = STANDBY)
     try:
         data = fetch_json("https://furapuri.com/ski/data.json")
-        records = []
-        def walk(node, key_hint=""):
-            if isinstance(node, dict):
-                flat = key_hint + " " + " ".join(f"{k}:{v}" for k, v in node.items() if isinstance(v, (str, int, float, bool)))
-                records.append((flat, node))
-                for k, v in node.items():
-                    if isinstance(v, (dict, list)):
-                        walk(v, str(k))
-            elif isinstance(node, list):
-                for item in node:
-                    walk(item, key_hint)
-        walk(data)
+        lgrs = data.get("lgrs", []) if isinstance(data, dict) else []
         lifts = []
         for nm, aliases in known:
             matched = None
-            for flat, obj in records:
-                flow = flat.lower()
+            for obj in lgrs:
+                if not isinstance(obj, dict):
+                    continue
+                val_txt = " ".join(str(v) for v in obj.values() if isinstance(v, (str, int, float)) and not isinstance(v, bool))
+                flow = val_txt.lower()
+                if "escalator" in flow:
+                    continue
                 if any(al.lower() in flow for al in aliases):
-                    val_txt = " ".join(str(v) for v in obj.values() if isinstance(v, (str, int, float)) and not isinstance(v, bool))
-                    st_vals = [str(obj[k]).strip() for k in obj if any(sk in k.lower() for sk in ("status", "state", "ope", "run", "open", "cond")) and obj[k] is not None]
-                    st_joined = " ".join(st_vals)
-                    if any(v is False or str(v).strip().lower() in {"0", "false", "close", "closed", "運休", "休止", "停止", "営業時間外", "quiet hours", "-"} for v in st_vals):
-                        st = "closed"
-                    elif any(str(v).strip() in {"運行", "運行中", "運転中", "○", "〇"} for v in st_vals) or any(str(v).strip().lower() in {"open", "operating", "running", "true"} for v in st_vals):
+                    st_raw = obj.get("status")
+                    if st_raw == 0 or str(st_raw).strip() == "0":
                         st = "open"
+                    elif st_raw == 2 or str(st_raw).strip() == "2":
+                        st = "standby"
                     else:
-                        st = infer_status(st_joined or val_txt)
-                    matched = {"name": nm, "status": st, "hours": extract_hours(val_txt)}
+                        st = "closed"
+                    hrs = extract_hours(str(obj.get("operating_hours") or val_txt))
+                    matched = {"name": nm, "status": st, "hours": hrs}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
         if lifts:
@@ -394,7 +398,11 @@ def parse_teine():
         raw = fetch_html(url)
     except Exception:
         raw = ""
-    li_blocks = re.findall(r"<li\b[^>]*>[\s\S]*?</li>", raw, flags=re.I)
+    # Exclude course items (list-label__item--zone) so courses like 'HZ-7 Paradise' never collide with lift 'PARADISE'
+    li_blocks = [
+        b for b in re.findall(r'<li\b[^>]*class="[^"]*list-label__item[^"]*"[^>]*>[\s\S]*?</li>', raw, flags=re.I)
+        if "list-label__item--zone" not in b.lower()
+    ] or re.findall(r"<li\b[^>]*>[\s\S]*?</li>", raw, flags=re.I)
     def scan(names):
         out = []
         for target in names:
@@ -456,37 +464,24 @@ def parse_kokusai():
 
 
 def parse_sahoro():
-    known_en = [
-        ("Sahoro gondola", ["サホロゴンドラ"]),
-        ("Sahoro Express", ["サホロエクスプレス"]),
-        ("The first high-speed lift", ["第1高速リフト"]),
-        ("The second high-speed lift", ["第2高速リフト"]),
-        ("Sixth lift", ["第6リフト", "第6シュレップリフト"]),
-        ("Sixth Pearifuto", ["第6ペアリフト"]),
-        ("Seventh lift", ["第7リフト"]),
-        ("Eighth lift", ["第8リフト", "第8高速リフト"]),
-    ]
-    res = parse_with_fallback("sahoro", "Tokachi Sahoro", [k[0] for k in known_en])
-    # Fallback: check Sahoro's Japanese page info notice ("運行リフト：...") if main table is off-hours
-    if not any(l["status"] != "closed" for a in res.get("areas", []) for l in a.get("lifts", [])):
-        try:
-            ja_lines = html_to_lines(fetch_html("https://sahoro-resort.com/winter/ski/course-info"))
-            for ln in ja_lines:
-                m = re.search(r"運行リフト[：:]\s*(.+)", ln)
-                if m:
-                    info_txt = m.group(1)
-                    for lift in res["areas"][0]["lifts"]:
-                        ja_keys = next((jk for ek, jk in known_en if ek == lift["name"]), [])
-                        for jk in ja_keys:
-                            if jk in info_txt:
-                                lift["status"] = "open"
-                                km = re.search(re.escape(jk) + r"[（(]([^）)]+)[）)]", info_txt)
-                                if km:
-                                    lift["hours"] = extract_hours(km.group(1))
-                    break
-        except Exception:
-            pass
-    return res
+    url = JP_SOURCES["sahoro"]
+    en_map = {
+        355: "Sahoro Gondola",
+        394: "Sahoro Express",
+        356: "High-Speed Lift #1",
+        357: "High-Speed Lift #2",
+        359: "Lift #6",
+        360: "Pair Lift #6",
+        361: "Lift #7",
+        362: "Lift #8",
+    }
+    try:
+        lifts = fetch_yukiyama_lifts(381, exclude_ids=(358, 363), name_map=en_map)
+        if lifts:
+            return {"source": url, "areas": [{"area": "Tokachi Sahoro", "lifts": lifts}]}
+    except Exception:
+        pass
+    return {"source": url, "areas": [{"area": "Tokachi Sahoro", "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in en_map.values()]}]}
 
 
 def parse_kamui():

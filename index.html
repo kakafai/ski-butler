@@ -1113,26 +1113,67 @@
       const r = getResort();
       const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
       if (!entry || !entry.areas || !liftName) return 'unknown';
-      const clean = s => (s || '')
+      const preNorm = s => (s || '')
         .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
         .toLowerCase()
         .replace(/羊蹄|yotei/g, 'west')
+        .replace(/サホロ/g, 'sahoro ')
+        .replace(/ペアリフト|ペア/g, ' pair ')
+        .replace(/ゴンドラ/g, ' gondola ')
+        .replace(/ロープウェ[イー]?/g, ' ropeway ')
+        .replace(/エ[クキ]スプレス/g, ' express ')
+        .replace(/\bace family quad #?1\b/g, 'ace family quad')
+        .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
         .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
-        .replace(/\b(gondola|ropeway|chairlift|chair|pair|quad|triple|single|lift|express|swift|high-speed|sixth|seventh|eighth|no)\b/g, m => ({
-          sixth: '6', seventh: '7', eighth: '8'
-        }[m] || ''))
-        .replace(/(ペアリフト|クワッドリフト|クワッド|ゴンドラ|リフト|超高速)/g, ' ');
-      const norm = s => clean(s).replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]/g, '');
-      const tokens = s => clean(s).split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean).sort().join('|');
+        .replace(/\b(?:1st|first)\b/g, ' 1 ')
+        .replace(/\b(?:2nd|second)\b/g, ' 2 ')
+        .replace(/\b(?:3rd|third)\b/g, ' 3 ')
+        .replace(/\b([4-9])th\b/g, ' $1 ')
+        .replace(/\bsixth\b/g, ' 6 ')
+        .replace(/\bseventh\b/g, ' 7 ')
+        .replace(/\beighth\b/g, ' 8 ')
+        .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
+      const isGondola = s => /\b(gondola|ropeway|cable|cabin)\b/.test(preNorm(s));
+      const isPair = s => /\bpair\b/.test(preNorm(s));
+      const getNums = s => (preNorm(s).match(/\d+/g) || []).join(',');
+      const coreWords = s => preNorm(s)
+        .replace(/\b(gondola|ropeway|cable|chairlift|chair|pair|quad|triple|single|sixpack|hooded|lift|express|swift|high-speed|high|speed|person|no)\b/g, ' ')
+        .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
+        .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/)
+        .filter(Boolean);
+      const tokenKey = s => {
+        const w = coreWords(s);
+        if (isPair(s) && w.every(t => /^\d+$/.test(t))) w.push('pair');
+        return w.sort().join('|');
+      };
+      const normKey = s => coreWords(s).join('') + (isPair(s) && coreWords(s).every(t => /^\d+$/.test(t)) ? 'pair' : '');
+
+      const allLifts = [];
+      for (const a of entry.areas) for (const l of a.lifts) allLifts.push(l);
       const aliases = liftName.split(',').map(x => x.trim()).filter(Boolean);
-      for (const a of entry.areas) {
-        for (const l of a.lifts) {
-          const ln = norm(l.name), lt = tokens(l.name);
-          if (!ln) continue;
-          for (const al of aliases) {
-            const tn = norm(al), tt = tokens(al);
-            if (tn.length >= 2 && (ln === tn || ln.includes(tn) || tn.includes(ln) || (lt && lt === tt))) return effectiveLiftStatus(l, r);
-          }
+
+      // Pass 1: Strict exact token/normalized match with gondola-type & digit-set agreement
+      for (const al of aliases) {
+        const tg = isGondola(al), tnum = getNums(al), tt = tokenKey(al), tn = normKey(al);
+        if (!tn) continue;
+        for (const l of allLifts) {
+          if (isGondola(l.name) !== tg || getNums(l.name) !== tnum) continue;
+          if (tokenKey(l.name) === tt || normKey(l.name) === tn) return effectiveLiftStatus(l, r);
+        }
+      }
+      // Pass 2: Subset word match ONLY when gondola-type & digit-set match and no distinguishing modifier conflicts
+      const distinctMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair']);
+      for (const al of aliases) {
+        const tg = isGondola(al), tnum = getNums(al), tw = new Set(coreWords(al));
+        if (!tw.size) continue;
+        for (const l of allLifts) {
+          if (isGondola(l.name) !== tg || getNums(l.name) !== tnum) continue;
+          const lw = new Set(coreWords(l.name));
+          if (!lw.size) continue;
+          const [small, big] = tw.size <= lw.size ? [tw, lw] : [lw, tw];
+          const allIn = [...small].every(w => big.has(w));
+          const extraMod = [...big].some(w => !small.has(w) && distinctMods.has(w));
+          if (allIn && !extraMod) return effectiveLiftStatus(l, r);
         }
       }
       return 'unknown';
