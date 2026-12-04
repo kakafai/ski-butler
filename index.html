@@ -1981,6 +1981,7 @@
             sources: {
               terrain: demSource,
               hillshade: demSource,
+              openfreemap: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
               'ski-pistes': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2011,6 +2012,67 @@
                   'hillshade-shadow-color': '#496b8c',
                   'hillshade-highlight-color': '#ffffff',
                   'hillshade-accent-color': '#8fb0cc'
+                }
+              },
+              {
+                id: 'forest-tint',
+                type: 'fill',
+                source: 'openfreemap',
+                'source-layer': 'landcover',
+                filter: ['==', ['get', 'class'], 'wood'],
+                paint: {
+                  'fill-color': '#8faea4',
+                  'fill-opacity': 0.14
+                }
+              },
+              {
+                id: 'piste-snow-corridor',
+                type: 'line',
+                source: 'ski-pistes',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#edf4fa',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 13, 15, 15, 28],
+                  'line-blur': 2.5,
+                  'line-opacity': 0.92
+                }
+              },
+              {
+                id: 'building-footprint',
+                type: 'fill',
+                source: 'openfreemap',
+                'source-layer': 'building',
+                minzoom: 12.5,
+                paint: {
+                  'fill-color': '#8fa4ba',
+                  'fill-opacity': 0.55
+                }
+              },
+              {
+                id: 'building-outline',
+                type: 'line',
+                source: 'openfreemap',
+                'source-layer': 'building',
+                minzoom: 12.5,
+                paint: {
+                  'line-color': '#475569',
+                  'line-width': 1.0,
+                  'line-opacity': 0.78
+                }
+              },
+              {
+                id: 'building-3d',
+                type: 'fill-extrusion',
+                source: 'openfreemap',
+                'source-layer': 'building',
+                minzoom: 13,
+                filter: ['!=', ['get', 'hide_3d'], true],
+                paint: {
+                  'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#94a8bd'],
+                  'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
+                  'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+                  'fill-extrusion-opacity': 0.92,
+                  'fill-extrusion-vertical-gradient': true
                 }
               },
               {
@@ -2380,6 +2442,46 @@
             ctx.fillStyle = '#fde047';
             ctx.beginPath(); ctx.arc(38, 36, 3.2, 0, Math.PI * 2); ctx.fill();
           }), { pixelRatio: 2 });
+          // Seamless snow-dusted alpine pine pattern for forested slopes
+          const tc = document.createElement('canvas');
+          tc.width = 256; tc.height = 256;
+          const tctx = tc.getContext('2d');
+          const trees = [
+            [24, 28, 1.0], [78, 18, 0.88], [136, 34, 1.08], [198, 22, 0.92], [242, 46, 0.85],
+            [48, 78, 0.95], [108, 70, 1.12], [168, 86, 0.9], [224, 92, 1.05],
+            [18, 128, 0.92], [76, 134, 1.06], [142, 124, 0.86], [194, 142, 1.0], [244, 152, 0.9],
+            [42, 188, 1.1], [104, 196, 0.9], [164, 186, 1.04], [220, 204, 0.94],
+            [26, 238, 0.88], [86, 242, 1.0], [148, 236, 0.95], [206, 246, 0.86]
+          ];
+          const drawPine = (x, y, s) => {
+            tctx.fillStyle = 'rgba(65, 96, 126, 0.34)';
+            tctx.beginPath(); tctx.ellipse(x + 4.5 * s, y + 6.5 * s, 7.5 * s, 4.2 * s, 0.25, 0, Math.PI * 2); tctx.fill();
+            tctx.fillStyle = '#2d4942';
+            tctx.beginPath(); tctx.moveTo(x, y - 11 * s); tctx.lineTo(x + 7.2 * s, y + 5.5 * s); tctx.lineTo(x - 7.2 * s, y + 5.5 * s); tctx.closePath(); tctx.fill();
+            tctx.fillStyle = '#3d6157';
+            tctx.beginPath(); tctx.moveTo(x, y - 12.5 * s); tctx.lineTo(x + 5.5 * s, y + 0.5 * s); tctx.lineTo(x - 5.5 * s, y + 0.5 * s); tctx.closePath(); tctx.fill();
+            tctx.fillStyle = 'rgba(236, 245, 252, 0.72)';
+            tctx.beginPath(); tctx.moveTo(x, y - 12.5 * s); tctx.lineTo(x + 1.8 * s, y - 3.5 * s); tctx.lineTo(x - 4.4 * s, y - 2.5 * s); tctx.closePath(); tctx.fill();
+          };
+          trees.forEach(([tx, ty, ts]) => {
+            for (const dx of [-256, 0, 256]) {
+              for (const dy of [-256, 0, 256]) {
+                if (tx + dx > -24 && tx + dx < 280 && ty + dy > -24 && ty + dy < 280) drawPine(tx + dx, ty + dy, ts);
+              }
+            }
+          });
+          pisteMapInstance.addImage('snow-trees-pattern', tctx.getImageData(0, 0, 256, 256), { pixelRatio: 2 });
+          pisteMapInstance.addLayer({
+            id: 'forest-trees',
+            type: 'fill',
+            source: 'openfreemap',
+            'source-layer': 'landcover',
+            filter: ['==', ['get', 'class'], 'wood'],
+            paint: {
+              'fill-pattern': 'snow-trees-pattern',
+              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.38, 12.2, 0.85, 15, 0.92]
+            }
+          }, 'piste-snow-corridor');
           pisteMapReady = true;
           updatePisteMap();
         });
