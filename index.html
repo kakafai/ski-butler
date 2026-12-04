@@ -2481,6 +2481,13 @@
       return null;
     }
 
+    function liftTypeSvg(isGond) {
+      if (isGond) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2v4m-4-4h8" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="7" width="15" height="13" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.7"/><rect x="7" y="9.5" width="10" height="5.5" rx="1.5" fill="#38bdf8" opacity="0.85"/><path d="M6 17.2h12" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2.2h3.2c.8 0 1.3.6 1.1 1.4l-.8 3.2c-.2.6-.7 1-1.3 1H12" stroke="#fb923c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.8" cy="2.2" r="1.3" fill="#e2e8f0"/><path d="M8 8.2h8c1.3 0 2.2 1 2 2.3l-.9 5.5c-.2 1.1-1.1 1.8-2.2 1.8H9.1c-1.1 0-2-.7-2.2-1.8L6 10.5c-.2-1.3.7-2.3 2-2.3z" stroke="#e2e8f0" stroke-width="1.6"/><rect x="8.2" y="13" width="7.6" height="3.4" rx="1.2" fill="#fb923c"/><path d="M7.2 15.5h9.6M9.5 15.5v5.3M14.5 15.5v5.3M7.5 21h9" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+    }
+
     function toggleSelectLift(key) {
       selectedLiftKey = (selectedLiftKey === key) ? null : key;
       renderLiftStatus();
@@ -2516,7 +2523,7 @@
           const km = calcLineKm(coords);
           activeGatePopup = new maplibregl.Popup({ offset: 10, maxWidth: '260px' })
             .setLngLat(mid)
-            .setHTML(`<div class="ml-pop-title">${feat.properties.kind === 'gondola' ? '🚡' : '🪑'} ${apiName}</div><div class="ml-pop-sub">${km ? km.toFixed(1) + ' km' : ''}</div>`)
+            .setHTML(`<div class="ml-pop-title">${liftTypeSvg(feat.properties.kind === 'gondola')} ${apiName}</div><div class="ml-pop-sub">${km ? km.toFixed(1) + ' km' : ''}</div>`)
             .addTo(pisteMapInstance);
           activeGatePopup.on('close', () => { activeGatePopup = null; clearRouteHighlight(true); });
         }
@@ -2640,7 +2647,7 @@
             displayName: fmtLiftName(l.name),
             st,
             hours: (l.hours && l.hours !== '--:--') ? l.hours : '',
-            icon: isGond ? '🚡' : '🪑',
+            icon: liftTypeSvg(isGond),
             kmTxt: km >= 0.15 ? `${km.toFixed(1)}km` : '',
             feat
           });
