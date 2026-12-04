@@ -1,0 +1,96 @@
+{
+  "resortId": "kokusai",
+  "routes": [
+    {
+      "id": "kokusai-forest-marchen",
+      "category": "scenic",
+      "badgeZh": "📸 3.6km 長滑",
+      "badgeEn": "📸 3.6km Cruise",
+      "level": "green",
+      "levelZh": "初級 · Max 12° · 3,600m",
+      "levelEn": "Beginner · Max 12° · 3,600m",
+      "nameZh": "山頂林間童話長滑 · Forest → Märchen",
+      "nameEn": "Summit Forest Cruise · Forest → Märchen",
+      "liftZh": "Sky Cabin 8 纜車（直達 1,100m 山頂）",
+      "liftEn": "Sky Cabin 8 Gondola (1,100m summit)",
+      "highlightZh": "1.2km Forest 林間道接 2.4km Märchen 童話道，全長 3.6km 坡度平緩（平均 8°），穿越白樺與針葉林，係新手同打卡影相首選。",
+      "highlightEn": "1.2km Forest Trail into 2.4km Märchen Trail — a gentle 3.6km (8° avg) scenic cruise through snow-laden birch and pine trees.",
+      "returnZh": "直落山腳搭 Sky Cabin 8 纜車返山頂，或中段搭 Marchen #1 連刷。",
+      "returnEn": "Loops back via Sky Cabin 8 Gondola from the base or Marchen #1 mid-mountain.",
+      "pisteMatch": ["Forest Trail", "林間", "Märchen Trail", "メルヘン"],
+      "focusCoords": [141.06771, 43.07789]
+    },
+    {
+      "id": "kokusai-woody-family",
+      "category": "scenic",
+      "badgeZh": "⛷️ 百米超闊道",
+      "badgeEn": "⛷️ 100m+ Wide",
+      "level": "red",
+      "levelZh": "中級 · Max 20° · 2,800m",
+      "levelEn": "Intermediate · Max 20° · 2,800m",
+      "nameZh": "百米闊道順暢刻滑 · Woody → Family",
+      "nameEn": "Wide Carving Cruise · Woody → Family",
+      "liftZh": "Sky Cabin 8 纜車 或 Woody Pair",
+      "liftEn": "Sky Cabin 8 Gondola or Woody Pair",
+      "highlightZh": "先滑 1.2km 坡面流暢嘅 Woody（設小型公園），再直插闊度超過 100 米嘅 Family 大斜坡，視野開揚、極適合練大彎刻滑。",
+      "highlightEn": "Smooth 1.2km Woody Trail feeding into the 100m-wide Family Trail — wide open visibility and consistent pitch for big carving turns.",
+      "returnZh": "直達山腳纜車站，搭 Sky Cabin 8 一程返頂。",
+      "returnEn": "Drops straight to Sky Cabin 8 Gondola base for effortless laps.",
+      "pisteMatch": ["Woody Trail", "ウッデイー", "Family Trail", "ファミリ"],
+      "focusCoords": [141.0678, 43.07662]
+    },
+    {
+      "id": "kokusai-downhill",
+      "category": "scenic",
+      "badgeZh": "❄️ 豪雪急坡",
+      "badgeEn": "❄️ Deep Steep",
+      "level": "black",
+      "levelZh": "高級 · Max 30° · 2,200m",
+      "levelEn": "Advanced · Max 30° · 2,200m",
+      "nameZh": "2.2km 豪雪直衝 · Downhill Trail",
+      "nameEn": "2.2km Powder Charge · Downhill Trail",
+      "liftZh": "Sky Cabin 8 纜車（1,100m 山頂）",
+      "liftEn": "Sky Cabin 8 Gondola (1,100m summit)",
+      "highlightZh": "札幌國際最刺激嘅 2.2km 高級主線（最大 30°），沿纜車線直落，豪雪日保留部分非壓雪粉雪面，爽度爆燈。",
+      "highlightEn": "Kokusai's signature 2.2km advanced run (30° max) directly under the gondola, with ungroomed powder edges on storm days.",
+      "returnZh": "滑到底即返 Sky Cabin 8 纜車站，效率極高。",
+      "returnEn": "Feeds straight back to Sky Cabin 8 Gondola base.",
+      "pisteMatch": ["Downhill", "ダウンヒル"],
+      "focusCoords": [141.0695, 43.0705]
+    },
+    {
+      "id": "kokusai-boundary-rule",
+      "category": "gate",
+      "badgeZh": "🟠 場界／粉雪簡介",
+      "badgeEn": "🟠 Boundary / Pow Info",
+      "level": "orange",
+      "levelZh": "1,100m 山頂 · 官方嚴禁越界（無 BC Gate）",
+      "levelEn": "1,100m Summit · Strictly In-Bounds Only",
+      "nameZh": "札幌國際場界規定（無官方 BC Gate）",
+      "nameEn": "Sapporo Kokusai Boundary Rules (No BC Gate)",
+      "liftZh": "Sky Cabin 8／Echo Quad 山頂（1,100m）",
+      "liftEn": "Sky Cabin 8 / Echo Quad top (1,100m)",
+      "highlightZh": "札幌國際唔設官方出界 Gate，官網明確禁止跨越繩網進入樹林或禁滑區（違規搜救費用全數自負）；想合法爽滑深粉建議主攻山頂 Echo（Max 22°）及 Downhill 非壓雪邊線。",
+      "highlightEn": "No official BC gates — crossing ropes into trees or restricted zones is strictly prohibited (full rescue costs charged). For legal deep powder, lap upper Echo & Downhill edges.",
+      "gateId": "kokusai-boundary-rule",
+      "focusCoords": [141.05911, 43.06889]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [141.05911, 43.06889] },
+        "properties": {
+          "id": "kokusai-boundary-rule",
+          "kind": "gate",
+          "code": "1100m",
+          "nameZh": "山頂場界提示（嚴禁越界）",
+          "nameEn": "Summit Boundary (No Off-Piste)",
+          "elev": "1,100m"
+        }
+      }
+    ]
+  }
+}

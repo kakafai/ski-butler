@@ -1,0 +1,125 @@
+{
+  "resortId": "furano",
+  "routes": [
+    {
+      "id": "furano-technical-sailer",
+      "category": "scenic",
+      "badgeZh": "📸 大雪山全景",
+      "badgeEn": "📸 Daisetsuzan View",
+      "level": "red",
+      "levelZh": "中級 · Max 23° · 3,500m",
+      "levelEn": "Intermediate · Max 23° · 3,500m",
+      "nameZh": "山頂全景直落山腳 · Technical → Sailer",
+      "nameEn": "Summit-to-Base Panorama · Technical → Sailer",
+      "liftZh": "Furano Ropeway 轉 Downhill Romance #3（直達 1,074m 山頂）",
+      "liftEn": "Furano Ropeway to Downhill Romance #3 (1,074m summit)",
+      "highlightZh": "由富良野區最高點俯瞰富良野盆地同十勝岳連峰，順接寬闊壓雪 Sailer 一氣呵成滑到山腳，係練刻滑走刃同影大雪山全景嘅皇牌路線。",
+      "highlightEn": "Sweeping views of Furano Basin and the Tokachidake peaks from 1,074m, flowing directly into the wide, carving-friendly Sailer run to the base.",
+      "returnZh": "山腳直接搭 Furano Ropeway 或 Furano Downhill Swift #1 返山上。",
+      "returnEn": "Lap back via Furano Ropeway or Furano Downhill Swift #1.",
+      "pisteMatch": ["Technical", "テクニカル", "Sailer", "ザイラー"],
+      "focusCoords": [142.33342, 43.3269]
+    },
+    {
+      "id": "furano-ladies-rinkan",
+      "category": "scenic",
+      "badgeZh": "🏅 世界盃＋林間",
+      "badgeEn": "🏅 World Cup + Trees",
+      "level": "red",
+      "levelZh": "初中級 · Max 26° · 3,200m",
+      "levelEn": "Beg–Int · Max 26° · 3,200m",
+      "nameZh": "北之峰經典長滑 · Ladies Downhill → Rinkan",
+      "nameEn": "Kitanomine Classic · Ladies Downhill → Rinkan",
+      "liftZh": "Kitanomine Gondola（北之峰區 937m 山頂）",
+      "liftEn": "Kitanomine Gondola (937m Kitanomine summit)",
+      "highlightZh": "前半段係曾舉辦 FIS 世界盃嘅 Ladies Downhill 視野極開揚，中段無縫接入林間 Rinkan 舒緩長滑落山，景觀同節奏變化極佳。",
+      "highlightEn": "Starts on the wide former FIS World Cup Ladies Downhill before winding smoothly through the scenic tree-lined Rinkan course.",
+      "returnZh": "尾段接 Azeria／Family 返北之峰纜車站。",
+      "returnEn": "Finishes via Azeria / Family back to Kitanomine Gondola base.",
+      "pisteMatch": ["Ladies Downhill", "レディースダウンヒル", "Rinkan", "林間"],
+      "focusCoords": [142.33625, 43.34107]
+    },
+    {
+      "id": "furano-spies-carving",
+      "category": "scenic",
+      "badgeZh": "⛷️ 寬道刻滑",
+      "badgeEn": "⛷️ Wide Carving",
+      "level": "red",
+      "levelZh": "初中級 · Max 21° · 2,800m",
+      "levelEn": "Beg–Int · Max 21° · 2,800m",
+      "nameZh": "富良野寬道暢滑 · Spies → Prince",
+      "nameEn": "Furano Wide Groomer · Spies → Prince",
+      "liftZh": "Furano Ropeway（101 人大纜車）",
+      "liftEn": "Furano Ropeway (101-person aerial tram)",
+      "highlightZh": "落大纜車後沿 Spies 寬闊雪道一路暢快走刃，中下段坡度平緩、雪質乾爽，適合熱身或連刷高效率長距離。",
+      "highlightEn": "Wide, consistently pitched dry-powder groomer straight off the Ropeway — ideal for rhythmic carving and fast laps.",
+      "returnZh": "直達新富良野王子大飯店門前，可接 Prince Romance 或搭返大纜車。",
+      "returnEn": "Drops right to New Furano Prince Hotel base for Ropeway or Prince Romance laps.",
+      "pisteMatch": ["Spies", "スピース", "Prince", "プリンス"],
+      "focusCoords": [142.3369, 43.32419]
+    },
+    {
+      "id": "furano-bc-gate",
+      "category": "gate",
+      "badgeZh": "🟠 BC 入口簡介",
+      "badgeEn": "🟠 BC Access Info",
+      "level": "orange",
+      "levelZh": "1,074m 山頂指定出入口 · 出界野雪",
+      "levelEn": "1,074m Summit Access Point · Backcountry",
+      "nameZh": "富良野山頂 BC 指定出入口",
+      "nameEn": "Furano Summit Backcountry Access Point",
+      "liftZh": "Downhill Romance #3 落車點（山頂 1,074m）",
+      "liftEn": "Downhill Romance #3 top station (1,074m)",
+      "highlightZh": "官方規定離開管理區域必須經指定出入口、事前於巡邏隊提交登山屆並除板步行出界；須自備雪崩三寶，建議跟當地嚮導。",
+      "highlightEn": "Official resort rules require filing a climbing report at Ski Patrol, using designated access points with skis removed, and carrying full avalanche gear.",
+      "gateId": "furano-bc-gate",
+      "focusCoords": [142.31925, 43.32432]
+    },
+    {
+      "id": "furano-premium-zone",
+      "category": "gate",
+      "badgeZh": "🌲 非壓雪粉雪區",
+      "badgeEn": "🌲 Ungroomed Powder",
+      "level": "orange",
+      "levelZh": "937m 北之峰山頂 · Max 29° 非壓雪",
+      "levelEn": "937m Kitanomine Summit · Max 29° Ungroomed",
+      "nameZh": "Premium Zone（場內官方非壓雪粉雪區）",
+      "nameEn": "Premium Zone (In-Bounds Ungroomed Powder)",
+      "liftZh": "Kitanomine Gondola 落車即達",
+      "liftEn": "Direct off Kitanomine Gondola top",
+      "highlightZh": "富良野場內最具代表性嘅非壓雪急坡（800m／落差 320m），乾粉日積雪極深、唔使出界都玩到極致粉雪；只限高級玩家。",
+      "highlightEn": "Furano's premier in-bounds ungroomed face (800m, 320m drop, 29° max) — deep inland dry powder without leaving resort boundaries. Experts only.",
+      "gateId": "furano-premium-zone",
+      "focusCoords": [142.32618, 43.33693]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [142.31925, 43.32432] },
+        "properties": {
+          "id": "furano-bc-gate",
+          "kind": "gate",
+          "code": "GATE",
+          "nameZh": "富良野山頂 BC 出入口",
+          "nameEn": "Furano Summit BC Access",
+          "elev": "1,074m"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": { "type": "Point", "coordinates": [142.32618, 43.33693] },
+        "properties": {
+          "id": "furano-premium-zone",
+          "kind": "tree",
+          "code": "POW",
+          "nameZh": "Premium Zone 非壓雪區",
+          "nameEn": "Premium Zone (Ungroomed)",
+          "elev": "937m"
+        }
+      }
+    ]
+  }
+}
