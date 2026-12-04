@@ -1944,7 +1944,17 @@
       try { return JSON.parse(v); } catch { return null; }
     }
 
-    function fitPointsOnPisteMap(pts, maxZoom = 14.1) {
+    function calcPathUphillBearing(pathPts) {
+      if (!Array.isArray(pathPts) || pathPts.length < 2) return null;
+      const pTop = pathPts[0], pBot = pathPts[pathPts.length - 1];
+      const cosL = Math.cos(((pTop[1] + pBot[1]) / 2) * Math.PI / 180);
+      const dx = (pTop[0] - pBot[0]) * cosL;
+      const dy = pTop[1] - pBot[1];
+      if (Math.hypot(dx, dy) < 1e-5) return null;
+      return ((Math.atan2(dx, dy) * 180 / Math.PI) + 360) % 360;
+    }
+
+    function fitPointsOnPisteMap(pts, maxZoom = 14.1, customBearing = null, customPitch = null) {
       if (!pisteMapInstance || !pisteMapReady || !pts || !pts.length) return;
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       pts.forEach(pt => {
@@ -1954,15 +1964,16 @@
       });
       if (!isFinite(minLon)) return;
       const r = getResort();
-      const bearing = pisteMode === '3d' ? calcUphillBearing(r, pisteGeoCache[r.id]) : 0;
+      const bearing = pisteMode === '3d' ? (customBearing != null ? customBearing : calcUphillBearing(r, pisteGeoCache[r.id])) : 0;
+      const pitch = pisteMode === '3d' ? (customPitch != null ? customPitch : 32) : 0;
       const padLon = Math.max(0.0012, (maxLon - minLon) * 0.22);
       const padLat = Math.max(0.0012, (maxLat - minLat) * 0.22);
       pisteMapInstance.fitBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]], {
-        padding: { top: 82, bottom: 64, left: 48, right: 48 },
-        pitch: pisteMode === '3d' ? 30 : 0,
+        padding: { top: 76, bottom: 58, left: 44, right: 44 },
+        pitch,
         bearing,
         maxZoom,
-        duration: 620
+        duration: 720
       });
     }
 
@@ -2005,7 +2016,8 @@
         syncClearBtn();
         if (!skipFit) {
           const pts = [lngLat, ...(zonePoly || []), ...(returnPath || [])];
-          fitPointsOnPisteMap(pts, 13.9);
+          const gBear = calcPathUphillBearing(returnPath);
+          fitPointsOnPisteMap(pts, 14.0, gBear, 42);
         }
       }
 
@@ -2058,7 +2070,8 @@
         fitPointsOnPisteMap(pts, 13.8);
       } else if ((zPoly && zPoly.length >= 4) || (rPath && rPath.length >= 2)) {
         const pts = [...(gFeat ? [gFeat.geometry.coordinates] : []), ...(zPoly || []), ...(rPath || [])];
-        fitPointsOnPisteMap(pts, 13.9);
+        const gBear = calcPathUphillBearing(rPath);
+        fitPointsOnPisteMap(pts, 14.0, gBear, 42);
       } else if (rt.focusCoords) {
         pisteMapInstance.easeTo({
           center: rt.focusCoords,
