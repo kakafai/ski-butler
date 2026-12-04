@@ -1658,7 +1658,9 @@
       const bundle = pisteGeoCache[r.id];
       const bearing = pisteMode === '3d' ? calcUphillBearing(r, bundle) : 0;
       const hiFeats = [];
-      if (bundle && bundle.pistes && rt.pisteMatch && rt.pisteMatch.length) {
+      if (rt.path && rt.path.length >= 2) {
+        hiFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: rt.path }, properties: {} });
+      } else if (bundle && bundle.pistes && rt.pisteMatch && rt.pisteMatch.length) {
         bundle.pistes.features.forEach(f => {
           const nm = (f.properties.name || '').toLowerCase();
           if (rt.pisteMatch.some(k => nm.includes(k.toLowerCase()))) hiFeats.push(f);
