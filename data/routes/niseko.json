@@ -2452,55 +2452,55 @@
       "levelEn": "1,050m Annupuri West · L-ji Gate",
       "nameZh": "Gate 1（L-ji Gate · 安努普利）",
       "nameEn": "Gate 1 (L-ji Gate · Annupuri)",
-      "liftZh": "Annupuri Gondola / Jumbo #3 落車處",
-      "liftEn": "Top of Annupuri Gondola / Jumbo #3",
+      "liftZh": "Jumbo Pair #4 中段右側（1,050m）",
+      "liftEn": "Mid-way up Jumbo Pair #4, skier's right (1,050m)",
       "highlightZh": "通往安努普利西側前景樹林（Osawa 區）；切勿滑入谷底或對面雪簷坡面，須遵守 Niseko Rules 及帶雪崩三寶。",
       "highlightEn": "Access to Annupuri's west foreground trees. Stay out of the valley bottom and opposite cornice slopes; full avalanche kit required.",
       "gateId": "niseko-g1",
       "focusCoords": [
-        140.66048,
-        42.86455
+        140.66054,
+        42.86641
       ],
       "returnZh": "↩ 返場方向：切返 Annupuri 山腳（勿落 Osawa 谷底）",
       "returnEn": "↩ Return: Cut back to Annupuri Base (stay out of Osawa valley)",
       "zonePoly": [
         [
-          140.66048,
-          42.86455
+          140.66054,
+          42.86641
         ],
         [
           140.6545,
-          42.8642
+          42.8658
         ],
         [
           140.6485,
-          42.8605
+          42.8615
         ],
         [
-          140.6462,
-          42.855
+          140.6468,
+          42.8562
         ],
         [
-          140.6495,
-          42.8535
+          140.6502,
+          42.8548
         ],
         [
-          140.6555,
-          42.8595
+          140.6562,
+          42.8608
         ],
         [
-          140.66048,
-          42.86455
+          140.66054,
+          42.86641
         ]
       ],
       "returnPath": [
         [
-          140.6535,
-          42.8605
+          140.654,
+          42.862
         ],
         [
-          140.6488,
-          42.8555
+          140.6495,
+          42.8562
         ],
         [
           140.6479,
@@ -2524,45 +2524,45 @@
       "highlightEn": "Top of Annupuri leading to the summit hike and Back Bowl. Stay above 1,150m when traversing; avalanche gear mandatory.",
       "gateId": "niseko-g2",
       "focusCoords": [
-        140.66156,
-        42.86883
+        140.66101,
+        42.86865
       ],
       "returnZh": "↩ 返場方向：南側落 Annupuri／北側切返 Hanazono",
       "returnEn": "↩ Return: South to Annupuri Base or north traverse to Hanazono",
       "zonePoly": [
         [
-          140.66156,
-          42.86883
+          140.66101,
+          42.86865
         ],
         [
-          140.654,
-          42.8715
+          140.6538,
+          42.8712
         ],
         [
-          140.6495,
-          42.8675
+          140.6492,
+          42.8672
         ],
         [
           140.6525,
           42.8625
         ],
         [
-          140.659,
-          42.8645
+          140.6588,
+          42.8648
         ],
         [
-          140.66156,
-          42.86883
+          140.66101,
+          42.86865
         ]
       ],
       "returnPath": [
         [
-          140.6545,
+          140.6542,
           42.867
         ],
         [
-          140.652,
-          42.86
+          140.6515,
+          42.8595
         ],
         [
           140.6479,
@@ -2586,35 +2586,35 @@
       "highlightEn": "Niseko's flagship summit gate for Mt. Annupuri (1,308m), Higashi-One, and North Face bowls. Check daily avalanche report & carry full kit.",
       "gateId": "niseko-g3",
       "focusCoords": [
-        140.66246,
-        42.87167
+        140.66237,
+        42.87185
       ],
       "returnZh": "↩ 返場方向：沿東尾根／花園側落 Hanazono Base",
       "returnEn": "↩ Return: Descend East Ridge / Higashi-One back to Hanazono Base",
       "zonePoly": [
         [
-          140.66246,
-          42.87167
+          140.66237,
+          42.87185
         ],
         [
           140.6575,
-          42.8765
+          42.8768
         ],
         [
-          140.6635,
+          140.6638,
           42.8825
         ],
         [
-          140.6715,
-          42.881
+          140.6712,
+          42.8808
         ],
         [
-          140.6675,
-          42.8735
+          140.6672,
+          42.8736
         ],
         [
-          140.66246,
-          42.87167
+          140.66237,
+          42.87185
         ]
       ],
       "returnPath": [
@@ -2652,41 +2652,41 @@
       "highlightEn": "Typically opens 60 min after G3 for Higashi-One and Fujiwara-no-Sawa. High cornice hazard — never enter when closed.",
       "gateId": "niseko-g4",
       "focusCoords": [
-        140.6648,
-        42.8726
+        140.6634,
+        42.87245
       ],
       "returnZh": "↩ 返場方向：經藤原之澤下段接返 Hanazono #1 / Base",
       "returnEn": "↩ Return: Exit lower Fujiwara-no-Sawa back to Hanazono Base",
       "zonePoly": [
         [
-          140.6648,
-          42.8726
+          140.6634,
+          42.87245
         ],
         [
-          140.666,
-          42.8795
+          140.6652,
+          42.8792
         ],
         [
-          140.675,
-          42.884
+          140.6742,
+          42.8835
         ],
         [
-          140.6805,
-          42.881
+          140.6798,
+          42.8805
         ],
         [
-          140.6715,
-          42.8745
+          140.6708,
+          42.8742
         ],
         [
-          140.6648,
-          42.8726
+          140.6634,
+          42.87245
         ]
       ],
       "returnPath": [
         [
-          140.672,
-          42.8795
+          140.6712,
+          42.879
         ],
         [
           140.6835,
@@ -2714,15 +2714,15 @@
       "highlightEn": "Hanazono summit gate into lower Higashi-One. Avoid traversing onto Higashi-One whenever G3/G4 are closed due to unstable cornices.",
       "gateId": "niseko-g5",
       "focusCoords": [
-        140.66767,
-        42.87309
+        140.66731,
+        42.87307
       ],
       "returnZh": "↩ 返場方向：落花園側接 Hanazono #2 / #1 返山腳",
       "returnEn": "↩ Return: Rejoin Hanazono courses to Hanazono #1 / Base",
       "zonePoly": [
         [
-          140.66767,
-          42.87309
+          140.66731,
+          42.87307
         ],
         [
           140.6695,
@@ -2737,12 +2737,12 @@
           42.882
         ],
         [
-          140.6765,
-          42.8765
+          140.6762,
+          42.8764
         ],
         [
-          140.66767,
-          42.87309
+          140.66731,
+          42.87307
         ]
       ],
       "returnPath": [
@@ -2770,47 +2770,51 @@
       "levelEn": "790m Lower Annupuri · Ee-sawa Gate",
       "nameZh": "Gate 7（Ee-sawa Gate · 安努普利）",
       "nameEn": "Gate 7 (Ee-sawa Gate · Annupuri)",
-      "liftZh": "Jumbo Quad #1 / S-ji 滑落右側",
-      "liftEn": "Skier's right off S-ji / Jumbo Quad #1",
+      "liftZh": "Jumbo Pair #2 落車處右側（790m）",
+      "liftEn": "Top of Jumbo Pair #2, skier's right (790m)",
       "highlightZh": "通往 Ee-sawa 疏林碗，滑行後可接返安努普利或藻岩方向；嚴禁越繩滑入下方湯之澤（Yu-no-Sawa）永久禁區。",
       "highlightEn": "Access to Ee-sawa trees toward Moiwa/Annupuri. Strictly prohibited to enter the Yu-no-Sawa permanent off-limits zone below.",
       "gateId": "niseko-g7",
       "focusCoords": [
-        140.65229,
-        42.85667
+        140.65867,
+        42.85951
       ],
       "returnZh": "↩ 返場方向：靠右切返 Annupuri 山腳（避開湯之澤禁區）",
       "returnEn": "↩ Return: Cut back to Annupuri Base (avoid Yu-no-Sawa below)",
       "zonePoly": [
         [
-          140.65229,
-          42.85667
+          140.65867,
+          42.85951
         ],
         [
-          140.6465,
-          42.856
+          140.6525,
+          42.8588
         ],
         [
-          140.6435,
-          42.852
+          140.6472,
+          42.8548
         ],
         [
-          140.646,
-          42.8485
+          140.6485,
+          42.8505
         ],
         [
-          140.6495,
-          42.851
+          140.6535,
+          42.8538
         ],
         [
-          140.65229,
-          42.85667
+          140.65867,
+          42.85951
         ]
       ],
       "returnPath": [
         [
-          140.6475,
-          42.853
+          140.652,
+          42.8555
+        ],
+        [
+          140.649,
+          42.8515
         ],
         [
           140.6479,
@@ -2828,51 +2832,51 @@
       "levelEn": "950m Mid Annupuri · Hachi-ban Gate",
       "nameZh": "Gate 8（Hachi-ban Gate · 大澤下段）",
       "nameEn": "Gate 8 (Hachi-ban Gate · Lower Osawa)",
-      "liftZh": "Jumbo Pair #2 / #3 銜接",
-      "liftEn": "Accessed via Jumbo Pair #2 / #3",
+      "liftZh": "Annupuri Gondola / Jumbo #3 落車處右側（950m）",
+      "liftEn": "Top of Annupuri Gondola / Jumbo #3, skier's right (950m)",
       "highlightZh": "進入大澤（Osawa）下段樹林區；只宜滑前景樹林，切勿橫切至對面雪簷峭壁（歷史雪崩多發點）。",
       "highlightEn": "Access to lower Osawa trees. Stay in the foreground woods and never traverse to the opposite cornice wall.",
       "gateId": "niseko-g8",
       "focusCoords": [
-        140.65619,
-        42.86006
+        140.65955,
+        42.86387
       ],
       "returnZh": "↩ 返場方向：沿大澤前景樹林直落 Annupuri Base",
       "returnEn": "↩ Return: Ride foreground Osawa trees back to Annupuri Base",
       "zonePoly": [
         [
-          140.65619,
-          42.86006
+          140.65955,
+          42.86387
         ],
         [
-          140.6505,
-          42.8595
-        ],
-        [
-          140.646,
-          42.8548
+          140.6535,
+          42.8632
         ],
         [
           140.6478,
-          42.8512
+          42.8582
         ],
         [
-          140.6525,
-          42.8555
+          140.6495,
+          42.8542
         ],
         [
-          140.65619,
-          42.86006
+          140.6552,
+          42.8592
+        ],
+        [
+          140.65955,
+          42.86387
         ]
       ],
       "returnPath": [
         [
-          140.6505,
-          42.8565
+          140.6532,
+          42.8598
         ],
         [
-          140.6485,
-          42.852
+          140.6498,
+          42.8548
         ],
         [
           140.6479,
@@ -2886,59 +2890,59 @@
       "badgeZh": "🟠 Niseko Rules",
       "badgeEn": "🟠 Niseko Rules",
       "level": "orange",
-      "levelZh": "730m 花園北側 · Waterfall Gate",
-      "levelEn": "730m Hanazono North · Waterfall Gate",
+      "levelZh": "730m 花園與比羅夫之間 · Waterfall Gate",
+      "levelEn": "730m Between Hanazono & Hirafu · Waterfall Gate",
       "nameZh": "Gate 9（Waterfall Gate · 花園瀑布谷）",
       "nameEn": "Gate 9 (Waterfall Gate · Hanazono)",
-      "liftZh": "Hanazono #1 / Symphony Gondola 銜接",
-      "liftEn": "Accessed via Hanazono #1 / Symphony Gondola",
+      "liftZh": "Hanazono Quad #2 落車處向左短步（730m）",
+      "liftEn": "Short walk left from top of Hanazono Quad #2 (730m)",
       "highlightZh": "花園北側深谷閘口，須待大雪完全覆蓋瀑布先會開放；滑行後務必及早切返雪道，避免誤入狹窄深谷受困。",
       "highlightEn": "Opens only after deep snow buries the waterfall. Cut back toward the groomed course early before the gully narrows.",
       "gateId": "niseko-g9",
       "focusCoords": [
-        140.68404,
-        42.88559
+        140.6774,
+        42.8772
       ],
-      "returnZh": "↩ 返場方向：及早向右切返 Silver Dream 落 Hanazono Base",
-      "returnEn": "↩ Return: Cut right early onto Silver Dream to Hanazono Base",
+      "returnZh": "↩ 返場方向：及早切返 Hirafu Holiday 道或落 Hanazono Base",
+      "returnEn": "↩ Return: Cut early onto Hirafu Holiday run or down to Hanazono Base",
       "zonePoly": [
         [
-          140.68404,
-          42.88559
+          140.6774,
+          42.8772
         ],
         [
-          140.682,
-          42.89
+          140.6795,
+          42.8742
         ],
         [
-          140.6895,
-          42.8935
-        ],
-        [
-          140.695,
-          42.8915
+          140.6865,
+          42.8745
         ],
         [
           140.6905,
-          42.887
+          42.878
         ],
         [
-          140.68404,
-          42.88559
+          140.684,
+          42.8798
+        ],
+        [
+          140.6774,
+          42.8772
         ]
       ],
       "returnPath": [
         [
-          140.688,
-          42.8902
+          140.6825,
+          42.8762
         ],
         [
-          140.6945,
-          42.8912
+          140.6895,
+          42.8758
         ],
         [
-          140.6992,
-          42.8917
+          140.696,
+          42.8686
         ]
       ]
     },
@@ -2958,18 +2962,18 @@
       "highlightEn": "Official 930m gate into the avalanche-controlled Mizuno-no-Sawa Limited Access Area — opens only when patrol deems avalanche risk low.",
       "gateId": "niseko-g11",
       "focusCoords": [
-        140.66726,
-        42.86567
+        140.66765,
+        42.8659
       ],
       "returnZh": "↩ 返場方向：經水野之澤下段匯入 Niseko Village Base",
       "returnEn": "↩ Return: Exit lower Mizuno-no-Sawa to Niseko Village Gondola",
       "zonePoly": [
         [
-          140.66726,
-          42.86567
+          140.66765,
+          42.8659
         ],
         [
-          140.673,
+          140.6732,
           42.8635
         ],
         [
@@ -2989,8 +2993,8 @@
           42.8595
         ],
         [
-          140.66726,
-          42.86567
+          140.66765,
+          42.8659
         ]
       ],
       "returnPath": [
@@ -3079,8 +3083,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66048,
-            42.86455
+            140.66054,
+            42.86641
           ]
         },
         "properties": {
@@ -3096,42 +3100,42 @@
           "returnLabelEn": "↩ Return: Cut back to Annupuri Base (stay out of Osawa valley)",
           "zonePoly": [
             [
-              140.66048,
-              42.86455
+              140.66054,
+              42.86641
             ],
             [
               140.6545,
-              42.8642
+              42.8658
             ],
             [
               140.6485,
-              42.8605
+              42.8615
             ],
             [
-              140.6462,
-              42.855
+              140.6468,
+              42.8562
             ],
             [
-              140.6495,
-              42.8535
+              140.6502,
+              42.8548
             ],
             [
-              140.6555,
-              42.8595
+              140.6562,
+              42.8608
             ],
             [
-              140.66048,
-              42.86455
+              140.66054,
+              42.86641
             ]
           ],
           "returnPath": [
             [
-              140.6535,
-              42.8605
+              140.654,
+              42.862
             ],
             [
-              140.6488,
-              42.8555
+              140.6495,
+              42.8562
             ],
             [
               140.6479,
@@ -3145,8 +3149,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66156,
-            42.86883
+            140.66101,
+            42.86865
           ]
         },
         "properties": {
@@ -3162,38 +3166,38 @@
           "returnLabelEn": "↩ Return: South to Annupuri Base or north traverse to Hanazono",
           "zonePoly": [
             [
-              140.66156,
-              42.86883
+              140.66101,
+              42.86865
             ],
             [
-              140.654,
-              42.8715
+              140.6538,
+              42.8712
             ],
             [
-              140.6495,
-              42.8675
+              140.6492,
+              42.8672
             ],
             [
               140.6525,
               42.8625
             ],
             [
-              140.659,
-              42.8645
+              140.6588,
+              42.8648
             ],
             [
-              140.66156,
-              42.86883
+              140.66101,
+              42.86865
             ]
           ],
           "returnPath": [
             [
-              140.6545,
+              140.6542,
               42.867
             ],
             [
-              140.652,
-              42.86
+              140.6515,
+              42.8595
             ],
             [
               140.6479,
@@ -3207,8 +3211,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66246,
-            42.87167
+            140.66237,
+            42.87185
           ]
         },
         "properties": {
@@ -3224,28 +3228,28 @@
           "returnLabelEn": "↩ Return: Descend East Ridge / Higashi-One back to Hanazono Base",
           "zonePoly": [
             [
-              140.66246,
-              42.87167
+              140.66237,
+              42.87185
             ],
             [
               140.6575,
-              42.8765
+              42.8768
             ],
             [
-              140.6635,
+              140.6638,
               42.8825
             ],
             [
-              140.6715,
-              42.881
+              140.6712,
+              42.8808
             ],
             [
-              140.6675,
-              42.8735
+              140.6672,
+              42.8736
             ],
             [
-              140.66246,
-              42.87167
+              140.66237,
+              42.87185
             ]
           ],
           "returnPath": [
@@ -3273,8 +3277,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.6648,
-            42.8726
+            140.6634,
+            42.87245
           ]
         },
         "properties": {
@@ -3290,34 +3294,34 @@
           "returnLabelEn": "↩ Return: Exit lower Fujiwara-no-Sawa back to Hanazono Base",
           "zonePoly": [
             [
-              140.6648,
-              42.8726
+              140.6634,
+              42.87245
             ],
             [
-              140.666,
-              42.8795
+              140.6652,
+              42.8792
             ],
             [
-              140.675,
-              42.884
+              140.6742,
+              42.8835
             ],
             [
-              140.6805,
-              42.881
+              140.6798,
+              42.8805
             ],
             [
-              140.6715,
-              42.8745
+              140.6708,
+              42.8742
             ],
             [
-              140.6648,
-              42.8726
+              140.6634,
+              42.87245
             ]
           ],
           "returnPath": [
             [
-              140.672,
-              42.8795
+              140.6712,
+              42.879
             ],
             [
               140.6835,
@@ -3335,8 +3339,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66767,
-            42.87309
+            140.66731,
+            42.87307
           ]
         },
         "properties": {
@@ -3352,8 +3356,8 @@
           "returnLabelEn": "↩ Return: Rejoin Hanazono courses to Hanazono #1 / Base",
           "zonePoly": [
             [
-              140.66767,
-              42.87309
+              140.66731,
+              42.87307
             ],
             [
               140.6695,
@@ -3368,12 +3372,12 @@
               42.882
             ],
             [
-              140.6765,
-              42.8765
+              140.6762,
+              42.8764
             ],
             [
-              140.66767,
-              42.87309
+              140.66731,
+              42.87307
             ]
           ],
           "returnPath": [
@@ -3397,8 +3401,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.65229,
-            42.85667
+            140.65867,
+            42.85951
           ]
         },
         "properties": {
@@ -3414,34 +3418,38 @@
           "returnLabelEn": "↩ Return: Cut back to Annupuri Base (avoid Yu-no-Sawa below)",
           "zonePoly": [
             [
-              140.65229,
-              42.85667
+              140.65867,
+              42.85951
             ],
             [
-              140.6465,
-              42.856
+              140.6525,
+              42.8588
             ],
             [
-              140.6435,
-              42.852
+              140.6472,
+              42.8548
             ],
             [
-              140.646,
-              42.8485
+              140.6485,
+              42.8505
             ],
             [
-              140.6495,
-              42.851
+              140.6535,
+              42.8538
             ],
             [
-              140.65229,
-              42.85667
+              140.65867,
+              42.85951
             ]
           ],
           "returnPath": [
             [
-              140.6475,
-              42.853
+              140.652,
+              42.8555
+            ],
+            [
+              140.649,
+              42.8515
             ],
             [
               140.6479,
@@ -3455,8 +3463,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.65619,
-            42.86006
+            140.65955,
+            42.86387
           ]
         },
         "properties": {
@@ -3472,38 +3480,38 @@
           "returnLabelEn": "↩ Return: Ride foreground Osawa trees back to Annupuri Base",
           "zonePoly": [
             [
-              140.65619,
-              42.86006
+              140.65955,
+              42.86387
             ],
             [
-              140.6505,
-              42.8595
-            ],
-            [
-              140.646,
-              42.8548
+              140.6535,
+              42.8632
             ],
             [
               140.6478,
-              42.8512
+              42.8582
             ],
             [
-              140.6525,
-              42.8555
+              140.6495,
+              42.8542
             ],
             [
-              140.65619,
-              42.86006
+              140.6552,
+              42.8592
+            ],
+            [
+              140.65955,
+              42.86387
             ]
           ],
           "returnPath": [
             [
-              140.6505,
-              42.8565
+              140.6532,
+              42.8598
             ],
             [
-              140.6485,
-              42.852
+              140.6498,
+              42.8548
             ],
             [
               140.6479,
@@ -3517,8 +3525,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.68404,
-            42.88559
+            140.6774,
+            42.8772
           ]
         },
         "properties": {
@@ -3528,48 +3536,48 @@
           "nameZh": "Gate 9（Waterfall Gate · 花園瀑布谷）",
           "nameEn": "Gate 9 (Waterfall Gate · Hanazono)",
           "elev": "730m",
-          "noteZh": "花園瀑布谷閘口；須及早切返雪道，慎防深谷受困。",
-          "noteEn": "Waterfall Gate; exit back to course early before gully narrows.",
-          "returnLabelZh": "↩ 返場方向：及早向右切返 Silver Dream 落 Hanazono Base",
-          "returnLabelEn": "↩ Return: Cut right early onto Silver Dream to Hanazono Base",
+          "noteZh": "位於 Hanazono #2 與 Hirafu Holiday 之間瀑布谷；須及早切返雪道避免誤入深谷。",
+          "noteEn": "Between Hanazono #2 and Hirafu Holiday; exit back to groomed run early before gully narrows.",
+          "returnLabelZh": "↩ 返場方向：及早切返 Hirafu Holiday 道或落 Hanazono Base",
+          "returnLabelEn": "↩ Return: Cut early onto Hirafu Holiday run or down to Hanazono Base",
           "zonePoly": [
             [
-              140.68404,
-              42.88559
+              140.6774,
+              42.8772
             ],
             [
-              140.682,
-              42.89
+              140.6795,
+              42.8742
             ],
             [
-              140.6895,
-              42.8935
-            ],
-            [
-              140.695,
-              42.8915
+              140.6865,
+              42.8745
             ],
             [
               140.6905,
-              42.887
+              42.878
             ],
             [
-              140.68404,
-              42.88559
+              140.684,
+              42.8798
+            ],
+            [
+              140.6774,
+              42.8772
             ]
           ],
           "returnPath": [
             [
-              140.688,
-              42.8902
+              140.6825,
+              42.8762
             ],
             [
-              140.6945,
-              42.8912
+              140.6895,
+              42.8758
             ],
             [
-              140.6992,
-              42.8917
+              140.696,
+              42.8686
             ]
           ]
         }
@@ -3579,8 +3587,8 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
-            140.66726,
-            42.86567
+            140.66765,
+            42.8659
           ]
         },
         "properties": {
@@ -3596,11 +3604,11 @@
           "returnLabelEn": "↩ Return: Exit lower Mizuno-no-Sawa to Niseko Village Gondola",
           "zonePoly": [
             [
-              140.66726,
-              42.86567
+              140.66765,
+              42.8659
             ],
             [
-              140.673,
+              140.6732,
               42.8635
             ],
             [
@@ -3620,8 +3628,8 @@
               42.8595
             ],
             [
-              140.66726,
-              42.86567
+              140.66765,
+              42.8659
             ]
           ],
           "returnPath": [

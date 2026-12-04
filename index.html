@@ -305,6 +305,27 @@
     .maplibregl-popup-close-button { color: #8ea09a !important; font-size: 16px; padding: 2px 6px; }
     .ml-pop-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
     .ml-pop-sub { font-size: 11.5px; color: #9db0aa; }
+    .map-info-card {
+      display: none; margin-top: 9px; padding: 11px 12px;
+      background: var(--surface-2); border: 1px solid rgba(94, 234, 212, 0.34);
+      border-radius: 13px; animation: fadeIn 0.16s ease;
+    }
+    .mic-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .mic-title { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; flex-wrap: wrap; gap: 5px; line-height: 1.35; }
+    .mic-close {
+      flex: 0 0 auto; border: none; background: rgba(255,255,255,0.08); color: var(--muted);
+      width: 24px; height: 24px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .mic-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .mic-stats.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .mic-stat { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px; padding: 6px 5px; text-align: center; }
+    .mic-stat-val { font-size: 13px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+    .mic-stat-lbl { font-size: 9.8px; color: var(--muted); margin-top: 2px; }
+    .mic-steep-btn {
+      border: 1px solid rgba(248, 113, 113, 0.45); background: rgba(220, 38, 38, 0.16); color: #fca5a5;
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    }
     .piste-legend {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 10px;
       font-size: 11px; color: var(--muted);
@@ -536,6 +557,7 @@
           </div>
         </div>
         <div id="pisteMap"></div>
+        <div id="mapInfoCard" class="map-info-card"></div>
         <div class="official-map-wrap" id="officialMapWrap">
           <a id="officialMapLink" href="#" target="_blank" rel="noopener">
             <img id="officialMapImg" src="" alt="Official Trail Map" loading="lazy" />
@@ -1039,20 +1061,32 @@
     const restaurantGeoCache = {};
     let activeMapPopup = null;
 
-    function closeMapPopup() {
-      if (activeMapPopup) { activeMapPopup.remove(); activeMapPopup = null; }
-      setSteepPin(null);
+    function setTapHighlight(feat) {
+      if (!pisteMapInstance || !pisteMapReady) return;
+      const src = pisteMapInstance.getSource('ski-tap-highlight');
+      if (!src) return;
+      src.setData(feat ? { type: 'FeatureCollection', features: [feat] } : { type: 'FeatureCollection', features: [] });
     }
 
-    function openMapPopup(lngLat, html, maxWidth = '255px') {
-      if (!pisteMapInstance) return;
-      closeMapPopup();
-      const pop = new maplibregl.Popup({ offset: 10, maxWidth })
-        .setLngLat(lngLat)
-        .setHTML(html)
-        .addTo(pisteMapInstance);
-      pop.on('close', () => { if (activeMapPopup === pop) { activeMapPopup = null; setSteepPin(null); } });
-      activeMapPopup = pop;
+    function closeMapPopup() {
+      if (activeMapPopup) { activeMapPopup.remove(); activeMapPopup = null; }
+      const card = document.getElementById('mapInfoCard');
+      if (card) { card.style.display = 'none'; card.innerHTML = ''; }
+      setSteepPin(null);
+      setTapHighlight(null);
+    }
+
+    function openMapPopup(lngLat, html) {
+      if (activeMapPopup) { activeMapPopup.remove(); activeMapPopup = null; }
+      const card = document.getElementById('mapInfoCard');
+      if (!card) return;
+      card.innerHTML = html;
+      card.style.display = 'block';
+    }
+
+    function focusSteepPoint(lon, lat) {
+      if (!pisteMapInstance || !pisteMapReady) return;
+      pisteMapInstance.easeTo({ center: [lon, lat], zoom: Math.max(14.8, pisteMapInstance.getZoom()), duration: 520 });
     }
 
     function setPisteMode(mode) {
@@ -1508,6 +1542,127 @@
       return parts.find(p => /[A-Za-z]/.test(p)) || parts[0] || '';
     }
 
+    function ptSegDistSq(px, py, ax, ay, bx, by, cosLat) {
+      const dx = (bx - ax) * cosLat, dy = by - ay;
+      const px0 = (px - ax) * cosLat, py0 = py - ay;
+      const l2 = dx * dx + dy * dy;
+      if (l2 < 1e-12) return px0 * px0 + py0 * py0;
+      const t = Math.max(0, Math.min(1, (px0 * dx + py0 * dy) / l2));
+      const ex = px0 - t * dx, ey = py0 - t * dy;
+      return ex * ex + ey * ey;
+    }
+
+    function buildResortTreesAndBounds(r, bundle) {
+      let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+      const segs = [];
+      const collectLines = (fc, padM) => {
+        if (!fc || !fc.features) return;
+        fc.features.forEach(f => {
+          const cs = f.geometry && f.geometry.coordinates;
+          if (!cs || cs.length < 2) return;
+          for (let i = 0; i < cs.length; i++) {
+            const pt = cs[i];
+            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > 0.06) continue;
+            if (pt[0] < minLon) minLon = pt[0]; if (pt[0] > maxLon) maxLon = pt[0];
+            if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
+            if (i > 0) segs.push([cs[i - 1][0], cs[i - 1][1], pt[0], pt[1], padM]);
+          }
+        });
+      };
+      collectLines(bundle.pistes, 0.00038);
+      collectLines(bundle.lifts, 0.00024);
+      if (!isFinite(minLon)) return { areaPoly: null, trees: { type: 'FeatureCollection', features: [] } };
+
+      const bPadLon = 0.0048, bPadLat = 0.0038;
+      const areaPoly = {
+        type: 'Polygon',
+        coordinates: [[
+          [minLon - bPadLon, minLat - bPadLat],
+          [maxLon + bPadLon, minLat - bPadLat],
+          [maxLon + bPadLon, maxLat + bPadLat],
+          [minLon - bPadLon, maxLat + bPadLat],
+          [minLon - bPadLon, minLat - bPadLat]
+        ]]
+      };
+
+      // Deterministic seeded PRNG per resort for stable, organic clustered forests
+      let seed = 2166136261;
+      for (let i = 0; i < r.id.length; i++) { seed ^= r.id.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+      const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+
+      // NZ ski fields are alpine above treeline -> very sparse trees at base only
+      const isAlpine = r.country === 'NZ';
+      const cosLat = Math.cos(r.lat * Math.PI / 180);
+      const tPadLon = 0.0032, tPadLat = 0.0026;
+      const x0 = minLon - tPadLon, x1 = maxLon + tPadLon, y0 = minLat - tPadLat, y1 = maxLat + tPadLat;
+      const spanX = x1 - x0, spanY = y1 - y0;
+
+      // Generate organic forest groves with varied density & radius
+      const numGroves = isAlpine ? 6 : 22;
+      const groves = [];
+      for (let g = 0; g < numGroves; g++) {
+        groves.push({
+          lon: x0 + rand() * spanX,
+          lat: y0 + rand() * spanY,
+          rad: (0.0022 + rand() * 0.0052),
+          strength: 0.45 + rand() * 0.85
+        });
+      }
+
+      // Estimate uphill direction so lower slopes are denser and summit ridge is sparser
+      const bearRad = (calcUphillBearing(r, bundle) || 0) * Math.PI / 180;
+      const ux = Math.sin(bearRad), uy = Math.cos(bearRad);
+      const cLon = (minLon + maxLon) / 2, cLat = (minLat + maxLat) / 2;
+      const halfSpan = Math.max(0.003, Math.hypot((maxLon - minLon) * cosLat, maxLat - minLat) * 0.5);
+
+      const treeFeats = [];
+      const targetMax = isAlpine ? 65 : 520;
+      const attempts = isAlpine ? 240 : 1950;
+      const icons = ['pine-sm', 'pine-md', 'pine-lg'];
+
+      for (let k = 0; k < attempts && treeFeats.length < targetMax; k++) {
+        // Pick either inside a grove (78%) or scattered lone tree (22%)
+        let lon, lat, densityScore;
+        if (rand() < 0.78) {
+          const g = groves[Math.floor(rand() * groves.length)];
+          const ang = rand() * Math.PI * 2;
+          const dist = Math.sqrt(rand()) * g.rad;
+          lon = g.lon + Math.cos(ang) * dist / cosLat;
+          lat = g.lat + Math.sin(ang) * dist;
+          densityScore = g.strength * (1 - (dist / g.rad) * 0.45);
+        } else {
+          lon = x0 + rand() * spanX;
+          lat = y0 + rand() * spanY;
+          densityScore = 0.35;
+        }
+        if (lon < x0 || lon > x1 || lat < y0 || lat > y1) continue;
+
+        // Natural treeline thinning: uphill (near summit) is much sparser than lower flanks
+        const upProj = (((lon - cLon) * cosLat) * ux + (lat - cLat) * uy) / halfSpan;
+        const treelineFactor = isAlpine ? Math.max(0, -upProj - 0.15) : Math.max(0.08, 1.0 - Math.max(0, upProj - 0.22) * 1.15);
+        if (rand() > densityScore * treelineFactor) continue;
+
+        // Keep trees inside resort envelope & strictly outside cleared ski runs / lift lines
+        let nearRun = false, minSegD2 = Infinity;
+        for (let s = 0; s < segs.length; s++) {
+          const sg = segs[s];
+          const d2 = ptSegDistSq(lon, lat, sg[0], sg[1], sg[2], sg[3], cosLat);
+          if (d2 < sg[4] * sg[4]) { nearRun = true; break; }
+          if (d2 < minSegD2) minSegD2 = d2;
+        }
+        if (nearRun || minSegD2 > 0.0052 * 0.0052) continue;
+
+        const szRoll = rand() * treelineFactor;
+        const icon = szRoll > 0.62 ? icons[2] : szRoll > 0.28 ? icons[1] : icons[0];
+        treeFeats.push({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: [lon, lat] },
+          properties: { icon }
+        });
+      }
+      return { areaPoly, trees: { type: 'FeatureCollection', features: treeFeats } };
+    }
+
     function applyPisteGeoData(bundle) {
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
@@ -1521,6 +1676,16 @@
       pisteMapInstance.getSource('ski-pistes').setData(bundle.pistes);
       pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
       pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
+
+      const { areaPoly, trees } = buildResortTreesAndBounds(r, bundle);
+      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(trees);
+      if (areaPoly) {
+        try {
+          pisteMapInstance.setFilter('building-footprint', ['within', areaPoly]);
+          pisteMapInstance.setFilter('building-outline', ['within', areaPoly]);
+          pisteMapInstance.setFilter('building-3d', ['all', ['!=', ['get', 'hide_3d'], true], ['within', areaPoly]]);
+        } catch {}
+      }
 
       const isEn = state.lang === 'en';
       const namedFeats = bundle.pistes.features.filter(f => f.properties.label);
@@ -1566,8 +1731,11 @@
     }
 
     function showRestaurantPopup(props, lngLat) {
+      const isEn = state.lang === 'en';
       const icon = restCategoryIcon(props.category);
-      openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${props.name}</div>`);
+      const must = isEn ? (props.mustEatEn || '') : (props.mustEatZh || '');
+      setSteepPin(null); setTapHighlight(null);
+      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div>${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}`);
     }
 
     function scrollToMapCard() {
@@ -1796,10 +1964,11 @@
         }
       }
 
-      const noteHtml = note ? `<div class="ml-pop-sub" style="margin-top:4px;line-height:1.4;">${note}</div>` : '';
-      const retHtml = retLbl ? `<div style="margin-top:5px;padding:4px 7px;border-radius:7px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;font-size:11px;font-weight:700;line-height:1.35;">${retLbl}</div>` : '';
-      const warnHtml = (zonePoly || returnPath) ? `<div style="margin-top:5px;font-size:10px;color:#94a3b8;line-height:1.35;">${isEn ? '⚠ Reference zone only — obey Ski Patrol & Niseko Rules.' : '⚠ 僅供方向參考，實際開放與路線請以巡邏隊及 Niseko Rules 為準。'}</div>` : '';
-      openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${nm}${p.elev ? ` <span style="color:#fbbf24;font-size:11px;">${p.elev}</span>` : ''}</div>${noteHtml}${retHtml}${warnHtml}`, '265px');
+      const noteHtml = note ? `<div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>` : '';
+      const retHtml = retLbl ? `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;font-size:11.5px;font-weight:700;line-height:1.38;">${retLbl}</div>` : '';
+      const warnHtml = (zonePoly || returnPath) ? `<div style="margin-top:5px;font-size:10.5px;color:#94a3b8;line-height:1.35;">${isEn ? '⚠ Reference zone only — obey Ski Patrol & Niseko Rules.' : '⚠ 僅供方向參考，實際開放與路線請以巡邏隊及 Niseko Rules 為準。'}</div>` : '';
+      setSteepPin(null); setTapHighlight(null);
+      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${nm}</span>${p.elev ? `<span style="color:#fbbf24;font-size:11px;">${p.elev}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${noteHtml}${retHtml}${warnHtml}`);
     }
 
     function highlightRouteOnMap(rt) {
@@ -1991,7 +2160,9 @@
               'ski-gates': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gate-zone': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gate-return': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-steep-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+              'ski-steep-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-trees': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-tap-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
             sky: {
@@ -2015,34 +2186,11 @@
                 }
               },
               {
-                id: 'forest-tint',
-                type: 'fill',
-                source: 'openfreemap',
-                'source-layer': 'landcover',
-                filter: ['==', ['get', 'class'], 'wood'],
-                paint: {
-                  'fill-color': '#8faea4',
-                  'fill-opacity': 0.14
-                }
-              },
-              {
-                id: 'piste-snow-corridor',
-                type: 'line',
-                source: 'ski-pistes',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#edf4fa',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 13, 15, 15, 28],
-                  'line-blur': 2.5,
-                  'line-opacity': 0.92
-                }
-              },
-              {
                 id: 'building-footprint',
                 type: 'fill',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 12.5,
+                minzoom: 12.2,
                 paint: {
                   'fill-color': '#8fa4ba',
                   'fill-opacity': 0.55
@@ -2053,7 +2201,7 @@
                 type: 'line',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 12.5,
+                minzoom: 12.2,
                 paint: {
                   'line-color': '#475569',
                   'line-width': 1.0,
@@ -2065,7 +2213,7 @@
                 type: 'fill-extrusion',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 13,
+                minzoom: 12.8,
                 filter: ['!=', ['get', 'hide_3d'], true],
                 paint: {
                   'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#94a8bd'],
@@ -2076,15 +2224,44 @@
                 }
               },
               {
+                id: 'ski-trees-layer',
+                type: 'symbol',
+                source: 'ski-trees',
+                minzoom: 11.2,
+                layout: {
+                  'icon-image': ['get', 'icon'],
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.2, 0.24, 13.4, 0.42, 15.5, 0.66],
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true,
+                  'icon-anchor': 'bottom',
+                  'icon-pitch-alignment': 'viewport'
+                },
+                paint: {
+                  'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0.65, 12.8, 0.92]
+                }
+              },
+              {
+                id: 'tap-highlight-line',
+                type: 'line',
+                source: 'ski-tap-highlight',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#f59e0b',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 15, 12],
+                  'line-opacity': 0.78,
+                  'line-blur': 1.2
+                }
+              },
+              {
                 id: 'route-highlight-glow',
                 type: 'line',
                 source: 'ski-route-highlight',
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
-                  'line-color': '#f59e0b',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 16, 15, 26],
-                  'line-opacity': 0.55,
-                  'line-blur': 7
+                  'line-color': '#0f172a',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7.5, 15, 11.5],
+                  'line-dasharray': [0.15, 2.0],
+                  'line-opacity': 0.65
                 }
               },
               {
@@ -2094,9 +2271,9 @@
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#fde047',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 9.5, 15, 15],
-                  'line-opacity': 0.95,
-                  'line-blur': 1.5
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.8, 15, 7.6],
+                  'line-dasharray': [0.15, 2.0],
+                  'line-opacity': 0.98
                 }
               },
               {
@@ -2442,46 +2619,33 @@
             ctx.fillStyle = '#fde047';
             ctx.beginPath(); ctx.arc(38, 36, 3.2, 0, Math.PI * 2); ctx.fill();
           }), { pixelRatio: 2 });
-          // Seamless snow-dusted alpine pine pattern for forested slopes
-          const tc = document.createElement('canvas');
-          tc.width = 256; tc.height = 256;
-          const tctx = tc.getContext('2d');
-          const trees = [
-            [24, 28, 1.0], [78, 18, 0.88], [136, 34, 1.08], [198, 22, 0.92], [242, 46, 0.85],
-            [48, 78, 0.95], [108, 70, 1.12], [168, 86, 0.9], [224, 92, 1.05],
-            [18, 128, 0.92], [76, 134, 1.06], [142, 124, 0.86], [194, 142, 1.0], [244, 152, 0.9],
-            [42, 188, 1.1], [104, 196, 0.9], [164, 186, 1.04], [220, 204, 0.94],
-            [26, 238, 0.88], [86, 242, 1.0], [148, 236, 0.95], [206, 246, 0.86]
-          ];
-          const drawPine = (x, y, s) => {
-            tctx.fillStyle = 'rgba(65, 96, 126, 0.34)';
-            tctx.beginPath(); tctx.ellipse(x + 4.5 * s, y + 6.5 * s, 7.5 * s, 4.2 * s, 0.25, 0, Math.PI * 2); tctx.fill();
-            tctx.fillStyle = '#2d4942';
-            tctx.beginPath(); tctx.moveTo(x, y - 11 * s); tctx.lineTo(x + 7.2 * s, y + 5.5 * s); tctx.lineTo(x - 7.2 * s, y + 5.5 * s); tctx.closePath(); tctx.fill();
-            tctx.fillStyle = '#3d6157';
-            tctx.beginPath(); tctx.moveTo(x, y - 12.5 * s); tctx.lineTo(x + 5.5 * s, y + 0.5 * s); tctx.lineTo(x - 5.5 * s, y + 0.5 * s); tctx.closePath(); tctx.fill();
-            tctx.fillStyle = 'rgba(236, 245, 252, 0.72)';
-            tctx.beginPath(); tctx.moveTo(x, y - 12.5 * s); tctx.lineTo(x + 1.8 * s, y - 3.5 * s); tctx.lineTo(x - 4.4 * s, y - 2.5 * s); tctx.closePath(); tctx.fill();
+          // 3 varied upright snow-dusted alpine conifer sprites (with directional shadow)
+          const mkPine = (scale, shadeA, shadeB) => {
+            const c = document.createElement('canvas');
+            c.width = 48; c.height = 56;
+            const ctx = c.getContext('2d');
+            const cx = 22, by = 48;
+            // Soft bottom-right ground shadow matching 315deg hillshade
+            ctx.fillStyle = 'rgba(65, 96, 126, 0.36)';
+            ctx.beginPath(); ctx.ellipse(cx + 8 * scale, by + 1, 11 * scale, 4.5 * scale, 0.15, 0, Math.PI * 2); ctx.fill();
+            // Trunk
+            ctx.fillStyle = '#3b2f2f';
+            ctx.fillRect(cx - 1.6 * scale, by - 5 * scale, 3.2 * scale, 6 * scale);
+            // 3 tiered conifer boughs
+            ctx.fillStyle = shadeA;
+            ctx.beginPath(); ctx.moveTo(cx, by - 25 * scale); ctx.lineTo(cx + 12 * scale, by - 4 * scale); ctx.lineTo(cx - 12 * scale, by - 4 * scale); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = shadeB;
+            ctx.beginPath(); ctx.moveTo(cx, by - 34 * scale); ctx.lineTo(cx + 9.5 * scale, by - 14 * scale); ctx.lineTo(cx - 9.5 * scale, by - 14 * scale); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(cx, by - 41 * scale); ctx.lineTo(cx + 6.8 * scale, by - 25 * scale); ctx.lineTo(cx - 6.8 * scale, by - 25 * scale); ctx.closePath(); ctx.fill();
+            // Snow-dusted upper-left crown
+            ctx.fillStyle = 'rgba(238, 246, 252, 0.82)';
+            ctx.beginPath(); ctx.moveTo(cx, by - 41 * scale); ctx.lineTo(cx + 2.2 * scale, by - 31 * scale); ctx.lineTo(cx - 5.2 * scale, by - 29 * scale); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(cx - 1.5 * scale, by - 29 * scale); ctx.lineTo(cx + 1.5 * scale, by - 20 * scale); ctx.lineTo(cx - 7.8 * scale, by - 18 * scale); ctx.closePath(); ctx.fill();
+            return ctx.getImageData(0, 0, 48, 56);
           };
-          trees.forEach(([tx, ty, ts]) => {
-            for (const dx of [-256, 0, 256]) {
-              for (const dy of [-256, 0, 256]) {
-                if (tx + dx > -24 && tx + dx < 280 && ty + dy > -24 && ty + dy < 280) drawPine(tx + dx, ty + dy, ts);
-              }
-            }
-          });
-          pisteMapInstance.addImage('snow-trees-pattern', tctx.getImageData(0, 0, 256, 256), { pixelRatio: 2 });
-          pisteMapInstance.addLayer({
-            id: 'forest-trees',
-            type: 'fill',
-            source: 'openfreemap',
-            'source-layer': 'landcover',
-            filter: ['==', ['get', 'class'], 'wood'],
-            paint: {
-              'fill-pattern': 'snow-trees-pattern',
-              'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.38, 12.2, 0.85, 15, 0.92]
-            }
-          }, 'piste-snow-corridor');
+          pisteMapInstance.addImage('pine-sm', mkPine(0.72, '#2d4b44', '#3d6359'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('pine-md', mkPine(0.92, '#28453e', '#385c53'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('pine-lg', mkPine(1.12, '#233d37', '#32544b'), { pixelRatio: 2 });
           pisteMapReady = true;
           updatePisteMap();
         });
@@ -2534,7 +2698,6 @@
           });
           const valid = elevs.every(v => v != null && isFinite(v));
           if (!valid || distM < 25) return { distKm, valid: false };
-          // Orient downhill (highest end first) for consistent elevation chart
           const orderedPts = elevs[0] >= elevs[elevs.length - 1] ? pts : [...pts].reverse();
           const orderedElevs = elevs[0] >= elevs[elevs.length - 1] ? elevs : [...elevs].reverse();
           const topM = Math.max(...orderedElevs);
@@ -2554,7 +2717,7 @@
               steepPt = orderedPts[i + 1];
             }
           }
-          const W = 216, H = 48, pX = 6, pT = 8, pB = 12;
+          const W = 340, H = 56, pX = 8, pT = 10, pB = 14;
           const spanE = Math.max(10, topM - botM);
           const xy = orderedElevs.map((e, i) => {
             const x = pX + (i / (orderedElevs.length - 1)) * (W - pX * 2);
@@ -2564,7 +2727,7 @@
           const lineStr = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
           const areaStr = `${xy[0][0].toFixed(1)},${H - pB} ${lineStr} ${xy[xy.length - 1][0].toFixed(1)},${H - pB}`;
           const [sx, sy] = xy[steepIdx] || xy[0];
-          const svg = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;margin-top:6px;background:rgba(255,255,255,0.04);border-radius:7px;"><polygon points="${areaStr}" fill="${levelColor}" fill-opacity="0.22"/><polyline points="${lineStr}" fill="none" stroke="${levelColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.4" fill="#ef4444" stroke="#ffffff" stroke-width="1.2"/><text x="6" y="10" fill="#cbd5e1" font-size="8.5" font-weight="700">${Math.round(topM)}m</text><text x="${W - 6}" y="${H - 2}" text-anchor="end" fill="#94a3b8" font-size="8.5">${Math.round(botM)}m</text></svg>`;
+          const svg = `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block;margin-top:8px;background:rgba(255,255,255,0.03);border-radius:8px;"><polygon points="${areaStr}" fill="${levelColor}" fill-opacity="0.22"/><polyline points="${lineStr}" fill="none" stroke="${levelColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="${sx.toFixed(1)}" y1="${pT}" x2="${sx.toFixed(1)}" y2="${H - pB}" stroke="rgba(248,113,113,0.45)" stroke-dasharray="2,2" stroke-width="1"/><circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3.8" fill="#ef4444" stroke="#ffffff" stroke-width="1.4"/><text x="8" y="12" fill="#cbd5e1" font-size="9.5" font-weight="700">${Math.round(topM)}m</text><text x="${W - 8}" y="${H - 3}" text-anchor="end" fill="#94a3b8" font-size="9.5">${Math.round(botM)}m</text></svg>`;
           return { distKm, valid: true, topM, botM, dropM, avgDeg, maxDeg, steepPt, svg };
         };
 
@@ -2595,12 +2758,10 @@
             closed: { zh: '停運', en: 'Closed', bg: 'rgba(148,163,184,0.2)', col: '#94a3b8' }
           };
           const stInfo = stMap[st];
-          const pill = stInfo ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${stInfo.bg};color:${stInfo.col};margin-left:5px;">${isEn ? stInfo.en : stInfo.zh}</span>` : '';
-          const stats = [];
-          if (distKm >= 0.05) stats.push(`📏 ${distKm.toFixed(2)} km`);
-          if (riseM != null && riseM >= 10) stats.push(`⬆ ${riseM} m`);
-          if (rideMin != null) stats.push(`⏱ ~${rideMin} ${isEn ? 'min' : '分鐘'}`);
-          openMapPopup(lngLat, `<div class="ml-pop-title" style="display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:0;">${liftTypeSvg(isGond)} <span>${lnm}</span>${pill}</div>${stats.length ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;">${stats.join(' · ')}</div>` : ''}`);
+          const pill = stInfo ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${stInfo.bg};color:${stInfo.col};">${isEn ? stInfo.en : stInfo.zh}</span>` : '';
+          setSteepPin(null);
+          setTapHighlight(full.geometry && full.geometry.type === 'LineString' ? full : null);
+          openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title">${liftTypeSvg(isGond)}<span>${lnm}</span>${pill}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="mic-stats cols-3"><div class="mic-stat"><div class="mic-stat-val">${distKm >= 0.05 ? distKm.toFixed(2) + ' km' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Length' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${riseM != null && riseM >= 10 ? '+' + riseM + ' m' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '爬升'}</div></div><div class="mic-stat"><div class="mic-stat-val">${rideMin != null ? '~' + rideMin + (isEn ? ' min' : ' 分鐘') : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Ride Time' : '估算車程'}</div></div></div>`);
         };
 
         pisteMapInstance.on('click', 'gate-pins', e => {
@@ -2651,15 +2812,16 @@
           };
           const li = lvMap[lv] || lvMap.green;
           const tel = coords && coords.length >= 2 ? analyzeRunTelemetry(coords, li.col) : { distKm: 0, valid: false };
-          let statsHtml = '';
-          if (tel.valid) {
-            const steepTxt = tel.maxDeg >= 5 ? ` · ${isEn ? 'Max' : '最陡'} <strong style="color:#f87171;">${Math.round(tel.maxDeg)}°</strong>` : '';
-            statsHtml = `<div class="ml-pop-sub" style="margin-top:4px;color:#cbd5e1;">📏 ${tel.distKm.toFixed(2)} km · ⬇ ${Math.round(tel.dropM)} m · ${isEn ? 'Avg' : '均坡'} ${Math.round(tel.avgDeg)}°${steepTxt}</div>${tel.svg}`;
-          } else if (tel.distKm >= 0.05) {
-            statsHtml = `<div class="ml-pop-sub" style="margin-top:4px;color:#cbd5e1;">📏 ${tel.distKm.toFixed(2)} km</div>`;
-          }
-          openMapPopup(e.lngLat, `<div class="ml-pop-title" style="margin:0;">${li.dot} ${nm} <span style="font-size:10.5px;color:#94a3b8;font-weight:600;">${isEn ? li.en : li.zh}</span></div>${statsHtml}`, '265px');
+          setTapHighlight(full.geometry && full.geometry.type === 'LineString' ? full : null);
+          const statsGrid = tel.valid
+            ? `<div class="mic-stats"><div class="mic-stat"><div class="mic-stat-val">${tel.distKm.toFixed(2)} km</div><div class="mic-stat-lbl">${isEn ? 'Distance' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${Math.round(tel.dropM)} m</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '落差'}</div></div><div class="mic-stat"><div class="mic-stat-val">${Math.round(tel.avgDeg)}°</div><div class="mic-stat-lbl">${isEn ? 'Avg Slope' : '平均坡度'}</div></div><div class="mic-stat"><div class="mic-stat-val" style="color:#f87171;">${Math.round(tel.maxDeg)}°</div><div class="mic-stat-lbl">${isEn ? 'Steepest' : '最陡坡度'}</div></div></div>${tel.svg}`
+            : (tel.distKm >= 0.05 ? `<div class="ml-pop-sub" style="margin-top:6px;color:#cbd5e1;">📏 ${tel.distKm.toFixed(2)} km</div>` : '');
+          const steepBtn = (tel.valid && tel.maxDeg >= 8 && tel.steepPt)
+            ? `<button class="mic-steep-btn" onclick="focusSteepPoint(${tel.steepPt[0].toFixed(5)}, ${tel.steepPt[1].toFixed(5)})">📍 ${isEn ? 'Locate Steepest' : '定位最陡位'}</button>`
+            : '';
+          openMapPopup(e.lngLat, `<div class="mic-head"><div class="mic-title"><span>${li.dot} ${nm}</span><span style="font-size:10.5px;color:#94a3b8;font-weight:600;">${isEn ? li.en : li.zh}</span>${steepBtn}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div>${statsGrid}`);
           if (tel.valid && tel.maxDeg >= 8 && tel.steepPt) setSteepPin(tel.steepPt, tel.maxDeg);
+          else setSteepPin(null);
         });
         pisteMapInstance.on('mouseenter', 'piste-lines', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
         pisteMapInstance.on('mouseleave', 'piste-lines', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
