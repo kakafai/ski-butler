@@ -969,7 +969,22 @@
     let pisteMapReady = false;
     const pisteGeoCache = {};
     const restaurantGeoCache = {};
-    let activeRestPopup = null;
+    let activeMapPopup = null;
+
+    function closeMapPopup() {
+      if (activeMapPopup) { activeMapPopup.remove(); activeMapPopup = null; }
+    }
+
+    function openMapPopup(lngLat, html, maxWidth = '240px') {
+      if (!pisteMapInstance) return;
+      closeMapPopup();
+      const pop = new maplibregl.Popup({ offset: 10, maxWidth })
+        .setLngLat(lngLat)
+        .setHTML(html)
+        .addTo(pisteMapInstance);
+      pop.on('close', () => { if (activeMapPopup === pop) activeMapPopup = null; });
+      activeMapPopup = pop;
+    }
 
     function setPisteMode(mode) {
       const r = getResort();
@@ -1478,18 +1493,8 @@
     }
 
     function showRestaurantPopup(props, lngLat) {
-      if (!pisteMapInstance) return;
-      const isEn = state.lang === 'en';
-      if (activeRestPopup) activeRestPopup.remove();
-      const loc = isEn ? props.locationEn : props.locationZh;
-      const hrs = isEn ? (props.hoursEn || props.hours) : props.hours;
-      const must = isEn ? props.mustEatEn : props.mustEatZh;
-      const cmt = isEn ? props.commentEn : props.commentZh;
       const icon = restCategoryIcon(props.category);
-      activeRestPopup = new maplibregl.Popup({ offset: 10, maxWidth: '280px' })
-        .setLngLat(lngLat)
-        .setHTML(`<div class="ml-pop-title">${icon} ${props.name} <span style="font-weight:600;color:#fbbf24;font-size:11px;">(${props.zone})</span></div><div class="ml-pop-sub" style="margin-bottom:5px;">${loc} · ${hrs}</div><div style="font-size:11.5px;line-height:1.45;color:#eef3f1;margin-bottom:4px;"><strong>${isEn ? 'Must-Eat:' : '必食：'}</strong>${must}</div><div style="font-size:11px;line-height:1.4;color:#9db0aa;">${cmt}</div>`)
-        .addTo(pisteMapInstance);
+      openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${props.name}</div>`);
     }
 
     function focusRestaurant(idx) {
@@ -1575,7 +1580,6 @@
     const routeGeoCache = {};
     let routeFilter = 'all';
     let activeRouteId = null;
-    let activeGatePopup = null;
 
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
@@ -1593,7 +1597,7 @@
 
     function clearRouteHighlight(skipRender = false) {
       activeRouteId = null;
-      if (activeGatePopup) { activeGatePopup.remove(); activeGatePopup = null; }
+      closeMapPopup();
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [] });
       }
@@ -1606,20 +1610,10 @@
     }
 
     function showGatePopup(props, lngLat) {
-      if (!pisteMapInstance) return;
       const isEn = state.lang === 'en';
-      if (activeGatePopup) activeGatePopup.remove();
       const nm = isEn ? props.nameEn : props.nameZh;
-      const nt = isEn ? props.noteEn : props.noteZh;
       const icon = props.kind === 'gate' ? '🟠' : '🌲';
-      activeGatePopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
-        .setLngLat(lngLat)
-        .setHTML(`<div class="ml-pop-title">${icon} ${nm} <span style="color:#fbbf24;font-size:11px;">${props.elev || ''}</span></div><div style="font-size:11.5px;line-height:1.45;color:#d5dfdc;margin-top:4px;">${nt}</div>`)
-        .addTo(pisteMapInstance);
-      activeGatePopup.on('close', () => {
-        activeGatePopup = null;
-        if (activeRouteId) clearRouteHighlight();
-      });
+      openMapPopup(lngLat, `<div class="ml-pop-title" style="margin:0;">${icon} ${nm}${props.elev ? ` <span style="color:#fbbf24;font-size:11px;">${props.elev}</span>` : ''}</div>`);
     }
 
     function highlightRouteOnMap(rt) {
@@ -1671,15 +1665,7 @@
         if (g) showGatePopup(g.properties, g.geometry.coordinates);
       } else if (rt.focusCoords) {
         const isEn = state.lang === 'en';
-        if (activeGatePopup) activeGatePopup.remove();
-        activeGatePopup = new maplibregl.Popup({ offset: 10, maxWidth: '270px' })
-          .setLngLat(rt.focusCoords)
-          .setHTML(`<div class="ml-pop-title">${isEn ? rt.nameEn : rt.nameZh}</div><div class="ml-pop-sub">${isEn ? rt.levelEn : rt.levelZh}</div><div style="font-size:11.5px;line-height:1.42;color:#d5dfdc;margin-top:4px;">${isEn ? rt.highlightEn : rt.highlightZh}</div>`)
-          .addTo(pisteMapInstance);
-        activeGatePopup.on('close', () => {
-          activeGatePopup = null;
-          if (activeRouteId) clearRouteHighlight();
-        });
+        openMapPopup(rt.focusCoords, `<div class="ml-pop-title" style="margin:0;">${isEn ? rt.nameEn : rt.nameZh}</div>`);
       }
     }
 
@@ -1762,7 +1748,7 @@
     async function loadResortRoutes() {
       routeFilter = 'all';
       activeRouteId = null;
-      if (activeGatePopup) { activeGatePopup.remove(); activeGatePopup = null; }
+      closeMapPopup();
       const r = getResort();
       const data = await fetchResortRoutes(r);
       if (getResort().id === r.id) renderRoutesPanel(data);
@@ -2094,38 +2080,20 @@
         });
 
         pisteMapInstance.on('click', 'lift-lines', e => {
+          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels'] }).length) return;
           const f = e.features && e.features[0];
           if (!f) return;
-          const isEn = state.lang === 'en';
-          const stMap = {
-            open: isEn ? '🟢 Open' : '🟢 運行中',
-            standby: isEn ? '🟡 Standby' : '🟡 待機／慢行',
-            closed: isEn ? '🔴 Closed' : '🔴 停運',
-            unknown: isEn ? '🚡 Lift' : '🚡 纜車／吊椅'
-          };
-          const kindTxt = f.properties.kind === 'gondola' ? (isEn ? 'Gondola / Ropeway' : '箱型纜車 Gondola') : (isEn ? 'Chairlift' : '吊椅 Chairlift');
           const lnm = f.properties.label || f.properties.name;
-          new maplibregl.Popup({ offset: 8 })
-            .setLngLat(e.lngLat)
-            .setHTML(`<div class="ml-pop-title">${lnm}</div><div class="ml-pop-sub">${kindTxt} · ${stMap[f.properties.liveStatus] || stMap.unknown}</div>`)
-            .addTo(pisteMapInstance);
+          openMapPopup(e.lngLat, `<div class="ml-pop-title" style="margin:0;">${liftTypeSvg(f.properties.kind === 'gondola')} ${lnm}</div>`);
         });
 
         pisteMapInstance.on('click', 'piste-lines', e => {
+          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels', 'lift-lines'] }).length) return;
           const f = e.features && e.features[0];
           if (!f) return;
           const isEn = state.lang === 'en';
-          const lvMap = {
-            green: isEn ? '🟢 Beginner' : '🟢 初級雪道',
-            red: isEn ? '🔴 Intermediate' : '🔴 中級雪道',
-            black: isEn ? '⚫ Advanced' : '⚫ 高級雪道',
-            orange: isEn ? '🟠 Off-Piste / Freeride' : '🟠 道外／野雪區'
-          };
           const nm = f.properties.label || f.properties.name || (isEn ? 'Ski Run' : '雪道');
-          new maplibregl.Popup({ offset: 8 })
-            .setLngLat(e.lngLat)
-            .setHTML(`<div class="ml-pop-title">${nm}</div><div class="ml-pop-sub">${lvMap[f.properties.level] || lvMap.green}</div>`)
-            .addTo(pisteMapInstance);
+          openMapPopup(e.lngLat, `<div class="ml-pop-title" style="margin:0;">${nm}</div>`);
         });
       } else {
         updatePisteMap();
@@ -2519,13 +2487,7 @@
         }
         const mid = coords[Math.floor(coords.length / 2)];
         if (mid) {
-          if (activeGatePopup) activeGatePopup.remove();
-          const km = calcLineKm(coords);
-          activeGatePopup = new maplibregl.Popup({ offset: 10, maxWidth: '260px' })
-            .setLngLat(mid)
-            .setHTML(`<div class="ml-pop-title">${liftTypeSvg(feat.properties.kind === 'gondola')} ${apiName}</div><div class="ml-pop-sub">${km ? km.toFixed(1) + ' km' : ''}</div>`)
-            .addTo(pisteMapInstance);
-          activeGatePopup.on('close', () => { activeGatePopup = null; clearRouteHighlight(true); });
+          openMapPopup(mid, `<div class="ml-pop-title" style="margin:0;">${liftTypeSvg(feat.properties.kind === 'gondola')} ${apiName}</div>`);
         }
       };
       setTimeout(() => {
