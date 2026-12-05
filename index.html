@@ -1672,8 +1672,9 @@
           if (!cs || cs.length < 2) return;
           for (let i = 0; i < cs.length; i++) {
             const pt = cs[i];
-            const maxDLat = (r.id === 'shiga' || r.id === 'yokoteyama') ? 0.13 : 0.06;
-            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > maxDLat) continue;
+            const maxDLat = (r.country === 'EU') ? 0.25 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 0.13 : 0.06);
+            const maxDLon = (r.country === 'EU') ? 0.30 : 0.08;
+            if (Math.abs(pt[0] - r.lon) > maxDLon || Math.abs(pt[1] - r.lat) > maxDLat) continue;
             if (pt[0] < minLon) minLon = pt[0]; if (pt[0] > maxLon) maxLon = pt[0];
             if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
             if (i > 0) segs.push([cs[i - 1][0], cs[i - 1][1], pt[0], pt[1], padM]);
