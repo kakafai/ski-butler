@@ -1573,7 +1573,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z14`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z15`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -3768,22 +3768,37 @@
           const bundle = pisteGeoCache[r.id];
           const allPistes = (bundle && bundle.pistes && bundle.pistes.features) || [];
           const full = findClosestFeature(allPistes, f.properties.name, e.lngLat) || f;
-          const rawCourseName = (full.properties && full.properties.name || '').trim().toLowerCase();
-          // Collect all connected segments of the same named course (within 180m proximity) so the ENTIRE run highlights!
+          const normCourseKey = s => {
+            const raw = (s || '').replace(/^◆◆\s*/, '').trim();
+            if (!raw) return '';
+            const parts = raw.split(',').map(x => x.trim()).filter(Boolean);
+            const enPart = parts.filter(x => /[A-Za-z]/.test(x) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(x)).pop();
+            const base = (enPart || parts[parts.length - 1] || raw).toLowerCase()
+              .replace(/\b(course|trail|run|slope|gelende|line)\b/g, '')
+              .replace(/(コース|ゲレンデ)/g, '')
+              .replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g, '');
+            if (!base || /^(renraku|ukairo|link|access|bypass|connection|skirun|連絡|連絡路|迂回|迂回路|雪道)$/.test(base)) return '';
+            return base;
+          };
+          const targetKey = normCourseKey(full.properties && (full.properties.name || full.properties.label));
+          // Collect all physically connected branches/segments of the same named course (<= 65m vertex proximity)
           const courseFeats = [full];
-          if (rawCourseName && allPistes.length) {
-            const sameName = allPistes.filter(pf => pf !== full && (pf.properties && pf.properties.name || '').trim().toLowerCase() === rawCourseName && pf.geometry && pf.geometry.type === 'LineString');
+          if (targetKey && allPistes.length) {
+            const sameName = allPistes.filter(pf => pf !== full && pf.geometry && pf.geometry.type === 'LineString' && normCourseKey(pf.properties && (pf.properties.name || pf.properties.label)) === targetKey);
             const segDistM = (a, b) => {
               const c1 = a.geometry.coordinates, c2 = b.geometry.coordinates;
               const latM = 111320, lonM = 111320 * Math.cos((c1[0][1] || r.lat) * Math.PI / 180);
-              const pts1 = [c1[0], c1[c1.length >> 1], c1[c1.length - 1]];
-              const pts2 = [c2[0], c2[c2.length >> 1], c2[c2.length - 1]];
+              const step1 = Math.max(1, Math.floor(c1.length / 8));
+              const step2 = Math.max(1, Math.floor(c2.length / 8));
               let best = Infinity;
-              for (const p1 of pts1) for (const p2 of pts2) {
-                const d = Math.hypot((p1[0] - p2[0]) * lonM, (p1[1] - p2[1]) * latM);
-                if (d < best) best = d;
+              for (let i = 0; i < c1.length; i += step1) {
+                for (let j = 0; j < c2.length; j += step2) {
+                  const d = Math.hypot((c1[i][0] - c2[j][0]) * lonM, (c1[i][1] - c2[j][1]) * latM);
+                  if (d < best) best = d;
+                }
               }
-              return best;
+              const dEnd = Math.hypot((c1[c1.length - 1][0] - c2[c2.length - 1][0]) * lonM, (c1[c1.length - 1][1] - c2[c2.length - 1][1]) * latM);
+              return Math.min(best, dEnd);
             };
             const visited = new Set([full]);
             const queue = [full];
@@ -3791,7 +3806,7 @@
               const cur = queue.shift();
               for (const cand of sameName) {
                 if (visited.has(cand)) continue;
-                if (segDistM(cur, cand) <= 220) {
+                if (segDistM(cur, cand) <= 65) {
                   visited.add(cand);
                   courseFeats.push(cand);
                   queue.push(cand);
@@ -3799,24 +3814,41 @@
               }
             }
           }
-          // Chain connected segments into one continuous path for accurate full-course telemetry
+          // Chain connected segments strictly in forward flow direction (never reversing back up a sibling Y-fork!)
           const chainCoords = feats => {
             if (feats.length <= 1) return feats[0] && feats[0].geometry && feats[0].geometry.coordinates || [];
-            const dPt = (p1, p2) => Math.hypot((p1[0] - p2[0]) * 80000, (p1[1] - p2[1]) * 111320);
+            const cosL = Math.cos((r.lat || 43) * Math.PI / 180);
+            const dPt = (p1, p2) => Math.hypot((p1[0] - p2[0]) * 111320 * cosL, (p1[1] - p2[1]) * 111320);
+            const joinDot = (a0, a1, b0, b1) => {
+              const vx1 = (a1[0] - a0[0]) * cosL, vy1 = a1[1] - a0[1];
+              const vx2 = (b1[0] - b0[0]) * cosL, vy2 = b1[1] - b0[1];
+              const n1 = Math.hypot(vx1, vy1), n2 = Math.hypot(vx2, vy2);
+              return (n1 > 1e-7 && n2 > 1e-7) ? (vx1 * vx2 + vy1 * vy2) / (n1 * n2) : 1;
+            };
             let cur = feats[0].geometry.coordinates.slice();
-            const rest = feats.slice(1).map(x => x.geometry.coordinates.slice());
+            const rest = feats.slice(1).map(x => x.geometry.coordinates.slice()).filter(s => s.length >= 2);
             let changed = true;
-            while (changed && rest.length) {
+            while (changed && rest.length && cur.length >= 2) {
               changed = false;
-              let bestIdx = -1, bestMode = 0, bestD = 260;
+              let bestIdx = -1, bestMode = 0, bestD = 65;
               for (let i = 0; i < rest.length; i++) {
                 const seg = rest[i];
                 const d1 = dPt(cur[cur.length - 1], seg[0]);
+                if (d1 < bestD && joinDot(cur[cur.length - 2], cur[cur.length - 1], seg[0], seg[1]) > -0.15) {
+                  bestD = d1; bestIdx = i; bestMode = 1;
+                }
                 const d2 = dPt(cur[cur.length - 1], seg[seg.length - 1]);
+                if (d2 < bestD && joinDot(cur[cur.length - 2], cur[cur.length - 1], seg[seg.length - 1], seg[seg.length - 2]) > -0.15) {
+                  bestD = d2; bestIdx = i; bestMode = 2;
+                }
                 const d3 = dPt(cur[0], seg[seg.length - 1]);
+                if (d3 < bestD && joinDot(seg[seg.length - 2], seg[seg.length - 1], cur[0], cur[1]) > -0.15) {
+                  bestD = d3; bestIdx = i; bestMode = 3;
+                }
                 const d4 = dPt(cur[0], seg[0]);
-                const m = Math.min(d1, d2, d3, d4);
-                if (m < bestD) { bestD = m; bestIdx = i; bestMode = m === d1 ? 1 : m === d2 ? 2 : m === d3 ? 3 : 4; }
+                if (d4 < bestD && joinDot(seg[1], seg[0], cur[0], cur[1]) > -0.15) {
+                  bestD = d4; bestIdx = i; bestMode = 4;
+                }
               }
               if (bestIdx >= 0) {
                 const seg = rest.splice(bestIdx, 1)[0];
