@@ -1383,7 +1383,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205e`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205f`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
