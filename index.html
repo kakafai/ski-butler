@@ -1385,7 +1385,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205m`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205n`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -2975,33 +2975,24 @@
             ctx.fillStyle = '#fb923c'; ctx.fillRect(22, 34, 20, 6);
             ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(27, 40); ctx.lineTo(27, 47); ctx.moveTo(37, 40); ctx.lineTo(37, 47); ctx.stroke();
           }), { pixelRatio: 2 });
-          pisteMapInstance.addImage('station-carpet', (() => {
-            const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-            const ctx = c.getContext('2d');
-            // Royal-blue rounded square badge matching ski resort magic-carpet signage
-            const x = 6, y = 6, w = 52, h = 52, r = 13;
-            ctx.beginPath();
-            ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
-            ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
-            ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-            ctx.fillStyle = '#1d4ed8'; ctx.fill();
-            ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
-            // Conveyor belt / magic carpet track at bottom
-            ctx.fillStyle = 'rgba(191,219,254,0.38)';
-            ctx.beginPath(); ctx.moveTo(31, 41); ctx.lineTo(52, 41); ctx.lineTo(52, 50); ctx.lineTo(36, 50); ctx.closePath(); ctx.fill();
-            ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(12, 41); ctx.lineTo(52, 41); ctx.moveTo(12, 46); ctx.lineTo(35, 46); ctx.moveTo(12, 50); ctx.lineTo(52, 50); ctx.stroke();
+          pisteMapInstance.addImage('station-carpet', mkBadge('#1e293b', ctx => {
+            // Conveyor belt / magic carpet track in matching sky-blue & orange accent
+            ctx.fillStyle = 'rgba(56,189,248,0.28)';
+            ctx.beginPath(); ctx.moveTo(30, 41); ctx.lineTo(48, 41); ctx.lineTo(48, 48); ctx.lineTo(34, 48); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(16, 41); ctx.lineTo(48, 41); ctx.moveTo(16, 48); ctx.lineTo(48, 48); ctx.stroke();
+            ctx.strokeStyle = '#fb923c'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(18, 44.5); ctx.lineTo(33, 44.5); ctx.stroke();
             // White skier standing on magic carpet with ski pole
             ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-            ctx.beginPath(); ctx.arc(31, 17.5, 3.6, 0, Math.PI * 2); ctx.fill();
-            ctx.lineWidth = 4.4;
-            ctx.beginPath(); ctx.moveTo(30, 23); ctx.lineTo(24.5, 30.5); ctx.lineTo(29.5, 37.5); ctx.lineTo(24.5, 45.5); ctx.stroke();
-            ctx.lineWidth = 3.2;
-            ctx.beginPath(); ctx.moveTo(29.5, 24.5); ctx.lineTo(35, 32.5); ctx.stroke();
+            ctx.beginPath(); ctx.arc(31, 18, 3.4, 0, Math.PI * 2); ctx.fill();
+            ctx.lineWidth = 3.8;
+            ctx.beginPath(); ctx.moveTo(30, 23); ctx.lineTo(25.5, 30); ctx.lineTo(30, 36.5); ctx.lineTo(26, 43); ctx.stroke();
+            ctx.lineWidth = 2.8;
+            ctx.beginPath(); ctx.moveTo(29.5, 24.5); ctx.lineTo(35, 31.5); ctx.stroke();
             ctx.lineWidth = 1.8;
-            ctx.beginPath(); ctx.moveTo(35, 32.5); ctx.lineTo(21, 39.5); ctx.stroke();
-            return ctx.getImageData(0, 0, 64, 64);
-          })(), { pixelRatio: 2 });
+            ctx.beginPath(); ctx.moveTo(35, 31.5); ctx.lineTo(22, 38); ctx.stroke();
+          }), { pixelRatio: 2 });
           pisteMapInstance.addImage('steep-icon', mkBadge('#dc2626', ctx => {
             ctx.lineWidth = 3.2;
             ctx.beginPath(); ctx.moveTo(19, 43); ctx.lineTo(45, 43); ctx.lineTo(45, 21); ctx.closePath(); ctx.stroke();
@@ -3656,7 +3647,7 @@
 
     function liftTypeSvg(isGond) {
       if (isGond === 'carpet') {
-        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="1.2"/><path d="M12 16h8.5v3.5h-6.5z" fill="#bfdbfe" opacity="0.4"/><path d="M4 16h16.5M4 18h8.5M4 19.5h16.5" stroke="#93c5fd" stroke-width="1" stroke-linecap="round"/><circle cx="11.5" cy="6.2" r="1.5" fill="#fff"/><path d="M11 8.5L9 11.8l2 2.7-2 3.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9.2l2.3 3.2M13.3 12.4l-5.5 2.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 16.5h9v3h-6.5z" fill="#38bdf8" opacity="0.3"/><path d="M3 16.5h18M3 19.5h18" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 18h8" stroke="#fb923c" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.5" cy="5.5" r="1.7" fill="#e2e8f0"/><path d="M11 8.2L8.8 11.6l2.2 2.8-2 3" stroke="#e2e8f0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9l2.6 3.2M13.6 12.2l-5.8 2.8" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round"/></svg>`;
       }
       if (isGond) {
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2v4m-4-4h8" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="7" width="15" height="13" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.7"/><rect x="7" y="9.5" width="10" height="5.5" rx="1.5" fill="#38bdf8" opacity="0.85"/><path d="M6 17.2h12" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg>`;
