@@ -30,6 +30,7 @@ JP_SOURCES = {
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
     "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
+    "yokoteyama": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
     "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
     "madarao": "https://www.madarao.jp/ski",
@@ -647,10 +648,25 @@ def parse_shiga():
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
     if cur_area and cur_lifts:
         areas.append({"area": cur_area, "lifts": cur_lifts})
-    try:
-        areas.extend(parse_yokoteyama().get("areas", []))
-    except Exception:
-        pass
+    zh_map = {
+        "Sun Valley Ski Area": "太陽谷 Sun Valley",
+        "Maruike Ski Area": "丸池 Maruike",
+        "Hasuike Ski Area": "蓮池 Hasuike",
+        "Giant Ski Area": "Giant 巨人滑雪場",
+        "Hoppo Bunadaira Ski Area": "發哺ブナ平 Bunadaira",
+        "Nishidateyama Ski Area": "西館山 Nishidateyama",
+        "Higashidateyama Ski Area": "東館山 Higashidateyama",
+        "Terakoya Ski Area": "寺小屋 Terakoya",
+        "Takamagahara Mammoth Ski Area": "高天ヶ原 Takamagahara",
+        "Tanne No Mori Okojo Ski Area": "タンネ之森 Tanne no Mori",
+        "Ichinose Family Ski Area": "一之瀨家庭 Ichinose Family",
+        "Ichinose Diamond Ski Area": "一之瀨鑽石 Ichinose Diamond",
+        "Ichinose Yamanokami Ski Area": "一之瀨山之神 Yamanokami",
+        "Yakebitaiyama Ski Area": "燒額山 Yakebitaiyama",
+        "Okushiga Kogen Ski Area": "奧志賀高原 Okushiga Kogen",
+    }
+    for a in areas:
+        a["area"] = zh_map.get(a["area"], a["area"])
     return {"source": url, "areas": areas}
 
 
@@ -936,6 +952,7 @@ def main():
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
         ("shiga", parse_shiga),
+        ("yokoteyama", parse_yokoteyama),
         ("appi", parse_appi),
         ("zao", parse_zao),
         ("arai", parse_arai),
