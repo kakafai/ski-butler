@@ -40,7 +40,7 @@ JP_SOURCES = {
     "yunding": "https://www.secretgardenresorts.com/",
     "beidahu": "https://www.beidahu.com/about/6.html",
     "songhua": "https://www.princehotels.co.jp/syoukako/ski.html",
-    "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/slopeStatus.do",
+    "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/openStatusBoard.do",
     "cardrona": "https://cardrona-treblecone.com/snow-report",
     "coronet": "https://www.coronetpeak.co.nz/weather-report",
     "mthutt": "https://www.mthutt.co.nz/weather-report",
@@ -816,11 +816,59 @@ def parse_songhua():
 
 def parse_yongpyong():
     url = JP_SOURCES["yongpyong"]
-    known = [
-        "Rainbow Gondola", "Rainbow", "Gold", "New Gold", "Red", "New Red",
-        "Silver", "Green", "Mega Green", "Blue", "Bridge", "Yellow",
+    lift_map = [
+        ("Rainbow Gondola", ["Rainbow Paradise", "Cable Car Ticket Office"]),
+        ("Rainbow", ["Rainbow 1", "Rainbow 2", "Rainbow 3", "Rainbow 4"]),
+        ("Gold", ["Gold Paradise", "Gold Fantastic", "Gold Valley"]),
+        ("New Gold", ["New Gold"]),
+        ("Red", ["Red", "Red Paradise"]),
+        ("New Red", ["New Red"]),
+        ("Silver", ["Silver", "Silver Paradise"]),
+        ("Green", ["Green"]),
+        ("Mega Green", ["Mega Green"]),
+        ("Blue", ["Blue"]),
+        ("Pink", ["Pink"]),
+        ("Bridge", ["Red : Gold Bridge"]),
+        ("Yellow", ["Yellow"]),
+        ("New Yellow", ["New Yellow"]),
     ]
-    return parse_with_fallback("yongpyong", "Mona Yongpyong", known)
+    try:
+        lines = html_to_lines(fetch_html(url))
+        # Parse each slope/ticket office row: name followed by 1..4 OPEN/CLOSE tokens
+        status_by_row = {}
+        for i, ln in enumerate(lines):
+            key = ln.strip()
+            if not key or key.upper() in ("OPEN", "CLOSE"):
+                continue
+            vals = []
+            for j in range(i + 1, min(len(lines), i + 5)):
+                v = lines[j].strip().upper()
+                if v in ("OPEN", "CLOSE"):
+                    vals.append(v)
+                else:
+                    break
+            if vals:
+                status_by_row[key.lower()] = vals
+        if status_by_row:
+            lifts = []
+            for nm, row_keys in lift_map:
+                is_open = False
+                has_evening = False
+                for rk in row_keys:
+                    vals = status_by_row.get(rk.lower(), [])
+                    if "OPEN" in vals:
+                        is_open = True
+                        if len(vals) >= 3 and vals[2] == "OPEN":
+                            has_evening = True
+                if nm == "Rainbow Gondola":
+                    hrs = "09:00-16:00" if is_open else "--:--"
+                else:
+                    hrs = ("08:30-22:00" if has_evening else "08:30-16:30") if is_open else "--:--"
+                lifts.append({"name": nm, "status": "open" if is_open else "closed", "hours": hrs})
+            return {"source": url, "areas": [{"area": "Mona Yongpyong", "lifts": lifts}]}
+    except Exception:
+        pass
+    return parse_with_fallback("yongpyong", "Mona Yongpyong", [x[0] for x in lift_map])
 
 
 def main():
