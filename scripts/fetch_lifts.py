@@ -39,7 +39,7 @@ JP_SOURCES = {
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
     "yunding": "https://www.secretgardenresorts.com/",
     "beidahu": "https://www.beidahu.com/about/6.html",
-    "songhua": "https://www.lakesonghua.com/",
+    "songhua": "https://www.princehotels.co.jp/syoukako/ski.html",
     "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/slopeStatus.do",
     "cardrona": "https://cardrona-treblecone.com/snow-report",
     "coronet": "https://www.coronetpeak.co.nz/weather-report",

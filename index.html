@@ -818,7 +818,7 @@
       appi: 'https://www.appi.co.jp/snow-mountain-resort/info/',
       yunding: 'https://www.secretgardenresorts.com/xdkfqk/?lang=en',
       beidahu: 'https://en.beidahu.com/',
-      songhua: 'https://www.seibuprince.com/lake-songhua-ski-resort',
+      songhua: 'https://www.princehotels.co.jp/syoukako/ski.html',
       yongpyong: 'https://www.yongpyong.co.kr/zh-TW/skiNboard/openStatusBoard.do',
       coronet: 'https://www.coronetpeak.co.nz/weather-report',
       remarkables: 'https://www.theremarkables.co.nz/weather-report',
@@ -1782,7 +1782,10 @@
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
       bundle.pistes.features.forEach(f => {
-        f.properties.label = formatMapLabel(f.properties.name, r.country);
+        const lbl = formatMapLabel(f.properties.name, r.country).replace(/\/.*$/, '').trim();
+        f.properties.label = lbl;
+        const cm = r.country === 'CN' && lbl.match(/^([A-Z]\d+|\d+[A-Z])\s+/i);
+        f.properties.shortLabel = cm ? cm[1].toUpperCase() : lbl;
       });
       bundle.lifts.features.forEach(f => {
         f.properties.liveStatus = matchLiveLiftStatus(f.properties.name);
@@ -2763,7 +2766,7 @@
                   'symbol-spacing': 155,
                   'text-max-angle': 75,
                   'text-padding': 1,
-                  'text-field': ['get', 'label'],
+                  'text-field': ['step', ['zoom'], ['get', 'shortLabel'], 14.3, ['get', 'label']],
                   'text-size': ['interpolate', ['linear'], ['zoom'], 12, 9.5, 15, 11.5],
                   'text-font': ['Open Sans Semibold']
                 },
