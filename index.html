@@ -3042,7 +3042,7 @@
           const bundle = pisteGeoCache[r.id];
           const full = findClosestFeature(bundle && bundle.pistes && bundle.pistes.features, f.properties.name, e.lngLat) || f;
           const coords = full.geometry && full.geometry.coordinates;
-          const nm = full.properties.label || full.properties.name || f.properties.label || f.properties.name || (isEn ? 'Ski Run' : '雪道');
+          const nm = (full.properties.label || full.properties.name || f.properties.label || f.properties.name || (isEn ? 'Ski Run' : '雪道')).replace(/^◆◆\s*/, '');
           const lv = full.properties.level || f.properties.level || 'green';
           const lvMap = {
             green: { dot: '🟢', zh: '初級', en: 'Beginner', col: '#22c55e' },
