@@ -1780,8 +1780,7 @@
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
       bundle.pistes.features.forEach(f => {
-        const baseLbl = formatMapLabel(f.properties.name, r.country);
-        f.properties.label = (f.properties.level === 'double_black' && baseLbl) ? `◆◆ ${baseLbl}` : baseLbl;
+        f.properties.label = formatMapLabel(f.properties.name, r.country);
       });
       bundle.lifts.features.forEach(f => {
         f.properties.liveStatus = matchLiveLiftStatus(f.properties.name);
@@ -2584,20 +2583,15 @@
                 type: 'symbol',
                 source: 'ski-pistes',
                 filter: ['==', ['get', 'level'], 'double_black'],
-                minzoom: 12.0,
+                minzoom: 11.8,
                 layout: {
                   'symbol-placement': 'line',
-                  'symbol-spacing': 125,
-                  'text-field': '◆◆',
-                  'text-font': ['Open Sans Semibold'],
-                  'text-size': ['interpolate', ['linear'], ['zoom'], 12, 9.5, 15, 13],
-                  'text-keep-upright': true,
-                  'text-allow-overlap': true
-                },
-                paint: {
-                  'text-color': '#09090b',
-                  'text-halo-color': '#ffffff',
-                  'text-halo-width': 2.0
+                  'symbol-spacing': 155,
+                  'icon-image': 'double-black-icon',
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.8, 0.42, 13.8, 0.62, 15.5, 0.80],
+                  'icon-rotation-alignment': 'viewport',
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true
                 }
               },
               {
@@ -2952,6 +2946,20 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText('P', 32, 34);
           }), { pixelRatio: 2 });
+          {
+            const cv = document.createElement('canvas'); cv.width = 64; cv.height = 36;
+            const c = cv.getContext('2d');
+            const drawDia = (cx, cy, rx, ry) => {
+              c.beginPath();
+              c.moveTo(cx, cy - ry); c.lineTo(cx + rx, cy); c.lineTo(cx, cy + ry); c.lineTo(cx - rx, cy);
+              c.closePath();
+              c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = '#ffffff'; c.stroke();
+              c.fillStyle = '#09090b'; c.fill();
+            };
+            drawDia(19, 18, 12, 13);
+            drawDia(45, 18, 12, 13);
+            pisteMapInstance.addImage('double-black-icon', c.getImageData(0, 0, 64, 36), { pixelRatio: 2 });
+          }
           pisteMapInstance.addImage('station-gondola', mkBadge('#0f172a', ctx => {
             ctx.lineWidth = 2.8;
             ctx.beginPath(); ctx.moveTo(32, 13); ctx.lineTo(32, 21); ctx.moveTo(23, 13); ctx.lineTo(41, 13); ctx.stroke();
