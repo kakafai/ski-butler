@@ -2697,15 +2697,11 @@
                 layout: { 'line-cap': 'butt', 'line-join': 'round' },
                 paint: {
                   'line-color': [
-                    'case',
-                    ['==', ['get', 'kind'], 'carpet'], '#38bdf8',
-                    [
-                      'match', ['get', 'liveStatus'],
-                      'open', '#ea580c',
-                      'standby', '#15803d',
-                      'closed', '#64748b',
-                      '#94a3b8'
-                    ]
+                    'match', ['get', 'liveStatus'],
+                    'open', '#ea580c',
+                    'standby', '#15803d',
+                    'closed', '#64748b',
+                    '#94a3b8'
                   ],
                   'line-width': ['match', ['get', 'kind'], 'gondola', 3.6, 'carpet', 2.0, 2.6]
                 }
