@@ -38,7 +38,7 @@ JP_SOURCES = {
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
     "yunding": "https://www.secretgardenresorts.com/",
-    "beidahu": "https://www.beidahu.com/en/",
+    "beidahu": "https://www.beidahu.com/about/6.html",
     "songhua": "https://www.lakesonghua.com/",
     "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/slopeStatus.do",
     "cardrona": "https://cardrona-treblecone.com/snow-report",
@@ -781,39 +781,24 @@ def parse_yunding():
 
 
 def parse_beidahu():
-    url = JP_SOURCES["beidahu"]
-    known = [
-        ("A索 (A Cable)", ["a cable", "a索"]), ("B索 (B Cable)", ["b cable", "b索"]),
-        ("C索 (C Cable)", ["c cable", "c索"]), ("D索 (D Cable)", ["d cable", "d索"]),
-        ("E索 (E Cable)", ["e cable", "e索"]), ("G索 (G Cable)", ["g cable", "g索"]),
-        ("大G索 (Big G)", ["big g", "大g"]), ("H索 (H Cable)", ["h cable", "h索"]),
-        ("J索 (J Cable)", ["j cable", "j索"]), ("K索 (K Cable)", ["k cable", "k索"]),
-        ("L索 (L Cable)", ["l cable", "l索"]), ("M索 (M Cable)", ["m cable", "m索"]),
-        ("O索 (O Cable)", ["o cable", "o索"]), ("UU索 (UU Cable)", ["uu cable", "uu索"]),
+    # Official lift list (beidahu.com/about/6.html + newer M/O/A/大G); no public real-time API (daily status is WeChat Mini Program only)
+    lifts = [
+        {"name": "A索 (A Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "B索 (B Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "C索 (C Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "D索 (D Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "E索 (E Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "G索 (G Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "大G索 (Big G)", "status": "unknown", "hours": "--:--"},
+        {"name": "H索 (H Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "J索 (J Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "K索 (K Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "M索 (M Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "O索 (O Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "UU索 (UU Cable)", "status": "unknown", "hours": "--:--"},
+        {"name": "5索 (Lift 5)", "status": "unknown", "hours": "--:--"},
     ]
-    try:
-        lines = html_to_lines(fetch_html(url))
-        joined = "\n".join(lines)
-        m = re.search(r"Open cableway([\s\S]{0,600}?)(?:Open ski trail|Magic Carpet|$)", joined, flags=re.I)
-        open_sec = m.group(1).lower() if m else ""
-        if open_sec:
-            lifts = []
-            for nm, aliases in known:
-                is_open = any(al in open_sec for al in aliases)
-                hrs = "--:--"
-                if is_open:
-                    hm = re.search(aliases[0] + r"[^\n]{0,40}?(\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2})", open_sec, flags=re.I)
-                    if hm:
-                        hrs = extract_hours(hm.group(1))
-                lifts.append({"name": nm, "status": "open" if is_open else "closed", "hours": hrs})
-            return {"source": url, "areas": [{"area": "吉林北大湖 Beidahu", "lifts": lifts}]}
-    except Exception:
-        pass
-    return {
-        "source": url,
-        "noLiveApi": True,
-        "areas": [{"area": "吉林北大湖 Beidahu", "lifts": [{"name": k[0], "status": "unknown", "hours": "--:--"} for k in known]}]
-    }
+    return {"source": JP_SOURCES["beidahu"], "noLiveApi": True, "areas": [{"area": "吉林北大湖 Beidahu", "lifts": lifts}]}
 
 
 def parse_yongpyong():
