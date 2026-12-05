@@ -1002,22 +1002,6 @@ def parse_stmoritz():
         ("Tschainas", ["tschainas"]),
         ("Ponylift Marguns", ["marguns conveyor belt", "ponylift marguns"]),
     ]
-    corvatsch_names = [
-        ("Surlej-Murtèl", ["surlej-murtèl", "surlej-murtel", "corvatsch 1"]),
-        ("Murtèl-Corvatsch", ["murtèl-corvatsch", "murtel-corvatsch", "corvatsch 2"]),
-        ("Alp Surlej", ["alp surlej"]),
-        ("Mandras", ["d - mandra", "mandra"]),
-        ("Giand' Alva", ["giand' alva", "giand alva"]),
-        ("Curtinella", ["curtinella"]),
-        ("Murtèl", ["j - murtèl", "j - murtel"]),
-        ("Sils-Furtschellas", ["sils-furtschellas"]),
-        ("Furtschellas", ["furtschellas"]),
-        ("Chüderun", ["chüderun", "chuderun"]),
-        ("Rabgiusa", ["rabgiusa"]),
-        ("Grialetsch", ["grialetsch"]),
-        ("Margun", ["margun"]),
-        ("Cristins", ["cristins"]),
-    ]
     try:
         raw = fetch_html(url).replace(r'\"', '"')
         # Parse Next.js embedded live lift objects (only entries with liftId, excluding slopes)
@@ -1036,43 +1020,28 @@ def parse_stmoritz():
             hrs = f"{first_t}-{last_t}" if (st == "open" and first_t) else ("08:30-16:30" if st == "open" else "--:--")
             live[nm_l] = (st, hrs)
         if live:
-            def match_group(spec):
-                out_lifts = []
-                for disp, aliases in spec:
-                    st, hrs = "closed", "--:--"
-                    for al in aliases:
-                        if al in live:
-                            st, hrs = live[al]
+            lifts = []
+            for disp, aliases in corviglia_names:
+                st, hrs = "closed", "--:--"
+                for al in aliases:
+                    if al in live:
+                        st, hrs = live[al]
+                        break
+                else:
+                    for k, v in live.items():
+                        if disp == "Suvretta" and "randolins" in k:
+                            continue
+                        if any(al in k for al in aliases):
+                            st, hrs = v
                             break
-                    else:
-                        for k, v in live.items():
-                            if disp == "Suvretta" and "randolins" in k:
-                                continue
-                            if disp == "Furtschellas" and "sils" in k:
-                                continue
-                            if disp == "Margun" and "marguns" in k:
-                                continue
-                            if any(al in k for al in aliases):
-                                st, hrs = v
-                                break
-                    out_lifts.append({"name": disp, "status": st, "hours": hrs})
-                return out_lifts
-            return {
-                "source": url,
-                "areas": [
-                    {"area": "Corviglia", "lifts": match_group(corviglia_names)},
-                    {"area": "Corvatsch – Furtschellas", "lifts": match_group(corvatsch_names)},
-                ],
-            }
+                lifts.append({"name": disp, "status": st, "hours": hrs})
+            return {"source": url, "areas": [{"area": "Corviglia", "lifts": lifts}]}
     except Exception:
         pass
     return {
         "source": url,
         "noLiveApi": True,
-        "areas": [
-            {"area": "Corviglia", "lifts": [{"name": n, "status": "unknown", "hours": "--:--"} for n, _ in corviglia_names]},
-            {"area": "Corvatsch – Furtschellas", "lifts": [{"name": n, "status": "unknown", "hours": "--:--"} for n, _ in corvatsch_names]},
-        ],
+        "areas": [{"area": "Corviglia", "lifts": [{"name": n, "status": "unknown", "hours": "--:--"} for n, _ in corviglia_names]}],
     }
 
 
