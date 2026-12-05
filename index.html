@@ -1070,7 +1070,8 @@
       treblecone: { img: './data/maps/treblecone.jpg', url: 'https://cardrona-treblecone.com/mountains/maps', capZh: 'Treble Cone 官方雪道圖（點擊放大原圖）', capEn: 'Treble Cone Official Trail Map' },
       mthutt: { img: './data/maps/mthutt.jpg', url: 'https://www.mthutt.co.nz/mountain-info', capZh: 'Mt Hutt 官方雪道圖（點擊放大原圖）', capEn: 'Mt Hutt Official Trail Map' },
       zermatt: { img: './data/maps/zermatt.jpg', url: 'https://www.matterhornparadise.ch/en/information/lifts-and-pistes', capZh: 'Zermatt – Cervinia 官方雪道圖（點擊放大原圖）', capEn: 'Zermatt – Cervinia Official Trail Map' },
-      stmoritz: { img: './data/maps/stmoritz.jpg', url: 'https://www.engadin.ch/en/reports/snowsports-report', capZh: 'St. Moritz Corviglia 官方雪道圖（點擊放大原圖）', capEn: 'St. Moritz Corviglia Official Trail Map' }
+      stmoritz: { img: './data/maps/stmoritz.jpg', url: 'https://www.engadin.ch/en/reports/snowsports-report', capZh: 'St. Moritz Corviglia 官方雪道圖（點擊放大原圖）', capEn: 'St. Moritz Corviglia Official Trail Map' },
+      megeve: { img: './data/maps/megeve.jpg', url: 'https://lumiplay.link/interactive-map/evasion-mont-blanc/fr', capZh: 'Megève · Évasion Mont-Blanc 26/27 官方雪道圖（點擊放大原圖）', capEn: 'Megève · Évasion Mont-Blanc 26/27 Official Trail Map' }
     };
 
     let pisteMode = '3d';
@@ -1241,10 +1242,13 @@
       ],
       megeve: [
         { zh: 'Rochebrune', en: 'Rochebrune', coords: [6.6250, 45.8390] },
+        { zh: 'Côte 2000', en: 'Côte 2000', coords: [6.6480, 45.8190] },
         { zh: 'Mont d\'Arbois', en: 'Mont d\'Arbois', coords: [6.6480, 45.8510] },
         { zh: 'Mont Joly 2353m', en: 'Mont Joly 2353m', coords: [6.6845, 45.8335] },
-        { zh: 'Jaillet · Combloux', en: 'Jaillet · Combloux', coords: [6.6090, 45.8600] },
-        { zh: 'Saint-Gervais · Bettex', en: 'Saint-Gervais · Bettex', coords: [6.6790, 45.8660] }
+        { zh: 'Saint-Gervais · Bettex', en: 'Saint-Gervais · Bettex', coords: [6.6950, 45.8710] },
+        { zh: 'Saint-Nicolas de Véroce', en: 'Saint-Nicolas de Véroce', coords: [6.7050, 45.8400] },
+        { zh: 'Jaillet · Combloux', en: 'Jaillet · Combloux', coords: [6.6050, 45.8640] },
+        { zh: 'La Giettaz', en: 'La Giettaz', coords: [6.5420, 45.8620] }
       ]
     };
 
@@ -1506,7 +1510,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z3`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z4`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -2056,7 +2060,10 @@
         { coords: [6.6410, 45.8752], nameZh: 'Princesse 吊車站免費停車場', nameEn: 'Princesse Gondola Free Parking', noteZh: '大型免費露天停車場直達 Princesse 吊廂，自駕入 Mont d\'Arbois 首選（免入鎮中心塞車）。', noteEn: 'Large free car park right at Princesse gondola — easiest self-drive entry to Mont d\'Arbois.' },
         { coords: [6.6330, 45.8560], nameZh: 'Mont d\'Arbois 停車場', nameEn: 'Mont d\'Arbois Parking', noteZh: 'Mont d\'Arbois 吊車站旁停車場，直連 Bettex 與 Saint-Gervais。', noteEn: 'Base parking right beside Mont d\'Arbois gondola.' },
         { coords: [6.6225, 45.8495], nameZh: 'Rochebrune 停車場', nameEn: 'Rochebrune Parking', noteZh: 'Rochebrune 纜車站山腳停車場，近梅傑夫鎮南側。', noteEn: 'Car park at Rochebrune cable car base on the south side of Megève.' },
-        { coords: [6.6145, 45.8620], nameZh: 'Jaillet 吊車站停車場', nameEn: 'Jaillet Gondola Parking', noteZh: '鎮北 Jaillet 吊車站旁大型停車場，方便滑 Jaillet 與 Combloux。', noteEn: 'Base parking beside Jaillet gondola for Portes du Mont-Blanc.' }
+        { coords: [6.6145, 45.8620], nameZh: 'Jaillet 吊車站停車場', nameEn: 'Jaillet Gondola Parking', noteZh: '鎮北 Jaillet 吊車站旁大型停車場，方便滑 Jaillet 與 Combloux。', noteEn: 'Base parking beside Jaillet gondola for Portes du Mont-Blanc.' },
+        { coords: [6.6480, 45.8225], nameZh: 'Côte 2000 免費停車場（300 位）', nameEn: 'Côte 2000 Free Parking (300 spaces)', noteZh: '官方標示 300 個免費車位，直上 Côte 2000 連通 Rochebrune，避開鎮中心。', noteEn: '300 free parking spaces right at Côte 2000 base linking into Rochebrune.' },
+        { coords: [6.7065, 45.8875], nameZh: 'Saint-Gervais L\'Alpin 停車場', nameEn: 'Saint-Gervais L\'Alpin Parking', noteZh: 'Saint-Gervais 鎮主吊車站停車場，直上 Bettex 與 Mont d\'Arbois。', noteEn: 'Main gondola base car park in Saint-Gervais linking up to Bettex & Mont d\'Arbois.' },
+        { coords: [6.5220, 45.8630], nameZh: 'La Giettaz Plan 停車場', nameEn: 'La Giettaz Plan Parking', noteZh: '西面 La Giettaz 吊椅山腳停車場，進入 Portes du Mont-Blanc 人流最少。', noteEn: 'Quieter west-side parking at La Giettaz base for Portes du Mont-Blanc.' }
       ]
     };
 
