@@ -1489,91 +1489,106 @@
       return l.status;
     }
 
-    function matchLiveLiftStatus(liftName) {
+    const _liftPreNorm = s => {
+      let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
+      return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
+        .replace(/羊蹄|yotei/g, 'west')
+        .replace(/サホロ/g, 'sahoro ')
+        .replace(/ペアリフト|ペア/g, ' pair ')
+        .replace(/ゴンドラ/g, ' gondola ')
+        .replace(/ロープウェ[イー]?/g, ' ropeway ')
+        .replace(/エ[クキ]スプレス/g, ' express ')
+        .replace(/\bace family quad #?1\b/g, 'ace family quad')
+        .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
+        .replace(/\bmarchen\s*#?1\b/g, 'marchen')
+        .replace(/\btenjintoge\b/g, 'tenjin touge')
+        .replace(/\bline\s+([ab])\b/g, ' $1 ')
+        .replace(/\btp\b/g, 'tapis ')
+        .replace(/\bsunkid\b/g, 'sun kid ')
+        .replace(/\bs\./g, 'santa ')
+        .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
+        .replace(/\b(?:1st|first)\b/g, ' 1 ')
+        .replace(/\b(?:2nd|second)\b/g, ' 2 ')
+        .replace(/\b(?:3rd|third)\b/g, ' 3 ')
+        .replace(/\b([4-9])th\b/g, ' $1 ')
+        .replace(/\bsixth\b/g, ' 6 ')
+        .replace(/\bseventh\b/g, ' 7 ')
+        .replace(/\beighth\b/g, ' 8 ')
+        .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
+    };
+    const _liftIsGond = s => /\b(gondola|ropeway|cable|cabin)\b/.test(_liftPreNorm(s));
+    const _liftHasCarpetKw = s => /\b(tappeto|tapis|carpet|forderband|foerderband|magic_carpet|sun kid)\b/.test(_liftPreNorm(s));
+    const _liftSeatType = s => {
+      const p = _liftPreNorm(s);
+      if (/\bsingle\b/.test(p)) return 'single';
+      if (/\bpair\b/.test(p)) return 'pair';
+      if (/\btriple\b/.test(p)) return 'triple';
+      if (/\b(quad|quattro)\b/.test(p)) return 'quad';
+      return '';
+    };
+    const _liftNums = s => (_liftPreNorm(s).match(/\d+/g) || []).join(',');
+    const _liftWords = s => {
+      const p = _liftPreNorm(s);
+      const w = p
+        .replace(/\b(gondola|ropeway|cable|chairlift|chair|double|pair|quad|quattro|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line|tappeto|tapis|carpet|forderband|foerderband|tlc)\b/g, ' ')
+        .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
+        .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
+      return w.length ? w : p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
+    };
+    const _liftTokens = (s, kind) => {
+      const w = _liftWords(s);
+      if (/\bpair\b/.test(_liftPreNorm(s)) && w.every(t => /^\d+$/.test(t))) w.push('pair');
+      return {
+        tk: [...w].sort().join('|'),
+        nk: w.join(''),
+        ws: new Set(w),
+        isRoute: /\s[-–—]\s/.test(s || ''),
+        g: _liftIsGond(s),
+        cKw: _liftHasCarpetKw(s),
+        isC: kind === 'carpet' || _liftHasCarpetKw(s),
+        seat: _liftSeatType(s),
+        num: _liftNums(s)
+      };
+    };
+    const _liftDistinctMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair', 'single', 'triple', 'quad', 'new', 'sun', 'kid', 'baby', 'mini', 'petit', 'grand']);
+    function scoreLiftMatch(aStr, bStr, bKind) {
+      const a = _liftTokens(aStr), b = _liftTokens(bStr, bKind);
+      if (!a.nk || !b.nk) return 0;
+      if (a.g !== b.g || a.num !== b.num) return 0;
+      if (a.cKw && !b.isC) return 0;
+      if (b.cKw && !a.isC) return 0;
+      if (a.seat && b.seat && a.seat !== b.seat) return 0;
+      if (a.tk === b.tk || a.nk === b.nk) return 1000;
+      const [sm, bg] = a.ws.size <= b.ws.size ? [a.ws, b.ws] : [b.ws, a.ws];
+      if (!sm.size || ![...sm].some(w => !/^\d+$/.test(w))) return 0;
+      if ((a.isRoute || b.isRoute) && sm.size < 2) return 0;
+      if (![...sm].every(w => bg.has(w))) return 0;
+      if ([...bg].some(w => !sm.has(w) && _liftDistinctMods.has(w))) return 0;
+      return 500 + sm.size * 10 - (bg.size - sm.size);
+    }
+
+    function matchLiveLiftStatus(liftName, liftKind) {
       const r = getResort();
       const resortsMap = liftDataCache && liftDataCache.resorts;
-      let entry = resortsMap && resortsMap[r.id];
+      let entry = resortsMap && liftDataCache.resorts[r.id];
       if ((r.id === 'shiga' || r.id === 'yokoteyama') && resortsMap) {
         const a1 = (resortsMap.shiga && resortsMap.shiga.areas) || [];
         const a2 = (resortsMap.yokoteyama && resortsMap.yokoteyama.areas) || [];
         if (a1.length || a2.length) entry = { areas: [...a1, ...a2] };
       }
       if (!entry || !entry.areas || !liftName) return 'unknown';
-      const preNorm = s => {
-        let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
-        if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
-        return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
-          .replace(/羊蹄|yotei/g, 'west')
-          .replace(/サホロ/g, 'sahoro ')
-          .replace(/ペアリフト|ペア/g, ' pair ')
-          .replace(/ゴンドラ/g, ' gondola ')
-          .replace(/ロープウェ[イー]?/g, ' ropeway ')
-          .replace(/エ[クキ]スプレス/g, ' express ')
-          .replace(/\bace family quad #?1\b/g, 'ace family quad')
-          .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
-          .replace(/\bmarchen\s*#?1\b/g, 'marchen')
-          .replace(/\btenjintoge\b/g, 'tenjin touge')
-          .replace(/\bline\s+([ab])\b/g, ' $1 ')
-          .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
-          .replace(/\b(?:1st|first)\b/g, ' 1 ')
-          .replace(/\b(?:2nd|second)\b/g, ' 2 ')
-          .replace(/\b(?:3rd|third)\b/g, ' 3 ')
-          .replace(/\b([4-9])th\b/g, ' $1 ')
-          .replace(/\bsixth\b/g, ' 6 ')
-          .replace(/\bseventh\b/g, ' 7 ')
-          .replace(/\beighth\b/g, ' 8 ')
-          .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
-      };
-      const isGondola = s => /\b(gondola|ropeway|cable|cabin)\b/.test(preNorm(s));
-      const isPair = s => /\bpair\b/.test(preNorm(s));
-      const getNums = s => (preNorm(s).match(/\d+/g) || []).join(',');
-      const coreWords = s => {
-        const p = preNorm(s);
-        const stripped = p
-          .replace(/\b(gondola|ropeway|cable|chairlift|chair|pair|quad|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line)\b/g, ' ')
-          .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
-          .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/)
-          .filter(Boolean);
-        if (stripped.length) return stripped;
-        return p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
-      };
-      const tokenKey = s => {
-        const w = coreWords(s);
-        if (isPair(s) && w.every(t => /^\d+$/.test(t))) w.push('pair');
-        return w.sort().join('|');
-      };
-      const normKey = s => coreWords(s).join('') + (isPair(s) && coreWords(s).every(t => /^\d+$/.test(t)) ? 'pair' : '');
-
       const allLifts = [];
       for (const a of entry.areas) for (const l of a.lifts) allLifts.push(l);
       const aliases = liftName.split(',').map(x => x.trim()).filter(Boolean);
-
-      // Pass 1: Strict exact token/normalized match with gondola-type & digit-set agreement
+      let bestScore = 0, bestLift = null;
       for (const al of aliases) {
-        const tg = isGondola(al), tnum = getNums(al), tt = tokenKey(al), tn = normKey(al);
-        if (!tn) continue;
         for (const l of allLifts) {
-          if (isGondola(l.name) !== tg || getNums(l.name) !== tnum) continue;
-          if (tokenKey(l.name) === tt || normKey(l.name) === tn) return effectiveLiftStatus(l, r);
+          const sc = scoreLiftMatch(l.name, al, liftKind);
+          if (sc > bestScore) { bestScore = sc; bestLift = l; if (sc >= 1000) return effectiveLiftStatus(l, r); }
         }
       }
-      // Pass 2: Subset word match ONLY when gondola-type & digit-set match, shorter side has a real word (not pure number), and no distinguishing modifier conflicts
-      const distinctMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair']);
-      for (const al of aliases) {
-        const tg = isGondola(al), tnum = getNums(al), tw = new Set(coreWords(al));
-        if (!tw.size) continue;
-        for (const l of allLifts) {
-          if (isGondola(l.name) !== tg || getNums(l.name) !== tnum) continue;
-          const lw = new Set(coreWords(l.name));
-          if (!lw.size) continue;
-          const [small, big] = tw.size <= lw.size ? [tw, lw] : [lw, tw];
-          if (![...small].some(w => !/^\d+$/.test(w))) continue;
-          const allIn = [...small].every(w => big.has(w));
-          const extraMod = [...big].some(w => !small.has(w) && distinctMods.has(w));
-          if (allIn && !extraMod) return effectiveLiftStatus(l, r);
-        }
-      }
-      return 'unknown';
+      return bestLift ? effectiveLiftStatus(bestLift, r) : 'unknown';
     }
 
     const pisteGeoInFlight = {};
@@ -1583,7 +1598,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z17`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z18`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -2050,7 +2065,7 @@
         f.properties.showArrow = hasArrows;
       });
       bundle.lifts.features.forEach(f => {
-        f.properties.liveStatus = matchLiveLiftStatus(f.properties.name);
+        f.properties.liveStatus = matchLiveLiftStatus(f.properties.name, f.properties.kind);
         f.properties.label = formatMapLabel(f.properties.name, r.country);
         f.properties.showArrow = (hasArrows && f.properties.kind !== 'carpet') ? 1 : 0;
       });
@@ -4345,47 +4360,14 @@
 
     function findLiftFeature(apiName, bundle) {
       if (!bundle || !bundle.lifts || !bundle.lifts.features) return null;
-      const preNorm = s => {
-        let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
-        if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
-        return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
-          .replace(/羊蹄|yotei/g, 'west').replace(/サホロ/g, 'sahoro ').replace(/ペアリフト|ペア/g, ' pair ')
-          .replace(/ゴンドラ/g, ' gondola ').replace(/ロープウェ[イー]?/g, ' ropeway ').replace(/エ[クキ]スプレス/g, ' express ')
-          .replace(/\bace family quad #?1\b/g, 'ace family quad').replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
-          .replace(/\bmarchen\s*#?1\b/g, 'marchen').replace(/\btenjintoge\b/g, 'tenjin touge').replace(/\bline\s+([ab])\b/g, ' $1 ')
-          .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ').replace(/\b(?:1st|first)\b/g, ' 1 ').replace(/\b(?:2nd|second)\b/g, ' 2 ')
-          .replace(/\b(?:3rd|third)\b/g, ' 3 ').replace(/\b([4-9])th\b/g, ' $1 ').replace(/\bno\.?\s*(\d+)/g, ' $1 ');
-      };
-      const isG = s => /\b(gondola|ropeway|cable|cabin)\b/.test(preNorm(s));
-      const isP = s => /\bpair\b/.test(preNorm(s));
-      const nums = s => (preNorm(s).match(/\d+/g) || []).join(',');
-      const words = s => {
-        const p = preNorm(s);
-        const w = p.replace(/\b(gondola|ropeway|cable|chairlift|chair|pair|quad|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line)\b/g, ' ')
-          .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
-        return w.length ? w : p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
-      };
-      const tKey = s => { const w = words(s); if (isP(s) && w.every(x => /^\d+$/.test(x))) w.push('pair'); return w.sort().join('|'); };
-      const nKey = s => words(s).join('') + (isP(s) && words(s).every(x => /^\d+$/.test(x)) ? 'pair' : '');
-      const ag = isG(apiName), an = nums(apiName), at = tKey(apiName), ank = nKey(apiName);
+      let bestScore = 0, bestFeat = null;
       for (const f of bundle.lifts.features) {
         for (const al of (f.properties.name || '').split(',').map(x => x.trim()).filter(Boolean)) {
-          if (isG(al) !== ag || nums(al) !== an) continue;
-          if (tKey(al) === at || nKey(al) === ank) return f;
+          const sc = scoreLiftMatch(apiName, al, f.properties.kind);
+          if (sc > bestScore) { bestScore = sc; bestFeat = f; if (sc >= 1000) return f; }
         }
       }
-      const aw = new Set(words(apiName));
-      const dMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair']);
-      for (const f of bundle.lifts.features) {
-        for (const al of (f.properties.name || '').split(',').map(x => x.trim()).filter(Boolean)) {
-          if (isG(al) !== ag || nums(al) !== an) continue;
-          const bw = new Set(words(al));
-          const [sm, bg] = aw.size <= bw.size ? [aw, bw] : [bw, aw];
-          if (!sm.size || ![...sm].some(w => !/^\d+$/.test(w))) continue;
-          if ([...sm].every(w => bg.has(w)) && ![...bg].some(w => !sm.has(w) && dMods.has(w))) return f;
-        }
-      }
-      return null;
+      return bestFeat;
     }
 
     function liftTypeSvg(isGond) {
@@ -4549,7 +4531,7 @@
       const liftSvg = base.liftGeoms.map(g => {
         const f = g.feat;
         const it = featToItem.get(f);
-        const st = it ? it.st : matchLiveLiftStatus(f.properties.name);
+        const st = it ? it.st : matchLiveLiftStatus(f.properties.name, f.properties.kind);
         const isSel = it && selectedLiftKey === it.key;
         const col = isSel ? '#fde047' : st === 'open' ? '#fb923c' : st === 'standby' ? '#bef264' : '#64748b';
         const sw = (f.properties.kind === 'gondola' ? 4.2 : 2.6) + (isSel ? 1.8 : 0);
@@ -4562,7 +4544,7 @@
 
       const selItem = liftItems.find(it => it.key === selectedLiftKey);
       const barHtml = selItem
-        ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : ''}</div>`
+        ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : `<span style="font-size:11px;color:var(--muted);white-space:nowrap;">${isEn ? 'Rail / off-map' : '鐵路或無地圖線'}</span>`}</div>`
         : `<div class="lift-mini-bar empty">${isEn ? 'Tap any lift on the map or list below to highlight its location' : '點擊圖上線條或下方任何一條纜車，即刻標示位置'}</div>`;
 
       wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${base.W} ${base.H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${base.pistePathSvg}${liftSvg}</svg>${barHtml}`;
