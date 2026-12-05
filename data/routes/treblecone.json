@@ -561,8 +561,8 @@
       "level": "orange",
       "levelZh": "高級 · 1,960m · Saddle Basin / Motatapu",
       "levelEn": "Advanced · 1,960m · Saddle Basin",
-      "nameZh": "Saddle Basin & Motatapu Chutes 進階野雪",
-      "nameEn": "Saddle Basin & Motatapu Chutes",
+      "nameZh": "Motatapu Basin 官方 Gate 1–3（雙黑鑽陡溝）",
+      "nameEn": "Motatapu Basin Gates 1–3 (Double Black Chutes)",
       "liftZh": "Saddle Basin Quad 頂站",
       "liftEn": "Top of Saddle Basin Quad",
       "highlightZh": "Treble Cone 之所以稱為南島高階玩家聖地：Saddle Basin 天然陡坡、自然 Halfpipe 與 Motatapu Chutes 一應俱全。",
@@ -574,6 +574,64 @@
       "focusCoords": [
         168.88071,
         -44.63616
+      ],
+      "returnZh": "↩ 建議路線：由 Gate 1–3 滑落 Motatapu Chutes，谷底沿 The Walk Out 步行 10–15 分鐘返 Saddle Basin Quad",
+      "returnEn": "↩ Suggested line: Drop via Gates 1–3 into Motatapu Chutes, then bootpack The Walk Out (10–15 min) back to Saddle Basin Quad",
+      "zonePoly": [
+        [
+          168.8712,
+          -44.6355
+        ],
+        [
+          168.8755,
+          -44.6358
+        ],
+        [
+          168.8852,
+          -44.6395
+        ],
+        [
+          168.8845,
+          -44.6435
+        ],
+        [
+          168.8818,
+          -44.6458
+        ],
+        [
+          168.8752,
+          -44.645
+        ],
+        [
+          168.8705,
+          -44.6418
+        ],
+        [
+          168.8712,
+          -44.6355
+        ]
+      ],
+      "returnPath": [
+        [
+          168.87338,
+          -44.63632
+        ],
+        [
+          168.8758,
+          -44.6415
+        ],
+        [
+          168.88175,
+          -44.64455
+        ],
+        [
+          168.88347,
+          -44.64211
+        ],
+        [
+          168.88422,
+          -44.63992
+        ]
       ]
     }
   ],
@@ -592,10 +650,70 @@
         "properties": {
           "id": "tc-saddle-gate",
           "kind": "gate",
-          "code": "SDDL",
-          "nameZh": "Saddle Basin / Motatapu 入口",
-          "nameEn": "Saddle Basin / Motatapu Entry",
-          "elev": "1,960m"
+          "code": "G1-3",
+          "nameZh": "Motatapu Basin 官方 Gate 1–3",
+          "nameEn": "Motatapu Basin Official Gates 1–3",
+          "elev": "1,960m",
+          "noteZh": "通往 Hollywood Bowl、No Man's Land 及 Chute 1–13 雙黑鑽野雪溝；滑到底須經 The Walk Out 步行返 Saddle Basin Quad。",
+          "noteEn": "Official access to Hollywood Bowl, No Man's Land & Chutes 1–13 double-black terrain; exit via The Walk Out bootpack back to Saddle Basin Quad.",
+          "returnLabelZh": "↩ 滑落 Motatapu 谷底後沿 The Walk Out 步行 10–15 分鐘返 Saddle Basin Quad",
+          "returnLabelEn": "↩ Exit via The Walk Out bootpack (10–15 min) back to Saddle Basin Quad",
+          "zonePoly": [
+            [
+              168.8712,
+              -44.6355
+            ],
+            [
+              168.8755,
+              -44.6358
+            ],
+            [
+              168.8852,
+              -44.6395
+            ],
+            [
+              168.8845,
+              -44.6435
+            ],
+            [
+              168.8818,
+              -44.6458
+            ],
+            [
+              168.8752,
+              -44.645
+            ],
+            [
+              168.8705,
+              -44.6418
+            ],
+            [
+              168.8712,
+              -44.6355
+            ]
+          ],
+          "returnPath": [
+            [
+              168.87338,
+              -44.63632
+            ],
+            [
+              168.8758,
+              -44.6415
+            ],
+            [
+              168.88175,
+              -44.64455
+            ],
+            [
+              168.88347,
+              -44.64211
+            ],
+            [
+              168.88422,
+              -44.63992
+            ]
+          ]
         }
       }
     ]

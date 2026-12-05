@@ -1383,7 +1383,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205d`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205e`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -2027,7 +2027,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205b`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205c`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -2282,7 +2282,7 @@
           wxBanner.style.display = 'none';
         }
       }
-      const isJp = getResort().country === 'JP';
+      const isJp = getResort().country === 'JP' || getResort().id === 'treblecone';
       const allowedRoutes = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => isJp || rt.category !== 'gate');
       const rTitle = document.getElementById('routesCardTitle');
       if (rTitle) rTitle.textContent = isJp ? (isEn ? 'Scenic Runs · Gate Info' : '必滑風景路線 · Gate 入口') : (isEn ? 'Must-Ski Scenic Runs' : '必滑風景路線');
@@ -2577,6 +2577,27 @@
                     '#16a34a'
                   ],
                   'line-width': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'level'], 'double_black'], 2.6, 2.0], 15, ['case', ['==', ['get', 'level'], 'double_black'], 4.8, 3.8]]
+                }
+              },
+              {
+                id: 'piste-double-black-diamonds',
+                type: 'symbol',
+                source: 'ski-pistes',
+                filter: ['==', ['get', 'level'], 'double_black'],
+                minzoom: 12.0,
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 125,
+                  'text-field': '◆◆',
+                  'text-font': ['Open Sans Semibold'],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 12, 9.5, 15, 13],
+                  'text-keep-upright': true,
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#09090b',
+                  'text-halo-color': '#ffffff',
+                  'text-halo-width': 2.0
                 }
               },
               {
