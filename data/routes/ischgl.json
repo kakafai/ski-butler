@@ -17,16 +17,19 @@
       "highlightEn": "Ischgl's signature descent from the 2,872m Greitspitz summit via Idalp and Piste 1 all the way to Ischgl Village — 1,472m vertical drop.",
       "returnZh": "直落 Silvrettabahn A1 底站及 Après-Ski 街區。",
       "returnEn": "Finishes right at Silvrettabahn A1 base and village après-ski.",
-      "focusCoords": [10.317, 46.9825],
-      "path": [
-        [10.3342, 46.9701],
-        [10.336, 46.9752],
-        [10.3245, 46.9802],
-        [10.317, 46.9825],
-        [10.3125, 46.9905],
-        [10.3035, 46.9968],
-        [10.2965, 47.0045],
-        [10.2885, 47.0101]
+      "focusCoords": [
+        10.317,
+        46.9825
+      ],
+      "pisteMatch": [
+        "=14a",
+        "1 Idalp - Mittelstation",
+        "1 Mittelstation Silvrettabahn",
+        "=7a",
+        "=7",
+        "=5",
+        "=4",
+        "=1a"
       ]
     },
     {
@@ -45,14 +48,18 @@
       "highlightEn": "Cross the Austrian-Swiss border from Idalp down to Alp Trida and duty-free Samnaun, then ride the double-decker Twinliner cable car back.",
       "returnZh": "經 Flimsattelbahn (N1) 跨返 Idalp 滑回 Ischgl。",
       "returnEn": "Return via Flimsattelbahn (N1) back to Idalp and Ischgl.",
-      "focusCoords": [10.3545, 46.979],
-      "path": [
-        [10.317, 46.9825],
-        [10.3385, 46.9798],
-        [10.3545, 46.979],
-        [10.3745, 46.9782],
-        [10.3705, 46.9685],
-        [10.3747, 46.9514]
+      "focusCoords": [
+        10.3545,
+        46.979
+      ],
+      "pisteMatch": [
+        "=14b",
+        "60 Alp Trida",
+        "80b Samnaun",
+        "=80a",
+        "=20",
+        "=22",
+        "=62"
       ]
     },
     {
@@ -71,13 +78,16 @@
       "highlightEn": "Cruise wide red pistes 37/40 from 2,864m Palinkopf through the sunny Höllkar bowl straight to the iconic Paznauner Taja mountain hut.",
       "returnZh": "搭 Paznauner Thayabahn (E1) 返回 Höllboden 樞紐。",
       "returnEn": "Ride Paznauner Thayabahn (E1) back to the Höllboden hub.",
-      "focusCoords": [10.3125, 46.9665],
-      "path": [
-        [10.3094, 46.9507],
-        [10.3155, 46.9585],
-        [10.3125, 46.9665],
-        [10.3065, 46.9722],
-        [10.2925, 46.972]
+      "focusCoords": [
+        10.3125,
+        46.9665
+      ],
+      "pisteMatch": [
+        "22 Palinkopf",
+        "=22",
+        "=30",
+        "=37",
+        "=38"
       ]
     },
     {
@@ -96,13 +106,15 @@
       "highlightEn": "Gentle, scenic blue piste 7 winding through the peaceful Velill valley from Pardatschgrat — ideal for warm-up laps and cruisers.",
       "returnZh": "經 Velilleckbahn (F1) 重上或直落 Pardatschgratbahn 底站。",
       "returnEn": "Lap via Velilleckbahn (F1) or ski all the way to Pardatschgratbahn base.",
-      "focusCoords": [10.3265, 46.9945],
-      "path": [
-        [10.3241, 46.9916],
-        [10.3315, 46.9888],
-        [10.3265, 46.9945],
-        [10.3175, 47.0055],
-        [10.295, 47.0125]
+      "focusCoords": [
+        10.3265,
+        46.9945
+      ],
+      "pisteMatch": [
+        "=7",
+        "=7a",
+        "=4",
+        "=5"
       ]
     },
     {
@@ -121,13 +133,15 @@
       "highlightEn": "Escape the crowds on Ischgl's southernmost 2,812m peak — crisp high-altitude snow along red piste 42 straight to Gampenalpe.",
       "returnZh": "由 Gampenbahn (E4) 上返 Palinkopf 接駁主區。",
       "returnEn": "Ride Gampenbahn (E4) back up to Palinkopf to rejoin the main arena.",
-      "focusCoords": [10.2935, 46.9395],
-      "path": [
-        [10.2912, 46.9236],
-        [10.2935, 46.9345],
-        [10.2945, 46.9449],
-        [10.2875, 46.9515],
-        [10.2815, 46.957]
+      "focusCoords": [
+        10.2935,
+        46.9395
+      ],
+      "pisteMatch": [
+        "41 Palinkopf",
+        "=41",
+        "=40",
+        "=42"
       ]
     },
     {
@@ -146,12 +160,14 @@
       "highlightEn": "Ischgl's steepest groomed black run (up to 70% gradient) plunging from Greitspitz straight into Höllboden — a true edge-hold test.",
       "returnZh": "直落 Höllbodenbahn (C1) 與 Lange Wandbahn (C5) 底站。",
       "returnEn": "Returns directly to Lange Wandbahn (C5) & Höllboden lifts.",
-      "focusCoords": [10.323, 46.973],
-      "path": [
-        [10.334, 46.9703],
-        [10.3265, 46.9722],
-        [10.3195, 46.9738],
-        [10.3112, 46.975]
+      "focusCoords": [
+        10.323,
+        46.973
+      ],
+      "pisteMatch": [
+        "=14a",
+        "=14b",
+        "=14c"
       ]
     }
   ]

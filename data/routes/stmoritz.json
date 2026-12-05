@@ -17,8 +17,14 @@
       "highlightEn": "Starts by the iconic ibex statue at 3,057m with sweeping Engadin lake views and crisp south-facing carving snow.",
       "returnZh": "直落 Corviglia 主纜車站或續滑落鎮。",
       "returnEn": "Returns straight to Corviglia station or continues to town.",
-      "focusCoords": [9.8040, 46.5060],
-      "path": [[9.7876, 46.5063], [9.8040, 46.5060], [9.8194, 46.5048]]
+      "focusCoords": [
+        9.804,
+        46.506
+      ],
+      "pisteMatch": [
+        "6 Standard",
+        "4 Corviglia Run"
+      ]
     },
     {
       "id": "stmoritz-olympia-worldcup",
@@ -36,8 +42,16 @@
       "highlightEn": "Historic Olympic & FIS World Championship course — ultra-wide, impeccably groomed corduroy best hit at first chair.",
       "returnZh": "可於 Salastrains 搭吊椅重複刷，或直滑返 St. Moritz Dorf。",
       "returnEn": "Lap via Salastrains chair or ski all the way back to St. Moritz Dorf.",
-      "focusCoords": [9.8250, 46.5010],
-      "path": [[9.8194, 46.5048], [9.8260, 46.5010], [9.8310, 46.4985], [9.8352, 46.5014]]
+      "focusCoords": [
+        9.825,
+        46.501
+      ],
+      "pisteMatch": [
+        "12 Olympia",
+        "=5 FIS",
+        "=5,6 FIS",
+        "7 Alpina"
+      ]
     },
     {
       "id": "stmoritz-marguns-celerina",
@@ -55,8 +69,15 @@
       "highlightEn": "Corviglia's sunniest carving bowl delivering over 1,000m vertical down through pine forest right to Celerina gondola.",
       "returnZh": "直落 Celerina–Marguns 吊車站原車上返山頂。",
       "returnEn": "Finishes right at Celerina–Marguns gondola base.",
-      "focusCoords": [9.8350, 46.5160],
-      "path": [[9.8390, 46.5260], [9.8260, 46.5165], [9.8400, 46.5145], [9.8529, 46.5129]]
+      "focusCoords": [
+        9.835,
+        46.516
+      ],
+      "pisteMatch": [
+        "18 Fuorcla Grischa",
+        "16 Grischa",
+        "25 Talabfahrt Celerina"
+      ]
     },
     {
       "id": "stmoritz-fuorcla-gluna",
@@ -74,8 +95,16 @@
       "highlightEn": "Corviglia's highest, quietest back bowl — holds dry chalky snow all day with half the crowds.",
       "returnZh": "滑至 Glüna 或 Plateau Nair 吊椅原區再上。",
       "returnEn": "Lap via Glüna or Plateau Nair express chairs.",
-      "focusCoords": [9.8060, 46.5190],
-      "path": [[9.7995, 46.5215], [9.8111, 46.5183], [9.8258, 46.5158]]
+      "focusCoords": [
+        9.806,
+        46.519
+      ],
+      "pisteMatch": [
+        "18 Fuorcla Grischa",
+        "19 Glüna",
+        "17 Schlattain",
+        "14 Marmotta"
+      ]
     },
     {
       "id": "stmoritz-paradiso-suvretta",
@@ -93,8 +122,15 @@
       "highlightEn": "Scenic, mellow cruiser passing the famous El Paradiso chalet with views over Lake St. Moritz down to Suvretta.",
       "returnZh": "於 Suvretta 搭 Suvretta–Randolins 吊椅返上山。",
       "returnEn": "Ride Suvretta–Randolins chairlift right back up.",
-      "focusCoords": [9.8080, 46.4940],
-      "path": [[9.8050, 46.5040], [9.8010, 46.4950], [9.8093, 46.4912], [9.8179, 46.4875]]
+      "focusCoords": [
+        9.808,
+        46.494
+      ],
+      "pisteMatch": [
+        "1 Paradiso",
+        "29 Talabfahrt Suvretta",
+        "28 Talabfahrt St. Moritz Bad"
+      ]
     },
     {
       "id": "stmoritz-signal-bad",
@@ -112,8 +148,14 @@
       "highlightEn": "Classic end-of-day forest descent from Alp Giop via Signal straight down to Signalbahn base by the lake.",
       "returnZh": "直落 Signalbahn 大吊車站及多層停車場。",
       "returnEn": "Finishes right at Signalbahn cable car & parking garage.",
-      "focusCoords": [9.8260, 46.4890],
-      "path": [[9.8219, 46.4945], [9.8260, 46.4910], [9.8327, 46.4835]]
+      "focusCoords": [
+        9.826,
+        46.489
+      ],
+      "pisteMatch": [
+        "9 Muntanella",
+        "28 Talabfahrt St. Moritz Bad"
+      ]
     }
   ]
 }

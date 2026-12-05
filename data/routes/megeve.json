@@ -17,8 +17,17 @@
       "highlightEn": "Megève's signature two-sector circuit linking Mont d'Arbois and Rochebrune via the Rocharbois cable car, lined with classic Savoyard chalet restaurants.",
       "returnZh": "可經 Caboche 落梅傑夫鎮中心，或搭 Rocharbois 原線折返。",
       "returnEn": "Ski down via Caboche into Megève village or ride Rocharbois back.",
-      "focusCoords": [6.6320, 45.8450],
-      "path": [[6.6480, 45.8510], [6.6350, 45.8460], [6.6250, 45.8390], [6.6180, 45.8520]]
+      "focusCoords": [
+        6.632,
+        45.845
+      ],
+      "pisteMatch": [
+        "Belle d'Arbois",
+        "=Cabri",
+        "=Chamois",
+        "=Alpette",
+        "Rosière"
+      ]
     },
     {
       "id": "megeve-mont-joly",
@@ -36,8 +45,16 @@
       "highlightEn": "The highest viewpoint in Évasion Mont-Blanc (2,353m), opening onto wide alpine ridges with panoramic Mont-Blanc views before dropping into pine glades.",
       "returnZh": "滑至 Mont-Joux 或 Bettex 吊椅返 Mont d'Arbois。",
       "returnEn": "Loop back via Mont-Joux or Bettex lifts toward Mont d'Arbois.",
-      "focusCoords": [6.6780, 45.8340],
-      "path": [[6.6920, 45.8300], [6.6760, 45.8375], [6.6630, 45.8490], [6.6520, 45.8580]]
+      "focusCoords": [
+        6.678,
+        45.834
+      ],
+      "pisteMatch": [
+        "Grande Épaule",
+        "Petite Épaule",
+        "Saint-Gervais",
+        "=Marmottes"
+      ]
     },
     {
       "id": "megeve-princesse-forest",
@@ -55,8 +72,16 @@
       "highlightEn": "Over 750m vertical of smooth, tree-lined cruisers framed by tall spruces — the best visibility run in Megève during snowstorms.",
       "returnZh": "直落 Princesse 吊車站山腳免費大停車場，原車直上山頂。",
       "returnEn": "Finishes right at Princesse gondola base & free car park.",
-      "focusCoords": [6.6450, 45.8640],
-      "path": [[6.6480, 45.8510], [6.6460, 45.8620], [6.6410, 45.8750]]
+      "focusCoords": [
+        6.645,
+        45.864
+      ],
+      "pisteMatch": [
+        "=Princesse",
+        "Mandarines",
+        "=Finance",
+        "=Chalet"
+      ]
     },
     {
       "id": "megeve-cote2000-emile-allais",
@@ -74,8 +99,17 @@
       "highlightEn": "Tucked in a cold south-end valley holding crisp snow all day — home to the classic Émile Allais run with minimal crowds.",
       "returnZh": "由 Côte 2000 搭吊椅上返 Alpette 滑回 Rochebrune。",
       "returnEn": "Ride Côte 2000 chair back to Alpette to return to Rochebrune.",
-      "focusCoords": [6.6450, 45.8220],
-      "path": [[6.6320, 45.8330], [6.6420, 45.8250], [6.6480, 45.8190]]
+      "focusCoords": [
+        6.645,
+        45.822
+      ],
+      "pisteMatch": [
+        "Piste Emile Allais",
+        "Combe Allais",
+        "=Alpette",
+        "Coq de bruyère",
+        "Gd bois"
+      ]
     },
     {
       "id": "megeve-saint-nicolas-chattrix",
@@ -93,8 +127,16 @@
       "highlightEn": "The hidden gem of Évasion Mont-Blanc — over 1,100m vertical dropping into quiet baroque Saint-Nicolas facing Mont-Blanc.",
       "returnZh": "搭 Chattrix 吊椅 → Croix 返 Bettex / Mont d'Arbois。",
       "returnEn": "Ride Chattrix chair → Croix back to Bettex & Mont d'Arbois.",
-      "focusCoords": [6.7020, 45.8420],
-      "path": [[6.6845, 45.8335], [6.6960, 45.8400], [6.7060, 45.8440]]
+      "focusCoords": [
+        6.702,
+        45.842
+      ],
+      "pisteMatch": [
+        "Grande Épaule",
+        "=Chattrix",
+        "=Forestier",
+        "=Finance"
+      ]
     },
     {
       "id": "megeve-jaillet-combloux-giettaz",
@@ -112,8 +154,16 @@
       "highlightEn": "Scenic three-village safari along 360° Mont-Blanc ridges linking Jaillet, Combloux, and quiet pine-lined La Giettaz.",
       "returnZh": "搭 Grande Rare / Torraz 吊椅返 Christomet 再滑回 Jaillet（轉免費 Meg'Bus 回鎮）。",
       "returnEn": "Return via Grande Rare / Torraz chairs to Jaillet (free Meg'Bus to town).",
-      "focusCoords": [6.5780, 45.8640],
-      "path": [[6.6145, 45.8620], [6.5930, 45.8700], [6.5650, 45.8650], [6.5250, 45.8630]]
+      "focusCoords": [
+        6.578,
+        45.864
+      ],
+      "pisteMatch": [
+        "=Prés",
+        "=La Croix",
+        "=Gentiane",
+        "=Combe"
+      ]
     }
   ]
 }

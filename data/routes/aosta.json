@@ -17,12 +17,14 @@
       "highlightEn": "Courmayeur's crown-jewel run — sweeping red piste 18 facing the towering 4,810m Mont Blanc massif all the way down into forested Val Veny.",
       "returnZh": "搭 Zerotta 吊椅返回 Mont Chétif 接駁兩側雪區。",
       "returnEn": "Ride Zerotta chairlift back up to the Mont Chétif ridge.",
-      "focusCoords": [6.9245, 45.792],
-      "path": [
-        [6.9212, 45.7822],
-        [6.9235, 45.7878],
-        [6.9265, 45.7941],
-        [6.9244, 45.8004]
+      "focusCoords": [
+        6.9245,
+        45.792
+      ],
+      "pisteMatch": [
+        "18 Internazionale",
+        "2 Val Veny",
+        "7 Dzeleuna"
       ]
     },
     {
@@ -41,13 +43,15 @@
       "highlightEn": "Continuous 1,050m descent linking wide red piste 13 from Col Chécrouit through Plan Chécrouit down tree-lined piste 25 into Dolonne.",
       "returnZh": "直落 Dolonne 8 人高速吊廂底站。",
       "returnEn": "Finishes right at the Dolonne gondola base & parking.",
-      "focusCoords": [6.9435, 45.7904],
-      "path": [
-        [6.9236, 45.7827],
-        [6.9335, 45.7865],
-        [6.9435, 45.7904],
-        [6.9535, 45.7912],
-        [6.9638, 45.7926]
+      "focusCoords": [
+        6.9435,
+        45.7904
+      ],
+      "pisteMatch": [
+        "13 Checrouit",
+        "25 Dolonne",
+        "2 Val Veny",
+        "15 Maison Vieille"
       ]
     },
     {
@@ -66,12 +70,13 @@
       "highlightEn": "Named after Italian World Cup champion Federica Brignone — impeccably groomed morning corduroy built for high-speed carving.",
       "returnZh": "經 Chécrouit / Maison Vieille 吊廂極速重複刷道。",
       "returnEn": "Instant repeat laps on Chécrouit or Maison Vieille gondolas.",
-      "focusCoords": [6.935, 45.788],
-      "path": [
-        [6.9214, 45.7823],
-        [6.9295, 45.7865],
-        [6.9358, 45.7895],
-        [6.9435, 45.7904]
+      "focusCoords": [
+        6.935,
+        45.788
+      ],
+      "pisteMatch": [
+        "14 Federica Brignone",
+        "11 Le Greye"
       ]
     },
     {
@@ -90,12 +95,15 @@
       "highlightEn": "High-altitude snow quality from 2,624m Cresta Youla down into the quiet Plan de la Gabba bowl.",
       "returnZh": "搭 Plan de la Gabba 吊椅返上嶺線。",
       "returnEn": "Lap on the Plan de la Gabba chairlift.",
-      "focusCoords": [6.916, 45.781],
-      "path": [
-        [6.911, 45.7732],
-        [6.9165, 45.7775],
-        [6.9183, 45.7787],
-        [6.9145, 45.786]
+      "focusCoords": [
+        6.916,
+        45.781
+      ],
+      "pisteMatch": [
+        "21 Youla",
+        "20 Lazey",
+        "21/20 Raccordo",
+        "24 Rocce Bianche"
       ]
     },
     {
@@ -114,12 +122,14 @@
       "highlightEn": "Courmayeur's sunniest wide blue run linking right past the resort's best mountain lunch terraces.",
       "returnZh": "直落 Plan Chécrouit 中心樞紐。",
       "returnEn": "Glides right back into the Plan Chécrouit hub.",
-      "focusCoords": [6.939, 45.792],
-      "path": [
-        [6.9327, 45.794],
-        [6.9375, 45.7928],
-        [6.9425, 45.7916],
-        [6.9462, 45.7909]
+      "focusCoords": [
+        6.939,
+        45.792
+      ],
+      "pisteMatch": [
+        "6 Pra Neyron",
+        "15 Maison Vieille",
+        "12 Lavechon"
       ]
     },
     {
@@ -138,12 +148,14 @@
       "highlightEn": "Sheltered tree-lined runs through Val Veny's spruce forest — best visibility on storm days, right next to Skyway Monte Bianco.",
       "returnZh": "經 Val Veny 纜車下山至 Entrèves 或搭 Zerotta 回山脊。",
       "returnEn": "Download via Val Veny cable car to Entrèves or lap via Zerotta.",
-      "focusCoords": [6.942, 45.803],
-      "path": [
-        [6.9396, 45.7988],
-        [6.944, 45.8025],
-        [6.9482, 45.8063],
-        [6.9318, 45.8016]
+      "focusCoords": [
+        6.942,
+        45.803
+      ],
+      "pisteMatch": [
+        "3 Chetif",
+        "1 Gigante",
+        "2 Val Veny"
       ]
     }
   ]

@@ -841,7 +841,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z8`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z9`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -976,9 +976,17 @@
       if (rt.path && rt.path.length >= 2) {
         hiFeats.push({ type: 'Feature', geometry: { type: 'LineString', coordinates: rt.path }, properties: {} });
       } else if (bundle && bundle.pistes && rt.pisteMatch && rt.pisteMatch.length) {
+        const matchTerm = (nm, k) => {
+          const kl = k.toLowerCase().trim();
+          if (kl.startsWith('=')) {
+            const exact = kl.slice(1).trim();
+            return nm === exact || nm.split(',').some(s => s.trim() === exact);
+          }
+          return nm.includes(kl);
+        };
         bundle.pistes.features.forEach(f => {
-          const nm = (f.properties.name || '').toLowerCase();
-          if (rt.pisteMatch.some(k => nm.includes(k.toLowerCase()))) hiFeats.push(f);
+          const nm = (f.properties.name || '').toLowerCase().trim();
+          if (rt.pisteMatch.some(k => matchTerm(nm, k))) hiFeats.push(f);
         });
         // Auto-bridge unnamed connector segments whose endpoints touch matched runs
         const ptKey = pt => `${pt[0].toFixed(4)},${pt[1].toFixed(4)}`;

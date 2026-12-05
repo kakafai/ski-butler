@@ -526,9 +526,25 @@
 
       renderLiftMiniMap(r, bundle, liftItems);
 
+      const stRank = st => st === 'open' ? 0 : st === 'standby' ? 1 : 2;
+      const typeRank = it => it.isGond ? 0 : it.isCarpet ? 2 : 1;
+
       const htmlAreas = activeAreas.map(areaName => {
         const areaItems = liftItems.filter(it => it.area === areaName && (liftFilter === 'all' || it.st === 'open' || it.st === 'standby'));
         if (!areaItems.length) return '';
+        if (r.country === 'EU') {
+          const byName = areaItems.length >= 16;
+          areaItems.sort((a, b) => {
+            const sr = stRank(a.st) - stRank(b.st);
+            if (sr !== 0) return sr;
+            const tr = typeRank(a) - typeRank(b);
+            if (tr !== 0) return tr;
+            const ag = a.key.startsWith('geo-') ? 1 : 0, bg = b.key.startsWith('geo-') ? 1 : 0;
+            if (ag !== bg) return ag - bg;
+            if (byName || ag) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
+            return 0;
+          });
+        }
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
         const isCol = !!collapsedLiftAreas[areaName];
         const rows = areaItems.map(it => {

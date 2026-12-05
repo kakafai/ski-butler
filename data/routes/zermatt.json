@@ -17,8 +17,19 @@
       "highlightEn": "Starts at Europe's highest cable car (3,883m) and descends over 2,200m vertical past Trockener Steg and Furi right into Zermatt.",
       "returnZh": "直落 Matterhorn Express 山腳站。",
       "returnEn": "Finishes right at Matterhorn Express valley station.",
-      "focusCoords": [7.7223, 45.9709],
-      "path": [[7.7292, 45.9384], [7.7216, 45.9702], [7.7140, 45.9880], [7.7321, 46.0012], [7.7440, 46.0135]]
+      "focusCoords": [
+        7.7223,
+        45.9709
+      ],
+      "pisteMatch": [
+        "85.1 Matterhorn Glacier Paradise",
+        "71 Theodulgletscher",
+        "63 Sandiger Boden",
+        "62 Furgg - Furi",
+        "50 Blatten",
+        "42 Schweigmatten",
+        "43 Moosstrasse"
+      ]
     },
     {
       "id": "zermatt-cervinia-cross-border",
@@ -36,8 +47,18 @@
       "highlightEn": "Cross the Swiss–Italian border at Testa Grigia (3,480m) and cruise the iconic 11km sunny Ventina red run straight into Breuil-Cervinia.",
       "returnZh": "務必留意尾班回程纜車（一般約 15:30 前由 Cervinia 搭 Plan Maison → Laghi Cime Bianche → Plateau Rosa 返瑞士）。",
       "returnEn": "Watch the last return lift (~15:30 from Cervinia via Plan Maison → Cime Bianche → Plateau Rosa).",
-      "focusCoords": [7.6750, 45.9355],
-      "path": [[7.7292, 45.9384], [7.7075, 45.9355], [7.6880, 45.9280], [7.6650, 45.9310], [7.6380, 45.9350]]
+      "focusCoords": [
+        7.675,
+        45.9355
+      ],
+      "pisteMatch": [
+        "80 Testa Grigia",
+        "7 Ventina Ghiacciaio",
+        "35 Ventina - Colle Cime Bianche",
+        "6 Plateau Rosa - Bontadini",
+        "5 Plan Maison",
+        "=2 Cretaz"
+      ]
     },
     {
       "id": "zermatt-valtournenche-reine-blanche",
@@ -55,8 +76,16 @@
       "highlightEn": "One of the Alps' longest continuous pistes — 20km of quiet, sunny cruising from 3,480m down to Valtournenche.",
       "returnZh": "於山腳搭 Salette 吊廂 → Bec Carré → Gran Sometta 返 Cervinia 再回瑞士。",
       "returnEn": "Ride Salette gondola → Bec Carré → Gran Sometta back to Cervinia & Zermatt.",
-      "focusCoords": [7.6450, 45.9060],
-      "path": [[7.7075, 45.9355], [7.6810, 45.9150], [7.6520, 45.9050], [7.6240, 45.8880]]
+      "focusCoords": [
+        7.645,
+        45.906
+      ],
+      "pisteMatch": [
+        "80 Testa Grigia",
+        "84 Ventina Glacier",
+        "1 Gran Pista di Valtournenche",
+        "1 Reine Bianche"
+      ]
     },
     {
       "id": "zermatt-gornergrat-riffelalp",
@@ -74,8 +103,17 @@
       "highlightEn": "Wide, sunny cruisers directly facing the Matterhorn's iconic east and north faces all the way down to Riffelalp.",
       "returnZh": "可於 Riffelberg 搭 Gifthittli 吊椅或落 Furi 轉乘。",
       "returnEn": "Lap via Gifthittli chair or continue down to Furi.",
-      "focusCoords": [7.7680, 45.9880],
-      "path": [[7.7848, 45.9836], [7.7680, 45.9880], [7.7548, 45.9941], [7.7460, 45.9985]]
+      "focusCoords": [
+        7.768,
+        45.988
+      ],
+      "pisteMatch": [
+        "36 Gornergrat",
+        "38 Rotenboden",
+        "39 Riffelalp",
+        "40 Riffelboden",
+        "2 Ried"
+      ]
     },
     {
       "id": "zermatt-rothorn-findeln",
@@ -93,8 +131,17 @@
       "highlightEn": "Arguably the sharpest Matterhorn angle from Rothorn, cruising sunny south-facing groomers straight into Findeln's gourmet huts.",
       "returnZh": "滑至 Findelbahn 吊椅上返 Sunnegga。",
       "returnEn": "Ride Findelbahn chairlift straight back up to Sunnegga.",
-      "focusCoords": [7.7820, 46.0140],
-      "path": [[7.7980, 46.0200], [7.7850, 46.0165], [7.7746, 46.0112], [7.7660, 46.0135]]
+      "focusCoords": [
+        7.782,
+        46.014
+      ],
+      "pisteMatch": [
+        "11 Rotweng",
+        "9 Tuftern",
+        "6 Easy Run",
+        "3 Riedweg",
+        "=2 Ried"
+      ]
     },
     {
       "id": "zermatt-schwarzsee-stafelalp",
@@ -112,8 +159,16 @@
       "highlightEn": "The closest piste to the towering Matterhorn North Face, winding past Stafelalp and larch woods down to Furi.",
       "returnZh": "滑至 Furi 可直接轉 Matterhorn Express 或滑返 Zermatt（經 Hennu Stall）。",
       "returnEn": "Rejoins Furi hub for Matterhorn Express or ski-out to Zermatt via Hennu Stall.",
-      "focusCoords": [7.7100, 45.9990],
-      "path": [[7.7050, 45.9920], [7.6980, 46.0040], [7.7180, 46.0030], [7.7321, 46.0012]]
+      "focusCoords": [
+        7.71,
+        45.999
+      ],
+      "pisteMatch": [
+        "52 Stafelalp",
+        "51 Weisse Perle",
+        "55 Hirli",
+        "57 Aroleid"
+      ]
     }
   ]
 }

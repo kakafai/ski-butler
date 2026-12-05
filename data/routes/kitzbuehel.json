@@ -17,13 +17,15 @@
       "highlightEn": "Ski the groomed Family route of the world's most famous downhill race course from Hahnenkamm past Seidlalm into Kitzbühel town.",
       "returnZh": "直落 Hahnenkammbahn (A1) 底站及 Streifalm。",
       "returnEn": "Finishes right at Hahnenkammbahn (A1) base and town.",
-      "focusCoords": [12.3792, 47.4358],
-      "path": [
-        [12.3725, 47.4268],
-        [12.3755, 47.4315],
-        [12.3792, 47.4358],
-        [12.3835, 47.4395],
-        [12.3894, 47.4432]
+      "focusCoords": [
+        12.3792,
+        47.4358
+      ],
+      "pisteMatch": [
+        "21 Streif",
+        "21a Waldehang",
+        "21b Seidlalmhang",
+        "20 Asten"
       ]
     },
     {
@@ -42,16 +44,17 @@
       "highlightEn": "Cross the valley 400m in the air on the iconic 3S-Bahn from Pengelstein to Jochberg and cruise all the way to Resterhöhe / Pass Thurn.",
       "returnZh": "沿原路搭 3S-Bahn 返回 Pengelstein（留意末班時間）。",
       "returnEn": "Return via 3S-Bahn to Pengelstein (watch afternoon last-lift times).",
-      "focusCoords": [12.368, 47.375],
-      "path": [
-        [12.3725, 47.4268],
-        [12.3674, 47.4023],
-        [12.348, 47.3906],
-        [12.3806, 47.3656],
-        [12.3905, 47.3474],
-        [12.3803, 47.3397],
-        [12.3583, 47.3311],
-        [12.3862, 47.313]
+      "focusCoords": [
+        12.368,
+        47.375
+      ],
+      "pisteMatch": [
+        "30 Pengelstein",
+        "32 Hieslegg",
+        "26 Kaser",
+        "60 Wagstätt",
+        "70 Resterhöhe",
+        "71 Resterkogel"
       ]
     },
     {
@@ -70,13 +73,14 @@
       "highlightEn": "Flowing 7.1km tree-lined red run dropping 1,000m vertical from Ehrenbachhöhe straight to the Fleckalmbahn base in Kirchberg.",
       "returnZh": "直落 Fleckalmbahn (B1) 10 人高速吊廂上山。",
       "returnEn": "Finishes right at the fast 10-seater Fleckalmbahn (B1) gondola.",
-      "focusCoords": [12.3455, 47.4342],
-      "path": [
-        [12.3593, 47.4186],
-        [12.3525, 47.4255],
-        [12.3455, 47.4342],
-        [12.3398, 47.4425],
-        [12.3351, 47.4504]
+      "focusCoords": [
+        12.3455,
+        47.4342
+      ],
+      "pisteMatch": [
+        "25 Fleck",
+        "25a Fleck",
+        "25b Kaser-Fleck"
       ]
     },
     {
@@ -95,13 +99,16 @@
       "highlightEn": "Wide, sun-drenched pistes 28 & 27 from Pengelstein to Brunn — KitzSki's best carving terrain for relaxed high-speed laps.",
       "returnZh": "搭 Brunn (D3) 8 人高速吊椅極速回頂。",
       "returnEn": "Fast repeat laps on the 8-seater Brunn (D3) chairlift.",
-      "focusCoords": [12.3445, 47.4018],
-      "path": [
-        [12.348, 47.3906],
-        [12.3543, 47.3993],
-        [12.3445, 47.4018],
-        [12.3361, 47.4021],
-        [12.3317, 47.3951]
+      "focusCoords": [
+        12.3445,
+        47.4018
+      ],
+      "pisteMatch": [
+        "30 Pengelstein",
+        "27 Brunn",
+        "27a Brunn",
+        "27b Brunn",
+        "28 Silberstube"
       ]
     },
     {
@@ -120,13 +127,16 @@
       "highlightEn": "Panoramic skiing from KitzSki's highest point (2,004m) with views of Großglockner glacier down to Resterhöhe and Pass Thurn.",
       "returnZh": "經 Hanglalm (G5) / Resterhöhe (G1) 循環刷道。",
       "returnEn": "Lap via Hanglalm (G5) or Resterhöhe (G1) chairlifts.",
-      "focusCoords": [12.3693, 47.3221],
-      "path": [
-        [12.3485, 47.3209],
-        [12.3583, 47.3311],
-        [12.3693, 47.3221],
-        [12.3825, 47.3131],
-        [12.4051, 47.311]
+      "focusCoords": [
+        12.3693,
+        47.3221
+      ],
+      "pisteMatch": [
+        "75 Zweitausender",
+        "74a Zweitausender",
+        "72 Hanglalm",
+        "71 Resterkogel",
+        "70 Resterhöhe"
       ]
     },
     {
@@ -145,12 +155,16 @@
       "highlightEn": "Quiet, sun-soaked skiing on Kitzbüheler Horn across town (free KitzSki Bus) — wide blue pistes 1 & 2a facing Hahnenkamm.",
       "returnZh": "返回 Hornbahn I/II 中站或搭免費雪巴回鎮中心。",
       "returnEn": "Loops back to Hornbahn mid-station or free KitzSki Bus to town.",
-      "focusCoords": [12.422, 47.466],
-      "path": [
-        [12.4293, 47.4752],
-        [12.4293, 47.4668],
-        [12.4195, 47.4648],
-        [12.4078, 47.4636]
+      "focusCoords": [
+        12.422,
+        47.466
+      ],
+      "pisteMatch": [
+        "13 Hornköpfl",
+        "14 Horn",
+        "15 Eggl",
+        "1 Brunellenfeld",
+        "12 Rote Teufel"
       ]
     }
   ]

@@ -17,15 +17,25 @@
       "highlightEn": "The world's most famous ski circuit — ski clockwise around the Sella massif through Val Gardena, Alta Badia, Arabba & Val di Fassa.",
       "returnZh": "環繞一圈返回起點（務必於 15:30 前越過最後一個山口）。",
       "returnEn": "Loops back to your starting valley — cross the final pass before 15:30.",
-      "focusCoords": [11.825, 46.515],
-      "path": [
-        [11.7617, 46.5533],
-        [11.812, 46.5495],
-        [11.8715, 46.5487],
-        [11.872, 46.4943],
-        [11.8071, 46.4784],
-        [11.7513, 46.4959],
-        [11.7617, 46.5533]
+      "focusCoords": [
+        11.825,
+        46.515
+      ],
+      "pisteMatch": [
+        "Dantercepies - Selva",
+        "Dantercëpies - Sëlva",
+        "=Cir",
+        "=1 Boè",
+        "=1 Boé",
+        "29 Campolongo",
+        "3 Fodoma",
+        "5 Col dei Rossi",
+        "=1 Sass Becè",
+        "=1 Sass Becé",
+        "3 Belvedere",
+        "3 Ciampinoi 3",
+        "5 Ciampinoi 5",
+        "24 Savinè"
       ]
     },
     {
@@ -44,13 +54,14 @@
       "highlightEn": "Val Gardena's longest descent — start beneath the iconic Odle spires at 2,518m Seceda and carve through a dramatic frozen waterfall gorge to Ortisei.",
       "returnZh": "直落 Ortisei – Furnes 吊車站底。",
       "returnEn": "Finishes right at the Ortisei – Furnes gondola base.",
-      "focusCoords": [11.702, 46.589],
-      "path": [
-        [11.7243, 46.5979],
-        [11.7145, 46.5945],
-        [11.7023, 46.5898],
-        [11.689, 46.5835],
-        [11.6751, 46.5764]
+      "focusCoords": [
+        11.702,
+        46.589
+      ],
+      "pisteMatch": [
+        "=La Longia",
+        "La Longia - Furnes",
+        "Monte Fermeda"
       ]
     },
     {
@@ -69,12 +80,15 @@
       "highlightEn": "Famous FIS Men's World Cup Downhill course featuring the iconic Camel Humps and Ciaslat rollers from Ciampinoi to Santa Cristina.",
       "returnZh": "直落 Saslong 吊車站底，可接駁地下小火車去 Seceda。",
       "returnEn": "Finishes at Saslong gondola base with underground rail link to Seceda.",
-      "focusCoords": [11.741, 46.548],
-      "path": [
-        [11.7534, 46.5386],
-        [11.745, 46.5435],
-        [11.737, 46.5498],
-        [11.7294, 46.557]
+      "focusCoords": [
+        11.741,
+        46.548
+      ],
+      "pisteMatch": [
+        "=Saslong",
+        "=Saslong B",
+        "=B Saslong B",
+        "Collegamento Saslong B"
       ]
     },
     {
@@ -93,12 +107,14 @@
       "highlightEn": "Widely regarded as the most demanding World Cup Giant Slalom slope on tour — steep, sustained pitches through tall pines into La Villa.",
       "returnZh": "直落 Piz La Ila 吊車站底，輕鬆重複刷道。",
       "returnEn": "Finishes right at the Piz La Ila gondola for effortless repeat laps.",
-      "focusCoords": [11.9035, 46.573],
-      "path": [
-        [11.9061, 46.5655],
-        [11.9045, 46.5712],
-        [11.9028, 46.5765],
-        [11.9011, 46.581]
+      "focusCoords": [
+        11.9035,
+        46.573
+      ],
+      "pisteMatch": [
+        "17 Gran Risa",
+        "17 Altin",
+        "Col d'Altin"
       ]
     },
     {
@@ -117,12 +133,13 @@
       "highlightEn": "North-facing carving heaven beneath the 3,342m Marmolada glacier — holds the crispest snow on the entire Sella Ronda circuit.",
       "returnZh": "直落 Arabba 中心吊車站，接駁 Arabba Fly。",
       "returnEn": "Finishes in Arabba village right beside the Arabba Fly connection.",
-      "focusCoords": [11.8705, 46.484],
-      "path": [
-        [11.8671, 46.4731],
-        [11.8695, 46.481],
-        [11.8718, 46.4885],
-        [11.8744, 46.4954]
+      "focusCoords": [
+        11.8705,
+        46.484
+      ],
+      "pisteMatch": [
+        "3 Fodoma",
+        "6 Ornella"
       ]
     },
     {
@@ -141,12 +158,17 @@
       "highlightEn": "Gentle, sun-drenched blue pistes across the Pralongià plateau dotted with gourmet Ladin mountain huts — Italy's ultimate cruiser terrain.",
       "returnZh": "滑返 Corvara (Col Alto / Boè 樞紐)。",
       "returnEn": "Glides smoothly back into Corvara village.",
-      "focusCoords": [11.894, 46.558],
-      "path": [
-        [11.9061, 46.5655],
-        [11.8965, 46.5595],
-        [11.8863, 46.5528],
-        [11.8764, 46.5476]
+      "focusCoords": [
+        11.894,
+        46.558
+      ],
+      "pisteMatch": [
+        "31 Pralongià I",
+        "8 Pralongià II",
+        "=4 Col Alt 4",
+        "Braia Fraida",
+        "13 Biok",
+        "5 Arlara 1"
       ]
     }
   ]
