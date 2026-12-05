@@ -1573,7 +1573,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z16`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z17`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -2031,7 +2031,7 @@
     function applyPisteGeoData(bundle) {
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
-      const hasArrows = r.id === 'niseko' ? 1 : 0;
+      const hasArrows = 1;
       bundle.pistes.features.forEach(f => {
         const lbl = formatMapLabel(f.properties.name, r.country).replace(/\/.*$/, '').trim();
         f.properties.label = lbl;
@@ -4525,7 +4525,7 @@
       const base = getLiftMiniBase(r, bundle);
       const featToItem = new Map();
       liftItems.forEach(it => { if (it.feat) featToItem.set(it.feat, it); });
-      const showMiniArrows = r.id === 'niseko';
+      const showMiniArrows = true;
       const liftSvg = base.liftGeoms.map(g => {
         const f = g.feat;
         const it = featToItem.get(f);
