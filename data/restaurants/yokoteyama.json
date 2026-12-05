@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.5240, 36.6703] },
+      "properties": {
+        "nameZh": "橫手山山頂ヒュッテ（雲端麵包店）",
+        "nameEn": "Yokoteyama Summit Bakery (2,307m)",
+        "kind": "cafe",
+        "area": "橫手山山頂 2,307m",
+        "dishZh": "日本最高海拔手作麵包、蘑菇酥皮湯、熱咖啡",
+        "dishEn": "Japan's highest bakery — freshly baked bread & mushroom pot pie soup"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.5236, 36.6705] },
+      "properties": {
+        "nameZh": "滿天觀景露台 Crumpet Cafe",
+        "nameEn": "Manten View Terrace Crumpet Cafe",
+        "kind": "cafe",
+        "area": "橫手山山頂 2,307m",
+        "dishZh": "360° 雲海展望、英式鬆餅 Crumpet、熱朱古力",
+        "dishEn": "360° alpine terrace, warm crumpets & hot chocolate"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.4998, 36.6834] },
+      "properties": {
+        "nameZh": "第 1 滑雪場餐廳 Akari",
+        "nameEn": "Restaurant Akari (Yokoteyama Base)",
+        "kind": "restaurant",
+        "area": "橫手山第 1 纜車站",
+        "dishZh": "信州味噌拉麵、吉列豬扒飯、咖喱飯",
+        "dishEn": "Shinshu miso ramen, katsu-don & Japanese curry"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [138.4956, 36.6836] },
+      "properties": {
+        "nameZh": "熊の湯白樺食堂",
+        "nameEn": "Kumanoyu Base Rest House",
+        "kind": "restaurant",
+        "area": "熊の湯山腳",
+        "dishZh": "熊の湯招牌牛肉咖喱、熱烏冬、翡翠色溫泉順路浸",
+        "dishEn": "Signature beef curry, hot udon & emerald onsen nearby"
+      }
+    }
+  ]
+}

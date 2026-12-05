@@ -30,6 +30,7 @@ JP_SOURCES = {
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
     "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
+    "yokoteyama": "https://yokoteyama2307.com/",
     "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
     "madarao": "https://www.madarao.jp/ski",
@@ -871,6 +872,37 @@ def parse_yongpyong():
     return parse_with_fallback("yongpyong", "Mona Yongpyong", [x[0] for x in lift_map])
 
 
+def parse_yokoteyama():
+    return {
+        "source": JP_SOURCES["yokoteyama"],
+        "noLiveApi": True,
+        "areas": [
+            {
+                "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
+                "lifts": [
+                    {"name": "Yokoteyama 1st Sky Lift A/B", "status": "unknown", "hours": "--:--"},
+                    {"name": "Yokoteyama 2nd Sky Lift", "status": "unknown", "hours": "--:--"},
+                    {"name": "Yokoteyama 3rd Sky Lift", "status": "unknown", "hours": "--:--"},
+                    {"name": "Yokoteyama 4th Pair Lift", "status": "unknown", "hours": "--:--"},
+                    {"name": "Yokoteyama 5th Lift", "status": "unknown", "hours": "--:--"},
+                    {"name": "Yokoteyama 6th Lift", "status": "unknown", "hours": "--:--"},
+                    {"name": "Shibutoge 1st Romance Lift", "status": "unknown", "hours": "--:--"},
+                ],
+            },
+            {
+                "area": "熊の湯 Kumanoyu",
+                "lifts": [
+                    {"name": "Kumanoyu 1st Pair", "status": "unknown", "hours": "--:--"},
+                    {"name": "Kumanoyu 2nd Pair A", "status": "unknown", "hours": "--:--"},
+                    {"name": "Kumanoyu 2nd Pair B", "status": "unknown", "hours": "--:--"},
+                    {"name": "Kumanoyu 3rd Quad", "status": "unknown", "hours": "--:--"},
+                    {"name": "Kumanoyu 4th Pair", "status": "unknown", "hours": "--:--"},
+                ],
+            },
+        ],
+    }
+
+
 def main():
     prev_resorts = {}
     try:
@@ -894,6 +926,7 @@ def main():
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
         ("shiga", parse_shiga),
+        ("yokoteyama", parse_yokoteyama),
         ("appi", parse_appi),
         ("zao", parse_zao),
         ("arai", parse_arai),
