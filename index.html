@@ -2095,7 +2095,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205s`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z5`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -2260,7 +2260,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205d`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z5`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;

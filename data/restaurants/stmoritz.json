@@ -3,19 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [9.8095, 46.4945] },
+      "geometry": { "type": "Point", "coordinates": [9.8012, 46.4952] },
       "properties": {
         "name": "El Paradiso Mountain Club",
-        "category": "restaurant",
-        "zone": "Suvretta · Corviglia",
-        "locationZh": "Randolins 吊椅山頂站旁（Ski-in）",
-        "locationEn": "Top of Randolins chairlift (Suvretta side)",
-        "hours": "11:00–16:30",
-        "hoursEn": "11:00–16:30",
-        "mustEatZh": "🥇 招牌千層酥 Cremeschnitte · 黑松露薯條 · 恩加丁山谷陽光露台",
-        "mustEatEn": "🥇 Signature Cremeschnitte · Truffle fries · Engadin valley sun deck",
-        "commentZh": "聖莫里茨最具代表性嘅高級山屋兼 Après-Ski 露台，千層酥幾乎枱枱必點。",
-        "commentEn": "St. Moritz's iconic upscale mountain club overlooking the Engadin lakes; famous for its Cremeschnitte."
+        "kind": "restaurant",
+        "area": "Suvretta · Paradiso",
+        "noteZh": "聖莫里茨最標誌性奢華山屋！俯瞰整個恩加丁湖景，必試招牌香檳配千層酥（Cremeschnitte）。",
+        "noteEn": "St. Moritz's iconic luxury mountain club overlooking the Engadin lakes — famous for its cremeschnitte & champagne terrace."
       }
     },
     {
@@ -23,50 +17,98 @@
       "geometry": { "type": "Point", "coordinates": [9.8194, 46.5048] },
       "properties": {
         "name": "White Marmot Restaurant & Bar",
-        "category": "cafe-bar",
-        "zone": "Corviglia Summit Station (2,486m)",
-        "locationZh": "Corviglia 纜車站二樓（核心樞紐）",
-        "locationEn": "Corviglia Funicular top station (2,486m)",
-        "hours": "09:00–16:30",
-        "hoursEn": "09:00–16:30",
-        "mustEatZh": "松露薄餅 · 瑞士高山牛排 · 精品咖啡與雞尾酒",
-        "mustEatEn": "Truffle pizza · Alpine steaks · Espresso & après cocktails",
-        "commentZh": "位於 Corviglia 最中心位置，出纜車站即達，滑完 Piz Nair 落嚟飲杯咖啡或食午餐最順路。",
-        "commentEn": "Stylish flagship mountain restaurant right at Corviglia hub — ideal stop after Piz Nair."
+        "kind": "restaurant",
+        "area": "Corviglia",
+        "noteZh": "Corviglia 2,486m 纜車山頂摩登高空餐廳，主打松露薄餅、精緻法瑞料理與香檳吧。",
+        "noteEn": "Sleek fine-dining & champagne lounge right at Corviglia top station (2,486m)."
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [9.8260, 46.5156] },
+      "geometry": { "type": "Point", "coordinates": [9.8188, 46.5042] },
       "properties": {
-        "name": "Chadafö / Marguns",
-        "category": "restaurant",
-        "zone": "Marguns (2,278m)",
-        "locationZh": "Marguns 纜車站廣場（Celerina 側）",
-        "locationEn": "Marguns lift hub (Celerina side)",
-        "hours": "09:00–16:00",
-        "hoursEn": "09:00–16:00",
-        "mustEatZh": "窯烤薄餅 · 瑞士香腸薯餅 · 家庭友善自助食堂",
-        "mustEatEn": "Wood-fired pizza · Swiss bratwurst & rösti · Sunny self-service terrace",
-        "commentZh": "Marguns 陽光大露台，座位多上菜快，適合滑 Trais Fluors 同 Glüna 區域中途快充。",
-        "commentEn": "Spacious sunny hub at Marguns with wood-fired pizza and quick service between Trais Fluors laps."
+        "name": "Quattro Bar Corviglia",
+        "kind": "bar",
+        "area": "Corviglia",
+        "noteZh": "Corviglia 樞紐最熱鬧嘅戶外 DJ 陽光酒吧，滑完 Piz Nair 落嚟曬太陽飲返杯極正。",
+        "noteEn": "High-energy outdoor DJ terrace right at the Corviglia hub — prime afternoon sun & drinks."
       }
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [9.8180, 46.4865] },
+      "geometry": { "type": "Point", "coordinates": [9.8148, 46.5055] },
       "properties": {
-        "name": "Restaurant Chasellas",
-        "category": "restaurant",
-        "zone": "Suvretta Base",
-        "locationZh": "Suvretta 吊椅山腳（Ski-in/Ski-out）",
-        "locationEn": "Suvretta chairlift base (ski-in/ski-out)",
-        "hours": "11:30–16:00",
-        "hoursEn": "11:30–16:00",
-        "mustEatZh": "恩加丁大麥湯 · 瑞士小牛肝配 Rösti · 精緻甜品",
-        "mustEatEn": "Grisons barley soup · Veal & Rösti · Classic Engadin cuisine",
-        "commentZh": "蘇弗雷塔區高評價溫馨木屋餐廳，環境靜謐、服務貼心。",
-        "commentEn": "Refined timber chalet restaurant at Suvretta base known for authentic Grisons specialties."
+        "name": "Alpina Hütte",
+        "kind": "restaurant",
+        "area": "Corviglia",
+        "noteZh": "超過百年歷史嘅傳統恩加丁木屋，價錢相對貼地，必食瑞士芝士鍋同大麥濃湯（Bündner Gerstensuppe）。",
+        "noteEn": "Historic authentic Engadin hut serving traditional Graubünden barley soup and cheese fondue."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8058, 46.4978] },
+      "properties": {
+        "name": "Bergrestaurant Trutz",
+        "kind": "restaurant",
+        "area": "Suvretta",
+        "noteZh": "Suvretta 朝南大露台人氣名店，炭烤肉類、瑞士薯餅 Rösti 同自家甜品水準極高。",
+        "noteEn": "Beloved south-facing Suvretta terrace famous for alpine grill, crisp rösti, and panoramic views."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8268, 46.4972] },
+      "properties": {
+        "name": "Salastrains",
+        "kind": "restaurant",
+        "area": "Salastrains",
+        "noteZh": "奧運賽道旁高質山腰餐廳，設有大草坪太陽椅，必食意式手作意粉同熱紅酒。",
+        "noteEn": "Sunny mid-mountain restaurant right beside the Olympic run with deckchairs and handmade pasta."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8258, 46.5158] },
+      "properties": {
+        "name": "Sternbar Marguns",
+        "kind": "bar",
+        "area": "Marguns",
+        "noteZh": "Marguns 陽光大碗焦點戶外酒吧，圓形吧台全天候曬太陽配熱狗漢堡，氛圍極佳。",
+        "noteEn": "Iconic circular open-air snow bar in the sunny Marguns bowl — top spot for afternoon après."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8252, 46.5162] },
+      "properties": {
+        "name": "Chadafö Grill Marguns",
+        "kind": "restaurant",
+        "area": "Marguns",
+        "noteZh": "Marguns 纜車站旁木炭燒烤餐廳，原木炭火扒類同焗薄餅係中場充電首選。",
+        "noteEn": "Wood-fired grill and pizzeria right beside Marguns gondola station."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8135, 46.5145] },
+      "properties": {
+        "name": "Glünetta",
+        "kind": "cafe",
+        "area": "Glüna · Marguns",
+        "noteZh": "Glüna 吊椅下山道旁嘅型格輕食木屋，咖啡、自家熱湯同芝士吐司快捷又暖胃。",
+        "noteEn": "Cozy slopeside stop below Glüna chairlift for espresso, soups, and warm cheese toasties."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [9.8112, 46.4895] },
+      "properties": {
+        "name": "Chasellas (Suvretta House)",
+        "kind": "restaurant",
+        "area": "Suvretta",
+        "noteZh": "Suvretta 吊椅腳星級法瑞餐廳，滑完收工坐喺百年木屋嘆杯酒食精緻晚餐一流。",
+        "noteEn": "Refined gourmet chalet at the foot of Suvretta lift — ideal for a long lunch or post-ski dinner."
       }
     }
   ]

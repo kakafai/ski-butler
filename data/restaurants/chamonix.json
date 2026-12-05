@@ -18,9 +18,20 @@
       "properties": {
         "name": "La Bergerie de Planpraz",
         "kind": "restaurant",
-        "area": "Brévent · Planpraz",
+        "area": "Brévent",
         "noteZh": "Planpraz 吊車中轉站旁高質木屋餐廳，木烤牛扒同阿爾卑斯漢堡人氣極高，建議提早訂位。",
         "noteEn": "Popular stone-and-timber chalet right beside Planpraz gondola serving wood-fired steaks and alpine burgers."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.8505, 45.9368] },
+      "properties": {
+        "name": "Planpraz Café & Terrace",
+        "kind": "cafe",
+        "area": "Brévent",
+        "noteZh": "Planpraz 2,000m 露天咖啡座，早上起飛前飲杯 Espresso 睇滑翔傘衝出白朗峰谷。",
+        "noteEn": "Sunny 2,000m coffee terrace at Planpraz watching paragliders launch toward Mont-Blanc."
       }
     },
     {
@@ -36,13 +47,68 @@
     },
     {
       "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.8842, 45.9612] },
+      "properties": {
+        "name": "L'Adret de la Flégère",
+        "kind": "restaurant",
+        "area": "Flégère",
+        "noteZh": "Flégère 雪道旁地道法式山屋，必食芝士烤馬鈴薯 Tartiflette 配本地紅酒，上菜快又夠味。",
+        "noteEn": "Friendly slopeside restaurant at Flégère serving hearty tartiflette and Savoyard classics."
+      }
+    },
+    {
+      "type": "Feature",
       "geometry": { "type": "Point", "coordinates": [6.9355, 45.9785] },
       "properties": {
         "name": "La Crèmerie du Glacier",
         "kind": "restaurant",
-        "area": "Grands Montets · Argentière",
-        "noteZh": "隱身 Grands Montets 山腳樹林中嘅百年石屋，必食芝士焗馬鈴薯（Croute au fromage）配本地白葡萄酒。",
+        "area": "Grands Montets",
+        "noteZh": "隱身 Grands Montets 山腳樹林中嘅百年石屋，必食芝士焗馬鈴薯（Croûte au fromage）配本地白葡萄酒。",
         "noteEn": "Historic stone chalet tucked in the forest at the base of Grands Montets, famous for croûte au fromage."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.9555, 45.9652] },
+      "properties": {
+        "name": "Plan Joran / Lognan Refuge",
+        "kind": "cafe",
+        "area": "Grands Montets",
+        "noteZh": "Grands Montets 中轉站熱飲簡餐站，粉雪日快食熱湯三文治唔浪費時間即刻再衝。",
+        "noteEn": "Fast mid-mountain refuel spot at Lognan for soups, paninis, and espresso on powder mornings."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.9618, 46.0128] },
+      "properties": {
+        "name": "Chalet de Charamillon",
+        "kind": "restaurant",
+        "area": "Le Domaine de Balme",
+        "noteZh": "Le Tour 吊車山頂大露台餐廳，全谷最開揚陽光視角，適合家庭及中級雪友慢慢嘆 Lunch。",
+        "noteEn": "Spacious sunny terrace right at Charamillon top station overlooking the entire Chamonix valley."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.9685, 46.0260] },
+      "properties": {
+        "name": "Alpage de Balme",
+        "kind": "cafe",
+        "area": "Le Domaine de Balme",
+        "noteZh": "法瑞邊境 Col de Balme 山脊小木屋，打卡必飲熱紅酒配瑞士芝士薄餅。",
+        "noteEn": "Scenic ridge-top hut near the French–Swiss border at Col de Balme for vin chaud and crêpes."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.7748, 45.8752] },
+      "properties": {
+        "name": "Les Vieilles Luges (Les Houches)",
+        "kind": "restaurant",
+        "area": "Les Houches",
+        "noteZh": "Les Houches 250 年古農舍餐廳！純樸木火壁爐、自家藍莓批同薩瓦傳統菜，大雪日避風極品。",
+        "noteEn": "250-year-old farmhouse on the Les Houches slopes with a crackling hearth and famous blueberry tart."
       }
     }
   ]
