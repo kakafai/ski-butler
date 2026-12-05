@@ -1077,7 +1077,7 @@
       chamonix: { img: './data/maps/chamonix.jpg', url: 'https://www.montblancnaturalresort.com/en/info-live', capZh: 'Chamonix Mont-Blanc 五大雪區官方雪道圖（點擊放大原圖）', capEn: 'Chamonix Mont-Blanc 5-Area Official Trail Map' },
       ischgl: { img: './data/maps/ischgl.jpg?v=20261205b', url: 'https://www.ischgl.com/en/winter/silvretta-arena/piste-map', capZh: 'Silvretta Arena Ischgl–Samnaun 官方雪道圖（點擊放大原圖）', capEn: 'Silvretta Arena Ischgl–Samnaun Official Trail Map' },
       kitzbuehel: { img: './data/maps/kitzbuehel.jpg?v=20261205b', url: 'https://www.bergfex.com/kitzbuehel-kirchberg/panorama/', capZh: 'KitzSki Kitzbühel 官方全景雪道圖（點擊放大原圖）', capEn: 'KitzSki Kitzbühel Official Trail Map' },
-      dolomiti: { img: './data/maps/dolomiti.jpg?v=20261205', url: 'https://www.dolomitisuperski.com/en/live-info/ski-map', capZh: 'Dolomiti Superski · Sella Ronda 26/27 官方雪道圖（點擊放大原圖）', capEn: 'Dolomiti Superski · Sella Ronda 26/27 Official Trail Map' },
+      dolomiti: { img: './data/maps/dolomiti.jpg?v=20261205b', url: 'https://www.dolomitisuperski.com/en/live-info/ski-map', capZh: 'Dolomiti Superski · Sella Ronda 26/27 官方雪道圖（點擊放大原圖）', capEn: 'Dolomiti Superski · Sella Ronda 26/27 Official Trail Map' },
       aosta: { img: './data/maps/aosta.jpg?v=20261205', url: 'https://www.courmayeur-montblanc.com/en/slopes-lifts/skirama/', capZh: 'Courmayeur Mont Blanc 26/27 官方雪道圖（點擊放大原圖）', capEn: 'Courmayeur Mont Blanc 26/27 Official Trail Map' }
     };
 
@@ -1573,7 +1573,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z13`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z14`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
