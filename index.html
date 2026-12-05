@@ -1187,17 +1187,11 @@
         { zh: '花園 Hanazono', en: 'Hanazono', coords: [140.6955, 42.8840] }
       ],
       shiga: [
-        { zh: '奧志賀 Okushiga', en: 'Okushiga', coords: [138.5230, 36.7740] },
+        { zh: '奧志賀高原 Okushiga', en: 'Okushiga Kogen', coords: [138.5230, 36.7740] },
         { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
-        { zh: '一之瀨 Ichinose', en: 'Ichinose', coords: [138.5130, 36.7390] },
-        { zh: '寺小屋 Terakoya', en: 'Terakoya', coords: [138.5255, 36.7310] },
-        { zh: '高天ヶ原', en: 'Takamagahara', coords: [138.5085, 36.7310] },
-        { zh: '東・西館山', en: 'Higashi / Nishitate', coords: [138.5025, 36.7245] },
-        { zh: 'Giant・蓮池', en: 'Giant / Hasuike', coords: [138.4950, 36.7185] },
-        { zh: '丸池・Sun Valley', en: 'Maruike / Sun Valley', coords: [138.4865, 36.7160] },
-        { zh: '橫手山 Yokoteyama', en: 'Yokoteyama', coords: [138.5150, 36.6750] },
-        { zh: '渋峠 Shibutoge', en: 'Shibutoge', coords: [138.5300, 36.6680] },
-        { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] }
+        { zh: '中央區 Central Area', en: 'Central Area', coords: [138.5060, 36.7295] },
+        { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] },
+        { zh: '橫手山・渋峠 Yokoteyama', en: 'Yokoteyama & Shibutoge', coords: [138.5170, 36.6730] }
       ],
       rusutsu: [
         { zh: '西山 West Mt.', en: 'West Mt.', coords: [140.9035, 42.7500] },
@@ -1221,6 +1215,21 @@
         { zh: '發旺山 Rainbow', en: 'Dragon Peak (Rainbow)', coords: [128.6700, 37.6145] },
         { zh: 'Gold 區', en: 'Gold Zone', coords: [128.6865, 37.6305] },
         { zh: '主基地區 Base', en: 'Base (Red / Green / Yellow)', coords: [128.6795, 37.6415] }
+      ]
+    };
+
+    const RESORT_SHUTTLES = {
+      shiga: [
+        {
+          zh: '免費接駁巴 · 國道292 (中央 ↔ 熊の湯・橫手山)',
+          en: 'Free Shuttle Bus · Route 292 (Central ↔ Yokoteyama)',
+          coords: [
+            [138.4922, 36.7172], [138.4932, 36.7135], [138.4918, 36.7090],
+            [138.4926, 36.7042], [138.4942, 36.6995], [138.4950, 36.6948],
+            [138.4946, 36.6902], [138.4956, 36.6858], [138.4962, 36.6838],
+            [138.4998, 36.6836], [138.5045, 36.6808], [138.5096, 36.6778]
+          ]
+        }
       ]
     };
 
@@ -1867,6 +1876,18 @@
           }))
         });
       }
+      if (pisteMapInstance.getSource('ski-shuttles')) {
+        const shs = RESORT_SHUTTLES[r.id === 'yokoteyama' ? 'shiga' : r.id] || [];
+        const isEn = state.lang === 'en';
+        pisteMapInstance.getSource('ski-shuttles').setData({
+          type: 'FeatureCollection',
+          features: shs.map(sh => ({
+            type: 'Feature',
+            geometry: { type: 'LineString', coordinates: sh.coords },
+            properties: { label: isEn ? sh.en : sh.zh }
+          }))
+        });
+      }
 
       const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
       currentResortHull = buildingHull || hullRing || null;
@@ -2447,6 +2468,7 @@
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-sectors': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-shuttles': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carparks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carpark-pads': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2869,6 +2891,35 @@
                   'text-halo-color': '#0f172a',
                   'text-halo-width': 2.0
                 }
+              },
+              {
+                id: 'shuttle-road-casing',
+                type: 'line',
+                source: 'ski-shuttles',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: { 'line-color': '#1e293b', 'line-width': 5.0, 'line-opacity': 0.85 }
+              },
+              {
+                id: 'shuttle-road-line',
+                type: 'line',
+                source: 'ski-shuttles',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: { 'line-color': '#facc15', 'line-width': 2.4, 'line-dasharray': [2.5, 2.0], 'line-opacity': 0.95 }
+              },
+              {
+                id: 'shuttle-road-label',
+                type: 'symbol',
+                source: 'ski-shuttles',
+                minzoom: 10.5,
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 260,
+                  'text-field': ['get', 'label'],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 9.5, 13.5, 11.5],
+                  'text-font': ['Open Sans Semibold'],
+                  'text-optional': true
+                },
+                paint: { 'text-color': '#fef08a', 'text-halo-color': '#0f172a', 'text-halo-width': 2.0 }
               },
               {
                 id: 'sector-labels',
@@ -3640,7 +3691,7 @@
 
       const camLinks = [
         { titleZh: `${r.nameZh} 官方即時開道與纜車狀態`, titleEn: `${r.nameEn} Official Live Lifts & Runs`, subZh: JP_LIFT_URLS[r.id] ? '直達雪場官網查看當日已開放雪道與運行纜車' : '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: JP_LIFT_URLS[r.id] ? 'Open official resort live lift & trail status page' : 'Check open pistes & lifts on SkiResort.info', url: JP_LIFT_URLS[r.id] || `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` },
-                ...(r.id === 'beidahu' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖`, titleEn: `${r.nameEn} Official Trail Map`, subZh: '開啟北大湖官方雪道圖與資料頁', subEn: 'Open Beidahu official trail map', url: 'https://www.beidahu.com/about/6.html' }] : r.id === 'songhua' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖 (PDF)`, titleEn: `${r.nameEn} Official Trail Map (PDF)`, subZh: '開啟松花湖官方全山雪道圖 PDF', subEn: 'Open Lake Songhua official trail map PDF', url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf' }] : r.id === 'yokoteyama' ? [{ titleZh: '橫手山・渋峠 官方雪道圖 (PDF)', titleEn: 'Yokoteyama & Shibutoge Trail Map (PDF)', subZh: '開啟橫手山・渋峠官方雪道圖 PDF', subEn: 'Open Yokoteyama & Shibutoge PDF map', url: 'https://yokoteyama2307.com/wp-content/uploads/2023/10/MAP-20240126-1.pdf' }, { titleZh: '熊の湯 官方雪道圖 (PDF)', titleEn: 'Kumanoyu Trail Map (PDF)', subZh: '開啟熊の湯滑雪場官方雪道圖 PDF', subEn: 'Open Kumanoyu official PDF map', url: 'https://www.kumanoyu.co.jp/lift/f-index/map.pdf' }, { titleZh: '熊の湯滑雪場 官網與纜車資訊', titleEn: 'Kumanoyu Official Site & Lifts', subZh: '查看熊の湯最新運行與滑道公告', subEn: 'Check Kumanoyu latest lift & trail updates', url: 'https://www.kumanoyu.co.jp/lift/' }] : []),
+                ...(r.id === 'beidahu' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖`, titleEn: `${r.nameEn} Official Trail Map`, subZh: '開啟北大湖官方雪道圖與資料頁', subEn: 'Open Beidahu official trail map', url: 'https://www.beidahu.com/about/6.html' }] : r.id === 'songhua' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖 (PDF)`, titleEn: `${r.nameEn} Official Trail Map (PDF)`, subZh: '開啟松花湖官方全山雪道圖 PDF', subEn: 'Open Lake Songhua official trail map PDF', url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf' }] : []),
         { titleZh: `${r.nameZh} OpenSkiMap 全山互動雪道圖`, titleEn: `${r.nameEn} OpenSkiMap Interactive Trails`, subZh: '點擊查看每條雪道名稱、坡度與海拔落差', subEn: 'Tap runs for trail names, pitch & elevation profile', url: `https://openskimap.org/#13.5/${r.lat}/${r.lon}` },
         { titleZh: `${r.nameZh} 即時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面', subEn: 'Check live mountain views & status', url: r.camUrl }
       ];

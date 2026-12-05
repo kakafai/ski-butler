@@ -648,26 +648,23 @@ def parse_shiga():
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
     if cur_area and cur_lifts:
         areas.append({"area": cur_area, "lifts": cur_lifts})
-    zh_map = {
-        "Sun Valley Ski Area": "太陽谷 Sun Valley",
-        "Maruike Ski Area": "丸池 Maruike",
-        "Hasuike Ski Area": "蓮池 Hasuike",
-        "Giant Ski Area": "Giant 巨人滑雪場",
-        "Hoppo Bunadaira Ski Area": "發哺ブナ平 Bunadaira",
-        "Nishidateyama Ski Area": "西館山 Nishidateyama",
-        "Higashidateyama Ski Area": "東館山 Higashidateyama",
-        "Terakoya Ski Area": "寺小屋 Terakoya",
-        "Takamagahara Mammoth Ski Area": "高天ヶ原 Takamagahara",
-        "Tanne No Mori Okojo Ski Area": "タンネ之森 Tanne no Mori",
-        "Ichinose Family Ski Area": "一之瀨家庭 Ichinose Family",
-        "Ichinose Diamond Ski Area": "一之瀨鑽石 Ichinose Diamond",
-        "Ichinose Yamanokami Ski Area": "一之瀨山之神 Yamanokami",
-        "Yakebitaiyama Ski Area": "燒額山 Yakebitaiyama",
-        "Okushiga Kogen Ski Area": "奧志賀高原 Okushiga Kogen",
-    }
+    central_lifts, yakebi_lifts, okushiga_lifts = [], [], []
     for a in areas:
-        a["area"] = zh_map.get(a["area"], a["area"])
-    return {"source": url, "areas": areas}
+        low = a["area"].lower()
+        if "yakebitaiyama" in low:
+            yakebi_lifts.extend(a["lifts"])
+        elif "okushiga" in low:
+            okushiga_lifts.extend(a["lifts"])
+        else:
+            central_lifts.extend(a["lifts"])
+    grouped = []
+    if central_lifts:
+        grouped.append({"area": "中央區 Central Area", "lifts": central_lifts})
+    if yakebi_lifts:
+        grouped.append({"area": "燒額山 Yakebitaiyama", "lifts": yakebi_lifts})
+    if okushiga_lifts:
+        grouped.append({"area": "奧志賀高原 Okushiga Kogen", "lifts": okushiga_lifts})
+    return {"source": url, "areas": grouped}
 
 
 def parse_with_fallback(rid, area_title, known_lifts):
@@ -894,8 +891,8 @@ def parse_yongpyong():
 def parse_yokoteyama():
     url = "https://www.shigakogen-ski.or.jp/lift/index-en.php"
     area_specs = [
-        ("YOKOTEYAMA SKI AREA", "橫手山 Yokoteyama"),
-        ("SHIBUTOGE SKI AREA", "渋峠 Shibutoge"),
+        ("YOKOTEYAMA SKI AREA", "橫手山・渋峠 Yokoteyama & Shibutoge"),
+        ("SHIBUTOGE SKI AREA", "橫手山・渋峠 Yokoteyama & Shibutoge"),
         ("KUMANOYU SKI AREA", "熊の湯 Kumanoyu"),
     ]
     try:
@@ -921,7 +918,11 @@ def parse_yokoteyama():
                     st = "closed"
                 lifts.append({"name": nm, "status": st, "hours": "08:30-16:00" if st == "open" else "--:--"})
             if lifts:
-                areas.append({"area": label, "lifts": lifts})
+                existing = next((a for a in areas if a["area"] == label), None)
+                if existing:
+                    existing["lifts"].extend(lifts)
+                else:
+                    areas.append({"area": label, "lifts": lifts})
         if areas:
             return {"source": url, "areas": areas}
     except Exception:
