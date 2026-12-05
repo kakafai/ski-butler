@@ -30,7 +30,7 @@ JP_SOURCES = {
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
     "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
-    "yokoteyama": "https://yokoteyama2307.com/",
+    "yokoteyama": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
     "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
     "madarao": "https://www.madarao.jp/ski",
@@ -873,34 +873,41 @@ def parse_yongpyong():
 
 
 def parse_yokoteyama():
-    return {
-        "source": JP_SOURCES["yokoteyama"],
-        "noLiveApi": True,
-        "areas": [
-            {
-                "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
-                "lifts": [
-                    {"name": "Yokoteyama 1st Sky Lift A/B", "status": "unknown", "hours": "--:--"},
-                    {"name": "Yokoteyama 2nd Sky Lift", "status": "unknown", "hours": "--:--"},
-                    {"name": "Yokoteyama 3rd Sky Lift", "status": "unknown", "hours": "--:--"},
-                    {"name": "Yokoteyama 4th Pair Lift", "status": "unknown", "hours": "--:--"},
-                    {"name": "Yokoteyama 5th Lift", "status": "unknown", "hours": "--:--"},
-                    {"name": "Yokoteyama 6th Lift", "status": "unknown", "hours": "--:--"},
-                    {"name": "Shibutoge 1st Romance Lift", "status": "unknown", "hours": "--:--"},
-                ],
-            },
-            {
-                "area": "熊の湯 Kumanoyu",
-                "lifts": [
-                    {"name": "Kumanoyu 1st Pair", "status": "unknown", "hours": "--:--"},
-                    {"name": "Kumanoyu 2nd Pair A", "status": "unknown", "hours": "--:--"},
-                    {"name": "Kumanoyu 2nd Pair B", "status": "unknown", "hours": "--:--"},
-                    {"name": "Kumanoyu 3rd Quad", "status": "unknown", "hours": "--:--"},
-                    {"name": "Kumanoyu 4th Pair", "status": "unknown", "hours": "--:--"},
-                ],
-            },
-        ],
-    }
+    url = JP_SOURCES["yokoteyama"]
+    area_specs = [
+        ("YOKOTEYAMA SKI AREA", "橫手山 Yokoteyama"),
+        ("SHIBUTOGE SKI AREA", "渋峠 Shibutoge"),
+        ("KUMANOYU SKI AREA", "熊の湯 Kumanoyu"),
+    ]
+    try:
+        raw = fetch_html(url)
+        areas = []
+        for marker, label in area_specs:
+            m = re.search(marker + r"([\s\S]{0,12000}?)(?=<h3|$)", raw)
+            if not m:
+                continue
+            lifts = []
+            for p in m.group(1).split('<div class="live-list">')[1:]:
+                nm_m = re.search(r"</span>\s*([^<]+)", p)
+                st_m = re.search(r'<div class="live-list-b">([\s\S]*?)</div>', p)
+                if not nm_m:
+                    continue
+                nm = nm_m.group(1).strip().replace("Sibutoge", "Shibutoge")
+                st_txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", st_m.group(1)).strip()).lower() if st_m else ""
+                if "open" in st_txt or "&#x3007;" in st_txt or "〇" in st_txt:
+                    st = "open"
+                elif "standby" in st_txt or "suspend" in st_txt or "slow" in st_txt or "△" in st_txt:
+                    st = "standby"
+                else:
+                    st = "closed"
+                lifts.append({"name": nm, "status": st, "hours": "08:30-16:00" if st == "open" else "--:--"})
+            if lifts:
+                areas.append({"area": label, "lifts": lifts})
+        if areas:
+            return {"source": url, "areas": areas}
+    except Exception:
+        pass
+    return {"source": url, "areas": []}
 
 
 def main():
