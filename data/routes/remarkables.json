@@ -359,8 +359,8 @@
       "level": "orange",
       "levelZh": "高級 · 1,943m · Alta Chute / Shadow Basin",
       "levelEn": "Expert · 1,943m · Shadow Basin",
-      "nameZh": "Shadow Basin & Alta Chute 陡槽粉雪區",
-      "nameEn": "Shadow Basin & Alta Chute Zone",
+      "nameZh": "Shadow Basin 官方 Boundary Gate（Alta Chutes / Homeward Bound）",
+      "nameEn": "Shadow Basin Official Boundary Gate (Alta Chutes / Homeward Bound)",
       "liftZh": "Shadow Basin Chair 頂站",
       "liftEn": "Top of Shadow Basin Chair",
       "highlightZh": "The Remarkables 標誌性高山岩槽粉雪區，登頂 Lookout 仲可以 360° 打卡瓦卡蒂普湖與南阿爾卑斯山。",
@@ -372,6 +372,56 @@
       "focusCoords": [
         168.81435,
         -45.06169
+      ],
+      "returnZh": "↩ 建議路線：由 Shadow Basin 閘口滑入 Homeward／Outward Bound 碗區，落到 P4 上山公路搭免費接駁巴返主基地",
+      "returnEn": "↩ Suggested line: Drop from Shadow Basin Gate into Homeward/Outward Bound bowls to P4 free shuttle pick-up back to Base",
+      "zonePoly": [
+        [
+          168.804,
+          -45.061
+        ],
+        [
+          168.8085,
+          -45.0605
+        ],
+        [
+          168.8088,
+          -45.045
+        ],
+        [
+          168.8058,
+          -45.0435
+        ],
+        [
+          168.8005,
+          -45.0465
+        ],
+        [
+          168.801,
+          -45.053
+        ],
+        [
+          168.804,
+          -45.061
+        ]
+      ],
+      "returnPath": [
+        [
+          168.80661,
+          -45.06003
+        ],
+        [
+          168.80557,
+          -45.05404
+        ],
+        [
+          168.8048,
+          -45.0492
+        ],
+        [
+          168.8063,
+          -45.0453
+        ]
       ]
     }
   ],
@@ -390,10 +440,62 @@
         "properties": {
           "id": "rem-shadow-gate",
           "kind": "gate",
-          "code": "SHDW",
-          "nameZh": "Shadow Basin / Alta Chute 入口",
-          "nameEn": "Shadow Basin / Alta Chute Entry",
-          "elev": "1,943m"
+          "code": "GATE",
+          "nameZh": "Shadow Basin 官方 Boundary Gate",
+          "nameEn": "Shadow Basin Official Boundary Gate",
+          "elev": "1,943m",
+          "noteZh": "通往 Alta Chutes 雙黑鑽陡溝及 Homeward／Outward Bound 滑出區；滑落公路終點可於 P4 乘免費接駁巴返主基地。",
+          "noteEn": "Official boundary gate to Alta Chutes double-black lines & Homeward/Outward Bound ski-out bowls; take free shuttle from P4 back to Base.",
+          "returnLabelZh": "↩ 滑落 Homeward／Outward Bound 碗區至 P4 乘免費接駁巴返主基地",
+          "returnLabelEn": "↩ Ski Homeward/Outward Bound to P4 free shuttle back to Base",
+          "zonePoly": [
+            [
+              168.804,
+              -45.061
+            ],
+            [
+              168.8085,
+              -45.0605
+            ],
+            [
+              168.8088,
+              -45.045
+            ],
+            [
+              168.8058,
+              -45.0435
+            ],
+            [
+              168.8005,
+              -45.0465
+            ],
+            [
+              168.801,
+              -45.053
+            ],
+            [
+              168.804,
+              -45.061
+            ]
+          ],
+          "returnPath": [
+            [
+              168.80661,
+              -45.06003
+            ],
+            [
+              168.80557,
+              -45.05404
+            ],
+            [
+              168.8048,
+              -45.0492
+            ],
+            [
+              168.8063,
+              -45.0453
+            ]
+          ]
         }
       }
     ]

@@ -37,6 +37,15 @@ JP_SOURCES = {
     "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "yunding": "https://www.secretgardenresorts.com/",
+    "beidahu": "https://www.beidahu.com/en/",
+    "songhua": "https://www.lakesonghua.com/",
+    "yongpyong": "https://www.yongpyong.co.kr/eng/skiNboard/slopeStatus.do",
+    "cardrona": "https://cardrona-treblecone.com/snow-report",
+    "coronet": "https://www.coronetpeak.co.nz/weather-report",
+    "mthutt": "https://www.mthutt.co.nz/weather-report",
+    "remarkables": "https://www.theremarkables.co.nz/weather-report",
+    "treblecone": "https://cardrona-treblecone.com/snow-report",
 }
 
 
@@ -829,6 +838,9 @@ def main():
         ("arai", parse_arai),
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
+        ("yunding", parse_yunding),
+        ("beidahu", parse_beidahu),
+        ("yongpyong", parse_yongpyong),
     ]
     def _run_one(rid, fn):
         try:

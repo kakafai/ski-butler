@@ -1256,7 +1256,7 @@
 
     function syncOfficialMapBtn() {
       const r = getResort(), isEn = state.lang === 'en';
-      const isCnKr = r.country === 'CN' || r.country === 'KR';
+      const isSparseOsm = r.id === 'songhua';
       const hasOff = !!OFFICIAL_TRAIL_MAPS[r.id];
       const btn = document.getElementById('pmBtnOfficial');
       const b3d = document.getElementById('pmBtn3d');
@@ -1268,14 +1268,14 @@
       const title = document.getElementById('pisteCardTitle');
       const liftCard = document.getElementById('liftStatusCard');
       if (btn) btn.style.display = hasOff ? 'inline-block' : 'none';
-      if (b3d) b3d.style.display = isCnKr ? 'none' : 'inline-block';
-      if (b2d) b2d.style.display = isCnKr ? 'none' : 'inline-block';
-      if (leg) leg.style.display = isCnKr ? 'none' : 'flex';
-      if (note) note.style.display = isCnKr ? 'none' : 'block';
-      if (badge) badge.style.display = isCnKr ? 'none' : 'inline-block';
-      if (liftCard) liftCard.style.display = isCnKr ? 'none' : 'block';
-      if (title) title.textContent = isCnKr ? (isEn ? 'Official Trail Map' : '官方雪道圖') : I18N[state.lang].pisteCardTitle;
-      if (isCnKr && hasOff) { setPisteMode('official'); return; }
+      if (b3d) b3d.style.display = 'inline-block';
+      if (b2d) b2d.style.display = 'inline-block';
+      if (leg) leg.style.display = 'flex';
+      if (note) note.style.display = 'block';
+      if (badge) badge.style.display = 'inline-block';
+      if (liftCard) liftCard.style.display = 'block';
+      if (title) title.textContent = I18N[state.lang].pisteCardTitle;
+      if (isSparseOsm && hasOff && pisteMode === '3d') { setPisteMode('official'); return; }
       if (rst && pisteMode !== 'official') rst.style.display = 'inline-block';
       if (!hasOff && pisteMode === 'official') setPisteMode('3d');
       else if (hasOff && pisteMode === 'official') setPisteMode('official');
@@ -2027,7 +2027,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205c`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205d`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -2282,7 +2282,7 @@
           wxBanner.style.display = 'none';
         }
       }
-      const isJp = getResort().country === 'JP' || getResort().id === 'treblecone';
+      const isJp = getResort().country === 'JP' || getResort().id === 'treblecone' || getResort().id === 'remarkables';
       const allowedRoutes = data.routes.map((rt, idx) => ({ rt, idx })).filter(({ rt }) => isJp || rt.category !== 'gate');
       const rTitle = document.getElementById('routesCardTitle');
       if (rTitle) rTitle.textContent = isJp ? (isEn ? 'Scenic Runs · Gate Info' : '必滑風景路線 · Gate 入口') : (isEn ? 'Must-Ski Scenic Runs' : '必滑風景路線');
