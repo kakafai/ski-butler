@@ -981,10 +981,10 @@ def parse_zermatt():
 def parse_stmoritz():
     url = JP_SOURCES["stmoritz"]
     corviglia_names = [
-        ("St.Moritz-Chantarella", ["st. moritz dorf-chantarella", "st. moritz-chantarella", "chantarella"]),
+        ("St.Moritz-Chantarella", ["st. moritz dorf-chantarella", "st. moritz-chantarella", "dorf-chantarella"]),
         ("Chantarella–Corviglia", ["chantarella-corviglia", "chantarella–corviglia"]),
         ("Corviglia-Piz Nair", ["corviglia-piz nair", "piz nair"]),
-        ("Signalbahn", ["signal", "st. moritz bad-signal"]),
+        ("Signalbahn", ["st. moritz bad-signal", "signalbahn", "signal"]),
         ("Celerina - Marguns", ["celerina-marguns", "celerina - marguns"]),
         ("Marguns-Corviglia", ["marguns-corviglia"]),
         ("Trais Fluors", ["trais fluors"]),
@@ -995,7 +995,7 @@ def parse_stmoritz():
         ("Alp Giop", ["alp giop"]),
         ("FIS", ["fis"]),
         ("Salastrains", ["salastrains"]),
-        ("Randolins-Munt da San Murezzan", ["randolins", "munt da san murezzan"]),
+        ("Randolins-Munt da San Murezzan", ["munt da san murezzan", "randolins-munt"]),
         ("Suvretta", ["suvretta"]),
         ("Suvretta - Randolins", ["suvretta-randolins", "suvretta - randolins"]),
         ("Saas Runzöl", ["saas runzöl", "saas runzol"]),
@@ -1003,23 +1003,38 @@ def parse_stmoritz():
         ("Tschainas", ["tschainas"]),
     ]
     try:
-        raw = fetch_html(url).replace('\"', '"')
-        # Parse Next.js embedded live lift objects: "name":"..."..."liveStatus":"OPEN"
+        raw = fetch_html(url).replace(r'\"', '"')
+        # Parse Next.js embedded live lift objects (only entries with liftId, excluding slopes)
         live = {}
-        for m in re.finditer(r'"(?:name|title)":"([^"]{2,60})"[^{}]{0,220}?"liveStatus":"([A-Z_]+)"(?:[^{}]{0,220}?"liveFirstAscent":"(\d{1,2}:\d{2}))?', raw):
+        pat = re.compile(
+            r'"title":"([^"]{2,80})"[^{}]{0,160}?"liveStatus":"([A-Z_]+)"[^{}]{0,120}?"liftId":"[^"]+"'
+            r'(?:[^{}]{0,160}?"liveFirstAscent":"(\d{1,2}:\d{2}))?'
+            r'(?:[^{}]{0,200}?"liveLastAscent":"(\d{1,2}:\d{2}))?'
+        )
+        for m in pat.finditer(raw):
             nm_l = m.group(1).strip().lower()
             st_raw = m.group(2).upper()
             st = "open" if st_raw == "OPEN" else "standby" if st_raw in ("PREPARATION", "WIND", "STANDBY") else "closed"
-            hrs = f"{m.group(3)}-16:30" if (st == "open" and m.group(3)) else ("08:30-16:30" if st == "open" else "--:--")
+            first_t = m.group(3)
+            last_t = m.group(4) or "16:30"
+            hrs = f"{first_t}-{last_t}" if (st == "open" and first_t) else ("08:30-16:30" if st == "open" else "--:--")
             live[nm_l] = (st, hrs)
         if live:
             lifts = []
             for disp, aliases in corviglia_names:
                 st, hrs = "closed", "--:--"
-                for k, v in live.items():
-                    if any(al in k for al in aliases):
-                        st, hrs = v
+                # Prefer exact match first, then substring match
+                for al in aliases:
+                    if al in live:
+                        st, hrs = live[al]
                         break
+                else:
+                    for k, v in live.items():
+                        if disp == "Suvretta" and "randolins" in k:
+                            continue
+                        if any(al in k for al in aliases):
+                            st, hrs = v
+                            break
                 lifts.append({"name": disp, "status": st, "hours": hrs})
             return {"source": url, "areas": [{"area": "St. Moritz Corviglia", "lifts": lifts}]}
     except Exception:

@@ -1960,6 +1960,247 @@
           ]
         }
       ]
+    },
+    "zermatt": {
+      "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
+      "noLiveApi": true,
+      "areas": [
+        {
+          "area": "冰川天堂 Matterhorn Glacier Paradise",
+          "lifts": [
+            {
+              "name": "Zermatt - Furi",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Matterhorn Express 1",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Matterhorn Express 2",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Matterhorn Express 3",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Matterhorn Express 4",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Furi - Trockener Steg",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Trockener Steg - Klein Matterhorn Glacier Ride",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Matterhorn Glacier Ride II",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Furggsattel Gletscherbahn",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Hirli",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "戈爾內格拉特 Gornergrat",
+          "lifts": [
+            {
+              "name": "Riffelberg-Express",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gifthittli",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gant - Hohtälli",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rote Nase",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "洛特峰 Sunnegga – Rothorn",
+          "lifts": [
+            {
+              "name": "Zermatt–Sunnegga funicular",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sunnegga-Blauherd",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Blauherd - Rothorn",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Findelbahn (Eja-Sunnegga)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Hublot-Express (Gant - Blauherd)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kumme",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Patrullarve",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "Eisfluh",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "stmoritz": {
+      "source": "https://www.engadin.ch/en/reports/snowsports-report",
+      "areas": [
+        {
+          "area": "St. Moritz Corviglia",
+          "lifts": [
+            {
+              "name": "St.Moritz-Chantarella",
+              "status": "open",
+              "hours": "07:40-16:55"
+            },
+            {
+              "name": "Chantarella–Corviglia",
+              "status": "open",
+              "hours": "07:45-16:15"
+            },
+            {
+              "name": "Corviglia-Piz Nair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Signalbahn",
+              "status": "open",
+              "hours": "07:50-16:30"
+            },
+            {
+              "name": "Celerina - Marguns",
+              "status": "open",
+              "hours": "07:45-16:30"
+            },
+            {
+              "name": "Marguns-Corviglia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Trais Fluors",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Glüna",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fuorcla Grischa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lej da la Pêsch",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plateau Nair",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alp Giop",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "FIS",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Salastrains",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Randolins-Munt da San Murezzan",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Suvretta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suvretta - Randolins",
+              "status": "open",
+              "hours": "07:45-16:00"
+            },
+            {
+              "name": "Saas Runzöl",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Provulèr",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tschainas",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
     }
   }
 }
