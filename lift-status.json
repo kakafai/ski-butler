@@ -1,6 +1,61 @@
 {
-  "updatedAt": "2026-12-05 11:55 JST",
+  "updatedAt": "2026-12-05 12:00 JST",
   "resorts": {
+    "furano": {
+      "source": "https://furapuri.com/ski/",
+      "areas": [
+        {
+          "area": "Furano Ski Resort",
+          "lifts": [
+            {
+              "name": "Furano Ropeway",
+              "status": "open",
+              "hours": "8:30–15:00"
+            },
+            {
+              "name": "Furano Downhill Swift #1",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Downhill Romance #2",
+              "status": "open",
+              "hours": "8:40–15:00"
+            },
+            {
+              "name": "Downhill Romance #3",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Prince Romance",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Kitanomine Gondola",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Kitanomine Swift #1",
+              "status": "closed",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Kitanomine Romance #2",
+              "status": "closed",
+              "hours": "8:45–16:00"
+            },
+            {
+              "name": "Link Lift",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            }
+          ]
+        }
+      ]
+    },
     "rusutsu": {
       "source": "https://rusutsu.com/en/lift-and-trail-status/",
       "areas": [
@@ -106,61 +161,6 @@
               "name": "Isola #5 Pair Lift",
               "status": "closed",
               "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "furano": {
-      "source": "https://furapuri.com/ski/",
-      "areas": [
-        {
-          "area": "Furano Ski Resort",
-          "lifts": [
-            {
-              "name": "Furano Ropeway",
-              "status": "open",
-              "hours": "8:30–15:00"
-            },
-            {
-              "name": "Furano Downhill Swift #1",
-              "status": "closed",
-              "hours": "9:00–16:00"
-            },
-            {
-              "name": "Downhill Romance #2",
-              "status": "open",
-              "hours": "8:40–15:00"
-            },
-            {
-              "name": "Downhill Romance #3",
-              "status": "closed",
-              "hours": "9:00–16:00"
-            },
-            {
-              "name": "Prince Romance",
-              "status": "closed",
-              "hours": "9:00–16:00"
-            },
-            {
-              "name": "Kitanomine Gondola",
-              "status": "closed",
-              "hours": "9:00–16:00"
-            },
-            {
-              "name": "Kitanomine Swift #1",
-              "status": "closed",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Kitanomine Romance #2",
-              "status": "closed",
-              "hours": "8:45–16:00"
-            },
-            {
-              "name": "Link Lift",
-              "status": "closed",
-              "hours": "9:00–16:00"
             }
           ]
         }
@@ -331,69 +331,29 @@
         }
       ]
     },
-    "kamui": {
-      "source": "https://www.kamui-skilinks.com/en/today/",
+    "kokusai": {
+      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
       "areas": [
         {
-          "area": "Kamui Ski Links",
+          "area": "Sapporo Kokusai",
           "lifts": [
             {
-              "name": "Kamui Gondola",
-              "status": "closed",
-              "hours": "--:--"
+              "name": "Sky Cabin 8 Gondola",
+              "status": "open",
+              "hours": "9:00–15:20"
             },
             {
-              "name": "Lift #1",
-              "status": "closed",
-              "hours": "--:--"
+              "name": "Marchen Quad Lift",
+              "status": "open",
+              "hours": "9:00–17:00"
             },
             {
-              "name": "Lift #2",
-              "status": "closed",
-              "hours": "--:--"
+              "name": "Echo Quad Lift",
+              "status": "open",
+              "hours": "9:00–15:20"
             },
             {
-              "name": "Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #4",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #5",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "mtt": {
-      "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
-      "areas": [
-        {
-          "area": "Mt.T (Tanigawadake)",
-          "lifts": [
-            {
-              "name": "Tanigawadake Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tenjin Touge Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tenjindaira Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Takakurayama Pair Lift #1",
+              "name": "Woody Pair Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -441,29 +401,109 @@
         }
       ]
     },
-    "kokusai": {
-      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
+    "appi": {
+      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
       "areas": [
         {
-          "area": "Sapporo Kokusai",
+          "area": "APPI Resort",
           "lifts": [
             {
-              "name": "Sky Cabin 8 Gondola",
-              "status": "open",
-              "hours": "9:00–15:20"
+              "name": "Appi Gondola",
+              "status": "closed",
+              "hours": "--:--"
             },
             {
-              "name": "Marchen Quad Lift",
-              "status": "open",
-              "hours": "9:00–17:00"
+              "name": "Central Quad",
+              "status": "closed",
+              "hours": "--:--"
             },
             {
-              "name": "Echo Quad Lift",
-              "status": "open",
-              "hours": "9:00–15:20"
+              "name": "Central Lift #2",
+              "status": "closed",
+              "hours": "--:--"
             },
             {
-              "name": "Woody Pair Lift",
+              "name": "Central Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sailer Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Vista Quad",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "mtt": {
+      "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
+      "areas": [
+        {
+          "area": "Mt.T (Tanigawadake)",
+          "lifts": [
+            {
+              "name": "Tanigawadake Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tenjin Touge Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tenjindaira Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Takakurayama Pair Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "kamui": {
+      "source": "https://www.kamui-skilinks.com/en/today/",
+      "areas": [
+        {
+          "area": "Kamui Ski Links",
+          "lifts": [
+            {
+              "name": "Kamui Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #4",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #5",
               "status": "closed",
               "hours": "--:--"
             }
@@ -491,76 +531,6 @@
               "name": "Pair Lift #2",
               "status": "open",
               "hours": "8:30–15:30"
-            }
-          ]
-        }
-      ]
-    },
-    "zao": {
-      "source": "https://zaomountainresort.com/ropeway-lift-information/",
-      "areas": [
-        {
-          "area": "Zao Onsen",
-          "lifts": [
-            {
-              "name": "Zao Ropeway Sanroku",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Ropeway Sancho",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Chuo Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Sky Cable",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #4 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #1 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Omori Quattro",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Paradise #3 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #1 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #2 Pair",
-              "status": "closed",
-              "hours": "--:--"
             }
           ]
         }
@@ -601,46 +571,6 @@
             {
               "name": "22索 (Lift #22)",
               "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "appi": {
-      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
-      "areas": [
-        {
-          "area": "APPI Resort",
-          "lifts": [
-            {
-              "name": "Appi Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sailer Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Vista Quad",
-              "status": "closed",
               "hours": "--:--"
             }
           ]
@@ -1057,41 +987,6 @@
         }
       ]
     },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
-      "areas": [
-        {
-          "area": "Lotte Arai Resort",
-          "lifts": [
-            {
-              "name": "Arai Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #1 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #2 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zendana Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kokenashi Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "madarao": {
       "source": "https://www.madarao.jp/ski",
       "areas": [
@@ -1147,65 +1042,186 @@
         }
       ]
     },
-    "beidahu": {
-      "source": "https://www.beidahu.com/en/",
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
       "areas": [
         {
-          "area": "Beidahu Ski Resort",
+          "area": "Lotte Arai Resort",
           "lifts": [
             {
-              "name": "A Cable",
+              "name": "Arai Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "B Cable",
+              "name": "Sanroku #1 Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "C Cable",
+              "name": "Sanroku #2 Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "D Cable",
+              "name": "Zendana Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "E Cable",
+              "name": "Kokenashi Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "zao": {
+      "source": "https://zaomountainresort.com/ropeway-lift-information/",
+      "areas": [
+        {
+          "area": "Zao Onsen",
+          "lifts": [
+            {
+              "name": "Zao Ropeway Sanroku",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "G Cable",
+              "name": "Zao Ropeway Sancho",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "H Cable",
+              "name": "Zao Chuo Ropeway",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "J Cable",
+              "name": "Zao Sky Cable",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "K Cable",
+              "name": "Onsen #2 Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "L Cable",
+              "name": "Onsen #4 Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "UU Cable",
+              "name": "Kurohime #1 Quad",
               "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Omori Quattro",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Paradise #3 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #2 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "beidahu": {
+      "source": "https://www.beidahu.com/en/",
+      "noLiveApi": true,
+      "areas": [
+        {
+          "area": "吉林北大湖 Beidahu",
+          "lifts": [
+            {
+              "name": "A索 (A Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "B索 (B Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "C索 (C Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "D索 (D Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "E索 (E Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "G索 (G Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "大G索 (Big G)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "H索 (H Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "J索 (J Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "K索 (K Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "L索 (L Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "M索 (M Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "O索 (O Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "UU索 (UU Cable)",
+              "status": "unknown",
               "hours": "--:--"
             }
           ]
