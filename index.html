@@ -2027,7 +2027,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205b`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -2483,25 +2483,23 @@
                 }
               },
               {
+                id: 'carpark-pad-fill',
+                type: 'fill',
+                source: 'ski-carpark-pads',
+                paint: {
+                  'fill-color': '#64748b',
+                  'fill-opacity': 0.36
+                }
+              },
+              {
                 id: 'carpark-pad-outline',
                 type: 'line',
                 source: 'ski-carpark-pads',
                 paint: {
-                  'line-color': '#60a5fa',
-                  'line-width': 1.6,
-                  'line-opacity': 0.85
-                }
-              },
-              {
-                id: 'carpark-pad-3d',
-                type: 'fill-extrusion',
-                source: 'ski-carpark-pads',
-                paint: {
-                  'fill-extrusion-color': '#334155',
-                  'fill-extrusion-height': 3.5,
-                  'fill-extrusion-base': 0,
-                  'fill-extrusion-opacity': 0.88,
-                  'fill-extrusion-vertical-gradient': true
+                  'line-color': '#3b82f6',
+                  'line-width': 1.4,
+                  'line-dasharray': [2.5, 1.5],
+                  'line-opacity': 0.75
                 }
               },
               {

@@ -468,27 +468,6 @@
   ],
   "gates": {
     "type": "FeatureCollection",
-    "features": [
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            140.97221,
-            43.17207
-          ]
-        },
-        "properties": {
-          "id": "tenguyama-view",
-          "kind": "tree",
-          "code": "VIEW",
-          "nameZh": "天狗山山頂展望台（無官方 BC Gate）",
-          "nameEn": "Tenguyama Summit Deck (No Official BC Gates)",
-          "elev": "532m",
-          "noteZh": "不設官方 BC Gate；山頂展望台坐擁北海道三大夜景。",
-          "noteEn": "No BC gates; summit deck features one of Hokkaido's Top 3 night views."
-        }
-      }
-    ]
+    "features": []
   }
 }
