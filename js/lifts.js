@@ -504,20 +504,7 @@
         else if (!it.isCarpet) chairCnt++;
       });
 
-      const areaOpenCount = {};
-      areaOrder.forEach(nm => { areaOpenCount[nm] = 0; });
-      liftItems.forEach(it => {
-        if (it.st === 'open' || it.st === 'standby') areaOpenCount[it.area] = (areaOpenCount[it.area] || 0) + 1;
-      });
       const activeAreas = areaOrder.filter(nm => liftItems.some(it => it.area === nm));
-      if (activeAreas.length >= 2 && (openCnt + standbyCnt) > 0) {
-        activeAreas.sort((a, b) => {
-          const ao = areaOpenCount[a] || 0, bo = areaOpenCount[b] || 0;
-          if ((ao > 0) !== (bo > 0)) return ao > 0 ? -1 : 1;
-          if (bo !== ao) return bo - ao;
-          return areaOrder.indexOf(a) - areaOrder.indexOf(b);
-        });
-      }
 
       if (filterRow) {
         filterRow.style.display = 'flex';
@@ -535,23 +522,33 @@
 
       renderLiftMiniMap(r, bundle, liftItems);
 
-      const stRank = st => st === 'open' ? 0 : st === 'standby' ? 1 : 2;
-      const typeRank = it => it.isGond ? 0 : it.isCarpet ? 2 : 1;
+      let geoPos = null;
+      if (r.country === 'EU' && bundle) {
+        const bRad = (calcUphillBearing(r, bundle) || 0) * Math.PI / 180;
+        const cosL = Math.cos((r.lat || 45) * Math.PI / 180), cosB = Math.cos(bRad), sinB = Math.sin(bRad);
+        const proj = pt => {
+          const x0 = (pt[0] - r.lon) * cosL, y0 = pt[1] - r.lat;
+          return [x0 * cosB - y0 * sinB, -(x0 * sinB + y0 * cosB)];
+        };
+        geoPos = it => {
+          const c = it.feat && it.feat.geometry && it.feat.geometry.coordinates;
+          if (!c || !c.length) return { band: 99999, baseY: -99999, midY: -99999 };
+          const p0 = proj(c[0]), p1 = proj(c[c.length - 1]);
+          const mid = proj(c[Math.floor(c.length / 2)]);
+          return { band: Math.round(mid[0] * 45), baseY: Math.max(p0[1], p1[1]), midY: mid[1] };
+        };
+      }
 
       const htmlAreas = activeAreas.map(areaName => {
         const areaItems = liftItems.filter(it => it.area === areaName && (liftFilter === 'all' || it.st === 'open' || it.st === 'standby'));
         if (!areaItems.length) return '';
-        if (r.country === 'EU') {
-          const byName = areaItems.length >= 16;
+        if (r.country === 'EU' && geoPos) {
           areaItems.sort((a, b) => {
-            const sr = stRank(a.st) - stRank(b.st);
-            if (sr !== 0) return sr;
-            const tr = typeRank(a) - typeRank(b);
-            if (tr !== 0) return tr;
-            const ag = a.key.startsWith('geo-') ? 1 : 0, bg = b.key.startsWith('geo-') ? 1 : 0;
-            if (ag !== bg) return ag - bg;
-            if (byName || ag) return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
-            return 0;
+            const ga = geoPos(a), gb = geoPos(b);
+            if (ga.band !== gb.band) return ga.band - gb.band;
+            if (Math.abs(gb.baseY - ga.baseY) > 1e-4) return gb.baseY - ga.baseY;
+            if (Math.abs(gb.midY - ga.midY) > 1e-4) return gb.midY - ga.midY;
+            return a.displayName.localeCompare(b.displayName, undefined, { numeric: true, sensitivity: 'base' });
           });
         }
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
