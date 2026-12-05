@@ -2742,24 +2742,23 @@
                 id: 'route-highlight-glow',
                 type: 'line',
                 source: 'ski-route-highlight',
-                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
-                  'line-color': '#0f172a',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 6.8, 15, 10.5],
-                  'line-dasharray': [1.4, 1.2],
-                  'line-opacity': 0.85
+                  'line-color': '#38bdf8',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 9, 15, 14],
+                  'line-opacity': 0.45,
+                  'line-blur': 3
                 }
               },
               {
                 id: 'route-highlight-line',
                 type: 'line',
                 source: 'ski-route-highlight',
-                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#fde047',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.0, 15, 6.4],
-                  'line-dasharray': [1.4, 1.2],
-                  'line-opacity': 1.0
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4.2, 15, 6.5],
+                  'line-opacity': 0.95
                 }
               },
               {
