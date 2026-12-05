@@ -1,0 +1,73 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [7.7746, 46.0112] },
+      "properties": {
+        "name": "Chez Vrony",
+        "category": "restaurant",
+        "zone": "Findeln · Sunnegga",
+        "locationZh": "Findeln 雪道旁（Sunnegga 滑落直達）",
+        "locationEn": "Findeln slope (ski-in from Sunnegga)",
+        "hours": "11:00–16:00",
+        "hoursEn": "11:00–16:00",
+        "mustEatZh": "🥇 Vrony 和牛漢堡 · 瑞士芝士薯餅 Rösti · 馬特洪峰露台景觀",
+        "mustEatEn": "🥇 Vrony Burger · Swiss Rösti · Iconic Matterhorn terrace",
+        "commentZh": "策馬特人氣第一網紅山屋，直面馬特洪峰黃金視角，旺季強烈建議提早幾星期預訂。",
+        "commentEn": "Zermatt's most famous mountain restaurant with front-row Matterhorn views; book weeks ahead in peak season."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [7.7732, 46.0106] },
+      "properties": {
+        "name": "Findlerhof (Franz & Heidi)",
+        "category": "restaurant",
+        "zone": "Findeln · Sunnegga",
+        "locationZh": "Findeln 村內（Chez Vrony 鄰近）",
+        "locationEn": "Findeln hamlet (below Sunnegga)",
+        "hours": "11:00–16:00",
+        "hoursEn": "11:00–16:00",
+        "mustEatZh": "松露意粉 · 瑞士芝士火鍋 Fondue · 紅酒燉小牛肉",
+        "mustEatEn": "Truffle pasta · Traditional Swiss Fondue · Valais wine list",
+        "commentZh": "策馬特老字號高評價山屋，陽光露台正對馬特洪峰，瑞士傳統菜水準極高。",
+        "commentEn": "Beloved classic Alpine hut in Findeln with sunny Matterhorn terrace and refined Swiss-Italian dishes."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [7.7848, 45.9836] },
+      "properties": {
+        "name": "3100 Kulmhotel Gornergrat",
+        "category": "cafe",
+        "zone": "Gornergrat Summit (3,100m)",
+        "locationZh": "Gornergrat 山頂火車站旁",
+        "locationEn": "Gornergrat Summit Station (3,100m)",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "mustEatZh": "瑞士熱朱古力 · 芝士薄餅 · 29 座 4,000m 雪峰全景",
+        "mustEatEn": "Swiss hot chocolate · Rösti & pasta · 29 4,000m peaks panorama",
+        "commentZh": "歐洲最高山岳酒店餐廳，坐擁馬特洪峰與羅薩峰冰川震撼全景。",
+        "commentEn": "Europe's highest mountain hotel dining with breathtaking Matterhorn & Monte Rosa glacier views."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [7.7378, 46.0052] },
+      "properties": {
+        "name": "Zum See / Blatten",
+        "category": "restaurant",
+        "zone": "Furi · Return to Zermatt",
+        "locationZh": "Furi 滑返策馬特鎮必經古木屋村",
+        "locationEn": "Historic hamlet on the run from Furi to Zermatt",
+        "hours": "11:30–16:00",
+        "hoursEn": "11:30–16:00",
+        "mustEatZh": "手作拿破崙酥 Mille-feuille · 烤羊排 · 瑞士白葡萄酒",
+        "mustEatEn": "Famous homemade Mille-feuille · Rack of lamb · Valais white wine",
+        "commentZh": "滑完冰川落山必停嘅百年木屋美食村，Zum See 嘅千層酥係策馬特傳奇甜品。",
+        "commentEn": "Charming 350-year-old hamlet on the descent from Furi; Zum See's mille-feuille is legendary."
+      }
+    }
+  ]
+}

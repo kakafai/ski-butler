@@ -1,0 +1,62 @@
+{
+  "resortId": "zermatt",
+  "routes": [
+    {
+      "id": "zermatt-glacier-descent",
+      "category": "scenic",
+      "badgeZh": "🏔 2,263m 世界級垂直長滑",
+      "badgeEn": "🏔 2,263m Vertical Descent",
+      "level": "red",
+      "levelZh": "中級 · 3,883m → 1,620m · 全長約 15km",
+      "levelEn": "Intermediate · 3,883m → 1,620m · ~15km",
+      "nameZh": "馬特洪峰冰川天堂直落策馬特鎮 · Glacier Paradise → Zermatt",
+      "nameEn": "Matterhorn Glacier Paradise (3,883m) → Zermatt Village",
+      "liftZh": "Matterhorn Express → Matterhorn Glacier Ride I",
+      "liftEn": "Matterhorn Express → Matterhorn Glacier Ride I",
+      "highlightZh": "歐洲最高纜車站 3,883m 出發！由冰川寬道一路滑經 Trockener Steg、Furgg、Furi 返策馬特無車小鎮，一次過體驗超過 2,200 米落差。",
+      "highlightEn": "Starts at Europe's highest cable car (3,883m) and descends over 2,200m vertical past Trockener Steg and Furi right into Zermatt.",
+      "returnZh": "直落 Matterhorn Express 山腳站。",
+      "returnEn": "Finishes right at Matterhorn Express valley station.",
+      "focusCoords": [7.7223, 45.9709],
+      "path": [[7.7292, 45.9384], [7.7216, 45.9702], [7.7140, 45.9880], [7.7321, 46.0012], [7.7440, 46.0135]]
+    },
+    {
+      "id": "zermatt-gornergrat-riffelalp",
+      "category": "scenic",
+      "badgeZh": "📸 馬特洪峰正面明信片視角",
+      "badgeEn": "📸 Classic Matterhorn View",
+      "level": "red",
+      "levelZh": "中級 · 3,100m → 2,222m · Gornergrat",
+      "levelEn": "Intermediate · 3,100m → 2,222m · Gornergrat",
+      "nameZh": "戈爾內格拉特全景滑行 · Gornergrat → Riffelberg → Riffelalp",
+      "nameEn": "Gornergrat Panoramic Run → Riffelberg → Riffelalp",
+      "liftZh": "Gornergrat Railway / Riffelberg-Express",
+      "liftEn": "Gornergrat Railway / Riffelberg-Express",
+      "highlightZh": "全程正對馬特洪峰東面與北壁，寬闊好滑、日照充足，係影相打卡同中級雪友熱身必滑路線。",
+      "highlightEn": "Wide, sunny cruisers directly facing the Matterhorn's iconic east and north faces all the way down to Riffelalp.",
+      "returnZh": "可於 Riffelberg 搭 Gifthittli 吊椅或落 Furi 轉乘。",
+      "returnEn": "Lap via Gifthittli chair or continue down to Furi.",
+      "focusCoords": [7.7680, 45.9880],
+      "path": [[7.7848, 45.9836], [7.7680, 45.9880], [7.7548, 45.9941], [7.7460, 45.9985]]
+    },
+    {
+      "id": "zermatt-rothorn-findeln",
+      "category": "scenic",
+      "badgeZh": "🍽 陽光雪道＋美食名村",
+      "badgeEn": "🍽 Sunny Cruise & Dining",
+      "level": "red",
+      "levelZh": "中級 · 3,103m → 2,051m · Rothorn → Findeln",
+      "levelEn": "Intermediate · 3,103m → 2,051m · Rothorn → Findeln",
+      "nameZh": "洛特峰直落 Findeln 美食村 · Rothorn → Sunnegga → Findeln",
+      "nameEn": "Rothorn Summit → Blauherd → Findeln Gourmet Run",
+      "liftZh": "Sunnegga Funicular → Blauherd → Rothorn",
+      "liftEn": "Sunnegga Funicular → Blauherd → Rothorn",
+      "highlightZh": "洛特峰山頂擁有全策馬特最立體嘅馬特洪峰視角，順住朝南陽光寬道直落 Findeln 剛好食 Chez Vrony 或 Findlerhof。",
+      "highlightEn": "Arguably the sharpest Matterhorn angle from Rothorn, cruising sunny south-facing groomers straight into Findeln's gourmet huts.",
+      "returnZh": "滑至 Findelbahn 吊椅上返 Sunnegga。",
+      "returnEn": "Ride Findelbahn chairlift straight back up to Sunnegga.",
+      "focusCoords": [7.7820, 46.0140],
+      "path": [[7.7980, 46.0200], [7.7850, 46.0165], [7.7746, 46.0112], [7.7660, 46.0135]]
+    }
+  ]
+}

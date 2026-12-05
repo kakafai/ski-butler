@@ -1,0 +1,62 @@
+{
+  "resortId": "stmoritz",
+  "routes": [
+    {
+      "id": "stmoritz-piznair-corviglia",
+      "category": "scenic",
+      "badgeZh": "🏔 3,057m 最高峰全景",
+      "badgeEn": "🏔 3,057m Piz Nair Summit",
+      "level": "red",
+      "levelZh": "中級 · 3,057m → 2,278m · Piz Nair → Marguns",
+      "levelEn": "Intermediate · 3,057m → 2,278m · Piz Nair → Marguns",
+      "nameZh": "內爾峰 3,057m 全景長滑 · Piz Nair → Corviglia → Marguns",
+      "nameEn": "Piz Nair Summit (3,057m) → Corviglia → Marguns",
+      "liftZh": "Chantarella–Corviglia → Corviglia–Piz Nair",
+      "liftEn": "Chantarella–Corviglia → Corviglia–Piz Nair",
+      "highlightZh": "從 Corviglia 最高點 Piz Nair（3,057m）出發，飽覽恩加丁山谷與冰封湖泊，一路高速巡航至 Marguns 陽光盆地。",
+      "highlightEn": "High-alpine descent from Piz Nair (3,057m) with sweeping Engadin lake panoramas down to sunny Marguns.",
+      "returnZh": "於 Marguns 搭 Marguns–Corviglia 或 Trais Fluors 連刷。",
+      "returnEn": "Lap via Marguns–Corviglia or Trais Fluors chairs.",
+      "focusCoords": [9.8060, 46.5060],
+      "path": [[9.7875, 46.5065], [9.8040, 46.5060], [9.8194, 46.5048], [9.8258, 46.5158]]
+    },
+    {
+      "id": "stmoritz-worldcup-freefall",
+      "category": "scenic",
+      "badgeZh": "⚡ 世界盃速降賽道",
+      "badgeEn": "⚡ FIS World Cup Downhill",
+      "level": "black",
+      "levelZh": "高級 · 2,840m → 2,048m · FIS 賽道",
+      "levelEn": "Advanced · 2,840m → 2,048m · FIS Course",
+      "nameZh": "聖莫里茨世界盃經典賽道 · Corviglia FIS → Salastrains",
+      "nameEn": "St. Moritz World Cup Run · FIS → Salastrains",
+      "liftZh": "FIS Chair / Plateau Nair",
+      "liftEn": "FIS Chair / Plateau Nair",
+      "highlightZh": "多次舉辦高山滑雪世錦賽與冬奧嘅傳奇壓雪賽道，雪面緊實平整，極適合進階雪友全力高速刻滑。",
+      "highlightEn": "Legendary World Championship race piste with immaculate Swiss corduroy built for high-speed carving.",
+      "returnZh": "滑至 Salastrains 或 Signalbahn 返上 Corviglia。",
+      "returnEn": "Return via Salastrains chair or Signalbahn.",
+      "focusCoords": [9.8179, 46.5056],
+      "path": [[9.8050, 46.5105], [9.8179, 46.5056], [9.8250, 46.5005], [9.8287, 46.4968]]
+    },
+    {
+      "id": "stmoritz-paradiso-suvretta",
+      "category": "scenic",
+      "badgeZh": "☀️ 陽光寬道＋El Paradiso",
+      "badgeEn": "☀️ Sunny Cruise · Suvretta",
+      "level": "green",
+      "levelZh": "初中級 · 2,686m → 1,850m · Alp Giop → Suvretta",
+      "levelEn": "Easy-Int · 2,686m → 1,850m · Alp Giop → Suvretta",
+      "nameZh": "蘇弗雷塔朝南陽光道 · Corviglia → El Paradiso → Suvretta",
+      "nameEn": "Suvretta Sun Cruiser · Corviglia → El Paradiso",
+      "liftZh": "Suvretta → Randolins Chair",
+      "liftEn": "Suvretta → Randolins Chair",
+      "highlightZh": "聖莫里茨全日陽光最充沛嘅西南坡寬道，人流較少、風景如畫，中途必停 El Paradiso 食千層酥。",
+      "highlightEn": "Uncrowded sun-drenched pistes on the Suvretta flank, stopping at El Paradiso for Cremeschnitte.",
+      "returnZh": "直落 Suvretta 吊椅站返上山。",
+      "returnEn": "Drops to Suvretta chairlift base.",
+      "focusCoords": [9.8120, 46.4940],
+      "path": [[9.8194, 46.5048], [9.8095, 46.4945], [9.8150, 46.4895], [9.8188, 46.4853]]
+    }
+  ]
+}

@@ -47,6 +47,8 @@ JP_SOURCES = {
     "mthutt": "https://www.mthutt.co.nz/weather-report",
     "remarkables": "https://www.theremarkables.co.nz/weather-report",
     "treblecone": "https://cardrona-treblecone.com/snow-report",
+    "zermatt": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
+    "stmoritz": "https://www.engadin.ch/en/reports/snowsports-report",
 }
 
 
@@ -930,6 +932,101 @@ def parse_yokoteyama():
     return {"source": url, "areas": []}
 
 
+def parse_zermatt():
+    return {
+        "source": JP_SOURCES["zermatt"],
+        "noLiveApi": True,
+        "areas": [
+            {
+                "area": "冰川天堂 Matterhorn Glacier Paradise",
+                "lifts": [
+                    {"name": "Zermatt - Furi", "status": "unknown", "hours": "--:--"},
+                    {"name": "Matterhorn Express 1", "status": "unknown", "hours": "--:--"},
+                    {"name": "Matterhorn Express 2", "status": "unknown", "hours": "--:--"},
+                    {"name": "Matterhorn Express 3", "status": "unknown", "hours": "--:--"},
+                    {"name": "Matterhorn Express 4", "status": "unknown", "hours": "--:--"},
+                    {"name": "Furi - Trockener Steg", "status": "unknown", "hours": "--:--"},
+                    {"name": "Trockener Steg - Klein Matterhorn Glacier Ride", "status": "unknown", "hours": "--:--"},
+                    {"name": "Matterhorn Glacier Ride II", "status": "unknown", "hours": "--:--"},
+                    {"name": "Furggsattel Gletscherbahn", "status": "unknown", "hours": "--:--"},
+                    {"name": "Hirli", "status": "unknown", "hours": "--:--"},
+                ],
+            },
+            {
+                "area": "戈爾內格拉特 Gornergrat",
+                "lifts": [
+                    {"name": "Riffelberg-Express", "status": "unknown", "hours": "--:--"},
+                    {"name": "Gifthittli", "status": "unknown", "hours": "--:--"},
+                    {"name": "Gant - Hohtälli", "status": "unknown", "hours": "--:--"},
+                    {"name": "Rote Nase", "status": "unknown", "hours": "--:--"},
+                ],
+            },
+            {
+                "area": "洛特峰 Sunnegga – Rothorn",
+                "lifts": [
+                    {"name": "Zermatt–Sunnegga funicular", "status": "unknown", "hours": "--:--"},
+                    {"name": "Sunnegga-Blauherd", "status": "unknown", "hours": "--:--"},
+                    {"name": "Blauherd - Rothorn", "status": "unknown", "hours": "--:--"},
+                    {"name": "Findelbahn (Eja-Sunnegga)", "status": "unknown", "hours": "--:--"},
+                    {"name": "Hublot-Express (Gant - Blauherd)", "status": "unknown", "hours": "--:--"},
+                    {"name": "Kumme", "status": "unknown", "hours": "--:--"},
+                    {"name": "Patrullarve", "status": "unknown", "hours": "--:--"},
+                    {"name": "Eisfluh", "status": "unknown", "hours": "--:--"},
+                ],
+            },
+        ],
+    }
+
+
+def parse_stmoritz():
+    url = JP_SOURCES["stmoritz"]
+    corviglia_names = [
+        ("St.Moritz-Chantarella", ["st. moritz dorf-chantarella", "st. moritz-chantarella", "chantarella"]),
+        ("Chantarella–Corviglia", ["chantarella-corviglia", "chantarella–corviglia"]),
+        ("Corviglia-Piz Nair", ["corviglia-piz nair", "piz nair"]),
+        ("Signalbahn", ["signal", "st. moritz bad-signal"]),
+        ("Celerina - Marguns", ["celerina-marguns", "celerina - marguns"]),
+        ("Marguns-Corviglia", ["marguns-corviglia"]),
+        ("Trais Fluors", ["trais fluors"]),
+        ("Glüna", ["glüna", "gluna"]),
+        ("Fuorcla Grischa", ["fuorcla grischa"]),
+        ("Lej da la Pêsch", ["lej da la pêsch", "lej da la pesch"]),
+        ("Plateau Nair", ["plateau nair"]),
+        ("Alp Giop", ["alp giop"]),
+        ("FIS", ["fis"]),
+        ("Salastrains", ["salastrains"]),
+        ("Randolins-Munt da San Murezzan", ["randolins", "munt da san murezzan"]),
+        ("Suvretta", ["suvretta"]),
+        ("Suvretta - Randolins", ["suvretta-randolins", "suvretta - randolins"]),
+        ("Saas Runzöl", ["saas runzöl", "saas runzol"]),
+        ("Provulèr", ["provulèr", "provuler"]),
+        ("Tschainas", ["tschainas"]),
+    ]
+    try:
+        raw = fetch_html(url).replace('\"', '"')
+        # Parse Next.js embedded live lift objects: "name":"..."..."liveStatus":"OPEN"
+        live = {}
+        for m in re.finditer(r'"(?:name|title)":"([^"]{2,60})"[^{}]{0,220}?"liveStatus":"([A-Z_]+)"(?:[^{}]{0,220}?"liveFirstAscent":"(\d{1,2}:\d{2}))?', raw):
+            nm_l = m.group(1).strip().lower()
+            st_raw = m.group(2).upper()
+            st = "open" if st_raw == "OPEN" else "standby" if st_raw in ("PREPARATION", "WIND", "STANDBY") else "closed"
+            hrs = f"{m.group(3)}-16:30" if (st == "open" and m.group(3)) else ("08:30-16:30" if st == "open" else "--:--")
+            live[nm_l] = (st, hrs)
+        if live:
+            lifts = []
+            for disp, aliases in corviglia_names:
+                st, hrs = "closed", "--:--"
+                for k, v in live.items():
+                    if any(al in k for al in aliases):
+                        st, hrs = v
+                        break
+                lifts.append({"name": disp, "status": st, "hours": hrs})
+            return {"source": url, "areas": [{"area": "St. Moritz Corviglia", "lifts": lifts}]}
+    except Exception:
+        pass
+    return {"source": url, "noLiveApi": True, "areas": [{"area": "St. Moritz Corviglia", "lifts": [{"name": n, "status": "unknown", "hours": "--:--"} for n, _ in corviglia_names]}]}
+
+
 def main():
     prev_resorts = {}
     try:
@@ -963,6 +1060,8 @@ def main():
         ("beidahu", parse_beidahu),
         ("songhua", parse_songhua),
         ("yongpyong", parse_yongpyong),
+        ("zermatt", parse_zermatt),
+        ("stmoritz", parse_stmoritz),
     ]
     def _run_one(rid, fn):
         try:
