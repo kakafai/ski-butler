@@ -1466,7 +1466,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205v`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205w`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1972,6 +1972,17 @@
       ],
       treblecone: [
         { coords: [168.8968, -44.6331], nameZh: 'Treble Cone 基地停車場', nameEn: 'Treble Cone Base Car Park', noteZh: 'Home Basin Express 山腳旁；上山碎石路降雪日必須帶雪鏈，可於山腳搭免費接駁車。', noteEn: 'Beside Home Basin Express base; carry chains on the unsealed access road.' }
+      ],
+      zermatt: [
+        { coords: [7.7485, 46.0243], nameZh: 'Zermatt 無車鎮（自駕停 Täsch Terminal）', nameEn: 'Zermatt Car-Free · Park at Täsch Terminal', noteZh: '策馬特鎮禁止私家車進入！自駕須停 5km 外 Matterhorn Terminal Täsch 室內停車場（約 2,100 位），轉 12 分鐘接駁火車直達此站。', noteEn: 'Zermatt is car-free. Park at Matterhorn Terminal Täsch (2,100 spaces, 5km north) and take the 12-min shuttle train here.' },
+        { coords: [7.6335, 45.9342], nameZh: 'Breuil-Cervinia 基地停車場 (IT)', nameEn: 'Breuil-Cervinia Base Parking (IT)', noteZh: '意大利面主纜車站（Plan Maison）旁大型停車場，自駕直達雪場腳。', noteEn: 'Main base car park right beside Breuil-Cervinia – Plan Maison gondola.' },
+        { coords: [7.6238, 45.8880], nameZh: 'Valtournenche Salette 停車場 (IT)', nameEn: 'Valtournenche Salette Parking (IT)', noteZh: '意大利南面 Salette 吊車站山腳大型免費停車場，比 Cervinia 更易泊車。', noteEn: 'Large free car park at Salette gondola base on the Italian side.' }
+      ],
+      stmoritz: [
+        { coords: [9.8325, 46.4832], nameZh: 'Signalbahn 停車場 (St. Moritz Bad)', nameEn: 'Signalbahn Parking (St. Moritz Bad)', noteZh: 'Signalbahn 大吊車站正門大型多層停車場，自駕入 Corviglia 最方便。', noteEn: 'Main multi-storey car park right at Signalbahn cable car base.' },
+        { coords: [9.8532, 46.5127], nameZh: 'Celerina – Marguns 停車場', nameEn: 'Celerina – Marguns Parking', noteZh: 'Celerina 吊車站山腳停車場，直上 Marguns 陽光區，避開市中心塞車。', noteEn: 'Base car park beside Celerina–Marguns gondola; skips St. Moritz town traffic.' },
+        { coords: [9.8185, 46.4852], nameZh: 'Suvretta 停車場', nameEn: 'Suvretta Chairlift Parking', noteZh: '西面 Suvretta 吊椅山腳停車場，方便直接切入 Randolins 與 Corviglia。', noteEn: 'West-side parking right at Suvretta chairlift base.' },
+        { coords: [9.8380, 46.4986], nameZh: 'St. Moritz Dorf / Serletta 停車場', nameEn: 'St. Moritz Dorf / Serletta Parking', noteZh: '鎮中心室內停車場，步行數分鐘即達 Chantarella 纜車站。', noteEn: 'Central indoor garage a short walk from Chantarella funicular.' }
       ]
     };
 
