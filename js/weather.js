@@ -1,0 +1,562 @@
+    let state = {
+      lang: localStorage.getItem('sb_lang') || 'zh',
+      unit: 'metric',
+      filter: FILTERS.some(f => f.id === localStorage.getItem('sb_filter')) ? localStorage.getItem('sb_filter') : 'hokkaido',
+      resortId: RESORTS.some(r => r.id === localStorage.getItem('sb_resort')) ? localStorage.getItem('sb_resort') : 'niseko',
+      rider: localStorage.getItem('sb_rider') || 'men',
+      data: null,
+      lastUpdated: null
+    };
+
+    let mapInstance = null;
+    let mapMarkers = [];
+    let pisteMapInstance = null;
+    let liftDataCache = null;
+
+    const getResort = () => RESORTS.find(r => r.id === state.resortId) || RESORTS[0];
+    const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
+    const fmtSnow = cm => cm == null ? '--' : (state.unit === 'imperial' ? `${(cm / 2.54).toFixed(1)} in` : `${cm.toFixed(1)} cm`);
+    const fmtWind = kmh => kmh == null ? '--' : (state.unit === 'imperial' ? `${Math.round(kmh * 0.621371)} mph` : `${Math.round(kmh)} km/h`);
+    const fmtElev = m => m == null ? '--' : (state.unit === 'imperial' ? `${Math.round(m * 3.28084).toLocaleString()} ft` : `${Math.round(m).toLocaleString()} m`);
+    const fmtVis = m => m == null ? '--' : (state.unit === 'imperial' ? `${(m / 1609.34).toFixed(1)} mi` : `${(m / 1000).toFixed(1)} km`);
+
+    function wmoIcon(code) {
+      if ([71, 73, 75, 77, 85, 86].includes(code)) return '❄️';
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return '🌧️';
+      if ([45, 48].includes(code)) return '🌫️';
+      if ([95, 96, 99].includes(code)) return '⛈️';
+      if ([1, 2, 3].includes(code)) return '⛅';
+      return '☀️';
+    }
+
+    function calcSnowRatio(t, en) {
+      if (t <= -15) return en ? '18:1 (Dry Pow)' : '18:1 (乾粉)';
+      if (t <= -10) return en ? '15:1 (Dry Pow)' : '15:1 (乾粉)';
+      if (t <= -5) return en ? '12:1 (Classic)' : '12:1 (標準)';
+      if (t <= -1) return en ? '9:1 (Dense)' : '9:1 (偏濕)';
+      return en ? '7:1 (Wet)' : '7:1 (濕雪)';
+    }
+
+    function setRider(r) {
+      state.rider = r;
+      localStorage.setItem('sb_rider', r);
+      document.getElementById('riderMen').classList.toggle('active', r === 'men');
+      document.getElementById('riderWomen').classList.toggle('active', r === 'women');
+      if (state.data) renderGearRecommendations();
+      renderLiftStatus();
+    }
+
+    function anonWeatherSvg(type, size = 34) {
+      if (type === 'sunny') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="18" r="6.5"/>
+          <line x1="18" y1="4.5" x2="18" y2="8"/>
+          <line x1="18" y1="28" x2="18" y2="31.5"/>
+          <line x1="4.5" y1="18" x2="8" y2="18"/>
+          <line x1="28" y1="18" x2="31.5" y2="18"/>
+          <line x1="8.5" y1="8.5" x2="11" y2="11"/>
+          <line x1="25" y1="25" x2="27.5" y2="27.5"/>
+          <line x1="27.5" y1="8.5" x2="25" y2="11"/>
+          <line x1="11" y1="25" x2="8.5" y2="27.5"/>
+        </svg>`;
+      }
+      if (type === 'variable') {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.5 18.5a4.5 4.5 0 1 1 6.3-5.2"/>
+          <line x1="12.5" y1="6.5" x2="12.5" y2="8.8"/>
+          <line x1="5.5" y1="14.5" x2="7.5" y2="14.5"/>
+          <line x1="7.5" y1="9.2" x2="9.2" y2="10.9"/>
+          <line x1="17.5" y1="9.2" x2="16" y2="10.8"/>
+          <path d="M12.5 26.5h14a4.5 4.5 0 0 0 .8-8.9A6.5 6.5 0 0 0 14.8 16a4.5 4.5 0 0 0-2.3 10.5z"/>
+        </svg>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 19.5H6.8a3.3 3.3 0 0 1-.2-6.6 4.2 4.2 0 0 1 7.6-1.2"/>
+        <path d="M11.5 24.5h11.5a4.8 4.8 0 0 0 .6-9.5 6.2 6.2 0 0 0-11.9-1.2 4.5 4.5 0 0 0-.2 10.7z"/>
+        <path d="M21 27.5h8.2a2.8 2.8 0 0 0 .3-5.6 3.7 3.7 0 0 0-7-.6 2.8 2.8 0 0 0-1.5 6.2z"/>
+      </svg>`;
+    }
+
+    function renderGearRecommendations() {
+      const isEn = state.lang === 'en';
+      const { summit } = state.data;
+      const sCur = summit.current;
+      const todaySnow = summit.daily.snowfall_sum[0] || 0;
+      const cloud = Math.round(sCur.cloud_cover || 0);
+      const lowLight = (cloud >= 60 || todaySnow >= 2);
+
+      let mode, badgeTxt, lensName, vltTxt, catCode, frameTxt;
+      if (state.rider === 'men') {
+        frameTxt = 'ANON M4S · Summit Taupe';
+        if (lowLight) {
+          mode = 'cloudy'; catCode = 'S1'; vltTxt = '59% VLT · CAT S1';
+          badgeTxt = isEn ? 'CLOUDY LENS (S1)' : '陰天鏡 · CLOUDY';
+          lensName = 'Perceive Cloudy Burst';
+        } else {
+          mode = 'sunny'; catCode = 'S3'; vltTxt = '17% VLT · CAT S3';
+          badgeTxt = isEn ? 'SUNNY LENS (S3)' : '晴天鏡 · SUNNY';
+          lensName = 'Perceive Sunny Bronze';
+        }
+      } else {
+        frameTxt = 'ANON M4S · Coral';
+        if (lowLight) {
+          mode = 'cloudy'; catCode = 'S1'; vltTxt = '53% VLT · CAT S1';
+          badgeTxt = isEn ? 'CLOUDY LENS (S1)' : '陰天鏡 · CLOUDY';
+          lensName = 'Perceive Cloudy Pink';
+        } else {
+          mode = 'variable'; catCode = 'S2'; vltTxt = '21% VLT · CAT S2';
+          badgeTxt = isEn ? 'SUNNY / VARIABLE (S2)' : '晴天鏡 · VARIABLE';
+          lensName = 'Perceive Sunny Bronze';
+        }
+      }
+
+      const reason = lowLight
+        ? (isEn
+            ? `Cloud cover ${cloud}% · Today's snow ${fmtSnow(todaySnow)} → High-VLT lens for flat light & snow contrast`
+            : `山頂雲量 ${cloud}% · 今日降雪 ${fmtSnow(todaySnow)} → 陰天／落雪換高透光鏡片睇清雪面凹凸`)
+        : (isEn
+            ? `Cloud cover ${cloud}% · Bright visibility → Low-VLT lens to cut snow glare`
+            : `山頂雲量 ${cloud}% · 光線充足 → 用深色晴天鏡抗雪面反光`);
+
+
+
+      const feels = sCur.apparent_temperature != null ? sCur.apparent_temperature : (sCur.temperature_2m || -8);
+      let baseTxt, midTxt;
+      if (state.rider === 'men') {
+        if (feels <= -15) {
+          baseTxt = isEn ? 'icebreaker Oasis 200 Merino (Top + Bottom)' : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫首選）';
+          midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Zip' : 'icebreaker Merino 300 RealFleece Descender（重磅鎖溫）';
+        } else if (feels <= -8) {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+          midTxt = isEn ? 'TNF Besar Fleece' : 'TNF Besar Fleece（中厚抓絨）';
+        } else if (feels <= -2) {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip or TNF FD Pro 160' : 'TNF X Smartwool 150 ¼-Zip 或 TNF FD Pro 160 上下身';
+          midTxt = isEn ? 'Montbell Climaplus 100 Fleece Jacket' : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
+        } else {
+          baseTxt = isEn ? 'TNF X Smartwool Merino 150 ¼-Zip (Breathable)' : 'TNF X Smartwool 150 ¼-Zip（單穿排汗透氣）';
+          midTxt = isEn ? 'Skip mid-layer (or pack Montbell Climaplus 100)' : '可免中層（或袋住 Montbell Climaplus 100 備用）';
+        }
+      } else {
+        if (feels <= -12) {
+          baseTxt = isEn ? 'icebreaker Oasis 200 Merino (Top + Bottom)' : 'icebreaker Oasis 200 Merino 上下身（極寒鎖溫）';
+          midTxt = isEn ? 'icebreaker Merino Blend 300 RealFleece Descender Hoodie' : 'icebreaker Merino 300 RealFleece Descender 連帽中層（重磅保暖）';
+        } else if (feels <= -6) {
+          baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+          midTxt = isEn ? 'TNF Besar Fleece (or icebreaker 300 Hoodie)' : 'TNF Besar Fleece（中厚抓絨，怕冷可改著 icebreaker 300）';
+        } else if (feels <= 0) {
+          baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+          midTxt = isEn ? 'Montbell Climaplus 100 Fleece Jacket' : 'Montbell Climaplus 100 輕量抓絨（活動透氣）';
+        } else {
+          baseTxt = isEn ? 'TNF FD Pro 160 (Crew + Tights) or TNF X Smartwool 150' : 'TNF FD Pro 160 上下身 或 TNF X Smartwool 150';
+          midTxt = isEn ? 'Optional: pack Montbell Climaplus 100 just in case' : '體感溫和，可免中層（或袋住 Montbell Climaplus 100 備用）';
+        }
+      }
+
+      document.getElementById('layerList').innerHTML = `
+        <div class="goggle-hero">
+          <div class="goggle-icon-box ${mode}">${anonWeatherSvg(mode, 38)}</div>
+          <div class="goggle-main">
+            <div class="goggle-pill ${mode}">${badgeTxt}</div>
+            <div class="goggle-lens-name">${lensName}</div>
+            <div class="goggle-frame">${frameTxt} · <strong>${vltTxt}</strong></div>
+            <div class="goggle-reason">${reason}</div>
+          </div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-tag">${isEn ? 'Base' : '打底層'}</div>
+          <div class="layer-desc">${baseTxt}<div class="layer-sub">${isEn ? `Summit feels ${fmtTemp(feels)}` : `山頂體感 ${fmtTemp(feels)}`}</div></div>
+        </div>
+        <div class="layer-row">
+          <div class="layer-tag">${isEn ? 'Mid' : '中層保暖'}</div>
+          <div class="layer-desc">${midTxt}</div>
+        </div>`;
+    }
+
+    function renderFilters() {
+      document.getElementById('filterRow').innerHTML = FILTERS.map(f => `
+        <button class="filter-btn ${f.id === state.filter ? 'active' : ''}" onclick="setFilter('${f.id}')">
+          ${state.lang === 'zh' ? f.zh : f.en}
+        </button>`).join('');
+    }
+
+    function setFilter(f) {
+      state.filter = f; localStorage.setItem('sb_filter', f);
+      let list = f === 'all' ? [...RESORTS] : RESORTS.filter(r => r.tags.includes(f));
+      if (f === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
+      if (!list.some(r => r.id === state.resortId)) {
+        state.resortId = list[0].id; localStorage.setItem('sb_resort', state.resortId);
+        renderLiftStatus();
+        syncOfficialMapBtn();
+        if (pisteMapInstance) updatePisteMap();
+        fetchAllData();
+      }
+      renderFilters(); renderResortChips();
+      if (mapInstance) renderMapMarkers();
+    }
+
+    function renderResortChips() {
+      let list = state.filter === 'all' ? [...RESORTS] : RESORTS.filter(r => r.tags.includes(state.filter));
+      if (state.filter === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
+      document.getElementById('resortScroll').innerHTML = list.map(r => `
+        <button class="resort-chip ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}')">
+          ${r.ikon ? '<span class="chip-dot" title="Ikon Pass"></span>' : ''}
+          ${state.lang === 'zh' ? r.nameZh : r.nameEn}
+        </button>`).join('');
+    }
+
+    function setLang(l) {
+      state.lang = l; localStorage.setItem('sb_lang', l);
+      document.getElementById('langZh').classList.toggle('active', l === 'zh');
+      document.getElementById('langEn').classList.toggle('active', l === 'en');
+      applyStaticLabels(); renderFilters(); renderResortChips();
+      if (state.data) renderAll();
+      renderRestaurantCard(restaurantGeoCache[state.resortId] || null);
+      renderRoutesPanel(routeGeoCache[state.resortId] || null);
+      if (mapInstance) renderMapMarkers();
+    }
+
+    function setUnit() { state.unit = 'metric'; }
+
+    function selectResort(id, goOverview = false) {
+      state.resortId = id; localStorage.setItem('sb_resort', id);
+      selectedLiftKey = null; liftFilter = 'all';
+      renderResortChips();
+      renderLiftStatus();
+      loadResortRestaurants();
+      loadResortRoutes();
+      syncOfficialMapBtn();
+      if (mapInstance) renderMapMarkers();
+      if (pisteMapInstance) updatePisteMap();
+      if (goOverview) switchTab('overview');
+      else if (document.getElementById('panel-lifts').classList.contains('active')) ensureLiftVectorsAndRender();
+      fetchAllData();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+      if (tab === 'map') {
+        setTimeout(() => {
+          initMap();
+          mapInstance.invalidateSize();
+        }, 60);
+      } else if (tab === 'resort') {
+        setTimeout(() => {
+          initPisteMap();
+          if (pisteMapInstance && pisteMapReady) pisteMapInstance.resize();
+        }, 60);
+      } else if (tab === 'lifts') {
+        ensureLiftVectorsAndRender();
+      }
+    }
+
+    function applyStaticLabels() {
+      const t = I18N[state.lang], r = getResort();
+      document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
+      document.getElementById('refreshLabel').textContent = t.refresh;
+      Object.entries(t.tabs).forEach(([k, v]) => { const el = document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = v; });
+      ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','resortLinksTitle','liftLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zNz','zEu','zCur','legIkon','legHok']
+        .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
+      const rst = document.getElementById('pmResetBtn');
+      if (rst) rst.textContent = state.lang === 'en' ? '↻ Reset' : '↻ 重置視角';
+      syncClearBtn();
+      document.getElementById('statusLine').textContent = state.lang === 'zh'
+        ? `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`
+        : `${r.regionEn} · ${r.baseEn} · ${r.nameEn}`;
+    }
+
+    async function manualRefresh() {
+      await Promise.all([fetchAllData(), loadLiftStatus()]);
+      const lbl = document.getElementById('refreshLabel');
+      if (lbl) {
+        lbl.textContent = state.lang === 'en' ? 'Updated ✓' : '已更新 ✓';
+        setTimeout(() => { lbl.textContent = I18N[state.lang].refresh; }, 1200);
+      }
+    }
+
+    async function fetchAllData() {
+      const btn = document.getElementById('refreshBtn');
+      btn.classList.add('loading'); applyStaticLabels();
+      const r = getResort();
+      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall,snow_depth&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=16`;
+      const bUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.baseLat}&longitude=${r.baseLon}&elevation=${r.townElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,snowfall,snow_depth&timezone=${encodeURIComponent(r.tz)}&forecast_days=2`;
+      const jmaUrl = r.country === 'JP'
+        ? `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&models=jma_seamless&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=11`
+        : null;
+      try {
+        const [sRes, bRes, jmaRes] = await Promise.all([fetch(sUrl), fetch(bUrl), jmaUrl ? fetch(jmaUrl).catch(() => null) : Promise.resolve(null)]);
+        if (!sRes.ok || !bRes.ok) throw new Error('API error');
+        const summit = await sRes.json();
+        const base = await bRes.json();
+        let modelTag = 'ECMWF / Best Match';
+        if (jmaRes && jmaRes.ok) {
+          const jma = await jmaRes.json().catch(() => null);
+          if (jma && jma.current && jma.daily && jma.daily.snowfall_sum) {
+            modelTag = 'JMA + ECMWF';
+            ['temperature_2m', 'apparent_temperature', 'weather_code', 'wind_speed_10m', 'wind_gusts_10m', 'cloud_cover', 'snowfall'].forEach(k => {
+              if (jma.current[k] != null) summit.current[k] = jma.current[k];
+            });
+            if (jma.hourly) {
+              ['temperature_2m', 'snowfall', 'wind_gusts_10m', 'weather_code'].forEach(k => {
+                if (Array.isArray(jma.hourly[k]) && summit.hourly[k]) {
+                  for (let i = 0; i < Math.min(jma.hourly[k].length, summit.hourly[k].length); i++) {
+                    if (jma.hourly[k][i] != null) summit.hourly[k][i] = jma.hourly[k][i];
+                  }
+                }
+              });
+            }
+            ['weather_code', 'temperature_2m_max', 'temperature_2m_min', 'snowfall_sum', 'wind_gusts_10m_max'].forEach(k => {
+              if (Array.isArray(jma.daily[k]) && summit.daily[k]) {
+                for (let i = 0; i < Math.min(jma.daily[k].length, summit.daily[k].length); i++) {
+                  if (jma.daily[k][i] != null) summit.daily[k][i] = jma.daily[k][i];
+                }
+              }
+            });
+          }
+        }
+        state.data = { summit, base, offline: false, modelTag };
+      } catch {
+        state.data = buildOfflineFallback(r);
+      } finally {
+        state.lastUpdated = new Date();
+        renderAll();
+        btn.classList.remove('loading');
+      }
+    }
+
+    function buildOfflineFallback(r) {
+      const now = new Date();
+      const hours = Array.from({ length: 24 }, (_, i) => new Date(now.getTime() + i * 3600000).toISOString().slice(0, 16));
+      const days = Array.from({ length: 16 }, (_, i) => new Date(now.getTime() + i * 86400000).toISOString().slice(0, 10));
+      const sampleSnow = [16.0, 8.5, 1.0, 0, 12.0, 20.5, 3.0, 0, 4.5, 14.2, 6.0, 0, 2.0, 11.5, 5.0, 0];
+      return {
+        offline: true,
+        summit: {
+          current: { temperature_2m: -10, apparent_temperature: -16, weather_code: 73, wind_speed_10m: 20, wind_gusts_10m: 34, cloud_cover: 80, snowfall: 0.9 },
+          hourly: { time: hours, temperature_2m: hours.map((_, i) => -11 + Math.sin(i / 4) * 3), snowfall: hours.map((_, i) => i < 10 ? 1.4 : 0.2), wind_gusts_10m: hours.map(() => 32), freezing_level_height: hours.map(() => Math.max(200, r.baseElev - 300)), visibility: hours.map(() => 4800), weather_code: hours.map(() => 73) },
+          daily: {
+            time: days,
+            weather_code: sampleSnow.map(s => s >= 10 ? 75 : s > 0 ? 71 : 2),
+            temperature_2m_max: days.map((_, i) => -7 - (i % 4)),
+            temperature_2m_min: days.map((_, i) => -14 - (i % 5)),
+            snowfall_sum: sampleSnow,
+            wind_gusts_10m_max: days.map(() => 32)
+          }
+        },
+        base: { current: { temperature_2m: -3, apparent_temperature: -7, weather_code: 71, wind_speed_10m: 10, wind_gusts_10m: 18, snowfall: 0.3 } }
+      };
+    }
+
+    function renderAll() {
+      const t = I18N[state.lang], r = getResort(), isEn = state.lang === 'en';
+      const { summit, base, offline } = state.data;
+      const sCur = summit.current, bCur = base.current;
+      const todaySnow = summit.daily.snowfall_sum[0] || 0;
+      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[0] || 0);
+      const visM = summit.hourly.visibility ? summit.hourly.visibility[0] : 10000;
+      const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[0] || r.baseElev) - 300);
+
+      const curMonth = new Date().getMonth() + 1;
+      const isNzOffSeason = r.country === 'NZ' && (curMonth <= 5 || curMonth >= 11);
+      const isNorthOffSeason = r.country !== 'NZ' && r.id !== 'zermatt' && (curMonth >= 6 && curMonth <= 10);
+      const isOffSeason = isNzOffSeason || isNorthOffSeason;
+
+      let level = 'go', hZh = '狀態一流，直接出發衝雪道！', hEn = 'Green Light — Prime Riding';
+      if (isOffSeason) {
+        level = 'caution';
+        hZh = isNzOffSeason ? '非雪季休館中（紐西蘭雪季：6–10 月）' : '非雪季休館中（北半球雪季：11–5 月）';
+        hEn = isNzOffSeason ? 'Off-Season · Closed (NZ Season: Jun–Oct)' : 'Off-Season · Closed (Winter: Nov–May)';
+      } else if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
+        level = 'hold'; hZh = '山頂強風／嚴寒，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
+      } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
+        level = 'caution';
+        hZh = todaySnow >= 10 ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
+        hEn = todaySnow >= 10 ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
+      }
+
+      document.getElementById('verdictCard').className = `verdict-card ${level}`;
+      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
+      document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
+
+      const bullets = isOffSeason ? (isEn ? [
+        `Winter ski lifts & runs are currently closed for the ${isNzOffSeason ? 'Southern' : 'Northern'} Hemisphere summer.`,
+        `Current alpine weather: Summit <strong>${fmtTemp(sCur.temperature_2m)}</strong> · Base <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
+        `Summit gusts <strong>${fmtWind(maxGust)}</strong> · Visibility <strong>${fmtVis(visM)}</strong> (summer sightseeing / MTB check official site)`
+      ] : [
+        `現正處於${isNzOffSeason ? '南半球' : '北半球'}夏季非雪季，冬季滑雪道及吊椅暫停營業`,
+        `實時山地氣溫：山頂 <strong>${fmtTemp(sCur.temperature_2m)}</strong>（體感 ${fmtTemp(sCur.apparent_temperature)}）· 山下 <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
+        `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>（如需查詢夏季觀光／單車請睇官網）`
+      ]) : (isEn ? [
+        `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
+        `Summit gusts up to <strong>${fmtWind(maxGust)}</strong> — ${maxGust >= 45 ? 'possible upper lift wind holds' : 'low lift-hold risk'}`,
+        `Base ${fmtTemp(bCur.temperature_2m)} · Mountain visibility <strong>${fmtVis(visM)}</strong>`
+      ] : [
+        `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
+        `山頂最大陣風 <strong>${fmtWind(maxGust)}</strong>，${maxGust >= 45 ? '高處纜車有機會減速或停運' : '纜車運行風險低'}`,
+        `山下市鎮 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
+      ]);
+      document.getElementById('verdictBullets').innerHTML = bullets.map(b => `<li><span class="dot">·</span><span>${b}</span></li>`).join('');
+      const timeStr = state.lastUpdated.toLocaleTimeString(isEn ? 'en-US' : 'zh-HK', { hour: '2-digit', minute: '2-digit' });
+      const mTag = state.data.modelTag || 'Best Match';
+      document.getElementById('verdictFooter').textContent = `${t.basis} (${mTag}) · ${t.updatedAt} ${timeStr}${offline ? ' (Offline)' : ''}`;
+
+      const hasAlert = maxGust >= 45 || todaySnow >= 12 || sCur.apparent_temperature <= -20 || offline;
+      document.getElementById('alertCard').className = `alert-card ${hasAlert ? '' : 'ok'}`;
+      if (offline) {
+        document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline Preview Mode' : '⚠ 離線預覽模式';
+        document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Update when online.' : '目前無法連線至 Open-Meteo，以下為示範資料；連線後按「更新」即可取得即時雪況。';
+      } else if (hasAlert) {
+        document.getElementById('alertTitle').textContent = isEn ? '⚠ Mountain Weather Advisory' : '⚠ 山地氣象提醒';
+        const rs = [];
+        if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，雪道積雪深兼能見度較低，滑行小心控制速度`);
+        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意纜車運作公告`);
+        if (sCur.apparent_temperature <= -20) rs.push(isEn ? `Severe wind chill (${fmtTemp(sCur.apparent_temperature)})` : `山頂體感低至 ${fmtTemp(sCur.apparent_temperature)}，注意防凍傷`);
+        document.getElementById('alertBody').textContent = rs.join(' · ');
+      } else {
+        document.getElementById('alertTitle').textContent = isEn ? '✓ No Severe Weather Alerts' : '✓ 無極端天氣警報';
+        document.getElementById('alertBody').textContent = isEn ? 'Wind, temperature, and visibility look solid for riding.' : '氣溫、風速與能見度都在舒適滑行範圍內，適合專心練走刃或巡航。';
+      }
+
+      renderGearRecommendations();
+
+      document.getElementById('snowRatioBadge').textContent = `${t.snowRatio} ${calcSnowRatio(sCur.temperature_2m, isEn)}`;
+      document.getElementById('wxCompareGrid').innerHTML = `
+        <div class="metric-box">
+          <div class="metric-label">${t.summit} (${fmtElev(r.summitElev)})</div>
+          <div class="metric-val">${wmoIcon(sCur.weather_code)} ${fmtTemp(sCur.temperature_2m)}</div>
+          <div class="metric-sub">${t.feelsLike} ${fmtTemp(sCur.apparent_temperature)} · ${t.gusts} ${fmtWind(sCur.wind_gusts_10m)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">${t.town} (${fmtElev(r.townElev)})</div>
+          <div class="metric-val">${wmoIcon(bCur.weather_code)} ${fmtTemp(bCur.temperature_2m)}</div>
+          <div class="metric-sub">${t.feelsLike} ${fmtTemp(bCur.apparent_temperature)} · ${t.gusts} ${fmtWind(bCur.wind_gusts_10m)}</div>
+        </div>`;
+
+      document.getElementById('snowLineBadge').textContent = `${t.snowLine} ${fmtElev(snowLineM)}`;
+      const hSnow = summit.hourly.snowfall.slice(0, 24), maxH = Math.max(2, ...hSnow);
+      document.getElementById('hourlyStrip').innerHTML = summit.hourly.time.slice(0, 24).map((iso, i) => `
+        <div class="hour-col">
+          <div class="hour-time">${iso.slice(11, 16)}</div>
+          <div class="hour-bar-wrap"><div class="hour-bar" style="height:${Math.min(100, Math.round((hSnow[i] / maxH) * 100))}%"></div></div>
+          <div class="hour-snow">${hSnow[i] > 0 ? hSnow[i].toFixed(1) : '0'}</div>
+          <div class="hour-temp">${fmtTemp(summit.hourly.temperature_2m[i])}</div>
+        </div>`).join('');
+
+      const total16 = (summit.daily.snowfall_sum || []).reduce((acc, v) => acc + (v || 0), 0);
+      document.getElementById('totalSnow16Badge').textContent = `${t.total16Prefix} ❄ ${fmtSnow(total16)}`;
+
+      const wZh = ['日','一','二','三','四','五','六'], wEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      document.getElementById('dailyList').innerHTML = summit.daily.time.map((dStr, i) => {
+        const dt = new Date(dStr + 'T12:00:00'), sSum = summit.daily.snowfall_sum[i] || 0;
+        const label = i === 0 ? (isEn ? 'Today' : '今日') : (isEn ? `${wEn[dt.getDay()]} ${dStr.slice(8)}` : `${dStr.slice(5)} (${wZh[dt.getDay()]})`);
+        const divider = i === 7 ? `<div class="trend-divider">${t.trendDivider}</div>` : '';
+        const cls = `${sSum >= 10 ? 'pow-day' : ''} ${i >= 7 ? 'extended' : ''}`;
+        return `${divider}<div class="day-row ${cls}"><div class="day-name">${label}</div><div>${wmoIcon(summit.daily.weather_code[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(summit.daily.temperature_2m_max[i])} <span>/ ${fmtTemp(summit.daily.temperature_2m_min[i])}</span></div></div>`;
+      }).join('');
+
+      document.getElementById('wxModelTitle').textContent = isEn ? 'Weather Models & Cross-Check' : '氣象模型與交叉核對';
+      document.getElementById('wxModelBadge').textContent = mTag;
+      const sfUrl = r.country === 'JP' ? 'https://www.snow-forecast.com/countries/Japan/resorts' : r.country === 'NZ' ? 'https://www.snow-forecast.com/countries/New-Zealand/resorts' : 'https://www.snow-forecast.com/';
+      const wxCross = [
+        { titleZh: 'Snow-Forecast 多海拔降雪預報', titleEn: 'Snow-Forecast Multi-Elevation', subZh: '核對山頂／山腰／山腳 6 日雪量與 Freezing Level', subEn: 'Cross-check top/mid/base 6-day snow & freezing level', url: sfUrl },
+        { titleZh: 'Windy 即時風速與降雪雷達', titleEn: 'Windy Live Wind & Snow Radar', subZh: '對比 ECMWF / GFS 雲帶與山頂陣風', subEn: 'Compare ECMWF / GFS snow accumulation & gusts', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
+      ];
+      document.getElementById('wxCrossLinks').innerHTML = wxCross.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+
+      const iceRisk = (bCur.temperature_2m <= 1 && (todaySnow >= 2 || bCur.snowfall > 0)) ? (isEn ? 'High (Ice/Snow)' : '高（結冰／積雪）')
+        : bCur.temperature_2m <= 0 ? (isEn ? 'Med (Black Ice)' : '中（早晚暗冰）') : (isEn ? 'Low' : '低');
+      const rb = document.getElementById('roadRiskBadge');
+      rb.textContent = iceRisk; rb.className = `badge ${bCur.temperature_2m <= 1 ? 'warn' : ''}`;
+      document.getElementById('roadMetrics').innerHTML = `
+        <div class="metric-box"><div class="metric-label">${t.visibility}</div><div class="metric-val">${fmtVis(visM)}</div><div class="metric-sub">${isEn ? r.baseEn : r.baseZh}</div></div>
+        <div class="metric-box"><div class="metric-label">${t.snow24}</div><div class="metric-val">${fmtSnow(todaySnow)}</div><div class="metric-sub">${t.roadFreeze}: ${iceRisk}</div></div>`;
+      document.getElementById('roadAdvice').textContent = isEn ? r.commuteEn : r.commuteZh;
+
+      const mapUrl = r.country === 'CN'
+        ? `https://www.amap.com/`
+        : `https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
+      const roadLinks = [
+        { titleZh: r.country === 'CN' ? '高德地圖即時路況' : 'Google Maps 即時上山路況', titleEn: r.country === 'CN' ? 'Amap Live Traffic' : 'Google Maps Live Route', subZh: `查看往 ${r.nameZh} 沿途塞車與封路`, subEn: `Check live drive time to ${r.nameEn}`, url: mapUrl },
+        { titleZh: 'Windy 即時風速與雷達回波', titleEn: 'Windy Live Wind & Snow Radar', subZh: '查看山頂陣風與暴雪雲帶移動', subEn: 'Live gusts & snow radar overlay', url: `https://www.windy.com/${r.lat}/${r.lon}?snowAccu,${r.lat},${r.lon},11` }
+      ];
+      document.getElementById('roadLinks').innerHTML = roadLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+
+      document.getElementById('resortElevBadge').textContent = `${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}`;
+      const surf = todaySnow >= 10 ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
+      const offSnow = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id] && liftDataCache.resorts[r.id].snowSummitCm;
+      const hasOffSnow = typeof offSnow === 'number' && offSnow > 0;
+      const sDepth = hasOffSnow ? `${offSnow} cm` : (sCur.snow_depth != null ? `${Math.round(sCur.snow_depth * 100)} cm` : '--');
+      const sDepthLabel = hasOffSnow ? (isEn ? 'Official Summit Depth' : '實測山頂積雪') : (isEn ? 'Est. Summit Depth' : '推算山頂積雪');
+      const bDepth = bCur.snow_depth != null ? `${Math.round(bCur.snow_depth * 100)} cm` : '--';
+      document.getElementById('resortSpecsGrid').innerHTML = `
+        <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
+        <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>
+        <div class="metric-box"><div class="metric-label">${sDepthLabel}</div><div class="metric-val">${sDepth}</div></div>
+        <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Base Depth' : '推算山腳積雪'}</div><div class="metric-val">${bDepth}</div></div>`;
+
+      const resortLinks = [
+        { titleZh: `${r.nameZh} 即時 Webcam / 官方資訊`, titleEn: `${r.nameEn} Live Cams / Info`, subZh: '查看最新雪道與山頂實景畫面（外部開啟）', subEn: 'Check live mountain views & status', url: r.camUrl },
+        { titleZh: `${r.nameZh} OpenSkiMap 全山互動雪道圖`, titleEn: `${r.nameEn} OpenSkiMap Interactive Trails`, subZh: '點擊查看每條雪道名稱、坡度與海拔落差', subEn: 'Tap runs for trail names, pitch & elevation profile', url: `https://openskimap.org/#13.5/${r.lat}/${r.lon}` },
+        ...(r.id === 'beidahu' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖`, titleEn: `${r.nameEn} Official Trail Map`, subZh: '開啟北大湖官方雪道圖與資料頁', subEn: 'Open Beidahu official trail map', url: 'https://www.beidahu.com/about/6.html' }] : r.id === 'songhua' ? [{ titleZh: `${r.nameZh} 官方全山雪道圖 (PDF)`, titleEn: `${r.nameEn} Official Trail Map (PDF)`, subZh: '開啟松花湖官方全山雪道圖 PDF', subEn: 'Open Lake Songhua official trail map PDF', url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf' }] : [])
+      ];
+      if (r.ikon) {
+        resortLinks.push({ titleZh: 'Ikon Pass 官方雪場權益頁', titleEn: 'Ikon Pass Official Destinations', subZh: '確認 26/27 季天數、預約與 Blackout 日期', subEn: 'Check 26/27 pass access & reservations', url: 'https://www.ikonpass.com/en/destinations' });
+      }
+      const renderExtLinks = arr => arr.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
+      const resortLinksEl = document.getElementById('resortLinks');
+      if (resortLinksEl) resortLinksEl.innerHTML = renderExtLinks(resortLinks);
+
+      const liftLinks = [
+        { titleZh: `${r.nameZh} 官方即時開道與纜車狀態`, titleEn: `${r.nameEn} Official Live Lifts & Runs`, subZh: JP_LIFT_URLS[r.id] ? '直達雪場官網查看當日已開放雪道與運行纜車' : '於 SkiResort.info 查看當日已開放雪道與運行纜車數', subEn: JP_LIFT_URLS[r.id] ? 'Open official resort live lift & trail status page' : 'Check open pistes & lifts on SkiResort.info', url: JP_LIFT_URLS[r.id] || `https://www.skiresort.info/ski-resorts/?q=${encodeURIComponent(r.nameEn)}` }
+      ];
+      const liftLinksEl = document.getElementById('liftLinks');
+      if (liftLinksEl) liftLinksEl.innerHTML = renderExtLinks(liftLinks);
+      renderRoutesPanel(routeGeoCache[state.resortId] || null, true);
+    }
+
+    document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
+    document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
+
+    document.getElementById('riderMen').classList.toggle('active', state.rider === 'men');
+    document.getElementById('riderWomen').classList.toggle('active', state.rider === 'women');
+    (function initPullToRefresh() {
+      let startY = 0, pulling = false, triggered = false;
+      const bar = document.getElementById('ptrBar');
+      if (!bar) return;
+      window.addEventListener('touchstart', e => {
+        if (window.scrollY > 2 || e.touches.length !== 1) return;
+        if (e.target.closest('#pisteMap, #skiMap, .resort-scroll, .hourly-strip, .filter-row')) return;
+        startY = e.touches[0].clientY;
+        pulling = true; triggered = false;
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (!pulling) return;
+        const dy = e.touches[0].clientY - startY;
+        if (dy <= 0) { bar.style.height = '0px'; bar.style.opacity = '0'; return; }
+        if (window.scrollY <= 0 && dy > 10) {
+          const h = Math.min(46, Math.round(dy * 0.45));
+          bar.style.height = h + 'px';
+          bar.style.opacity = Math.min(1, dy / 60).toFixed(2);
+          triggered = dy >= 75;
+          bar.textContent = triggered
+            ? (state.lang === 'en' ? '↻ Release to reload' : '↻ 放開重新整理')
+            : (state.lang === 'en' ? '↓ Pull to reload' : '↓ 繼續下拉更新');
+        }
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        if (!pulling) return;
+        pulling = false;
+        if (triggered) {
+          bar.textContent = state.lang === 'en' ? '↻ Reloading…' : '↻ 更新中…';
+          bar.style.height = '38px';
+          setTimeout(() => location.reload(), 120);
+        } else {
+          bar.style.height = '0px'; bar.style.opacity = '0';
+        }
+      }, { passive: true });
+    })();
+
+
+    window.addEventListener('DOMContentLoaded', () => {
+applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants(); loadResortRoutes();
+    });

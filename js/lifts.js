@@ -1,0 +1,461 @@
+    function resortLocalMinutes(tz) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz || 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()).split(':');
+        return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+      } catch { return null; }
+    }
+
+    function effectiveLiftStatus(l, r) {
+      if (!l || (l.status !== 'open' && l.status !== 'standby')) return l ? l.status : 'closed';
+      const m = (l.hours || '').match(/(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})/);
+      if (!m) return l.status;
+      const nowM = resortLocalMinutes(r && r.tz);
+      if (nowM == null) return l.status;
+      const startM = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const endM = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+      if (nowM > endM + 5 || nowM < startM - 15) return 'closed';
+      return l.status;
+    }
+
+    const _liftPreNorm = s => {
+      let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
+      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
+      return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
+        .replace(/羊蹄|yotei/g, 'west')
+        .replace(/サホロ/g, 'sahoro ')
+        .replace(/ペアリフト|ペア/g, ' pair ')
+        .replace(/ゴンドラ/g, ' gondola ')
+        .replace(/ロープウェ[イー]?/g, ' ropeway ')
+        .replace(/エ[クキ]スプレス/g, ' express ')
+        .replace(/\bace family quad #?1\b/g, 'ace family quad')
+        .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
+        .replace(/\bmarchen\s*#?1\b/g, 'marchen')
+        .replace(/\btenjintoge\b/g, 'tenjin touge')
+        .replace(/\bline\s+([ab])\b/g, ' $1 ')
+        .replace(/\btp\b/g, 'tapis ')
+        .replace(/\bsunkid\b/g, 'sun kid ')
+        .replace(/\bs\./g, 'santa ')
+        .replace(/第(\d+)|(\d+)号線/g, ' $1$2 ')
+        .replace(/\b(?:1st|first)\b/g, ' 1 ')
+        .replace(/\b(?:2nd|second)\b/g, ' 2 ')
+        .replace(/\b(?:3rd|third)\b/g, ' 3 ')
+        .replace(/\b([4-9])th\b/g, ' $1 ')
+        .replace(/\bsixth\b/g, ' 6 ')
+        .replace(/\bseventh\b/g, ' 7 ')
+        .replace(/\beighth\b/g, ' 8 ')
+        .replace(/\bno\.?\s*(\d+)/g, ' $1 ');
+    };
+    const _liftIsGond = s => /\b(gondola|ropeway|cable|cabin)\b/.test(_liftPreNorm(s));
+    const _liftHasCarpetKw = s => /\b(tappeto|tapis|carpet|forderband|foerderband|magic_carpet|sun kid)\b/.test(_liftPreNorm(s));
+    const _liftSeatType = s => {
+      const p = _liftPreNorm(s);
+      if (/\bsingle\b/.test(p)) return 'single';
+      if (/\bpair\b/.test(p)) return 'pair';
+      if (/\btriple\b/.test(p)) return 'triple';
+      if (/\b(quad|quattro)\b/.test(p)) return 'quad';
+      return '';
+    };
+    const _liftNums = s => (_liftPreNorm(s).match(/\d+/g) || []).join(',');
+    const _liftWords = s => {
+      const p = _liftPreNorm(s);
+      const w = p
+        .replace(/\b(gondola|ropeway|cable|chairlift|chair|double|pair|quad|quattro|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line|tappeto|tapis|carpet|forderband|foerderband|tlc)\b/g, ' ')
+        .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
+        .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
+      return w.length ? w : p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
+    };
+    const _liftTokens = (s, kind) => {
+      const w = _liftWords(s);
+      if (/\bpair\b/.test(_liftPreNorm(s)) && w.every(t => /^\d+$/.test(t))) w.push('pair');
+      return {
+        tk: [...w].sort().join('|'),
+        nk: w.join(''),
+        ws: new Set(w),
+        isRoute: /\s[-–—]\s/.test(s || ''),
+        g: _liftIsGond(s),
+        cKw: _liftHasCarpetKw(s),
+        isC: kind === 'carpet' || _liftHasCarpetKw(s),
+        seat: _liftSeatType(s),
+        num: _liftNums(s)
+      };
+    };
+    const _liftDistinctMods = new Set(['upper', 'lower', 'family', 'center', 'king', 'ace', 'west', 'east', 'north', 'south', 'pair', 'single', 'triple', 'quad', 'new', 'sun', 'kid', 'baby', 'mini', 'petit', 'grand']);
+    function scoreLiftMatch(aStr, bStr, bKind) {
+      const a = _liftTokens(aStr), b = _liftTokens(bStr, bKind);
+      if (!a.nk || !b.nk) return 0;
+      if (a.g !== b.g || a.num !== b.num) return 0;
+      if (a.cKw && !b.isC) return 0;
+      if (b.cKw && !a.isC) return 0;
+      if (a.seat && b.seat && a.seat !== b.seat) return 0;
+      if (a.tk === b.tk || a.nk === b.nk) return 1000;
+      const [sm, bg] = a.ws.size <= b.ws.size ? [a.ws, b.ws] : [b.ws, a.ws];
+      if (!sm.size || ![...sm].some(w => !/^\d+$/.test(w))) return 0;
+      if ((a.isRoute || b.isRoute) && sm.size < 2) return 0;
+      if (![...sm].every(w => bg.has(w))) return 0;
+      if ([...bg].some(w => !sm.has(w) && _liftDistinctMods.has(w))) return 0;
+      return 500 + sm.size * 10 - (bg.size - sm.size);
+    }
+
+    function matchLiveLiftStatus(liftName, liftKind) {
+      const r = getResort();
+      const resortsMap = liftDataCache && liftDataCache.resorts;
+      let entry = resortsMap && liftDataCache.resorts[r.id];
+      if ((r.id === 'shiga' || r.id === 'yokoteyama') && resortsMap) {
+        const a1 = (resortsMap.shiga && resortsMap.shiga.areas) || [];
+        const a2 = (resortsMap.yokoteyama && resortsMap.yokoteyama.areas) || [];
+        if (a1.length || a2.length) entry = { areas: [...a1, ...a2] };
+      }
+      if (!entry || !entry.areas || !liftName) return 'unknown';
+      const allLifts = [];
+      for (const a of entry.areas) for (const l of a.lifts) allLifts.push(l);
+      const aliases = liftName.split(',').map(x => x.trim()).filter(Boolean);
+      let bestScore = 0, bestLift = null;
+      for (const al of aliases) {
+        for (const l of allLifts) {
+          const sc = scoreLiftMatch(l.name, al, liftKind);
+          if (sc > bestScore) { bestScore = sc; bestLift = l; if (sc >= 1000) return effectiveLiftStatus(l, r); }
+        }
+      }
+      return bestLift ? effectiveLiftStatus(bestLift, r) : 'unknown';
+    }
+
+    async function loadLiftStatus() {
+      try {
+        const res = await fetch('./lift-status.json?t=' + Date.now());
+        if (res.ok) { liftDataCache = await res.json(); renderLiftStatus(); if (state.data) renderAll(); const r = getResort(); if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]); }
+      } catch {}
+    }
+
+    let liftFilter = 'all';
+    let selectedLiftKey = null;
+
+    function setLiftFilter(f) {
+      liftFilter = f;
+      renderLiftStatus();
+    }
+
+    async function ensureLiftVectorsAndRender() {
+      const r = getResort();
+      if (!pisteGeoCache[r.id]) await fetchResortSkiVectors(r);
+      if (getResort().id === r.id) renderLiftStatus();
+    }
+
+    function calcLineKm(coords) {
+      if (!coords || coords.length < 2) return 0;
+      let total = 0;
+      for (let i = 1; i < coords.length; i++) {
+        const [lon1, lat1] = coords[i - 1], [lon2, lat2] = coords[i];
+        const rad = Math.PI / 180;
+        const dLat = (lat2 - lat1) * rad;
+        const dLon = (lon2 - lon1) * rad * Math.cos(((lat1 + lat2) / 2) * rad);
+        total += Math.hypot(dLat, dLon) * 6371;
+      }
+      return total;
+    }
+
+    function findLiftFeature(apiName, bundle) {
+      if (!bundle || !bundle.lifts || !bundle.lifts.features) return null;
+      let bestScore = 0, bestFeat = null;
+      for (const f of bundle.lifts.features) {
+        for (const al of (f.properties.name || '').split(',').map(x => x.trim()).filter(Boolean)) {
+          const sc = scoreLiftMatch(apiName, al, f.properties.kind);
+          if (sc > bestScore) { bestScore = sc; bestFeat = f; if (sc >= 1000) return f; }
+        }
+      }
+      return bestFeat;
+    }
+
+    function liftTypeSvg(isGond) {
+      if (isGond === 'carpet') {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 16.5h9v3h-6.5z" fill="#38bdf8" opacity="0.3"/><path d="M3 16.5h18M3 19.5h18" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 18h8" stroke="#fb923c" stroke-width="1.5" stroke-linecap="round"/><circle cx="11.5" cy="5.5" r="1.7" fill="#e2e8f0"/><path d="M11 8.2L8.8 11.6l2.2 2.8-2 3" stroke="#e2e8f0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9l2.6 3.2M13.6 12.2l-5.8 2.8" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+      }
+      if (isGond) {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2v4m-4-4h8" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="7" width="15" height="13" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.7"/><rect x="7" y="9.5" width="10" height="5.5" rx="1.5" fill="#38bdf8" opacity="0.85"/><path d="M6 17.2h12" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg>`;
+      }
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2.2h3.2c.8 0 1.3.6 1.1 1.4l-.8 3.2c-.2.6-.7 1-1.3 1H12" stroke="#fb923c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11.8" cy="2.2" r="1.3" fill="#e2e8f0"/><path d="M8 8.2h8c1.3 0 2.2 1 2 2.3l-.9 5.5c-.2 1.1-1.1 1.8-2.2 1.8H9.1c-1.1 0-2-.7-2.2-1.8L6 10.5c-.2-1.3.7-2.3 2-2.3z" stroke="#e2e8f0" stroke-width="1.6"/><rect x="8.2" y="13" width="7.6" height="3.4" rx="1.2" fill="#fb923c"/><path d="M7.2 15.5h9.6M9.5 15.5v5.3M14.5 15.5v5.3M7.5 21h9" stroke="#e2e8f0" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+    }
+
+    function toggleSelectLift(key) {
+      selectedLiftKey = (selectedLiftKey === key) ? null : key;
+      renderLiftStatus();
+    }
+
+    function jumpToLift3D(apiName) {
+      const r = getResort();
+      const bundle = pisteGeoCache[r.id];
+      const feat = findLiftFeature(apiName, bundle);
+      switchTab('resort');
+      if (pisteMode === 'official') setPisteMode('3d');
+      const focus = () => {
+        if (!pisteMapInstance || !pisteMapReady || !feat) return;
+        const bearing = pisteMode === '3d' ? calcUphillBearing(r, bundle) : 0;
+        if (pisteMapInstance.getSource('ski-route-highlight')) {
+          pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: [feat] });
+        }
+        hasMapHighlight = true;
+        syncClearBtn();
+        const coords = feat.geometry.coordinates || [];
+        let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
+        coords.forEach(pt => {
+          if (pt[0] < minLon) minLon = pt[0]; if (pt[0] > maxLon) maxLon = pt[0];
+          if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
+        });
+        if (isFinite(minLon)) {
+          const padLon = Math.max(0.001, (maxLon - minLon) * 0.2);
+          const padLat = Math.max(0.001, (maxLat - minLat) * 0.2);
+          pisteMapInstance.fitBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]], {
+            padding: { top: 80, bottom: 64, left: 52, right: 52 },
+            pitch: pisteMode === '3d' ? 28 : 0, bearing, maxZoom: 14.0, duration: 650
+          });
+        }
+        closeMapPopup();
+        setFocusPin(null);
+      };
+      setTimeout(() => {
+        scrollToMapCard();
+        if (pisteMapReady && pisteGeoCache[r.id]) setTimeout(focus, 120);
+        else setTimeout(focus, 550);
+      }, 120);
+    }
+
+    const liftMiniCache = {};
+    function getLiftMiniBase(r, bundle) {
+      const cached = liftMiniCache[r.id];
+      if (cached && cached.bundle === bundle) return cached;
+      const bearingRad = (calcUphillBearing(r, bundle) || 0) * Math.PI / 180;
+      const cosLat = Math.cos(r.lat * Math.PI / 180);
+      const cosB = Math.cos(bearingRad), sinB = Math.sin(bearingRad);
+      const proj = ([lon, lat]) => {
+        const x0 = (lon - r.lon) * cosLat;
+        const y0 = (lat - r.lat);
+        return [x0 * cosB - y0 * sinB, -(x0 * sinB + y0 * cosB)];
+      };
+      const inMiniZone = pt => {
+        if (r.id === 'yokoteyama') return pt[1] < 36.700;
+        if (r.id === 'shiga') return pt[1] >= 36.700;
+        const maxDLon = r.country === 'EU' ? 0.30 : 0.08;
+        const maxDLat = r.country === 'EU' ? 0.25 : 0.06;
+        return Math.abs(pt[0] - r.lon) <= maxDLon && Math.abs(pt[1] - r.lat) <= maxDLat;
+      };
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      const addBounds = fc => (fc && fc.features || []).forEach(f => (f.geometry.coordinates || []).forEach(pt => {
+        if (!inMiniZone(pt)) return;
+        const [x, y] = proj(pt);
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }));
+      addBounds(bundle.lifts);
+      addBounds(bundle.pistes);
+      const W = 380, H = 195, pad = 20;
+      const spanX = Math.max(1e-5, maxX - minX), spanY = Math.max(1e-5, maxY - minY);
+      const sc = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const ox = (W - spanX * sc) / 2, oy = (H - spanY * sc) / 2;
+      const toXY = pt => {
+        const [x, y] = proj(pt);
+        return [ox + (x - minX) * sc, oy + (y - minY) * sc];
+      };
+      // Merge all background pistes into ONE lightweight SVG <path> with 1.8px vertex decimation
+      const dParts = [];
+      (bundle.pistes && bundle.pistes.features || []).forEach(f => {
+        const raw = f.geometry.coordinates || [];
+        let started = false, lx = 0, ly = 0;
+        for (let i = 0; i < raw.length; i++) {
+          if (!inMiniZone(raw[i])) continue;
+          const [sx, sy] = toXY(raw[i]);
+          if (!started) {
+            dParts.push(`M${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            lx = sx; ly = sy; started = true;
+          } else if (i === raw.length - 1 || Math.hypot(sx - lx, sy - ly) >= 1.8) {
+            dParts.push(`L${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            lx = sx; ly = sy;
+          }
+        }
+      });
+      const pistePathSvg = dParts.length
+        ? `<path d="${dParts.join('')}" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1.2" stroke-linecap="round"/>`
+        : '';
+      // Precompute lift SVG geometry once per resort
+      const liftGeoms = bundle.lifts.features.map(f => {
+        const pts = (f.geometry.coordinates || []).filter(inMiniZone);
+        if (pts.length < 2) return null;
+        const xy = pts.map(toXY);
+        const pStr = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        const midI = Math.max(0, Math.floor((xy.length - 1) / 2));
+        const aPt = xy[midI], bPt = xy[Math.min(xy.length - 1, midI + 1)];
+        const mx = ((aPt[0] + bPt[0]) * 0.5).toFixed(1);
+        const my = ((aPt[1] + bPt[1]) * 0.5).toFixed(1);
+        const ang = (Math.atan2(xy[xy.length - 1][1] - xy[0][1], xy[xy.length - 1][0] - xy[0][0]) * 180 / Math.PI).toFixed(1);
+        const pxLen = Math.hypot(xy[xy.length - 1][0] - xy[0][0], xy[xy.length - 1][1] - xy[0][1]);
+        return {
+          feat: f,
+          pStr,
+          x1: xy[0][0].toFixed(1),
+          y1: xy[0][1].toFixed(1),
+          x2: xy[xy.length - 1][0].toFixed(1),
+          y2: xy[xy.length - 1][1].toFixed(1),
+          mx,
+          my,
+          ang,
+          pxLen
+        };
+      }).filter(Boolean);
+      const res = { bundle, W, H, pistePathSvg, liftGeoms };
+      liftMiniCache[r.id] = res;
+      return res;
+    }
+
+    function renderLiftMiniMap(r, bundle, liftItems) {
+      const wrap = document.getElementById('liftMiniMapWrap');
+      if (!wrap) return;
+      const isEn = state.lang === 'en';
+      if (!bundle) {
+        wrap.style.display = 'block';
+        wrap.innerHTML = `<div class="lift-mini-bar empty">${isEn ? 'Loading lift map…' : '正在載入纜車路線圖…'}</div>`;
+        if (!pisteGeoInFlight[r.id]) ensureLiftVectorsAndRender();
+        return;
+      }
+      if (!bundle.lifts || !bundle.lifts.features || !bundle.lifts.features.length) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      const base = getLiftMiniBase(r, bundle);
+      const featToItem = new Map();
+      liftItems.forEach(it => { if (it.feat) featToItem.set(it.feat, it); });
+      const showMiniArrows = true;
+      const liftSvg = base.liftGeoms.map(g => {
+        const f = g.feat;
+        const it = featToItem.get(f);
+        const st = it ? it.st : matchLiveLiftStatus(f.properties.name, f.properties.kind);
+        const isSel = it && selectedLiftKey === it.key;
+        const col = isSel ? '#fde047' : st === 'open' ? '#fb923c' : st === 'standby' ? '#bef264' : '#64748b';
+        const sw = (f.properties.kind === 'gondola' ? 4.2 : 2.6) + (isSel ? 1.8 : 0);
+        const clickAttr = it ? `onclick="event.stopPropagation();toggleSelectLift('${it.key.replace(/'/g, "\\'")}')" style="cursor:pointer;"` : '';
+        const arrowSvg = (showMiniArrows && g.pxLen >= 16 && f.properties.kind !== 'carpet')
+          ? `<polygon points="4.6,0 -3.2,-3.1 -1.5,0 -3.2,3.1" transform="translate(${g.mx},${g.my}) rotate(${g.ang})" fill="${isSel ? '#fef08a' : '#ffffff'}" stroke="#0c100f" stroke-width="1" stroke-linejoin="round"/>`
+          : '';
+        return `<g ${clickAttr}>${isSel ? `<polyline points="${g.pStr}" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="${sw + 6}" stroke-linecap="round"/>` : ''}<polyline points="${g.pStr}" fill="none" stroke="transparent" stroke-width="14"/><polyline points="${g.pStr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${isSel || st === 'open' || st === 'standby' ? 1 : 0.65}"/>${arrowSvg}<circle cx="${g.x1}" cy="${g.y1}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/><circle cx="${g.x2}" cy="${g.y2}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/></g>`;
+      }).join('');
+
+      const selItem = liftItems.find(it => it.key === selectedLiftKey);
+      const barHtml = selItem
+        ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : `<span style="font-size:11px;color:var(--muted);white-space:nowrap;">${isEn ? 'Rail / off-map' : '鐵路或無地圖線'}</span>`}</div>`
+        : `<div class="lift-mini-bar empty">${isEn ? 'Tap any lift on the map or list below to highlight its location' : '點擊圖上線條或下方任何一條纜車，即刻標示位置'}</div>`;
+
+      wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${base.W} ${base.H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${base.pistePathSvg}${liftSvg}</svg>${barHtml}`;
+    }
+
+    function renderLiftStatus() {
+      const r = getResort(), isEn = state.lang === 'en';
+      const body = document.getElementById('liftStatusBody');
+      const badge = document.getElementById('liftSummaryBadge');
+      const filterRow = document.getElementById('liftFilterRow');
+      const miniWrap = document.getElementById('liftMiniMapWrap');
+      if (!body || !badge) return;
+      const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      const jpUrl = (entry && entry.source) || JP_LIFT_URLS[r.id];
+
+      if (!entry || !entry.areas || !entry.areas.length) {
+        if (filterRow) filterRow.style.display = 'none';
+        if (miniWrap) miniWrap.style.display = 'none';
+        if (jpUrl) {
+          badge.textContent = isEn ? 'Official Live' : '官方即時';
+          body.innerHTML = `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方即時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '此雪場暫未開季或需於官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>`;
+        } else {
+          badge.textContent = isEn ? 'JP Only' : '僅支援日本';
+          body.innerHTML = `<p class="note-text">${isEn ? 'Auto-sync live chairlifts are currently enabled for Japanese resorts only. Check the links below for this resort.' : '即時纜車自動同步目前專注於日本雪場；此地區請使用下方連結查閱。'}</p>`;
+        }
+        return;
+      }
+
+      const bundle = pisteGeoCache[r.id] || null;
+      let openCnt = 0, standbyCnt = 0, totalCnt = 0;
+      const fmtLiftName = nm => r.country === 'JP'
+        ? (nm || '').replace(/\b(?:1st|First)\b/gi, '#1').replace(/\b(?:2nd|Second)\b/gi, '#2').replace(/\b(?:3rd|Third)\b/gi, '#3').replace(/\b([4-9])th\b/gi, '#$1').replace(/\s+#/g, ' #').replace(/\s+/g, ' ').trim()
+        : (nm || '');
+
+      const liftItems = [];
+      entry.areas.forEach((a, ai) => {
+        a.lifts.forEach((l, li) => {
+          const st = effectiveLiftStatus(l, r);
+          totalCnt++;
+          if (st === 'open') openCnt++;
+          else if (st === 'standby') standbyCnt++;
+          const feat = findLiftFeature(l.name, bundle);
+          const isGond = (feat && feat.properties.kind === 'gondola') || /gondola|ropeway|cable|cabin/i.test(l.name);
+          const km = feat ? calcLineKm(feat.geometry.coordinates) : 0;
+          liftItems.push({
+            key: `${ai}-${li}`,
+            area: a.area,
+            rawName: l.name,
+            displayName: fmtLiftName(l.name),
+            st,
+            hours: (l.hours && l.hours !== '--:--') ? l.hours : '',
+            icon: liftTypeSvg(isGond),
+            kmTxt: km >= 0.15 ? `${km.toFixed(1)}km` : '',
+            feat
+          });
+        });
+      });
+
+      if (filterRow) {
+        filterRow.style.display = 'flex';
+        const opts = [
+          { id: 'all', zh: `全部 (${totalCnt})`, en: `All (${totalCnt})` },
+          { id: 'open', zh: `🟠 運行中 (${openCnt + standbyCnt})`, en: `🟠 Open (${openCnt + standbyCnt})` }
+        ];
+        filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${liftFilter === o.id ? 'active' : ''}" onclick="setLiftFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+      }
+
+      renderLiftMiniMap(r, bundle, liftItems);
+
+      const htmlAreas = entry.areas.map(a => {
+        const areaItems = liftItems.filter(it => it.area === a.area && (liftFilter === 'all' || it.st === 'open' || it.st === 'standby'));
+        if (!areaItems.length) return '';
+        const rows = areaItems.map(it => {
+          const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : (isEn ? 'Closed' : '停運');
+          const pillCls = it.st === 'unknown' ? 'closed' : it.st;
+          const isSel = selectedLiftKey === it.key;
+          return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pillCls}">${stText}</span></div>`;
+        }).join('');
+        return `<div class="lift-area-title">${a.area}</div>${rows}`;
+      }).join('');
+
+      const isNoLiveApi = !!(entry.noLiveApi || r.id === 'yunding' || r.id === 'songhua');
+      const sbPart = standbyCnt > 0 ? (isEn ? ` (${standbyCnt} Standby)` : ` (${standbyCnt} 待機)`) : '';
+      badge.textContent = isNoLiveApi
+        ? (isEn ? `${totalCnt} Lifts · No Live API` : `${totalCnt} 條索道 · 暫無即時 API`)
+        : `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
+      const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
+      const noApiBanner = isNoLiveApi
+        ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#7dd3fc;font-size:11.5px;line-height:1.4;">ℹ️ ${isEn ? 'This resort does not publish a public live lift-status API. Showing full lift directory below — check official mini-program / on-site board for live status.' : '此雪場暫未提供公開即時索道開放資料，以下為完整索道清單；當日實際開放狀態請以官方小程式或現場公告為準。'}</div>`
+        : '';
+      let staleHtml = '';
+      let updatedLocalStr = liftDataCache.updatedAt || '';
+      const um = String(liftDataCache.updatedAt || '').match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
+      if (um) {
+        const tsMs = Date.parse(`${um[1]}T${um[2]}:00+09:00`);
+        if (!isNaN(tsMs)) {
+          try {
+            const parts = new Intl.DateTimeFormat('en-GB', {
+              timeZone: r.tz || 'Asia/Tokyo',
+              year: 'numeric', month: '2-digit', day: '2-digit',
+              hour: '2-digit', minute: '2-digit', hour12: false,
+              timeZoneName: 'short'
+            }).formatToParts(new Date(tsMs));
+            const gp = t => (parts.find(p => p.type === t) || {}).value || '';
+            const tzName = gp('timeZoneName').replace(/^GMT\+9$/, r.tz === 'Asia/Seoul' ? 'KST' : 'JST').replace(/^GMT\+8$/, 'CST').replace(/^GMT\+1$/, 'CET').replace(/^GMT\+2$/, 'CEST').replace(/^GMT\+13$/, 'NZDT').replace(/^GMT\+12$/, 'NZST');
+            updatedLocalStr = `${gp('year')}-${gp('month')}-${gp('day')} ${gp('hour')}:${gp('minute')} ${tzName}`.trim();
+          } catch {}
+          if (!isNoLiveApi) {
+            const ageMin = Math.floor((Date.now() - tsMs) / 60000);
+            if (ageMin > 45) {
+              const ageTxt = ageMin >= 60 ? `${Math.floor(ageMin / 60)}h ${ageMin % 60}m` : `${ageMin}m`;
+              staleHtml = `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11px;line-height:1.35;">⚠️ ${isEn ? `Lift feed is ${ageTxt} old — tap Official link above to verify.` : `纜車資料已逾 ${ageTxt} 未更新，建議點擊「官網核對」作準。`}</div>`;
+            }
+          }
+        }
+      }
+      body.innerHTML = noApiBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts currently operating.' : '目前暫無運行中纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
+    }
+
