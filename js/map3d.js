@@ -387,7 +387,7 @@
         const northPts = hullPts.filter(p => p[1] >= 36.700);
         const southPts = hullPts.filter(p => p[1] < 36.700);
         const nRing = makePaddedRing(northPts, 0.0022), sRing = makePaddedRing(southPts, 0.0022);
-        const nBld = makePaddedRing(northPts, 0.0040), sBld = makePaddedRing(southPts, 0.0040);
+        const nBld = makePaddedRing(northPts, 0.0014), sBld = makePaddedRing(southPts, 0.0014);
         if (nRing) hullRings.push(nRing);
         if (sRing) hullRings.push(sRing);
         if (nBld) buildingHulls.push(nBld);
@@ -400,7 +400,7 @@
           hullPts.filter(p => p[0] >= 6.910 && p[1] >= 45.986)
         ];
         groups.forEach(gp => {
-          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0040);
+          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0014);
           if (r1) hullRings.push(r1);
           if (b1) buildingHulls.push(b1);
         });
@@ -408,7 +408,7 @@
         const isJaillet = p => p[0] < 6.632 && (p[1] - 45.856) > (p[0] - 6.614) * 1.15;
         const groups = [hullPts.filter(isJaillet), hullPts.filter(p => !isJaillet(p))];
         groups.forEach(gp => {
-          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0040);
+          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0014);
           if (r1) hullRings.push(r1);
           if (b1) buildingHulls.push(b1);
         });
@@ -416,12 +416,12 @@
         const isHorn = p => p[0] > 12.392 && p[1] > 47.446;
         const groups = [hullPts.filter(isHorn), hullPts.filter(p => !isHorn(p))];
         groups.forEach(gp => {
-          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0040);
+          const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0014);
           if (r1) hullRings.push(r1);
           if (b1) buildingHulls.push(b1);
         });
       } else {
-        const h1 = makePaddedRing(hullPts, 0.0022), b1 = makePaddedRing(hullPts, 0.0042);
+        const h1 = makePaddedRing(hullPts, 0.0022), b1 = makePaddedRing(hullPts, 0.0014);
         if (h1) hullRings.push(h1);
         if (b1) buildingHulls.push(b1);
       }
