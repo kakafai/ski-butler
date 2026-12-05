@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05 14:03 JST",
+  "updatedAt": "2026-12-05 14:15 JST",
   "resorts": {
     "furano": {
       "source": "https://furapuri.com/ski/",
@@ -271,46 +271,6 @@
         }
       ]
     },
-    "tomamu": {
-      "source": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
-      "areas": [
-        {
-          "area": "Hoshino Resorts TOMAMU",
-          "lifts": [
-            {
-              "name": "UNKAI Gondola",
-              "status": "open",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tomamu Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Romance Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Powder Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tower Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nipo Chair",
-              "status": "open",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "teine": {
       "source": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
       "areas": [
@@ -371,36 +331,6 @@
         }
       ]
     },
-    "kokusai": {
-      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
-      "areas": [
-        {
-          "area": "Sapporo Kokusai",
-          "lifts": [
-            {
-              "name": "Sky Cabin 8 Gondola",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Marchen Quad Lift",
-              "status": "open",
-              "hours": "9:00–17:00"
-            },
-            {
-              "name": "Echo Quad Lift",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Woody Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "kamui": {
       "source": "https://www.kamui-skilinks.com/en/today/",
       "areas": [
@@ -441,6 +371,46 @@
         }
       ]
     },
+    "tomamu": {
+      "source": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
+      "areas": [
+        {
+          "area": "Hoshino Resorts TOMAMU",
+          "lifts": [
+            {
+              "name": "UNKAI Gondola",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tomamu Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Romance Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Powder Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tower Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Nipo Chair",
+              "status": "open",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "mtt": {
       "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
       "areas": [
@@ -466,6 +436,61 @@
               "name": "Takakurayama Pair Lift #1",
               "status": "closed",
               "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "kokusai": {
+      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
+      "areas": [
+        {
+          "area": "Sapporo Kokusai",
+          "lifts": [
+            {
+              "name": "Sky Cabin 8 Gondola",
+              "status": "open",
+              "hours": "9:00–15:20"
+            },
+            {
+              "name": "Marchen Quad Lift",
+              "status": "open",
+              "hours": "9:00–17:00"
+            },
+            {
+              "name": "Echo Quad Lift",
+              "status": "open",
+              "hours": "9:00–15:20"
+            },
+            {
+              "name": "Woody Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "moiwa": {
+      "source": "https://niseko-moiwa.jp/",
+      "areas": [
+        {
+          "area": "Niseko Moiwa",
+          "lifts": [
+            {
+              "name": "Quad Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pair Lift #1",
+              "status": "open",
+              "hours": "8:30–15:30"
+            },
+            {
+              "name": "Pair Lift #2",
+              "status": "open",
+              "hours": "8:30–15:30"
             }
           ]
         }
@@ -506,31 +531,6 @@
               "name": "Vista Quad",
               "status": "closed",
               "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "moiwa": {
-      "source": "https://niseko-moiwa.jp/",
-      "areas": [
-        {
-          "area": "Niseko Moiwa",
-          "lifts": [
-            {
-              "name": "Quad Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pair Lift #1",
-              "status": "open",
-              "hours": "8:30–15:30"
-            },
-            {
-              "name": "Pair Lift #2",
-              "status": "open",
-              "hours": "8:30–15:30"
             }
           ]
         }
@@ -1089,6 +1089,41 @@
         }
       ]
     },
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+      "areas": [
+        {
+          "area": "Lotte Arai Resort",
+          "lifts": [
+            {
+              "name": "Arai Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #1 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #2 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zendana Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kokenashi Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "yokoteyama": {
       "source": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
       "areas": [
@@ -1237,41 +1272,6 @@
             },
             {
               "name": "Diamond #2 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
-      "areas": [
-        {
-          "area": "Lotte Arai Resort",
-          "lifts": [
-            {
-              "name": "Arai Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #1 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #2 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zendana Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kokenashi Lift",
               "status": "closed",
               "hours": "--:--"
             }
