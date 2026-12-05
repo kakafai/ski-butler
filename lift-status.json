@@ -1,6 +1,61 @@
 {
-  "updatedAt": "2026-12-05 13:42 JST",
+  "updatedAt": "2026-12-05 13:45 JST",
   "resorts": {
+    "furano": {
+      "source": "https://furapuri.com/ski/",
+      "areas": [
+        {
+          "area": "Furano Ski Resort",
+          "lifts": [
+            {
+              "name": "Furano Ropeway",
+              "status": "open",
+              "hours": "8:30–15:00"
+            },
+            {
+              "name": "Furano Downhill Swift #1",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Downhill Romance #2",
+              "status": "open",
+              "hours": "8:40–15:00"
+            },
+            {
+              "name": "Downhill Romance #3",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Prince Romance",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Kitanomine Gondola",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            },
+            {
+              "name": "Kitanomine Swift #1",
+              "status": "closed",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Kitanomine Romance #2",
+              "status": "closed",
+              "hours": "8:45–16:00"
+            },
+            {
+              "name": "Link Lift",
+              "status": "closed",
+              "hours": "9:00–16:00"
+            }
+          ]
+        }
+      ]
+    },
     "rusutsu": {
       "source": "https://rusutsu.com/en/lift-and-trail-status/",
       "areas": [
@@ -166,94 +221,79 @@
         }
       ]
     },
-    "furano": {
-      "source": "https://furapuri.com/ski/",
+    "sahoro": {
+      "source": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
       "areas": [
         {
-          "area": "Furano Ski Resort",
+          "area": "Tokachi Sahoro",
           "lifts": [
             {
-              "name": "Furano Ropeway",
+              "name": "Sahoro Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "High-Speed Lift #1",
               "status": "open",
-              "hours": "8:30–15:00"
+              "hours": "10:15–15:30"
             },
             {
-              "name": "Furano Downhill Swift #1",
+              "name": "High-Speed Lift #2",
               "status": "closed",
-              "hours": "9:00–16:00"
+              "hours": "--:--"
             },
             {
-              "name": "Downhill Romance #2",
+              "name": "Lift #6",
               "status": "open",
-              "hours": "8:40–15:00"
+              "hours": "9:00–15:30"
             },
             {
-              "name": "Downhill Romance #3",
-              "status": "closed",
-              "hours": "9:00–16:00"
+              "name": "Pair Lift #6",
+              "status": "open",
+              "hours": "9:00–15:30"
             },
             {
-              "name": "Prince Romance",
+              "name": "Lift #7",
               "status": "closed",
-              "hours": "9:00–16:00"
+              "hours": "--:--"
             },
             {
-              "name": "Kitanomine Gondola",
+              "name": "Lift #8",
               "status": "closed",
-              "hours": "9:00–16:00"
+              "hours": "--:--"
             },
             {
-              "name": "Kitanomine Swift #1",
+              "name": "Sahoro Express",
               "status": "closed",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Kitanomine Romance #2",
-              "status": "closed",
-              "hours": "8:45–16:00"
-            },
-            {
-              "name": "Link Lift",
-              "status": "closed",
-              "hours": "9:00–16:00"
+              "hours": "--:--"
             }
           ]
         }
       ]
     },
-    "kamui": {
-      "source": "https://www.kamui-skilinks.com/en/today/",
+    "mtt": {
+      "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
       "areas": [
         {
-          "area": "Kamui Ski Links",
+          "area": "Mt.T (Tanigawadake)",
           "lifts": [
             {
-              "name": "Kamui Gondola",
+              "name": "Tanigawadake Ropeway",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #1",
+              "name": "Tenjin Touge Pair Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #2",
+              "name": "Tenjindaira Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #4",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #5",
+              "name": "Takakurayama Pair Lift #1",
               "status": "closed",
               "hours": "--:--"
             }
@@ -321,6 +361,46 @@
         }
       ]
     },
+    "kamui": {
+      "source": "https://www.kamui-skilinks.com/en/today/",
+      "areas": [
+        {
+          "area": "Kamui Ski Links",
+          "lifts": [
+            {
+              "name": "Kamui Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #4",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #5",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "kokusai": {
       "source": "https://www.sapporo-kokusai.jp/en/slopes/",
       "areas": [
@@ -351,49 +431,39 @@
         }
       ]
     },
-    "sahoro": {
-      "source": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
+    "appi": {
+      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
       "areas": [
         {
-          "area": "Tokachi Sahoro",
+          "area": "APPI Resort",
           "lifts": [
             {
-              "name": "Sahoro Gondola",
+              "name": "Appi Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "High-Speed Lift #1",
-              "status": "open",
-              "hours": "10:15–15:30"
-            },
-            {
-              "name": "High-Speed Lift #2",
+              "name": "Central Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #6",
-              "status": "open",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Pair Lift #6",
-              "status": "open",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Lift #7",
+              "name": "Central Lift #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #8",
+              "name": "Central Lift #3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sahoro Express",
+              "name": "Sailer Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Vista Quad",
               "status": "closed",
               "hours": "--:--"
             }
@@ -441,36 +511,6 @@
         }
       ]
     },
-    "mtt": {
-      "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
-      "areas": [
-        {
-          "area": "Mt.T (Tanigawadake)",
-          "lifts": [
-            {
-              "name": "Tanigawadake Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tenjin Touge Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tenjindaira Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Takakurayama Pair Lift #1",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "moiwa": {
       "source": "https://niseko-moiwa.jp/",
       "areas": [
@@ -491,166 +531,6 @@
               "name": "Pair Lift #2",
               "status": "open",
               "hours": "8:30–15:30"
-            }
-          ]
-        }
-      ]
-    },
-    "niseko": {
-      "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
-      "areas": [
-        {
-          "area": "Annupuri",
-          "lifts": [
-            {
-              "name": "Annupuri Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Dream Quad Lift #1",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Jumbo Quad #1",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Jumbo Pair #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jumbo Pair #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jumbo Pair #4",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Niseko Village",
-          "lifts": [
-            {
-              "name": "Niseko Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Upper Village Gondola",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Village Express",
-              "status": "open",
-              "hours": "8:45–16:00"
-            },
-            {
-              "name": "Community Chair",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Banzai Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shin Mori No Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Country Road Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Wonderland Chair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Grand Hirafu",
-          "lifts": [
-            {
-              "name": "Ace Gondola",
-              "status": "standby",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "King Gondola",
-              "status": "open",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Ace Family Quad Lift",
-              "status": "closed",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Ace Quad Lift #3",
-              "status": "open",
-              "hours": "8:40–15:30"
-            },
-            {
-              "name": "Ace Pair Lift #4",
-              "status": "closed",
-              "hours": "9:00–15:00"
-            },
-            {
-              "name": "King Sixpack Lift #3",
-              "status": "open",
-              "hours": "8:30–15:30"
-            },
-            {
-              "name": "King Single Lift #4",
-              "status": "closed",
-              "hours": "8:50–15:00"
-            },
-            {
-              "name": "King Holiday Pair Lift",
-              "status": "open",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Swinging Monkey",
-              "status": "open",
-              "hours": "8:40–15:30"
-            }
-          ]
-        },
-        {
-          "area": "Hanazono",
-          "lifts": [
-            {
-              "name": "Hanazono Symphony Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Hanazono Lift #1",
-              "status": "open",
-              "hours": "8:30–14:45"
-            },
-            {
-              "name": "Hanazono Lift #2",
-              "status": "open",
-              "hours": "8:40–15:15"
-            },
-            {
-              "name": "Hanazono Lift #3",
-              "status": "open",
-              "hours": "8:40–15:15"
             }
           ]
         }
@@ -824,41 +704,196 @@
         }
       ]
     },
-    "appi": {
-      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "suginohara": {
+      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
       "areas": [
         {
-          "area": "APPI Resort",
+          "area": "Myoko Suginohara",
           "lifts": [
             {
-              "name": "Appi Gondola",
+              "name": "Suginohara Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Central Quad",
+              "name": "Mitahara #2 High-Speed",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Central Lift #2",
+              "name": "Mitahara #3 High-Speed",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Central Lift #3",
+              "name": "Suginohara #1 Romance",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sailer Quad",
+              "name": "Suginohara #2 Romance",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "niseko": {
+      "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
+      "areas": [
+        {
+          "area": "Annupuri",
+          "lifts": [
+            {
+              "name": "Annupuri Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Vista Quad",
+              "name": "Dream Quad Lift #1",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Jumbo Quad #1",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Jumbo Pair #2",
               "status": "closed",
               "hours": "--:--"
+            },
+            {
+              "name": "Jumbo Pair #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Jumbo Pair #4",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Niseko Village",
+          "lifts": [
+            {
+              "name": "Niseko Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Upper Village Gondola",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Village Express",
+              "status": "open",
+              "hours": "8:45–16:00"
+            },
+            {
+              "name": "Community Chair",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Banzai Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shin Mori No Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Country Road Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Wonderland Chair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Grand Hirafu",
+          "lifts": [
+            {
+              "name": "Ace Gondola",
+              "status": "standby",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "King Gondola",
+              "status": "open",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Ace Family Quad Lift",
+              "status": "closed",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Ace Quad Lift #3",
+              "status": "open",
+              "hours": "8:40–15:30"
+            },
+            {
+              "name": "Ace Pair Lift #4",
+              "status": "closed",
+              "hours": "9:00–15:00"
+            },
+            {
+              "name": "King Sixpack Lift #3",
+              "status": "open",
+              "hours": "8:30–15:30"
+            },
+            {
+              "name": "King Single Lift #4",
+              "status": "closed",
+              "hours": "8:50–15:00"
+            },
+            {
+              "name": "King Holiday Pair Lift",
+              "status": "open",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Swinging Monkey",
+              "status": "open",
+              "hours": "8:40–15:30"
+            }
+          ]
+        },
+        {
+          "area": "Hanazono",
+          "lifts": [
+            {
+              "name": "Hanazono Symphony Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Hanazono Lift #1",
+              "status": "open",
+              "hours": "8:30–14:45"
+            },
+            {
+              "name": "Hanazono Lift #2",
+              "status": "open",
+              "hours": "8:40–15:15"
+            },
+            {
+              "name": "Hanazono Lift #3",
+              "status": "open",
+              "hours": "8:40–15:15"
             }
           ]
         }
@@ -934,6 +969,41 @@
         }
       ]
     },
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+      "areas": [
+        {
+          "area": "Lotte Arai Resort",
+          "lifts": [
+            {
+              "name": "Arai Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #1 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #2 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zendana Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kokenashi Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "madarao": {
       "source": "https://www.madarao.jp/ski",
       "areas": [
@@ -982,41 +1052,6 @@
             },
             {
               "name": "Lift #15",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
-      "areas": [
-        {
-          "area": "Lotte Arai Resort",
-          "lifts": [
-            {
-              "name": "Arai Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #1 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #2 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zendana Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kokenashi Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1432,41 +1467,6 @@
             },
             {
               "name": "Kumanoyu #4 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "suginohara": {
-      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
-      "areas": [
-        {
-          "area": "Myoko Suginohara",
-          "lifts": [
-            {
-              "name": "Suginohara Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #2 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #3 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #1 Romance",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #2 Romance",
               "status": "closed",
               "hours": "--:--"
             }
