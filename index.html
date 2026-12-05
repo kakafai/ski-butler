@@ -568,7 +568,7 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span>◆◆ 雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>減速</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span>◆◆ 雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>待機/慢行</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
@@ -2367,7 +2367,12 @@
                 source: 'openfreemap',
                 'source-layer': 'building',
                 minzoom: 11.5,
-                paint: { 'fill-opacity': 0 }
+                paint: {
+                  'fill-color': 'rgba(0,0,0,0)',
+                  'fill-outline-color': 'rgba(0,0,0,0)',
+                  'fill-antialias': false,
+                  'fill-opacity': 0
+                }
               },
               {
                 id: 'building-footprint',
@@ -3565,7 +3570,7 @@
         ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : ''}</div>`
         : `<div class="lift-mini-bar empty">${isEn ? 'Tap any lift on the map or list below to highlight its location' : '點擊圖上線條或下方任何一條纜車，即刻標示位置'}</div>`;
 
-      wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${W} ${H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${pistePaths}${liftSvg}</svg>${barHtml}`;
+      wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${W} ${H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${pistePaths}${liftSvg}</svg>${barHtml}`;
     }
 
     function renderLiftStatus() {
