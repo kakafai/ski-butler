@@ -1385,7 +1385,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205l`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205m`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -2687,7 +2687,7 @@
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#0f172a',
-                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 5.5, 4.2]
+                  'line-width': ['match', ['get', 'kind'], 'gondola', 5.5, 'carpet', 3.2, 4.2]
                 }
               },
               {
@@ -2697,13 +2697,17 @@
                 layout: { 'line-cap': 'butt', 'line-join': 'round' },
                 paint: {
                   'line-color': [
-                    'match', ['get', 'liveStatus'],
-                    'open', '#ea580c',
-                    'standby', '#15803d',
-                    'closed', '#64748b',
-                    '#94a3b8'
+                    'case',
+                    ['==', ['get', 'kind'], 'carpet'], '#38bdf8',
+                    [
+                      'match', ['get', 'liveStatus'],
+                      'open', '#ea580c',
+                      'standby', '#15803d',
+                      'closed', '#64748b',
+                      '#94a3b8'
+                    ]
                   ],
-                  'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 3.6, 2.6]
+                  'line-width': ['match', ['get', 'kind'], 'gondola', 3.6, 'carpet', 2.0, 2.6]
                 }
               },
               {
@@ -2738,6 +2742,7 @@
                 id: 'lift-stations',
                 type: 'circle',
                 source: 'ski-stations',
+                filter: ['!=', ['get', 'kind'], 'carpet'],
                 paint: {
                   'circle-radius': ['case', ['==', ['get', 'kind'], 'gondola'], 4.2, 3.0],
                   'circle-color': [
@@ -2757,7 +2762,7 @@
                 source: 'ski-stations',
                 minzoom: 12.8,
                 layout: {
-                  'icon-image': ['case', ['==', ['get', 'kind'], 'gondola'], 'station-gondola', 'station-chair'],
+                  'icon-image': ['match', ['get', 'kind'], 'gondola', 'station-gondola', 'carpet', 'station-carpet', 'station-chair'],
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 12.8, 0.36, 15.5, 0.56],
                   'icon-allow-overlap': false
                 }
@@ -2970,6 +2975,33 @@
             ctx.fillStyle = '#fb923c'; ctx.fillRect(22, 34, 20, 6);
             ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(27, 40); ctx.lineTo(27, 47); ctx.moveTo(37, 40); ctx.lineTo(37, 47); ctx.stroke();
           }), { pixelRatio: 2 });
+          pisteMapInstance.addImage('station-carpet', (() => {
+            const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+            const ctx = c.getContext('2d');
+            // Royal-blue rounded square badge matching ski resort magic-carpet signage
+            const x = 6, y = 6, w = 52, h = 52, r = 13;
+            ctx.beginPath();
+            ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+            ctx.fillStyle = '#1d4ed8'; ctx.fill();
+            ctx.lineWidth = 3; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+            // Conveyor belt / magic carpet track at bottom
+            ctx.fillStyle = 'rgba(191,219,254,0.38)';
+            ctx.beginPath(); ctx.moveTo(31, 41); ctx.lineTo(52, 41); ctx.lineTo(52, 50); ctx.lineTo(36, 50); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(12, 41); ctx.lineTo(52, 41); ctx.moveTo(12, 46); ctx.lineTo(35, 46); ctx.moveTo(12, 50); ctx.lineTo(52, 50); ctx.stroke();
+            // White skier standing on magic carpet with ski pole
+            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#ffffff'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.beginPath(); ctx.arc(31, 17.5, 3.6, 0, Math.PI * 2); ctx.fill();
+            ctx.lineWidth = 4.4;
+            ctx.beginPath(); ctx.moveTo(30, 23); ctx.lineTo(24.5, 30.5); ctx.lineTo(29.5, 37.5); ctx.lineTo(24.5, 45.5); ctx.stroke();
+            ctx.lineWidth = 3.2;
+            ctx.beginPath(); ctx.moveTo(29.5, 24.5); ctx.lineTo(35, 32.5); ctx.stroke();
+            ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(35, 32.5); ctx.lineTo(21, 39.5); ctx.stroke();
+            return ctx.getImageData(0, 0, 64, 64);
+          })(), { pixelRatio: 2 });
           pisteMapInstance.addImage('steep-icon', mkBadge('#dc2626', ctx => {
             ctx.lineWidth = 3.2;
             ctx.beginPath(); ctx.moveTo(19, 43); ctx.lineTo(45, 43); ctx.lineTo(45, 21); ctx.closePath(); ctx.stroke();
@@ -3110,7 +3142,9 @@
           const full = findClosestFeature(bundle && bundle.lifts && bundle.lifts.features, f.properties.name, lngLat) || f;
           const coords = full.geometry && full.geometry.coordinates;
           const lnm = full.properties.label || full.properties.name || f.properties.label || f.properties.name;
-          const isGond = (full.properties.kind || f.properties.kind) === 'gondola';
+          const lKind = full.properties.kind || f.properties.kind;
+          const isGond = lKind === 'gondola';
+          const isCarpet = lKind === 'carpet';
           const distKm = coords && coords.length >= 2 ? calcLineKm(coords) : 0;
           let riseM = null;
           if (coords && coords.length >= 2) {
@@ -3121,7 +3155,7 @@
             } catch {}
           }
           const nmLow = (lnm || '').toLowerCase();
-          const speed = isGond ? 5.0 : /(express|quad|six|6|high|hood|swift|detach)/.test(nmLow) ? 4.5 : /(pair|triple|t-bar|drag|platter|single|romance)/.test(nmLow) ? 2.3 : 3.5;
+          const speed = isCarpet ? 0.8 : isGond ? 5.0 : /(express|quad|six|6|high|hood|swift|detach)/.test(nmLow) ? 4.5 : /(pair|triple|t-bar|drag|platter|single|romance)/.test(nmLow) ? 2.3 : 3.5;
           const rideMin = distKm > 0.05 ? Math.max(1, Math.round((distKm * 1000) / speed / 60)) : null;
           const st = full.properties.liveStatus || f.properties.liveStatus || 'unknown';
           const stMap = {
@@ -3133,7 +3167,7 @@
           const pill = stInfo ? `<span style="font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:${stInfo.bg};color:${stInfo.col};">${isEn ? stInfo.en : stInfo.zh}</span>` : '';
           setSteepPin(null);
           setTapHighlight(full.geometry && full.geometry.type === 'LineString' ? full : null);
-          openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title">${liftTypeSvg(isGond)}<span>${lnm}</span>${pill}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="mic-stats cols-3"><div class="mic-stat"><div class="mic-stat-val">${distKm >= 0.05 ? distKm.toFixed(2) + ' km' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Length' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${riseM != null && riseM >= 10 ? '+' + riseM + ' m' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '爬升'}</div></div><div class="mic-stat"><div class="mic-stat-val">${rideMin != null ? '~' + rideMin + (isEn ? ' min' : ' 分鐘') : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Ride Time' : '估算車程'}</div></div></div>`);
+          openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title">${liftTypeSvg(isCarpet ? 'carpet' : isGond)}<span>${lnm}</span>${pill}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="mic-stats cols-3"><div class="mic-stat"><div class="mic-stat-val">${distKm >= 0.05 ? distKm.toFixed(2) + ' km' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Length' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${riseM != null && riseM >= 10 ? '+' + riseM + ' m' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '爬升'}</div></div><div class="mic-stat"><div class="mic-stat-val">${rideMin != null ? '~' + rideMin + (isEn ? ' min' : ' 分鐘') : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Ride Time' : '估算車程'}</div></div></div>`);
         };
 
         pisteMapInstance.on('click', 'gate-pins', e => {
@@ -3621,6 +3655,9 @@
     }
 
     function liftTypeSvg(isGond) {
+      if (isGond === 'carpet') {
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#1d4ed8" stroke="#e2e8f0" stroke-width="1.2"/><path d="M12 16h8.5v3.5h-6.5z" fill="#bfdbfe" opacity="0.4"/><path d="M4 16h16.5M4 18h8.5M4 19.5h16.5" stroke="#93c5fd" stroke-width="1" stroke-linecap="round"/><circle cx="11.5" cy="6.2" r="1.5" fill="#fff"/><path d="M11 8.5L9 11.8l2 2.7-2 3.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 9.2l2.3 3.2M13.3 12.4l-5.5 2.7" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+      }
       if (isGond) {
         return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;flex:0 0 auto;"><path d="M12 2v4m-4-4h8" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="7" width="15" height="13" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.7"/><rect x="7" y="9.5" width="10" height="5.5" rx="1.5" fill="#38bdf8" opacity="0.85"/><path d="M6 17.2h12" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg>`;
       }
