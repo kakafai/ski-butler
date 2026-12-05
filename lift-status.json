@@ -1276,7 +1276,7 @@
               "hours": "08:30-16:30"
             },
             {
-              "name": "Fis",
+              "name": "FIS",
               "status": "open",
               "hours": "08:30-16:30"
             },
@@ -1302,18 +1302,23 @@
             },
             {
               "name": "Saas Runzöl",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "08:30-16:30"
             },
             {
               "name": "Provulèr",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "08:30-16:30"
             },
             {
               "name": "Tschainas",
               "status": "closed",
               "hours": "--:--"
+            },
+            {
+              "name": "Ponylift Marguns",
+              "status": "open",
+              "hours": "08:30-16:30"
             }
           ]
         },
@@ -1337,8 +1342,8 @@
             },
             {
               "name": "Mandras",
-              "status": "closed",
-              "hours": "--:--"
+              "status": "open",
+              "hours": "08:30-16:30"
             },
             {
               "name": "Giand' Alva",
@@ -1349,6 +1354,11 @@
               "name": "Curtinella",
               "status": "open",
               "hours": "08:30-16:30"
+            },
+            {
+              "name": "Murtèl",
+              "status": "closed",
+              "hours": "--:--"
             },
             {
               "name": "Sils-Furtschellas",
