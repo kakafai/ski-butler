@@ -976,7 +976,73 @@
       "focusCoords": [
         142.78368,
         43.17484
-      ]
+      ],
+      "zonePoly": [
+        [
+          142.78352,
+          43.17455
+        ],
+        [
+          142.7828,
+          43.1751
+        ],
+        [
+          142.78375,
+          43.17899
+        ],
+        [
+          142.7856,
+          43.18231
+        ],
+        [
+          142.78848,
+          43.18525
+        ],
+        [
+          142.78953,
+          43.18527
+        ],
+        [
+          142.79024,
+          43.18471
+        ],
+        [
+          142.78942,
+          43.18117
+        ],
+        [
+          142.78759,
+          43.17785
+        ],
+        [
+          142.78456,
+          43.17458
+        ],
+        [
+          142.78352,
+          43.17455
+        ]
+      ],
+      "returnPath": [
+        [
+          142.78368,
+          43.17484
+        ],
+        [
+          142.78567,
+          43.17842
+        ],
+        [
+          142.78751,
+          43.18174
+        ],
+        [
+          142.78936,
+          43.18498
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 チャレンジコース, Challenge Course 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining チャレンジコース, Challenge Course piste back to lift"
     }
   ],
   "gates": {
@@ -999,7 +1065,73 @@
           "nameEn": "North Slope Ungroomed Powder & Glades",
           "elev": "1,030m",
           "noteZh": "佐幌北斜面非壓雪粉雪與疏林入口；勿越界線繩，建議戴頭盔。",
-          "noteEn": "North Slope ungroomed powder & glades; stay in-bounds, helmet advised."
+          "noteEn": "North Slope ungroomed powder & glades; stay in-bounds, helmet advised.",
+          "zonePoly": [
+            [
+              142.78352,
+              43.17455
+            ],
+            [
+              142.7828,
+              43.1751
+            ],
+            [
+              142.78375,
+              43.17899
+            ],
+            [
+              142.7856,
+              43.18231
+            ],
+            [
+              142.78848,
+              43.18525
+            ],
+            [
+              142.78953,
+              43.18527
+            ],
+            [
+              142.79024,
+              43.18471
+            ],
+            [
+              142.78942,
+              43.18117
+            ],
+            [
+              142.78759,
+              43.17785
+            ],
+            [
+              142.78456,
+              43.17458
+            ],
+            [
+              142.78352,
+              43.17455
+            ]
+          ],
+          "returnPath": [
+            [
+              142.78368,
+              43.17484
+            ],
+            [
+              142.78567,
+              43.17842
+            ],
+            [
+              142.78751,
+              43.18174
+            ],
+            [
+              142.78936,
+              43.18498
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 チャレンジコース, Challenge Course 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining チャレンジコース, Challenge Course piste back to lift"
         }
       }
     ]

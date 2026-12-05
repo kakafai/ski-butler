@@ -1254,7 +1254,73 @@
       "focusCoords": [
         140.96083,
         39.97786
-      ]
+      ],
+      "zonePoly": [
+        [
+          140.96042,
+          39.97784
+        ],
+        [
+          140.96078,
+          39.97855
+        ],
+        [
+          140.96451,
+          39.97945
+        ],
+        [
+          140.96839,
+          39.98153
+        ],
+        [
+          140.97381,
+          39.98265
+        ],
+        [
+          140.97458,
+          39.98217
+        ],
+        [
+          140.97461,
+          39.98141
+        ],
+        [
+          140.97037,
+          39.97891
+        ],
+        [
+          140.96585,
+          39.97661
+        ],
+        [
+          140.96088,
+          39.97717
+        ],
+        [
+          140.96042,
+          39.97784
+        ]
+      ],
+      "returnPath": [
+        [
+          140.96083,
+          39.97786
+        ],
+        [
+          140.96518,
+          39.97803
+        ],
+        [
+          140.96938,
+          39.98022
+        ],
+        [
+          140.97421,
+          39.98203
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 第2ザイラーA, Second Sailer A 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 第2ザイラーA, Second Sailer A piste back to lift"
     }
   ],
   "gates": {
@@ -1277,7 +1343,73 @@
           "nameEn": "APPI Official Tree Run Zones (Magic Forest / Attack)",
           "elev": "1,280m",
           "noteZh": "安比官方 5 大樹林區；必須於中心登記領臂章及戴頭盔。",
-          "noteEn": "5 official APPI tree zones; registration, armband & helmet required."
+          "noteEn": "5 official APPI tree zones; registration, armband & helmet required.",
+          "zonePoly": [
+            [
+              140.96042,
+              39.97784
+            ],
+            [
+              140.96078,
+              39.97855
+            ],
+            [
+              140.96451,
+              39.97945
+            ],
+            [
+              140.96839,
+              39.98153
+            ],
+            [
+              140.97381,
+              39.98265
+            ],
+            [
+              140.97458,
+              39.98217
+            ],
+            [
+              140.97461,
+              39.98141
+            ],
+            [
+              140.97037,
+              39.97891
+            ],
+            [
+              140.96585,
+              39.97661
+            ],
+            [
+              140.96088,
+              39.97717
+            ],
+            [
+              140.96042,
+              39.97784
+            ]
+          ],
+          "returnPath": [
+            [
+              140.96083,
+              39.97786
+            ],
+            [
+              140.96518,
+              39.97803
+            ],
+            [
+              140.96938,
+              39.98022
+            ],
+            [
+              140.97421,
+              39.98203
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 第2ザイラーA, Second Sailer A 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 第2ザイラーA, Second Sailer A piste back to lift"
         }
       }
     ]

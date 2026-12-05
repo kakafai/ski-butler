@@ -886,7 +886,73 @@
       "focusCoords": [
         141.1966,
         43.0755
-      ]
+      ],
+      "zonePoly": [
+        [
+          141.19639,
+          43.07522
+        ],
+        [
+          141.19588,
+          43.07579
+        ],
+        [
+          141.19633,
+          43.07786
+        ],
+        [
+          141.19728,
+          43.08035
+        ],
+        [
+          141.19977,
+          43.082
+        ],
+        [
+          141.2007,
+          43.08196
+        ],
+        [
+          141.20119,
+          43.08138
+        ],
+        [
+          141.2006,
+          43.07933
+        ],
+        [
+          141.19969,
+          43.0769
+        ],
+        [
+          141.19732,
+          43.07521
+        ],
+        [
+          141.19639,
+          43.07522
+        ]
+      ],
+      "returnPath": [
+        [
+          141.1966,
+          43.0755
+        ],
+        [
+          141.19801,
+          43.07738
+        ],
+        [
+          141.19894,
+          43.07984
+        ],
+        [
+          141.20048,
+          43.08169
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 北かべ, North Face 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 北かべ, North Face piste back to lift"
     },
     {
       "id": "teine-nature-zone",
@@ -906,7 +972,73 @@
       "focusCoords": [
         141.1995,
         43.0778
-      ]
+      ],
+      "zonePoly": [
+        [
+          141.19928,
+          43.07753
+        ],
+        [
+          141.1989,
+          43.07806
+        ],
+        [
+          141.19971,
+          43.08023
+        ],
+        [
+          141.20171,
+          43.08171
+        ],
+        [
+          141.20413,
+          43.08254
+        ],
+        [
+          141.20492,
+          43.08239
+        ],
+        [
+          141.20509,
+          43.0818
+        ],
+        [
+          141.20383,
+          43.08011
+        ],
+        [
+          141.20213,
+          43.07887
+        ],
+        [
+          141.2001,
+          43.07754
+        ],
+        [
+          141.19928,
+          43.07753
+        ]
+      ],
+      "returnPath": [
+        [
+          141.1995,
+          43.0778
+        ],
+        [
+          141.20092,
+          43.07955
+        ],
+        [
+          141.20277,
+          43.08091
+        ],
+        [
+          141.20461,
+          43.08217
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 パラダイス, Paradise 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining パラダイス, Paradise piste back to lift"
     }
   ],
   "gates": {
@@ -929,7 +1061,73 @@
           "nameEn": "Mt. Teine Summit BC Gate",
           "elev": "1,023m",
           "noteZh": "出界粉雪碗與深谷；出口複雜易困谷，須雪崩三寶與當地嚮導。",
-          "noteEn": "Backcountry bowls & gullies; tricky exits — avalanche gear & local guide strongly advised."
+          "noteEn": "Backcountry bowls & gullies; tricky exits — avalanche gear & local guide strongly advised.",
+          "zonePoly": [
+            [
+              141.19639,
+              43.07522
+            ],
+            [
+              141.19588,
+              43.07579
+            ],
+            [
+              141.19633,
+              43.07786
+            ],
+            [
+              141.19728,
+              43.08035
+            ],
+            [
+              141.19977,
+              43.082
+            ],
+            [
+              141.2007,
+              43.08196
+            ],
+            [
+              141.20119,
+              43.08138
+            ],
+            [
+              141.2006,
+              43.07933
+            ],
+            [
+              141.19969,
+              43.0769
+            ],
+            [
+              141.19732,
+              43.07521
+            ],
+            [
+              141.19639,
+              43.07522
+            ]
+          ],
+          "returnPath": [
+            [
+              141.1966,
+              43.0755
+            ],
+            [
+              141.19801,
+              43.07738
+            ],
+            [
+              141.19894,
+              43.07984
+            ],
+            [
+              141.20048,
+              43.08169
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 北かべ, North Face 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 北かべ, North Face piste back to lift"
         }
       },
       {
@@ -949,7 +1147,73 @@
           "nameEn": "Nature Zone (Official Tree Run)",
           "elev": "920m",
           "noteZh": "場內官方疏林非壓雪粉雪區，建議佩戴頭盔、初學者勿入。",
-          "noteEn": "Official in-bounds ungroomed tree run; helmet recommended, no beginners."
+          "noteEn": "Official in-bounds ungroomed tree run; helmet recommended, no beginners.",
+          "zonePoly": [
+            [
+              141.19928,
+              43.07753
+            ],
+            [
+              141.1989,
+              43.07806
+            ],
+            [
+              141.19971,
+              43.08023
+            ],
+            [
+              141.20171,
+              43.08171
+            ],
+            [
+              141.20413,
+              43.08254
+            ],
+            [
+              141.20492,
+              43.08239
+            ],
+            [
+              141.20509,
+              43.0818
+            ],
+            [
+              141.20383,
+              43.08011
+            ],
+            [
+              141.20213,
+              43.07887
+            ],
+            [
+              141.2001,
+              43.07754
+            ],
+            [
+              141.19928,
+              43.07753
+            ]
+          ],
+          "returnPath": [
+            [
+              141.1995,
+              43.0778
+            ],
+            [
+              141.20092,
+              43.07955
+            ],
+            [
+              141.20277,
+              43.08091
+            ],
+            [
+              141.20461,
+              43.08217
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 パラダイス, Paradise 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining パラダイス, Paradise piste back to lift"
         }
       }
     ]

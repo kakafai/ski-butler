@@ -1399,7 +1399,73 @@
       "focusCoords": [
         142.59733,
         43.07822
-      ]
+      ],
+      "zonePoly": [
+        [
+          142.59738,
+          43.07853
+        ],
+        [
+          142.59777,
+          43.07819
+        ],
+        [
+          142.59814,
+          43.07757
+        ],
+        [
+          142.5988,
+          43.07672
+        ],
+        [
+          142.59895,
+          43.07597
+        ],
+        [
+          142.59886,
+          43.07552
+        ],
+        [
+          142.59825,
+          43.07557
+        ],
+        [
+          142.59718,
+          43.07598
+        ],
+        [
+          142.59628,
+          43.07723
+        ],
+        [
+          142.59689,
+          43.07825
+        ],
+        [
+          142.59738,
+          43.07853
+        ]
+      ],
+      "returnPath": [
+        [
+          142.59733,
+          43.07822
+        ],
+        [
+          142.59721,
+          43.0774
+        ],
+        [
+          142.59799,
+          43.07635
+        ],
+        [
+          142.5986,
+          43.07577
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁下方壓雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining groomed piste back to lift"
     }
   ],
   "gates": {
@@ -1422,7 +1488,73 @@
           "nameEn": "Expert-Only Powder Area (Official Tree Zone)",
           "elev": "1,239m",
           "noteZh": "星野官方場內樹林粉雪區；必須於 Resort Center 登記領背心及戴頭盔。",
-          "noteEn": "Official in-bounds powder zone; mandatory Resort Center registration, bib & helmet."
+          "noteEn": "Official in-bounds powder zone; mandatory Resort Center registration, bib & helmet.",
+          "zonePoly": [
+            [
+              142.59738,
+              43.07853
+            ],
+            [
+              142.59777,
+              43.07819
+            ],
+            [
+              142.59814,
+              43.07757
+            ],
+            [
+              142.5988,
+              43.07672
+            ],
+            [
+              142.59895,
+              43.07597
+            ],
+            [
+              142.59886,
+              43.07552
+            ],
+            [
+              142.59825,
+              43.07557
+            ],
+            [
+              142.59718,
+              43.07598
+            ],
+            [
+              142.59628,
+              43.07723
+            ],
+            [
+              142.59689,
+              43.07825
+            ],
+            [
+              142.59738,
+              43.07853
+            ]
+          ],
+          "returnPath": [
+            [
+              142.59733,
+              43.07822
+            ],
+            [
+              142.59721,
+              43.0774
+            ],
+            [
+              142.59799,
+              43.07635
+            ],
+            [
+              142.5986,
+              43.07577
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁下方壓雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining groomed piste back to lift"
         }
       }
     ]

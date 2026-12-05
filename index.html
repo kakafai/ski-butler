@@ -2023,7 +2023,8 @@
 
       const noteHtml = note ? `<div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>` : '';
       const retHtml = retLbl ? `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#7dd3fc;font-size:11.5px;font-weight:700;line-height:1.38;">${retLbl}</div>` : '';
-      const warnHtml = (zonePoly || returnPath) ? `<div style="margin-top:5px;font-size:10.5px;color:#94a3b8;line-height:1.35;">${isEn ? '⚠ Reference zone only — obey Ski Patrol & Niseko Rules.' : '⚠ 僅供方向參考，實際開放與路線請以巡邏隊及 Niseko Rules 為準。'}</div>` : '';
+      const isNisekoArea = state.resortId === 'niseko' || state.resortId === 'moiwa';
+      const warnHtml = (zonePoly || returnPath) ? `<div style="margin-top:5px;font-size:10.5px;color:#94a3b8;line-height:1.35;">${isEn ? (isNisekoArea ? '⚠ Reference zone only — obey Ski Patrol & Niseko Rules.' : '⚠ Reference zone only — obey Ski Patrol & local resort rules.') : (isNisekoArea ? '⚠ 僅供方向參考，實際開放與路線請以巡邏隊及 Niseko Rules 為準。' : '⚠ 僅供方向參考，實際開放與路線請以當地巡邏隊及雪場安全守則為準。')}</div>` : '';
       setSteepPin(null); setTapHighlight(null);
       openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${nm}</span>${p.elev ? `<span style="color:#fbbf24;font-size:11px;">${p.elev}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${noteHtml}${retHtml}${warnHtml}`);
     }

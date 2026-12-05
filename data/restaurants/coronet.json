@@ -1,0 +1,155 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7468,
+          -44.9262
+        ]
+      },
+      "properties": {
+        "name": "Heidi's Hut",
+        "zone": "Rocky Gully",
+        "locationZh": "Rocky Gully T-Bar 吊椅山腳",
+        "locationEn": "Rocky Gully at bottom of T-Bar",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 90,
+        "mustEatZh": "柴火烤薄餅 · 瑞士芝士火鍋 (Fondue) · 熱紅酒 (Mulled Wine)",
+        "mustEatEn": "Wood-fired pizza · Cheese fondue · Mulled wine",
+        "commentZh": "Coronet Peak 最具歐陸高山木屋風情嘅隱世餐廳！隔離仲有 Heidi's Hot Tub 露天雪地熱水池可以一邊浸一邊望雪景。",
+        "commentEn": "Alpine chalet gem tucked at the bottom of Rocky Gully T-Bar serving wood-fired pizza, fondue, and mulled wine—right beside Heidi's Hot Tub.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7362,
+          -44.9267
+        ]
+      },
+      "properties": {
+        "name": "West End Eatery",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓內（Coronet Express 旁）",
+        "locationEn": "Base Building",
+        "hours": "10:00–16:00（熱食至 14:30）",
+        "hoursEn": "10:00–16:00 (Hot food until 14:30)",
+        "seats": 240,
+        "mustEatZh": "紐西蘭烤肉配薯菜 · 熱拉麵 · 豐盛高山早餐",
+        "mustEatEn": "Roasted meats & hearty sides · Hot ramen · Cooked breakfasts",
+        "commentZh": "雪場主力熱食飯堂，12:30–13:30 最繁忙，建議早少少或遲少少食避開排隊。",
+        "commentEn": "Main cafeteria-style eatery in the Base Building offering roast meats, hot ramen, fresh salads, and hearty sides.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7358,
+          -44.9265
+        ]
+      },
+      "properties": {
+        "name": "Coronet Grab & Go",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓底層",
+        "locationEn": "Base Building",
+        "hours": "10:00–16:30",
+        "hoursEn": "10:00–16:30",
+        "seats": 100,
+        "mustEatZh": "紐西蘭肉批 · 芝士漢堡 · 炸魚薯條 · 刈包 (Steamed Buns)",
+        "mustEatEn": "Kiwi pies · Burgers · Fish & chips · Steamed buns",
+        "commentZh": "主打極速補給，買完即走繼續衝雪道；全場無現金（可用 MyPass 或信用卡）。",
+        "commentEn": "Quick-service refuel stop in the base building for pies, burgers, fish & chips, and steamed buns. Cashless.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7366,
+          -44.9268
+        ]
+      },
+      "properties": {
+        "name": "ALTITUDE Bar",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓內",
+        "locationEn": "Base Building",
+        "hours": "10:00–16:30（夜滑日開至 21:00）",
+        "hoursEn": "10:00–16:30 (21:00 on Night Ski)",
+        "seats": 110,
+        "mustEatZh": "皇后鎮手工啤酒 · 中奧塔哥 Pinot Noir · 下酒小食",
+        "mustEatEn": "Local craft beer · Central Otago wines · Bar snacks",
+        "commentZh": "本地滑雪客聚腳點，星期三／五夜滑（Night Ski）時段開到晚上 9 點，全場氣氛超熱鬧！",
+        "commentEn": "The locals' watering hole inside the base building—stays open until 9pm on Night Ski evenings with craft beers and great vibes.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "bar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7376,
+          -44.9269
+        ]
+      },
+      "properties": {
+        "name": "The Sled Shed",
+        "zone": "Base Deck",
+        "locationZh": "主基地露台（Snow Play 玩雪區旁）",
+        "locationEn": "Base Deck (Snow Play Area)",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 40,
+        "mustEatZh": "自選配料金黃格仔餅 (Build-Your-Own Waffles) · 熱朱古力",
+        "mustEatEn": "Build-your-own waffles · Hot drinks",
+        "commentZh": "坐擁第一排雪道景嘅甜品小站，滑到下午茶時間食份熱格仔餅配藍莓忌廉超邪惡。",
+        "commentEn": "Slope-front waffle station on the deck—customise hot golden waffles with fresh toppings while soaking up the alpine air.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.7375,
+          -44.9215
+        ]
+      },
+      "properties": {
+        "name": "Aperol Ice Bar",
+        "zone": "Mid-Mountain",
+        "locationZh": "M1 雪道中段（Pumphouse Steeps 頂部）",
+        "locationEn": "Halfway down M1 at top of Pumphouse Steeps",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 50,
+        "mustEatZh": "Aperol Spritz + 熱烘芝士三文治套餐 (Toastie Deal) · 氣泡酒",
+        "mustEatEn": "Aperol Spritz & Toastie Deal · Craft beer & bubbles",
+        "commentZh": "半山腰必停打卡位！好天時俯瞰整個皇后鎮盆地全景，13:00–14:00 陽光最正。",
+        "commentEn": "Mid-mountain snow kiosk halfway down M1—famous for its Aperol Spritz & toastie deal with panoramic Wakatipu basin views.",
+        "sourceUrl": "https://www.coronetpeak.co.nz/mountain-info",
+        "category": "bar"
+      }
+    }
+  ]
+}

@@ -710,7 +710,73 @@
       "focusCoords": [
         138.27232,
         36.85012
-      ]
+      ],
+      "zonePoly": [
+        [
+          138.2722,
+          36.84982
+        ],
+        [
+          138.27173,
+          36.85027
+        ],
+        [
+          138.27189,
+          36.85244
+        ],
+        [
+          138.27452,
+          36.85399
+        ],
+        [
+          138.2769,
+          36.85422
+        ],
+        [
+          138.27752,
+          36.8539
+        ],
+        [
+          138.27742,
+          36.85332
+        ],
+        [
+          138.2759,
+          36.85213
+        ],
+        [
+          138.27403,
+          36.8511
+        ],
+        [
+          138.27291,
+          36.84997
+        ],
+        [
+          138.2722,
+          36.84982
+        ]
+      ],
+      "returnPath": [
+        [
+          138.27232,
+          36.85012
+        ],
+        [
+          138.27296,
+          36.85177
+        ],
+        [
+          138.27521,
+          36.85306
+        ],
+        [
+          138.27716,
+          36.85377
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 SAWA1 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining SAWA1 piste back to lift"
     },
     {
       "id": "madarao-river-line",
@@ -730,7 +796,73 @@
       "focusCoords": [
         138.2789,
         36.84323
-      ]
+      ],
+      "zonePoly": [
+        [
+          138.2786,
+          36.84303
+        ],
+        [
+          138.27853,
+          36.84359
+        ],
+        [
+          138.27993,
+          36.84524
+        ],
+        [
+          138.28154,
+          36.84664
+        ],
+        [
+          138.28343,
+          36.84718
+        ],
+        [
+          138.2841,
+          36.84702
+        ],
+        [
+          138.28417,
+          36.84646
+        ],
+        [
+          138.28332,
+          36.84518
+        ],
+        [
+          138.28169,
+          36.84376
+        ],
+        [
+          138.27927,
+          36.84287
+        ],
+        [
+          138.2786,
+          36.84303
+        ]
+      ],
+      "returnPath": [
+        [
+          138.2789,
+          36.84323
+        ],
+        [
+          138.28081,
+          36.8445
+        ],
+        [
+          138.28243,
+          36.84591
+        ],
+        [
+          138.2838,
+          36.84682
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 River Line 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining River Line piste back to lift"
     }
   ],
   "gates": {
@@ -753,7 +885,73 @@
           "nameEn": "SAWA Official Tree Run (Natural Halfpipe)",
           "elev": "1,280m",
           "noteZh": "斑尾招牌天然溝官方樹林區；建議戴頭盔及結伴滑行。",
-          "noteEn": "Iconic natural-halfpipe official tree zone; helmet & buddy advised."
+          "noteEn": "Iconic natural-halfpipe official tree zone; helmet & buddy advised.",
+          "zonePoly": [
+            [
+              138.2722,
+              36.84982
+            ],
+            [
+              138.27173,
+              36.85027
+            ],
+            [
+              138.27189,
+              36.85244
+            ],
+            [
+              138.27452,
+              36.85399
+            ],
+            [
+              138.2769,
+              36.85422
+            ],
+            [
+              138.27752,
+              36.8539
+            ],
+            [
+              138.27742,
+              36.85332
+            ],
+            [
+              138.2759,
+              36.85213
+            ],
+            [
+              138.27403,
+              36.8511
+            ],
+            [
+              138.27291,
+              36.84997
+            ],
+            [
+              138.2722,
+              36.84982
+            ]
+          ],
+          "returnPath": [
+            [
+              138.27232,
+              36.85012
+            ],
+            [
+              138.27296,
+              36.85177
+            ],
+            [
+              138.27521,
+              36.85306
+            ],
+            [
+              138.27716,
+              36.85377
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 SAWA1 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining SAWA1 piste back to lift"
         }
       },
       {
@@ -773,7 +971,73 @@
           "nameEn": "River Line & Powder Wave Tree Zones",
           "elev": "1,240m",
           "noteZh": "Super Quad 直達官方樹林粉雪區；注意樹洞並戴頭盔。",
-          "noteEn": "Super Quad-accessed official glades; wear helmet & watch tree wells."
+          "noteEn": "Super Quad-accessed official glades; wear helmet & watch tree wells.",
+          "zonePoly": [
+            [
+              138.2786,
+              36.84303
+            ],
+            [
+              138.27853,
+              36.84359
+            ],
+            [
+              138.27993,
+              36.84524
+            ],
+            [
+              138.28154,
+              36.84664
+            ],
+            [
+              138.28343,
+              36.84718
+            ],
+            [
+              138.2841,
+              36.84702
+            ],
+            [
+              138.28417,
+              36.84646
+            ],
+            [
+              138.28332,
+              36.84518
+            ],
+            [
+              138.28169,
+              36.84376
+            ],
+            [
+              138.27927,
+              36.84287
+            ],
+            [
+              138.2786,
+              36.84303
+            ]
+          ],
+          "returnPath": [
+            [
+              138.2789,
+              36.84323
+            ],
+            [
+              138.28081,
+              36.8445
+            ],
+            [
+              138.28243,
+              36.84591
+            ],
+            [
+              138.2838,
+              36.84682
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 River Line 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining River Line piste back to lift"
         }
       }
     ]

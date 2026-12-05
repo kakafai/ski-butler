@@ -1344,7 +1344,73 @@
       "focusCoords": [
         141.0267,
         43.05667
-      ]
+      ],
+      "zonePoly": [
+        [
+          141.02691,
+          43.05694
+        ],
+        [
+          141.02753,
+          43.05633
+        ],
+        [
+          141.02541,
+          43.05202
+        ],
+        [
+          141.01883,
+          43.04954
+        ],
+        [
+          141.01477,
+          43.05262
+        ],
+        [
+          141.01504,
+          43.05335
+        ],
+        [
+          141.01597,
+          43.05368
+        ],
+        [
+          141.01887,
+          43.05256
+        ],
+        [
+          141.02253,
+          43.05418
+        ],
+        [
+          141.02587,
+          43.05701
+        ],
+        [
+          141.02691,
+          43.05694
+        ]
+      ],
+      "returnPath": [
+        [
+          141.0267,
+          43.05667
+        ],
+        [
+          141.02397,
+          43.0531
+        ],
+        [
+          141.01885,
+          43.05105
+        ],
+        [
+          141.01537,
+          43.05315
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 朝里第2ーA, Asari Course 2-A 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 朝里第2ーA, Asari Course 2-A piste back to lift"
     },
     {
       "id": "kiroro-nagamine-gate",
@@ -1364,7 +1430,73 @@
       "focusCoords": [
         141.01937,
         43.07234
-      ]
+      ],
+      "zonePoly": [
+        [
+          141.0198,
+          43.07231
+        ],
+        [
+          141.01928,
+          43.07165
+        ],
+        [
+          141.01443,
+          43.07118
+        ],
+        [
+          141.01078,
+          43.0713
+        ],
+        [
+          141.00759,
+          43.07121
+        ],
+        [
+          141.00684,
+          43.07173
+        ],
+        [
+          141.00689,
+          43.07249
+        ],
+        [
+          141.01014,
+          43.07428
+        ],
+        [
+          141.01471,
+          43.07418
+        ],
+        [
+          141.01946,
+          43.07303
+        ],
+        [
+          141.0198,
+          43.07231
+        ]
+      ],
+      "returnPath": [
+        [
+          141.01937,
+          43.07234
+        ],
+        [
+          141.01457,
+          43.07268
+        ],
+        [
+          141.01046,
+          43.07279
+        ],
+        [
+          141.00724,
+          43.07185
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 長峰第2-Bコース, Nagamine Course 2-B 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 長峰第2-Bコース, Nagamine Course 2-B piste back to lift"
     },
     {
       "id": "kiroro-powder-ride",
@@ -1384,7 +1516,73 @@
       "focusCoords": [
         141.00491,
         43.06365
-      ]
+      ],
+      "zonePoly": [
+        [
+          141.00485,
+          43.06396
+        ],
+        [
+          141.00534,
+          43.0637
+        ],
+        [
+          141.00605,
+          43.06278
+        ],
+        [
+          141.00664,
+          43.06181
+        ],
+        [
+          141.00649,
+          43.06057
+        ],
+        [
+          141.00615,
+          43.06019
+        ],
+        [
+          141.00563,
+          43.06043
+        ],
+        [
+          141.00482,
+          43.06137
+        ],
+        [
+          141.00421,
+          43.06238
+        ],
+        [
+          141.00448,
+          43.0636
+        ],
+        [
+          141.00485,
+          43.06396
+        ]
+      ],
+      "returnPath": [
+        [
+          141.00491,
+          43.06365
+        ],
+        [
+          141.00513,
+          43.06258
+        ],
+        [
+          141.00573,
+          43.06159
+        ],
+        [
+          141.00606,
+          43.0605
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 Powder Ride 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining Powder Ride piste back to lift"
     },
     {
       "id": "kiroro-family-gate",
@@ -1404,7 +1602,73 @@
       "focusCoords": [
         140.9899,
         43.06482
-      ]
+      ],
+      "zonePoly": [
+        [
+          140.99013,
+          43.06455
+        ],
+        [
+          140.98931,
+          43.06455
+        ],
+        [
+          140.9872,
+          43.06591
+        ],
+        [
+          140.98621,
+          43.06791
+        ],
+        [
+          140.98617,
+          43.06997
+        ],
+        [
+          140.9867,
+          43.07043
+        ],
+        [
+          140.98749,
+          43.07029
+        ],
+        [
+          140.98909,
+          43.06863
+        ],
+        [
+          140.98994,
+          43.06687
+        ],
+        [
+          140.99049,
+          43.06509
+        ],
+        [
+          140.99013,
+          43.06455
+        ]
+      ],
+      "returnPath": [
+        [
+          140.9899,
+          43.06482
+        ],
+        [
+          140.98857,
+          43.06639
+        ],
+        [
+          140.98765,
+          43.06827
+        ],
+        [
+          140.98683,
+          43.07013
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 ゲートウェイコース, Gateway Course 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining ゲートウェイコース, Gateway Course piste back to lift"
     }
   ],
   "gates": {
@@ -1427,7 +1691,73 @@
           "nameEn": "Kiroro Asari Peak BC Gate",
           "elev": "1,180m",
           "noteZh": "朝里山頂出界閘口；須事前登記並攜帶雪崩三寶。",
-          "noteEn": "Asari Peak BC gate; registration & avalanche gear required."
+          "noteEn": "Asari Peak BC gate; registration & avalanche gear required.",
+          "zonePoly": [
+            [
+              141.02691,
+              43.05694
+            ],
+            [
+              141.02753,
+              43.05633
+            ],
+            [
+              141.02541,
+              43.05202
+            ],
+            [
+              141.01883,
+              43.04954
+            ],
+            [
+              141.01477,
+              43.05262
+            ],
+            [
+              141.01504,
+              43.05335
+            ],
+            [
+              141.01597,
+              43.05368
+            ],
+            [
+              141.01887,
+              43.05256
+            ],
+            [
+              141.02253,
+              43.05418
+            ],
+            [
+              141.02587,
+              43.05701
+            ],
+            [
+              141.02691,
+              43.05694
+            ]
+          ],
+          "returnPath": [
+            [
+              141.0267,
+              43.05667
+            ],
+            [
+              141.02397,
+              43.0531
+            ],
+            [
+              141.01885,
+              43.05105
+            ],
+            [
+              141.01537,
+              43.05315
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 朝里第2ーA, Asari Course 2-A 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 朝里第2ーA, Asari Course 2-A piste back to lift"
         }
       },
       {
@@ -1447,7 +1777,73 @@
           "nameEn": "Kiroro Nagamine Peak BC Exit",
           "elev": "1,060m",
           "noteZh": "長峰山頂出界閘口；須事前登記並帶雪崩三寶。",
-          "noteEn": "Nagamine summit BC exit; registration & avalanche kit required."
+          "noteEn": "Nagamine summit BC exit; registration & avalanche kit required.",
+          "zonePoly": [
+            [
+              141.0198,
+              43.07231
+            ],
+            [
+              141.01928,
+              43.07165
+            ],
+            [
+              141.01443,
+              43.07118
+            ],
+            [
+              141.01078,
+              43.0713
+            ],
+            [
+              141.00759,
+              43.07121
+            ],
+            [
+              141.00684,
+              43.07173
+            ],
+            [
+              141.00689,
+              43.07249
+            ],
+            [
+              141.01014,
+              43.07428
+            ],
+            [
+              141.01471,
+              43.07418
+            ],
+            [
+              141.01946,
+              43.07303
+            ],
+            [
+              141.0198,
+              43.07231
+            ]
+          ],
+          "returnPath": [
+            [
+              141.01937,
+              43.07234
+            ],
+            [
+              141.01457,
+              43.07268
+            ],
+            [
+              141.01046,
+              43.07279
+            ],
+            [
+              141.00724,
+              43.07185
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 長峰第2-Bコース, Nagamine Course 2-B 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining 長峰第2-Bコース, Nagamine Course 2-B piste back to lift"
         }
       },
       {
@@ -1467,7 +1863,73 @@
           "nameEn": "Powder Ride + 4 Official Tree Run Zones",
           "elev": "760m",
           "noteZh": "官方 5 大場內非壓雪樹林區；須於 Mountain Center 領臂章及戴頭盔。",
-          "noteEn": "5 sanctioned in-bounds tree zones; Mountain Club armband & helmet required."
+          "noteEn": "5 sanctioned in-bounds tree zones; Mountain Club armband & helmet required.",
+          "zonePoly": [
+            [
+              141.00485,
+              43.06396
+            ],
+            [
+              141.00534,
+              43.0637
+            ],
+            [
+              141.00605,
+              43.06278
+            ],
+            [
+              141.00664,
+              43.06181
+            ],
+            [
+              141.00649,
+              43.06057
+            ],
+            [
+              141.00615,
+              43.06019
+            ],
+            [
+              141.00563,
+              43.06043
+            ],
+            [
+              141.00482,
+              43.06137
+            ],
+            [
+              141.00421,
+              43.06238
+            ],
+            [
+              141.00448,
+              43.0636
+            ],
+            [
+              141.00485,
+              43.06396
+            ]
+          ],
+          "returnPath": [
+            [
+              141.00491,
+              43.06365
+            ],
+            [
+              141.00513,
+              43.06258
+            ],
+            [
+              141.00573,
+              43.06159
+            ],
+            [
+              141.00606,
+              43.0605
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 Powder Ride 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining Powder Ride piste back to lift"
         }
       },
       {
@@ -1487,7 +1949,73 @@
           "nameEn": "Family Lift BC Gate",
           "elev": "650m",
           "noteZh": "喜樂樂第 3 個官方 BC 閘口；貼皮登高深粉首選，須事前登記及帶雪崩三寶。",
-          "noteEn": "Kiroro's 3rd official BC gate; touring/avalanche kit & registration required."
+          "noteEn": "Kiroro's 3rd official BC gate; touring/avalanche kit & registration required.",
+          "zonePoly": [
+            [
+              140.99013,
+              43.06455
+            ],
+            [
+              140.98931,
+              43.06455
+            ],
+            [
+              140.9872,
+              43.06591
+            ],
+            [
+              140.98621,
+              43.06791
+            ],
+            [
+              140.98617,
+              43.06997
+            ],
+            [
+              140.9867,
+              43.07043
+            ],
+            [
+              140.98749,
+              43.07029
+            ],
+            [
+              140.98909,
+              43.06863
+            ],
+            [
+              140.98994,
+              43.06687
+            ],
+            [
+              140.99049,
+              43.06509
+            ],
+            [
+              140.99013,
+              43.06455
+            ]
+          ],
+          "returnPath": [
+            [
+              140.9899,
+              43.06482
+            ],
+            [
+              140.98857,
+              43.06639
+            ],
+            [
+              140.98765,
+              43.06827
+            ],
+            [
+              140.98683,
+              43.07013
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 ゲートウェイコース, Gateway Course 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining ゲートウェイコース, Gateway Course piste back to lift"
         }
       }
     ]

@@ -1,0 +1,205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9487,
+          -44.8722
+        ]
+      },
+      "properties": {
+        "name": "The Mezz",
+        "zone": "Base Area",
+        "locationZh": "Base Building 樓上（Base Café 正上方）",
+        "locationEn": "Upstairs above Base Café",
+        "hours": "07:30–16:00（三、五、日設晚市）",
+        "hoursEn": "07:30–16:00 (Evening Wed/Fri/Sun)",
+        "seats": 120,
+        "mustEatZh": "早午餐分享碟 · Cardrona Distillery 聯乘雞尾酒 · 紐西蘭本地時令菜",
+        "mustEatEn": "All-day sharing plates · Cardrona Distillery cocktails · Local seasonal menu",
+        "commentZh": "Cardrona 唯一提供枱面服務嘅高級餐廳，主打中奧塔哥本地食材配 Cardrona 酒廠特調，旺季建議網上訂座；全場無現金只收卡。",
+        "commentEn": "Cardrona's premium table-service dining upstairs with regional plates and Cardrona Distillery cocktails. Online bookings recommended; cashless.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9482,
+          -44.872
+        ]
+      },
+      "properties": {
+        "name": "Noodle Bar",
+        "zone": "Base Area",
+        "locationZh": "Base Area 零售店樓上",
+        "locationEn": "Upstairs from the Retail Store",
+        "hours": "08:00–16:00（二、六設晚市）",
+        "hoursEn": "08:00–16:00 (Evening Tue/Sat)",
+        "seats": 100,
+        "mustEatZh": "吉列豬扒咖喱飯 (Katsu Curry) · 亞洲風味湯麵 · 熱騰騰壽司卷",
+        "mustEatEn": "Katsu Curry · Asian-fusion noodle bowls · Fresh sushi rolls",
+        "commentZh": "香港／亞洲滑雪客最愛！出餐快、味道夠濃，滑完冷風食碗熱咖喱或湯麵極度治癒，窗邊仲望到雪道景。",
+        "commentEn": "Fast, vibrant Asian fusion with standout katsu curry and hot noodle bowls—a top refuel spot with great slope views.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9485,
+          -44.8723
+        ]
+      },
+      "properties": {
+        "name": "Base Café",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓底層（McDougall's 吊椅旁）",
+        "locationEn": "Downstairs in Main Base Building",
+        "hours": "08:00–16:30",
+        "hoursEn": "08:00–16:30",
+        "seats": 220,
+        "mustEatZh": "Sanga's 紐西蘭肉批 · 熱薯條 · 自家製三文治",
+        "mustEatEn": "Sanga's Pies · Hot chips · Homemade sandwiches & mountain meals",
+        "commentZh": "雪場最大型快餐補給站，全部採用可堆肥／可回收環保包裝，買完即食最省時間。",
+        "commentEn": "Main grab-and-go hub in the base building serving classic Kiwi Sanga's pies, hot chips, and mountain meals in compostable packaging.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.948,
+          -44.8724
+        ]
+      },
+      "properties": {
+        "name": "Base Bar",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓底層（Base Café 與租借部之間）",
+        "locationEn": "Downstairs between Base Café & Rentals",
+        "hours": "07:30–16:30",
+        "hoursEn": "07:30–16:30",
+        "seats": 80,
+        "mustEatZh": "全素食 Poke Bowl · 早餐 Bagel · 精品咖啡 & 果昔",
+        "mustEatEn": "Plant-based Poke Bowls · Breakfast bagels · Barista coffee & smoothies",
+        "commentZh": "全場 100% 素食健康輕食吧，朝早 7:30 開門搶頭啖雪前買杯 Flat White 同 Bagel 一流。",
+        "commentEn": "100% vegetarian/plant-based café opening early at 7:30am for barista coffee, breakfast bagels, smoothies, and lunch poke bowls.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9491,
+          -44.8721
+        ]
+      },
+      "properties": {
+        "name": "The Lounge",
+        "zone": "Base Area",
+        "locationZh": "Base Area 庭院對面（雪道旁露台）",
+        "locationEn": "Base Area, across the courtyard",
+        "hours": "08:00–16:30",
+        "hoursEn": "08:00–16:30",
+        "seats": 90,
+        "mustEatZh": "熱湯配酸種包 · 中奧塔哥紅白酒 · 紐西蘭手工啤酒",
+        "mustEatEn": "Hot soups · Central Otago wines · Local craft beer & cabinet treats",
+        "commentZh": "坐擁雪道旁開揚露台，一邊曬太陽一邊飲杯手工啤或 Flat White 睇人滑公園，Après-Ski 氣氛一流。",
+        "commentEn": "Relaxed slope-side deck to unwind with barista coffee, hot soup, Central Otago wine, or local craft beer.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "bar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9572,
+          -44.8624
+        ]
+      },
+      "properties": {
+        "name": "Captain's Pizzeria",
+        "zone": "Captain's Basin",
+        "locationZh": "Captain's Express 吊椅山腳（經 Shaun's Way / Highway 89 滑入）",
+        "locationEn": "Captain's Basin (ski-in via Shaun's Way / Highway 89)",
+        "hours": "09:30–15:30",
+        "hoursEn": "09:30–15:30",
+        "seats": 180,
+        "mustEatZh": "Cardrona 招牌薄餅 · 意粉 · Sanga's 肉批 · 凍啤",
+        "mustEatEn": "Cardrona-famous pizza · Pasta · Sanga's Pies · Full bar",
+        "commentZh": "1986 年開業至今嘅 Cardrona 地標！Ski-in/Ski-out 直入，好天坐戶外木平台曬住太陽食 Pizza 係南島滑雪必做清單。",
+        "commentEn": "A Cardrona icon since 1986—ski-in/ski-out pizzeria in Captain's Basin with unbeatable sun-deck views and famous pizzas.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.945,
+          -44.8646
+        ]
+      },
+      "properties": {
+        "name": "Vista Bar",
+        "zone": "Summit",
+        "locationZh": "McDougall's Chondola 山頂站旁",
+        "locationEn": "Top of McDougall's Chondola",
+        "hours": "10:30–15:00",
+        "hoursEn": "10:30–15:00",
+        "seats": 60,
+        "mustEatZh": "Mumm 香檳 · 濃郁朱古力熱飲 (Ganache Hot Chocolate) · 芝士拼盤",
+        "mustEatEn": "Mumm Champagne · Ganache hot chocolate · Cheese boards",
+        "commentZh": "落吊車即到嘅打卡熱點！坐懶人豆袋望住 Whakatipu 盆地全景，隔離就係著名嘅 Cardrona Swing 打卡韆鞦。",
+        "commentEn": "Iconic summit stop off McDougall's Chondola for Mumm champagne, rich hot chocolate, beanbags, and photos at the Cardrona Swing.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "bar"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.9632,
+          -44.8753
+        ]
+      },
+      "properties": {
+        "name": "Little Meg",
+        "zone": "Valley View",
+        "locationZh": "Valley View 吊椅及停車場旁",
+        "locationEn": "By Valley View Chairlift & Carpark",
+        "hours": "08:00–16:00",
+        "hoursEn": "08:00–16:00",
+        "seats": 40,
+        "mustEatZh": "熱辣辣 Toastie 烘多士 · 精品咖啡 · 冰凍生啤",
+        "mustEatEn": "Barista coffee · Toasted sandwiches · Ice-cold tap beers",
+        "commentZh": "本地人私藏小店！泊車喺 Valley View 嘅話，上山前買杯咖啡、收爐時飲杯冰啤完全唔使迫主基地。",
+        "commentEn": "Local favourite beside Valley View Chairlift—skip the base crowds for morning espresso, toasties, and slopeside après tap beers.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "cafe"
+      }
+    }
+  ]
+}

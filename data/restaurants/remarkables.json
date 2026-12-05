@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8151,
+          -45.0536
+        ]
+      },
+      "properties": {
+        "name": "The Remarkables Restaurant",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓（Sugar Bowl / Curvey Basin 山腳）",
+        "locationEn": "Main Base Building",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 260,
+        "mustEatZh": "高山漢堡 · 千層麵 · 烤豬肋骨 (Ribs) · 午市自助餐",
+        "mustEatEn": "Mountain burgers · Lasagne · Ribs & nachos · Lunch buffet",
+        "commentZh": "現代化大片落地玻璃基地大樓，戶外超大木露台曬太陽食飯正到爆，望住 Remarkables 鋸齒山峰食大餐。",
+        "commentEn": "Sit-down alpine dining in the modern base lodge serving burgers, lasagne, ribs, and a hearty lunch buffet with iconic mountain views.",
+        "sourceUrl": "https://www.theremarkables.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8147,
+          -45.0539
+        ]
+      },
+      "properties": {
+        "name": "The Remarkables Café",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓",
+        "locationEn": "Main Base Building",
+        "hours": "08:00–16:30",
+        "hoursEn": "08:00–16:30",
+        "seats": 160,
+        "mustEatZh": "紐西蘭肉批 · 炸魚薯條 · 熱湯 · 沙律及新鮮三文治",
+        "mustEatEn": "Hot pies · Fish & chips · Gourmet rolls & salads",
+        "commentZh": "快餐 Grab & Go 區域，由早上 8 點開到收山，最啱唔想花時間等位嘅衝粉雪玩家。",
+        "commentEn": "Fast Grab & Go counter in the base building with hot pies, fish & chips, fries, fresh rolls, and salads.",
+        "sourceUrl": "https://www.theremarkables.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8154,
+          -45.0534
+        ]
+      },
+      "properties": {
+        "name": "Rastusburn Coffee Bar",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓入口旁",
+        "locationEn": "Main Base Building",
+        "hours": "08:00–16:30",
+        "hoursEn": "08:00–16:30",
+        "seats": 60,
+        "mustEatZh": "紐西蘭精品 Flat White · 烘焙鬆餅 · 本地手工啤及紅白酒",
+        "mustEatEn": "Barista espresso · Muffins & cabinet snacks · Beer & wine",
+        "commentZh": "上山第一站提神咖啡吧，亦持有酒牌，收爐前坐喺火爐邊飲返杯一流。",
+        "commentEn": "Licensed barista bar in the base building for morning espresso fixes, sweet slices, and afternoon wine or beer by the fireplace.",
+        "sourceUrl": "https://www.theremarkables.co.nz/mountain-info",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8183,
+          -45.0588
+        ]
+      },
+      "properties": {
+        "name": "Aperol Ice Bar",
+        "zone": "Curvey Basin",
+        "locationZh": "Curvey Basin 吊椅中段雪道旁",
+        "locationEn": "Halfway down Curvey Basin Chairlift",
+        "hours": "11:00–15:00",
+        "hoursEn": "11:00–15:00",
+        "seats": 50,
+        "mustEatZh": "Aperol Spritz · 熱紅酒 (Mulled Wine) · 熱烘芝士三文治 (Toastie)",
+        "mustEatEn": "Aperol Spritz · Mulled wine · Hot toasties",
+        "commentZh": "Remarkables 最受歡迎嘅半山戶外雪吧！滑完 Shadow Basin 或 Curvey Basin 順路停低打卡曬太陽，俯瞰瓦卡蒂普湖盆地。",
+        "commentEn": "Piste-side snow bar halfway down Curvey Basin—the ultimate sunny-day pit stop for an Aperol Spritz, toastie, and Wakatipu views.",
+        "sourceUrl": "https://www.theremarkables.co.nz/mountain-info",
+        "category": "bar"
+      }
+    }
+  ]
+}

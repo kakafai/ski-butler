@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.5398,
+          -43.495
+        ]
+      },
+      "properties": {
+        "name": "Ōpuke Kai Restaurant",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓（原 Huber's Hut，Summit Six 吊椅山腳）",
+        "locationEn": "Main Base Building (formerly Huber's Hut)",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 120,
+        "mustEatZh": "高山單點熱餐 · 自家製濃湯 · 意粉 · 熱紅酒 (Mulled Wine)",
+        "mustEatEn": "À la carte alpine dining · Homemade soups · Pasta · Mulled wine",
+        "commentZh": "坎特伯雷地區唯一山上單點餐廳！室內有熊熊壁爐，二樓設有梳化休憩區，落大雪時入嚟歎杯熱紅酒最舒服。",
+        "commentEn": "Canterbury's only on-mountain à la carte dining—cosy alpine décor with a roaring fireplace, upstairs couches, and sunny deck.",
+        "sourceUrl": "https://www.mthutt.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.5394,
+          -43.4947
+        ]
+      },
+      "properties": {
+        "name": "Sky High Café",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓主層",
+        "locationEn": "Main Base Building",
+        "hours": "09:00–15:30（熱食至 14:30）",
+        "hoursEn": "09:00–15:30 (Hot food until 14:30)",
+        "seats": 260,
+        "mustEatZh": "招牌芝士漢堡 (Cheeseburger) · 薄餅 · 炸魚薯條 · 熱薯條",
+        "mustEatEn": "Signature cheeseburgers · Pizza · Fish & chips · Hot fries",
+        "commentZh": "Mt Hutt 最大型自助餐廳兼超大陽光露台；溫馨提示：露台出名多野生啄羊鸚鵡 (Kea)，食薯條記得睇實唔好比佢哋偷食！",
+        "commentEn": "Main base cafeteria famous for cheeseburgers and huge sun terrace—watch your fries and gloves around the cheeky alpine Kea parrots!",
+        "sourceUrl": "https://www.mthutt.co.nz/mountain-info",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.5401,
+          -43.4952
+        ]
+      },
+      "properties": {
+        "name": "Sixteen10 Espresso Bar",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓（海拔 1,610m 入口層）",
+        "locationEn": "Main Base Building (1,610m base)",
+        "hours": "08:30–16:00",
+        "hoursEn": "08:30–16:00",
+        "seats": 60,
+        "mustEatZh": "精品咖啡 · 意式壓烤三文治 (Paninis) · 棉花糖熱朱古力",
+        "mustEatEn": "Barista coffee · Hot paninis · Hot chocolate with marshmallows",
+        "commentZh": "以基地海拔 1,610m 命名嘅咖啡吧，8:30 開門最啱一早搶 First Tracks 前買杯熱飲同 Panini。",
+        "commentEn": "Named after Mt Hutt's 1,610m base elevation—serving barista coffee, warm paninis, and marshmallow hot chocolates from 8:30am.",
+        "sourceUrl": "https://www.mthutt.co.nz/mountain-info",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          171.5356,
+          -43.4896
+        ]
+      },
+      "properties": {
+        "name": "Mid-Mountain Ice Bar",
+        "zone": "Mid-Mountain",
+        "locationZh": "Highway 72 與 Broadway 雪道交界（Summit Six 中段）",
+        "locationEn": "Top of Highway 72 & Broadway runs",
+        "hours": "10:30–15:00（視天氣開放）",
+        "hoursEn": "10:30–15:00 (Weather permitting)",
+        "seats": 45,
+        "mustEatZh": "Aperol Spritz · 冰凍啤酒 · 輕食小點",
+        "mustEatEn": "Aperol Spritz · Cold beer · Light alpine snacks",
+        "commentZh": "好天限定嘅半山戶外雪吧，坐擁坎特伯雷平原開揚景色，滑完山頂六人高速吊椅必停一轉。",
+        "commentEn": "Fair-weather mid-mountain snow bar above Highway 72 & Broadway with sweeping Canterbury Plains views and refreshing drinks.",
+        "sourceUrl": "https://www.mthutt.co.nz/mountain-info",
+        "category": "bar"
+      }
+    }
+  ]
+}

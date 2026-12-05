@@ -1412,7 +1412,73 @@
       "focusCoords": [
         140.42622,
         38.15485
-      ]
+      ],
+      "zonePoly": [
+        [
+          140.42643,
+          38.15458
+        ],
+        [
+          140.42583,
+          38.15466
+        ],
+        [
+          140.42465,
+          38.15537
+        ],
+        [
+          140.42387,
+          38.15679
+        ],
+        [
+          140.42312,
+          38.158
+        ],
+        [
+          140.42317,
+          38.15848
+        ],
+        [
+          140.42378,
+          38.1585
+        ],
+        [
+          140.42555,
+          38.15765
+        ],
+        [
+          140.42643,
+          38.15607
+        ],
+        [
+          140.42661,
+          38.15504
+        ],
+        [
+          140.42643,
+          38.15458
+        ]
+      ],
+      "returnPath": [
+        [
+          140.42622,
+          38.15485
+        ],
+        [
+          140.42554,
+          38.15572
+        ],
+        [
+          140.42471,
+          38.15722
+        ],
+        [
+          140.42345,
+          38.15825
+        ]
+      ],
+      "returnZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 セーラーコース, Sailor Course 雪道返回纜車站",
+      "returnEn": "↩ Suggested line: Drop from entry through powder zone, rejoining セーラーコース, Sailor Course piste back to lift"
     }
   ],
   "gates": {
@@ -1435,7 +1501,73 @@
           "nameEn": "Jizo Summit Snow Monsters (Wind & Whiteout Point)",
           "elev": "1,661m",
           "noteZh": "藏王山頂高風白矇點；嚴禁越繩離道，務必配戴增光鏡片。",
-          "noteEn": "High-wind whiteout summit; stay strictly inside poles with low-light lens."
+          "noteEn": "High-wind whiteout summit; stay strictly inside poles with low-light lens.",
+          "zonePoly": [
+            [
+              140.42643,
+              38.15458
+            ],
+            [
+              140.42583,
+              38.15466
+            ],
+            [
+              140.42465,
+              38.15537
+            ],
+            [
+              140.42387,
+              38.15679
+            ],
+            [
+              140.42312,
+              38.158
+            ],
+            [
+              140.42317,
+              38.15848
+            ],
+            [
+              140.42378,
+              38.1585
+            ],
+            [
+              140.42555,
+              38.15765
+            ],
+            [
+              140.42643,
+              38.15607
+            ],
+            [
+              140.42661,
+              38.15504
+            ],
+            [
+              140.42643,
+              38.15458
+            ]
+          ],
+          "returnPath": [
+            [
+              140.42622,
+              38.15485
+            ],
+            [
+              140.42554,
+              38.15572
+            ],
+            [
+              140.42471,
+              38.15722
+            ],
+            [
+              140.42345,
+              38.15825
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由閘口／入口滑入粉雪區，接駁 セーラーコース, Sailor Course 雪道返回纜車站",
+          "returnLabelEn": "↩ Suggested line: Drop from entry through powder zone, rejoining セーラーコース, Sailor Course piste back to lift"
         }
       }
     ]

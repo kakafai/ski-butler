@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8829,
+          -44.6289
+        ]
+      },
+      "properties": {
+        "name": "The View",
+        "zone": "Home Basin Summit",
+        "locationZh": "Home Basin Express 吊椅山頂站",
+        "locationEn": "Top of Home Basin Express",
+        "hours": "10:30–15:00（視天氣開放）",
+        "hoursEn": "10:30–15:00 (Weather permitting)",
+        "seats": 90,
+        "mustEatZh": "新鮮出爐薄餅 · 熱薯條 · 瓦納卡本地手工啤酒",
+        "mustEatEn": "Fresh pizza · Hot chips · Local Wānaka craft beers",
+        "commentZh": "號稱全紐西蘭景觀最震撼嘅雪場餐廳！居高臨下直望 Lake Wānaka 同南阿爾卑斯山脈，好天必到打卡。",
+        "commentEn": "Arguably the best mountain café view in New Zealand—panoramic vistas over Lake Wānaka with fresh pizza, hot chips, and craft beer.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8961,
+          -44.6325
+        ]
+      },
+      "properties": {
+        "name": "TC Café",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓（Home Basin Express 山腳）",
+        "locationEn": "Main Base Building",
+        "hours": "08:00–16:00",
+        "hoursEn": "08:00–16:00",
+        "seats": 200,
+        "mustEatZh": "紐西蘭人氣肉批配薯條 · 新鮮捲餅 (Wraps) · 高山熱餐",
+        "mustEatEn": "Crowd-favourite Kiwi pies & fries · Fresh wraps · Mountain meals",
+        "commentZh": "快速補充能量主餐廳，滑完 Saddle Basin 陡坡落返山腳最啱醫肚；全場無現金及無垃圾桶（環保可堆肥包裝）。",
+        "commentEn": "Swift, hearty base-building refuel spot for Kiwi pies, fries, fresh wraps, and hot mountain meals. Cashless & landfill-free.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          168.8965,
+          -44.6324
+        ]
+      },
+      "properties": {
+        "name": "TC Bar",
+        "zone": "Base Area",
+        "locationZh": "主基地大樓（鄰近 Nice 'n' Easy 拖牽窗台）",
+        "locationEn": "Main Base Building",
+        "hours": "11:00–16:00",
+        "hoursEn": "11:00–16:00",
+        "seats": 80,
+        "mustEatZh": "夏威夷魚生飯 (Poke Bowl) · 紐西蘭鮮果雪糕 (Real Fruit Ice Cream) · 手工啤",
+        "mustEatEn": "Poke bowls · Real fruit ice cream · Bar snacks & local craft beer",
+        "commentZh": "Treble Cone 收爐 Après-Ski 必去！必試紐西蘭特色鮮果雪糕同本地釀造手工啤酒。",
+        "commentEn": "Slope-side après bar in the base building serving poke bowls, classic NZ real fruit ice cream, bar snacks, and local craft beers.",
+        "sourceUrl": "https://cardrona-treblecone.com/mountains/cafes-restaurants",
+        "category": "bar"
+      }
+    }
+  ]
+}
