@@ -338,6 +338,7 @@
     .lift-swatch.open { background: repeating-linear-gradient(90deg, #ea580c 0 4px, #fdba74 4px 8px); }
     .lift-swatch.standby { background: repeating-linear-gradient(90deg, #15803d 0 4px, #bef264 4px 8px); }
     .lift-swatch.closed { background: #64748b; }
+    .lift-swatch.db { background: repeating-linear-gradient(90deg, #09090b 0 4px, #ffffff 4px 7px); border: 1px solid rgba(255,255,255,0.7); }
     .rest-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; border: 1.5px solid #ffffff; }
     .rest-list { display: flex; flex-direction: column; gap: 9px; }
     .rest-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 12px; cursor: pointer; transition: border-color 0.15s ease; }
@@ -568,7 +569,7 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span>◆◆ 雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>待機/慢行</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span class="leg-item"><span class="lift-swatch db"></span>雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>待機/慢行</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
@@ -2564,7 +2565,7 @@
                 id: 'piste-lines',
                 type: 'line',
                 source: 'ski-pistes',
-                filter: ['!=', ['get', 'level'], 'orange'],
+                filter: ['all', ['!=', ['get', 'level'], 'orange'], ['!=', ['get', 'level'], 'double_black']],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': [
@@ -2572,26 +2573,21 @@
                     'green', '#16a34a',
                     'red', '#dc2626',
                     'black', '#111827',
-                    'double_black', '#09090b',
                     '#16a34a'
                   ],
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'level'], 'double_black'], 2.6, 2.0], 15, ['case', ['==', ['get', 'level'], 'double_black'], 4.8, 3.8]]
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.0, 15, 3.8]
                 }
               },
               {
-                id: 'piste-double-black-diamonds',
-                type: 'symbol',
+                id: 'piste-double-black-line',
+                type: 'line',
                 source: 'ski-pistes',
                 filter: ['==', ['get', 'level'], 'double_black'],
-                minzoom: 11.8,
-                layout: {
-                  'symbol-placement': 'line',
-                  'symbol-spacing': 155,
-                  'icon-image': 'double-black-icon',
-                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.8, 0.42, 13.8, 0.62, 15.5, 0.80],
-                  'icon-rotation-alignment': 'viewport',
-                  'icon-allow-overlap': true,
-                  'icon-ignore-placement': true
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#09090b',
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.4, 15, 4.4],
+                  'line-dasharray': [1.8, 1.4]
                 }
               },
               {
@@ -2946,20 +2942,6 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText('P', 32, 34);
           }), { pixelRatio: 2 });
-          {
-            const cv = document.createElement('canvas'); cv.width = 64; cv.height = 36;
-            const c = cv.getContext('2d');
-            const drawDia = (cx, cy, rx, ry) => {
-              c.beginPath();
-              c.moveTo(cx, cy - ry); c.lineTo(cx + rx, cy); c.lineTo(cx, cy + ry); c.lineTo(cx - rx, cy);
-              c.closePath();
-              c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = '#ffffff'; c.stroke();
-              c.fillStyle = '#09090b'; c.fill();
-            };
-            drawDia(19, 18, 12, 13);
-            drawDia(45, 18, 12, 13);
-            pisteMapInstance.addImage('double-black-icon', c.getImageData(0, 0, 64, 36), { pixelRatio: 2 });
-          }
           pisteMapInstance.addImage('station-gondola', mkBadge('#0f172a', ctx => {
             ctx.lineWidth = 2.8;
             ctx.beginPath(); ctx.moveTo(32, 13); ctx.lineTo(32, 21); ctx.moveTo(23, 13); ctx.lineTo(41, 13); ctx.stroke();
