@@ -1433,7 +1433,7 @@
       const preNorm = s => {
         let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
         if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
-        return t.toLowerCase()
+        return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
           .replace(/羊蹄|yotei/g, 'west')
           .replace(/サホロ/g, 'sahoro ')
           .replace(/ペアリフト|ペア/g, ' pair ')
@@ -1511,7 +1511,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z4`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z6`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -3925,7 +3925,7 @@
       const preNorm = s => {
         let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
         if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
-        return t.toLowerCase()
+        return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
           .replace(/羊蹄|yotei/g, 'west').replace(/サホロ/g, 'sahoro ').replace(/ペアリフト|ペア/g, ' pair ')
           .replace(/ゴンドラ/g, ' gondola ').replace(/ロープウェ[イー]?/g, ' ropeway ').replace(/エ[クキ]スプレス/g, ' express ')
           .replace(/\bace family quad #?1\b/g, 'ace family quad').replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
