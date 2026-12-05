@@ -1538,19 +1538,28 @@
       return 'unknown';
     }
 
+    const pisteGeoInFlight = {};
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
-      try {
-        const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z9`);
-        if (staticRes.ok) {
-          const bundle = await staticRes.json();
-          if (bundle && bundle.pistes && bundle.lifts) {
-            pisteGeoCache[r.id] = bundle;
-            return bundle;
+      if (pisteGeoInFlight[r.id]) return pisteGeoInFlight[r.id];
+      const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
+      const p = (async () => {
+        try {
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z10`);
+          if (staticRes.ok) {
+            const bundle = await staticRes.json();
+            if (bundle && bundle.pistes && bundle.lifts) {
+              pisteGeoCache[r.id] = bundle;
+              return bundle;
+            }
           }
-        }
-      } catch {}
+        } catch {}
+        return null;
+      })();
+      pisteGeoInFlight[r.id] = p;
+      const staticBundle = await p;
+      delete pisteGeoInFlight[r.id];
+      if (staticBundle) return staticBundle;
       const dLat = 0.042, dLon = 0.056;
       const bbox = `${(r.lat - dLat).toFixed(4)},${(r.lon - dLon).toFixed(4)},${(r.lat + dLat).toFixed(4)},${(r.lon + dLon).toFixed(4)}`;
       const query = `[out:json][timeout:18];(way["piste:type"="downhill"](${bbox});way["aerialway"~"^(gondola|cable_car|chair_lift|mixed_lift|drag_lift|t-bar|j-bar|platter)$"](${bbox}););out body;>;out skel qt;`;
@@ -3978,7 +3987,7 @@
 
     async function ensureLiftVectorsAndRender() {
       const r = getResort();
-      if (!pisteGeoCache[r.id] && r.country === 'JP') await fetchResortSkiVectors(r);
+      if (!pisteGeoCache[r.id]) await fetchResortSkiVectors(r);
       if (getResort().id === r.id) renderLiftStatus();
     }
 
@@ -4093,15 +4102,10 @@
       }, 120);
     }
 
-    function renderLiftMiniMap(r, bundle, liftItems) {
-      const wrap = document.getElementById('liftMiniMapWrap');
-      if (!wrap) return;
-      if (!bundle || !bundle.lifts || !bundle.lifts.features || !bundle.lifts.features.length) {
-        wrap.style.display = 'none';
-        return;
-      }
-      wrap.style.display = 'block';
-      const isEn = state.lang === 'en';
+    const liftMiniCache = {};
+    function getLiftMiniBase(r, bundle) {
+      const cached = liftMiniCache[r.id];
+      if (cached && cached.bundle === bundle) return cached;
       const bearingRad = (calcUphillBearing(r, bundle) || 0) * Math.PI / 180;
       const cosLat = Math.cos(r.lat * Math.PI / 180);
       const cosB = Math.cos(bearingRad), sinB = Math.sin(bearingRad);
@@ -4130,31 +4134,77 @@
       const spanX = Math.max(1e-5, maxX - minX), spanY = Math.max(1e-5, maxY - minY);
       const sc = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
       const ox = (W - spanX * sc) / 2, oy = (H - spanY * sc) / 2;
-      const toSvg = pt => {
+      const toXY = pt => {
         const [x, y] = proj(pt);
-        return `${(ox + (x - minX) * sc).toFixed(1)},${(oy + (y - minY) * sc).toFixed(1)}`;
+        return [ox + (x - minX) * sc, oy + (y - minY) * sc];
       };
-      const pistePaths = (bundle.pistes && bundle.pistes.features || []).map(f => {
+      // Merge all background pistes into ONE lightweight SVG <path> with 1.8px vertex decimation
+      const dParts = [];
+      (bundle.pistes && bundle.pistes.features || []).forEach(f => {
+        const raw = f.geometry.coordinates || [];
+        let started = false, lx = 0, ly = 0;
+        for (let i = 0; i < raw.length; i++) {
+          if (!inMiniZone(raw[i])) continue;
+          const [sx, sy] = toXY(raw[i]);
+          if (!started) {
+            dParts.push(`M${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            lx = sx; ly = sy; started = true;
+          } else if (i === raw.length - 1 || Math.hypot(sx - lx, sy - ly) >= 1.8) {
+            dParts.push(`L${sx.toFixed(1)} ${sy.toFixed(1)}`);
+            lx = sx; ly = sy;
+          }
+        }
+      });
+      const pistePathSvg = dParts.length
+        ? `<path d="${dParts.join('')}" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1.2" stroke-linecap="round"/>`
+        : '';
+      // Precompute lift SVG geometry once per resort
+      const liftGeoms = bundle.lifts.features.map(f => {
         const pts = (f.geometry.coordinates || []).filter(inMiniZone);
-        if (pts.length < 2) return '';
-        return `<polyline points="${pts.map(toSvg).join(' ')}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-linecap="round"/>`;
-      }).join('');
+        if (pts.length < 2) return null;
+        const xy = pts.map(toXY);
+        const pStr = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        return {
+          feat: f,
+          pStr,
+          x1: xy[0][0].toFixed(1),
+          y1: xy[0][1].toFixed(1),
+          x2: xy[xy.length - 1][0].toFixed(1),
+          y2: xy[xy.length - 1][1].toFixed(1)
+        };
+      }).filter(Boolean);
+      const res = { bundle, W, H, pistePathSvg, liftGeoms };
+      liftMiniCache[r.id] = res;
+      return res;
+    }
 
+    function renderLiftMiniMap(r, bundle, liftItems) {
+      const wrap = document.getElementById('liftMiniMapWrap');
+      if (!wrap) return;
+      const isEn = state.lang === 'en';
+      if (!bundle) {
+        wrap.style.display = 'block';
+        wrap.innerHTML = `<div class="lift-mini-bar empty">${isEn ? 'Loading lift map…' : '正在載入纜車路線圖…'}</div>`;
+        if (!pisteGeoInFlight[r.id]) ensureLiftVectorsAndRender();
+        return;
+      }
+      if (!bundle.lifts || !bundle.lifts.features || !bundle.lifts.features.length) {
+        wrap.style.display = 'none';
+        return;
+      }
+      wrap.style.display = 'block';
+      const base = getLiftMiniBase(r, bundle);
       const featToItem = new Map();
       liftItems.forEach(it => { if (it.feat) featToItem.set(it.feat, it); });
-      const liftSvg = bundle.lifts.features.map(f => {
-        const pts = (f.geometry.coordinates || []).filter(inMiniZone);
-        if (pts.length < 2) return '';
+      const liftSvg = base.liftGeoms.map(g => {
+        const f = g.feat;
         const it = featToItem.get(f);
         const st = it ? it.st : matchLiveLiftStatus(f.properties.name);
         const isSel = it && selectedLiftKey === it.key;
         const col = isSel ? '#fde047' : st === 'open' ? '#fb923c' : st === 'standby' ? '#bef264' : '#64748b';
         const sw = (f.properties.kind === 'gondola' ? 4.2 : 2.6) + (isSel ? 1.8 : 0);
-        const pStr = pts.map(toSvg).join(' ');
-        const [x1, y1] = toSvg(pts[0]).split(',');
-        const [x2, y2] = toSvg(pts[pts.length - 1]).split(',');
         const clickAttr = it ? `onclick="event.stopPropagation();toggleSelectLift('${it.key.replace(/'/g, "\\'")}')" style="cursor:pointer;"` : '';
-        return `<g ${clickAttr}>${isSel ? `<polyline points="${pStr}" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="${sw + 6}" stroke-linecap="round"/>` : ''}<polyline points="${pStr}" fill="none" stroke="transparent" stroke-width="14"/><polyline points="${pStr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${isSel || st === 'open' || st === 'standby' ? 1 : 0.65}"/><circle cx="${x1}" cy="${y1}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/><circle cx="${x2}" cy="${y2}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/></g>`;
+        return `<g ${clickAttr}>${isSel ? `<polyline points="${g.pStr}" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="${sw + 6}" stroke-linecap="round"/>` : ''}<polyline points="${g.pStr}" fill="none" stroke="transparent" stroke-width="14"/><polyline points="${g.pStr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${isSel || st === 'open' || st === 'standby' ? 1 : 0.65}"/><circle cx="${g.x1}" cy="${g.y1}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/><circle cx="${g.x2}" cy="${g.y2}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/></g>`;
       }).join('');
 
       const selItem = liftItems.find(it => it.key === selectedLiftKey);
@@ -4162,7 +4212,7 @@
         ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : ''}</div>`
         : `<div class="lift-mini-bar empty">${isEn ? 'Tap any lift on the map or list below to highlight its location' : '點擊圖上線條或下方任何一條纜車，即刻標示位置'}</div>`;
 
-      wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${W} ${H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${pistePaths}${liftSvg}</svg>${barHtml}`;
+      wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${base.W} ${base.H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${base.pistePathSvg}${liftSvg}</svg>${barHtml}`;
     }
 
     function renderLiftStatus() {
