@@ -676,7 +676,7 @@
       { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.6725, lon: 126.6200, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON KOREA ---
-      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6285, lon: 128.6785, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- NEW ZEALAND SOUTH ISLAND (BIG 5) ---
       { id: 'coronet', tags: ['nz'], ikon: true, country: 'NZ', regionZh: '皇后鎮', regionEn: 'Queenstown', nameZh: 'Coronet Peak', nameEn: 'Coronet Peak', baseZh: 'Queenstown', baseEn: 'Queenstown', commuteZh: '皇后鎮自駕全柏油山路約 20 分鐘（降雪日須帶雪鏈）；週三五有夜滑', commuteEn: '~20 min sealed road from Queenstown (carry chains on snow days); night ski Wed/Fri', lat: -44.9269, lon: 168.7361, baseLat: -45.0312, baseLon: 168.6626, summitElev: 1649, baseElev: 1187, townElev: 310, tz: 'Pacific/Auckland', camUrl: 'https://www.coronetpeak.co.nz/weather-report' },
@@ -1172,7 +1172,8 @@
       coronet: 5,
       mthutt: -38,
       treblecone: -105,
-      songhua: 175
+      songhua: 175,
+      yongpyong: 195
     };
 
     function calcUphillBearing(r, bundle) {
@@ -1385,7 +1386,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205n`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205o`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
