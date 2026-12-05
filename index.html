@@ -3393,8 +3393,17 @@
       const visM = summit.hourly.visibility ? summit.hourly.visibility[0] : 10000;
       const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[0] || r.baseElev) - 300);
 
+      const curMonth = new Date().getMonth() + 1;
+      const isNzOffSeason = r.country === 'NZ' && (curMonth <= 5 || curMonth >= 11);
+      const isNorthOffSeason = r.country !== 'NZ' && r.id !== 'zermatt' && (curMonth >= 6 && curMonth <= 10);
+      const isOffSeason = isNzOffSeason || isNorthOffSeason;
+
       let level = 'go', hZh = '狀態一流，直接出發衝雪道！', hEn = 'Green Light — Prime Riding';
-      if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
+      if (isOffSeason) {
+        level = 'caution';
+        hZh = isNzOffSeason ? '非雪季休館中（紐西蘭雪季：6–10 月）' : '非雪季休館中（北半球雪季：11–5 月）';
+        hEn = isNzOffSeason ? 'Off-Season · Closed (NZ Season: Jun–Oct)' : 'Off-Season · Closed (Winter: Nov–May)';
+      } else if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
         level = 'hold'; hZh = '山頂強風／嚴寒，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
       } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
@@ -3406,7 +3415,15 @@
       document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
-      const bullets = isEn ? [
+      const bullets = isOffSeason ? (isEn ? [
+        `Winter ski lifts & runs are currently closed for the ${isNzOffSeason ? 'Southern' : 'Northern'} Hemisphere summer.`,
+        `Current alpine weather: Summit <strong>${fmtTemp(sCur.temperature_2m)}</strong> · Base <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
+        `Summit gusts <strong>${fmtWind(maxGust)}</strong> · Visibility <strong>${fmtVis(visM)}</strong> (summer sightseeing / MTB check official site)`
+      ] : [
+        `現正處於${isNzOffSeason ? '南半球' : '北半球'}夏季非雪季，冬季滑雪道及吊椅暫停營業`,
+        `實時山地氣溫：山頂 <strong>${fmtTemp(sCur.temperature_2m)}</strong>（體感 ${fmtTemp(sCur.apparent_temperature)}）· 山下 <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
+        `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>（如需查詢夏季觀光／單車請睇官網）`
+      ]) : (isEn ? [
         `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
         `Summit gusts up to <strong>${fmtWind(maxGust)}</strong> — ${maxGust >= 45 ? 'possible upper lift wind holds' : 'low lift-hold risk'}`,
         `Base ${fmtTemp(bCur.temperature_2m)} · Mountain visibility <strong>${fmtVis(visM)}</strong>`
@@ -3414,7 +3431,7 @@
         `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
         `山頂最大陣風 <strong>${fmtWind(maxGust)}</strong>，${maxGust >= 45 ? '高處纜車有機會減速或停運' : '纜車運行風險低'}`,
         `山下市鎮 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
-      ];
+      ]);
       document.getElementById('verdictBullets').innerHTML = bullets.map(b => `<li><span class="dot">·</span><span>${b}</span></li>`).join('');
       const timeStr = state.lastUpdated.toLocaleTimeString(isEn ? 'en-US' : 'zh-HK', { hour: '2-digit', minute: '2-digit' });
       const mTag = state.data.modelTag || 'Best Match';
