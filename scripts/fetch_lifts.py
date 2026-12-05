@@ -1339,6 +1339,47 @@ def parse_aosta():
     return {"source": url, "noLiveApi": True, "areas": []}
 
 
+JP_SNOW_ID_MAP = {
+    "r0148": "niseko",
+    "r0118": "furano",
+    "r0331": "rusutsu",
+    "r0274": "tomamu",
+    "r0065": "teine",
+    "r0226": "appi",
+    "r0130": "shiga",
+    "r0202": "madarao",
+    "r0132": "suginohara",
+}
+
+
+def fetch_jp_snow_depths():
+    depths = {}
+    prefs = [10, 12, 15, 16, 19, 26, 29]
+
+    def _one(pc):
+        url = f"https://japan-skiguide.com/search/area/prefcd/{pc}/lang/tw/"
+        try:
+            out = subprocess.check_output(["curl", "-4", "-sS", "--max-time", "12", url]).decode("utf-8", "ignore")
+            res = {}
+            parts = re.split(r'href="/guide/htm/(r\d+)tws\.htm"', out)
+            for i in range(1, len(parts), 2):
+                gid, chunk = parts[i], parts[i + 1]
+                rid = JP_SNOW_ID_MAP.get(gid)
+                if not rid:
+                    continue
+                m = re.search(r'積雪深度</th><td>(\d+)\s*cm', chunk)
+                if m and int(m.group(1)) > 0:
+                    res[rid] = int(m.group(1))
+            return res
+        except Exception:
+            return {}
+
+    with ThreadPoolExecutor(max_workers=7) as ex:
+        for res in ex.map(_one, prefs):
+            depths.update(res)
+    return depths
+
+
 def main():
     prev_resorts = {}
     try:
@@ -1412,6 +1453,11 @@ def main():
         for a in info.get("areas", []):
             for l in a.get("lifts", []):
                 l["name"] = normalize_lift_name(l.get("name", ""))
+
+    jp_depths = fetch_jp_snow_depths()
+    for rid, cm in jp_depths.items():
+        if rid in resorts:
+            resorts[rid]["snowSummitCm"] = cm
 
     payload = {
         "updatedAt": datetime.now(JST).strftime("%Y-%m-%d %H:%M JST"),

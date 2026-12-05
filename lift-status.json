@@ -54,7 +54,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 80
     },
     "rusutsu": {
       "source": "https://rusutsu.com/en/lift-and-trail-status/",
@@ -164,7 +165,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 35
     },
     "sahoro": {
       "source": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
@@ -329,7 +331,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 70
     },
     "kamui": {
       "source": "https://www.kamui-skilinks.com/en/today/",
@@ -509,7 +512,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 10
     },
     "moiwa": {
       "source": "https://niseko-moiwa.jp/",
@@ -724,7 +728,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 30
     },
     "yunding": {
       "source": "https://www.secretgardenresorts.com/",
@@ -1172,7 +1177,8 @@
             }
           ]
         }
-      ]
+      ],
+      "snowSummitCm": 125
     },
     "zao": {
       "source": "https://zaomountainresort.com/ropeway-lift-information/",
