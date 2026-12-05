@@ -623,16 +623,16 @@
     <section class="panel" id="panel-map">
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title" id="mapCardTitle">亞太雪場分佈地圖</h3>
-          <span class="badge" id="mapCountBadge">29 個雪場</span>
+          <h3 class="card-title" id="mapCardTitle">全球精選雪場分佈地圖</h3>
+          <span class="badge" id="mapCountBadge">39 個雪場</span>
         </div>
         <div class="map-zoom-row">
-          <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">亞太全覽</button>
+          <button class="map-zoom-btn" onclick="zoomMap('all')" id="zAll">全球全覽</button>
           <button class="map-zoom-btn" onclick="zoomMap('hokkaido')" id="zHok">北海道</button>
           <button class="map-zoom-btn" onclick="zoomMap('honshu')" id="zHon">日本本州</button>
           <button class="map-zoom-btn" onclick="zoomMap('cnkr')" id="zCnKr">中韓</button>
           <button class="map-zoom-btn" onclick="zoomMap('nz')" id="zNz">紐西蘭</button>
-          <button class="map-zoom-btn" onclick="zoomMap('europe')" id="zEu" style="display:none;">歐洲</button>
+          <button class="map-zoom-btn" onclick="zoomMap('europe')" id="zEu">歐洲</button>
           <button class="map-zoom-btn" onclick="zoomMap('current')" id="zCur">定位目前</button>
         </div>
         <div id="skiMap"></div>
@@ -720,7 +720,7 @@
         roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
         resortSpecsTitle: '雪場資料與今日雪質', camLinksTitle: '即時開道狀態與官方 Webcam', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
         mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '39 個雪場',
-        zAll: '亞太全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
+        zAll: '全球全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '其他精選雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
         snow24: '今日預計降雪', snowLine: '雪線高度', snowRatio: '預估雪水比',
@@ -738,7 +738,7 @@
         roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', camLinksTitle: 'Live Open Runs & Webcams', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
         mapCardTitle: 'Global Resort Map', mapCountBadge: '39 Resorts',
-        zAll: 'All', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
+        zAll: 'Global', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Resorts', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
         snow24: 'Today Snowfall', snowLine: 'Snow Line', snowRatio: 'Snow Ratio',
@@ -3530,7 +3530,7 @@
         const r = getResort();
         mapInstance.setView([r.lat, r.lon], 10);
       } else {
-        mapInstance.setView([8.0, 145.0], 2);
+        mapInstance.fitBounds([[-46, 0], [48, 174]], { padding: [16, 16] });
       }
     }
 
