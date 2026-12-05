@@ -219,7 +219,7 @@
 
     function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
-      selectedLiftKey = null; liftFilter = 'all'; liftAreaFilter = 'all'; collapsedLiftAreas = {};
+      selectedLiftKey = null; liftFilter = 'all'; collapsedLiftAreas = {};
       renderResortChips();
       renderLiftStatus();
       loadResortRestaurants();

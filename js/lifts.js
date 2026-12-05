@@ -134,7 +134,6 @@
     }
 
     let liftFilter = 'all';
-    let liftAreaFilter = 'all';
     let collapsedLiftAreas = {};
     let selectedLiftKey = null;
 
@@ -143,13 +142,18 @@
       renderLiftStatus();
     }
 
-    function setLiftAreaFilter(area) {
-      liftAreaFilter = area;
+    function toggleLiftAreaCollapse(area) {
+      collapsedLiftAreas[area] = !collapsedLiftAreas[area];
       renderLiftStatus();
     }
 
-    function toggleLiftAreaCollapse(area) {
-      collapsedLiftAreas[area] = !collapsedLiftAreas[area];
+    function toggleAllLiftAreas() {
+      const r = getResort();
+      const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      const names = [...document.querySelectorAll('#liftStatusBody .lift-area-group')].map(el => el.dataset.area).filter(Boolean);
+      const areaNames = names.length ? names : ((entry && entry.areas) || []).map(a => a.area);
+      const allCollapsed = areaNames.length > 0 && areaNames.every(a => collapsedLiftAreas[a]);
+      areaNames.forEach(a => { collapsedLiftAreas[a] = !allCollapsed; });
       renderLiftStatus();
     }
 
@@ -407,7 +411,6 @@
       }
 
       const bundle = pisteGeoCache[r.id] || null;
-      const areaRow = document.getElementById('liftAreaRow');
       const fmtLiftName = nm => r.country === 'JP'
         ? (nm || '').replace(/\b(?:1st|First)\b/gi, '#1').replace(/\b(?:2nd|Second)\b/gi, '#2').replace(/\b(?:3rd|Third)\b/gi, '#3').replace(/\b([4-9])th\b/gi, '#$1').replace(/\s+#/g, ' #').replace(/\s+/g, ' ').trim()
         : (nm || '');
@@ -505,56 +508,29 @@
         else if (!it.isCarpet) chairCnt++;
       });
 
+      const activeAreas = areaOrder.filter(nm => liftItems.some(it => it.area === nm));
+
       if (filterRow) {
         filterRow.style.display = 'flex';
         const opts = [
           { id: 'all', zh: `全部 (${totalCnt})`, en: `All (${totalCnt})` },
           { id: 'open', zh: `🟠 運行中 (${openCnt + standbyCnt})`, en: `🟠 Open (${openCnt + standbyCnt})` }
         ];
-        if (closedCnt > 0) opts.push({ id: 'closed', zh: `⚪ 停運 (${closedCnt})`, en: `⚪ Closed (${closedCnt})` });
-        if (totalCnt >= 12 && gondCnt > 0 && chairCnt > 0) {
-          opts.push({ id: 'gondola', zh: `🚠 廂式／高空 (${gondCnt})`, en: `🚠 Gondola (${gondCnt})` });
-          opts.push({ id: 'chair', zh: `🪑 吊椅 (${chairCnt})`, en: `🪑 Chair (${chairCnt})` });
-        }
         if (!opts.some(o => o.id === liftFilter)) liftFilter = 'all';
-        filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${liftFilter === o.id ? 'active' : ''}" onclick="setLiftFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
-      }
-
-      const activeAreas = areaOrder.filter(nm => liftItems.some(it => it.area === nm));
-      if (areaRow) {
-        if (activeAreas.length >= 2 && totalCnt >= 14) {
-          if (liftAreaFilter !== 'all' && !activeAreas.includes(liftAreaFilter)) liftAreaFilter = 'all';
-          areaRow.style.display = 'flex';
-          const shortArea = s => s.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*Central Area$/i, '').trim();
-          const areaBtns = [{ id: 'all', lbl: isEn ? `All Areas` : `全區` }].concat(activeAreas.map(nm => {
-            const sub = liftItems.filter(it => it.area === nm);
-            const subOpen = sub.filter(it => it.st === 'open' || it.st === 'standby').length;
-            return { id: nm, lbl: `${shortArea(nm)} (${subOpen}/${sub.length})` };
-          }));
-          areaRow.innerHTML = areaBtns.map(b => `<button class="filter-btn ${liftAreaFilter === b.id ? 'active' : ''}" onclick="setLiftAreaFilter('${b.id.replace(/'/g, "\\'")}')">${b.lbl}</button>`).join('');
-        } else {
-          liftAreaFilter = 'all';
-          areaRow.style.display = 'none';
-          areaRow.innerHTML = '';
-        }
+        const allCol = activeAreas.length > 0 && activeAreas.every(a => collapsedLiftAreas[a]);
+        const colBtn = activeAreas.length >= 2
+          ? `<button class="filter-btn" style="margin-left:auto;" onclick="toggleAllLiftAreas()">${allCol ? (isEn ? 'Expand All ▾' : '全部展開 ▾') : (isEn ? 'Collapse All ▸' : '全部摺疊 ▸')}</button>`
+          : '';
+        filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${liftFilter === o.id ? 'active' : ''}" onclick="setLiftFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('') + colBtn;
       }
 
       renderLiftMiniMap(r, bundle, liftItems);
 
-      const matchLiftFilter = it => {
-        if (liftFilter === 'open') return it.st === 'open' || it.st === 'standby';
-        if (liftFilter === 'closed') return it.st !== 'open' && it.st !== 'standby';
-        if (liftFilter === 'gondola') return it.isGond;
-        if (liftFilter === 'chair') return !it.isGond && !it.isCarpet;
-        return true;
-      };
-
       const htmlAreas = activeAreas.map(areaName => {
-        if (liftAreaFilter !== 'all' && liftAreaFilter !== areaName) return '';
-        const areaItems = liftItems.filter(it => it.area === areaName && matchLiftFilter(it));
+        const areaItems = liftItems.filter(it => it.area === areaName && (liftFilter === 'all' || it.st === 'open' || it.st === 'standby'));
         if (!areaItems.length) return '';
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
-        const isCol = !!collapsedLiftAreas[areaName] && activeAreas.length >= 2 && liftAreaFilter === 'all';
+        const isCol = !!collapsedLiftAreas[areaName];
         const rows = areaItems.map(it => {
           const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : (isEn ? 'Closed' : '停運');
           const pillCls = it.st === 'unknown' ? 'closed' : it.st;
@@ -562,8 +538,9 @@
           return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pillCls}">${stText}</span></div>`;
         }).join('');
         const safeArea = areaName.replace(/'/g, "\\'");
-        const hdrMeta = activeAreas.length >= 2 ? `<span class="lift-area-meta">${areaOpen}/${areaItems.length} <span>${isCol ? '▸' : '▾'}</span></span>` : `<span class="lift-area-meta">${areaOpen}/${areaItems.length}</span>`;
-        return `<div class="lift-area-group ${isCol ? 'collapsed' : ''}"><div class="lift-area-title" onclick="toggleLiftAreaCollapse('${safeArea}')"><span>${areaName}</span>${hdrMeta}</div><div class="lift-area-rows">${rows}</div></div>`;
+        const safeAttr = areaName.replace(/"/g, '&quot;');
+        const hdrMeta = `<span class="lift-area-meta">${areaOpen}/${areaItems.length} <span>${isCol ? '▸' : '▾'}</span></span>`;
+        return `<div class="lift-area-group ${isCol ? 'collapsed' : ''}" data-area="${safeAttr}"><div class="lift-area-title" onclick="toggleLiftAreaCollapse('${safeArea}')"><span>${areaName}</span>${hdrMeta}</div><div class="lift-area-rows">${rows}</div></div>`;
       }).join('');
 
       const isNoLiveApi = !!(entry.noLiveApi || r.id === 'yunding' || r.id === 'songhua');
