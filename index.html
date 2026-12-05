@@ -1087,7 +1087,8 @@
       if (!pisteMapInstance || !pisteMapReady) return;
       const src = pisteMapInstance.getSource('ski-tap-highlight');
       if (!src) return;
-      src.setData(feat ? { type: 'FeatureCollection', features: [feat] } : { type: 'FeatureCollection', features: [] });
+      const list = !feat ? [] : (Array.isArray(feat) ? feat : [feat]).filter(Boolean);
+      src.setData({ type: 'FeatureCollection', features: list });
     }
 
     function closeMapPopup() {
@@ -1551,7 +1552,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z11`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z12`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -3608,8 +3609,70 @@
           const isEn = state.lang === 'en';
           const r = getResort();
           const bundle = pisteGeoCache[r.id];
-          const full = findClosestFeature(bundle && bundle.pistes && bundle.pistes.features, f.properties.name, e.lngLat) || f;
-          const coords = full.geometry && full.geometry.coordinates;
+          const allPistes = (bundle && bundle.pistes && bundle.pistes.features) || [];
+          const full = findClosestFeature(allPistes, f.properties.name, e.lngLat) || f;
+          const rawCourseName = (full.properties && full.properties.name || '').trim().toLowerCase();
+          // Collect all connected segments of the same named course (within 180m proximity) so the ENTIRE run highlights!
+          const courseFeats = [full];
+          if (rawCourseName && allPistes.length) {
+            const sameName = allPistes.filter(pf => pf !== full && (pf.properties && pf.properties.name || '').trim().toLowerCase() === rawCourseName && pf.geometry && pf.geometry.type === 'LineString');
+            const segDistM = (a, b) => {
+              const c1 = a.geometry.coordinates, c2 = b.geometry.coordinates;
+              const latM = 111320, lonM = 111320 * Math.cos((c1[0][1] || r.lat) * Math.PI / 180);
+              const pts1 = [c1[0], c1[c1.length >> 1], c1[c1.length - 1]];
+              const pts2 = [c2[0], c2[c2.length >> 1], c2[c2.length - 1]];
+              let best = Infinity;
+              for (const p1 of pts1) for (const p2 of pts2) {
+                const d = Math.hypot((p1[0] - p2[0]) * lonM, (p1[1] - p2[1]) * latM);
+                if (d < best) best = d;
+              }
+              return best;
+            };
+            const visited = new Set([full]);
+            const queue = [full];
+            while (queue.length) {
+              const cur = queue.shift();
+              for (const cand of sameName) {
+                if (visited.has(cand)) continue;
+                if (segDistM(cur, cand) <= 220) {
+                  visited.add(cand);
+                  courseFeats.push(cand);
+                  queue.push(cand);
+                }
+              }
+            }
+          }
+          // Chain connected segments into one continuous path for accurate full-course telemetry
+          const chainCoords = feats => {
+            if (feats.length <= 1) return feats[0] && feats[0].geometry && feats[0].geometry.coordinates || [];
+            const dPt = (p1, p2) => Math.hypot((p1[0] - p2[0]) * 80000, (p1[1] - p2[1]) * 111320);
+            let cur = feats[0].geometry.coordinates.slice();
+            const rest = feats.slice(1).map(x => x.geometry.coordinates.slice());
+            let changed = true;
+            while (changed && rest.length) {
+              changed = false;
+              let bestIdx = -1, bestMode = 0, bestD = 260;
+              for (let i = 0; i < rest.length; i++) {
+                const seg = rest[i];
+                const d1 = dPt(cur[cur.length - 1], seg[0]);
+                const d2 = dPt(cur[cur.length - 1], seg[seg.length - 1]);
+                const d3 = dPt(cur[0], seg[seg.length - 1]);
+                const d4 = dPt(cur[0], seg[0]);
+                const m = Math.min(d1, d2, d3, d4);
+                if (m < bestD) { bestD = m; bestIdx = i; bestMode = m === d1 ? 1 : m === d2 ? 2 : m === d3 ? 3 : 4; }
+              }
+              if (bestIdx >= 0) {
+                const seg = rest.splice(bestIdx, 1)[0];
+                if (bestMode === 1) cur = cur.concat(seg.slice(1));
+                else if (bestMode === 2) cur = cur.concat(seg.slice().reverse().slice(1));
+                else if (bestMode === 3) cur = seg.concat(cur.slice(1));
+                else cur = seg.slice().reverse().concat(cur.slice(1));
+                changed = true;
+              }
+            }
+            return cur;
+          };
+          const coords = chainCoords(courseFeats);
           const nm = (full.properties.label || full.properties.name || f.properties.label || f.properties.name || (isEn ? 'Ski Run' : '雪道')).replace(/^◆◆\s*/, '');
           const lv = full.properties.level || f.properties.level || 'green';
           const lvMap = {
@@ -3621,7 +3684,7 @@
           };
           const li = lvMap[lv] || lvMap.green;
           const tel = coords && coords.length >= 2 ? analyzeRunTelemetry(coords, li.col) : { distKm: 0, valid: false };
-          setTapHighlight(full.geometry && full.geometry.type === 'LineString' ? full : null);
+          setTapHighlight(courseFeats.filter(cf => cf.geometry && cf.geometry.type === 'LineString'));
           const statsGrid = tel.valid
             ? `<div class="mic-stats"><div class="mic-stat"><div class="mic-stat-val">${tel.distKm.toFixed(2)} km</div><div class="mic-stat-lbl">${isEn ? 'Distance' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${Math.round(tel.dropM)} m</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '落差'}</div></div><div class="mic-stat"><div class="mic-stat-val">${Math.round(tel.avgDeg)}°</div><div class="mic-stat-lbl">${isEn ? 'Avg Slope' : '平均坡度'}</div></div><div class="mic-stat"><div class="mic-stat-val" style="color:#f87171;">${Math.round(tel.maxDeg)}°</div><div class="mic-stat-lbl">${isEn ? 'Steepest' : '最陡坡度'}</div></div></div>${tel.svg}`
             : (tel.distKm >= 0.05 ? `<div class="ml-pop-sub" style="margin-top:6px;color:#cbd5e1;">📏 ${tel.distKm.toFixed(2)} km</div>` : '');
