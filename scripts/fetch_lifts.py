@@ -783,28 +783,37 @@ def parse_yunding():
 def parse_beidahu():
     url = JP_SOURCES["beidahu"]
     known = [
-        ("A Cable", ["a cable"]), ("B Cable", ["b cable"]), ("C Cable", ["c cable"]),
-        ("D Cable", ["d cable"]), ("E Cable", ["e cable"]), ("G Cable", ["g cable"]),
-        ("H Cable", ["h cable"]), ("J Cable", ["j cable"]), ("K Cable", ["k cable"]),
-        ("L Cable", ["l cable"]), ("UU Cable", ["uu cable"]),
+        ("A索 (A Cable)", ["a cable", "a索"]), ("B索 (B Cable)", ["b cable", "b索"]),
+        ("C索 (C Cable)", ["c cable", "c索"]), ("D索 (D Cable)", ["d cable", "d索"]),
+        ("E索 (E Cable)", ["e cable", "e索"]), ("G索 (G Cable)", ["g cable", "g索"]),
+        ("大G索 (Big G)", ["big g", "大g"]), ("H索 (H Cable)", ["h cable", "h索"]),
+        ("J索 (J Cable)", ["j cable", "j索"]), ("K索 (K Cable)", ["k cable", "k索"]),
+        ("L索 (L Cable)", ["l cable", "l索"]), ("M索 (M Cable)", ["m cable", "m索"]),
+        ("O索 (O Cable)", ["o cable", "o索"]), ("UU索 (UU Cable)", ["uu cable", "uu索"]),
     ]
     try:
         lines = html_to_lines(fetch_html(url))
         joined = "\n".join(lines)
         m = re.search(r"Open cableway([\s\S]{0,600}?)(?:Open ski trail|Magic Carpet|$)", joined, flags=re.I)
         open_sec = m.group(1).lower() if m else ""
-        lifts = []
-        for nm, aliases in known:
-            is_open = any(al in open_sec for al in aliases)
-            hrs = "--:--"
-            if is_open:
-                hm = re.search(aliases[0] + r"[^\n]{0,40}?(\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2})", open_sec, flags=re.I)
-                if hm:
-                    hrs = extract_hours(hm.group(1))
-            lifts.append({"name": nm, "status": "open" if is_open else "closed", "hours": hrs})
-        return {"source": url, "areas": [{"area": "Beidahu Ski Resort", "lifts": lifts}]}
+        if open_sec:
+            lifts = []
+            for nm, aliases in known:
+                is_open = any(al in open_sec for al in aliases)
+                hrs = "--:--"
+                if is_open:
+                    hm = re.search(aliases[0] + r"[^\n]{0,40}?(\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2})", open_sec, flags=re.I)
+                    if hm:
+                        hrs = extract_hours(hm.group(1))
+                lifts.append({"name": nm, "status": "open" if is_open else "closed", "hours": hrs})
+            return {"source": url, "areas": [{"area": "吉林北大湖 Beidahu", "lifts": lifts}]}
     except Exception:
-        return {"source": url, "areas": [{"area": "Beidahu Ski Resort", "lifts": [{"name": k[0], "status": "closed", "hours": "--:--"} for k in known]}]}
+        pass
+    return {
+        "source": url,
+        "noLiveApi": True,
+        "areas": [{"area": "吉林北大湖 Beidahu", "lifts": [{"name": k[0], "status": "unknown", "hours": "--:--"} for k in known]}]
+    }
 
 
 def parse_yongpyong():

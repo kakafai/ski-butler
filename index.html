@@ -1384,7 +1384,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205g`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205h`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -2759,7 +2759,9 @@
                 filter: ['all', ['!=', ['get', 'label'], ''], ['!=', ['get', 'level'], 'orange']],
                 layout: {
                   'symbol-placement': 'line',
-                  'symbol-spacing': 220,
+                  'symbol-spacing': 155,
+                  'text-max-angle': 75,
+                  'text-padding': 1,
                   'text-field': ['get', 'label'],
                   'text-size': ['interpolate', ['linear'], ['zoom'], 12, 9.5, 15, 11.5],
                   'text-font': ['Open Sans Semibold']
