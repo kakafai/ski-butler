@@ -673,7 +673,7 @@
       // --- IKON CHINA ---
       { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '河北省', regionEn: 'Hebei', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮', baseEn: 'Chongli', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
       { id: 'beidahu', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林北大湖 Beidahu', nameEn: 'Beidahu', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區車程約 1 小時；三面環山風細、降雪厚，極少因風停纜車', commuteEn: '~1 hr from Jilin City; sheltered bowl with light winds & deep snow', lat: 43.4145, lon: 126.6084, baseLat: 43.8370, baseLon: 126.5500, summitElev: 1408, baseElev: 538, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
-      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.7517, lon: 126.7145, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
+      { id: 'songhua', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '吉林省', regionEn: 'Jilin', nameZh: '吉林松花湖 Songhua', nameEn: 'Lake Songhua', baseZh: '吉林市', baseEn: 'Jilin City', commuteZh: '吉林市區約 30–40 分鐘即達，夜場與初中級寬雪道極適合練技術', commuteEn: '~30–40 min from Jilin City; wide groomers & night skiing', lat: 43.6725, lon: 126.6200, baseLat: 43.8370, baseLon: 126.5500, summitElev: 935, baseElev: 330, townElev: 200, tz: 'Asia/Shanghai', camUrl: 'https://www.ikonpass.com/en/destinations' },
 
       // --- IKON KOREA ---
       { id: 'yongpyong', tags: ['ikon-kr'], ikon: true, country: 'KR', regionZh: '江原道', regionEn: 'Gangwon', nameZh: '韓國龍平 Yongpyong', nameEn: 'Mona Yongpyong', baseZh: '平昌', baseEn: 'Pyeongchang', commuteZh: 'KTX 珍富站接駁約 20 分鐘；江原道乾冷風大，適合練長距離刻滑', commuteEn: '~20 min shuttle from Jinbu KTX; crisp dry snow & long groomers', lat: 37.6440, lon: 128.6800, baseLat: 37.6560, baseLon: 128.7050, summitElev: 1458, baseElev: 700, townElev: 700, tz: 'Asia/Seoul', camUrl: 'https://www.ikonpass.com/en/destinations' },
@@ -1171,7 +1171,8 @@
       cardrona: -35,
       coronet: 5,
       mthutt: -38,
-      treblecone: -105
+      treblecone: -105,
+      songhua: 175
     };
 
     function calcUphillBearing(r, bundle) {
@@ -1256,7 +1257,7 @@
 
     function syncOfficialMapBtn() {
       const r = getResort(), isEn = state.lang === 'en';
-      const isSparseOsm = r.id === 'songhua';
+      const isSparseOsm = false;
       const hasOff = !!OFFICIAL_TRAIL_MAPS[r.id];
       const btn = document.getElementById('pmBtnOfficial');
       const b3d = document.getElementById('pmBtn3d');
@@ -1384,7 +1385,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205i`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205j`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {

@@ -801,6 +801,19 @@ def parse_beidahu():
     return {"source": JP_SOURCES["beidahu"], "noLiveApi": True, "areas": [{"area": "吉林北大湖 Beidahu", "lifts": lifts}]}
 
 
+def parse_songhua():
+    lifts = [
+        {"name": "A索 (A Gondola)", "status": "unknown", "hours": "--:--"},
+        {"name": "B索 (B Chair)", "status": "unknown", "hours": "--:--"},
+        {"name": "C索 (C Chair)", "status": "unknown", "hours": "--:--"},
+        {"name": "D索 (D Chair)", "status": "unknown", "hours": "--:--"},
+        {"name": "F索 (F Chair)", "status": "unknown", "hours": "--:--"},
+        {"name": "G索 (G Chair)", "status": "unknown", "hours": "--:--"},
+        {"name": "H索 (H Cable)", "status": "unknown", "hours": "--:--"},
+    ]
+    return {"source": JP_SOURCES["songhua"], "noLiveApi": True, "areas": [{"area": "吉林松花湖 Songhua", "lifts": lifts}]}
+
+
 def parse_yongpyong():
     url = JP_SOURCES["yongpyong"]
     known = [
@@ -840,6 +853,7 @@ def main():
         ("madarao", parse_madarao),
         ("yunding", parse_yunding),
         ("beidahu", parse_beidahu),
+        ("songhua", parse_songhua),
         ("yongpyong", parse_yongpyong),
     ]
     def _run_one(rid, fn):
