@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 02:15 JST",
+  "updatedAt": "2026-12-06 02:30 JST",
   "resorts": {
     "furano": {
       "source": "https://furapuri.com/ski/",
@@ -168,61 +168,6 @@
       ],
       "snowSummitCm": 35
     },
-    "kiroro": {
-      "source": "https://www.kiroro.co.jp/dashboard/",
-      "areas": [
-        {
-          "area": "Kiroro Snow World",
-          "lifts": [
-            {
-              "name": "Kiroro Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Asari #2 Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yoichi #1 Express",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Yoichi #2 Lift",
-              "status": "closed",
-              "hours": "9:15–15:30"
-            },
-            {
-              "name": "Center Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nagamine #1 Express",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Nagamine #2 Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Family Lift",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Gateway Express",
-              "status": "closed",
-              "hours": "8:30–16:15"
-            }
-          ]
-        }
-      ]
-    },
     "sahoro": {
       "source": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
       "areas": [
@@ -273,92 +218,56 @@
         }
       ]
     },
-    "teine": {
-      "source": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
+    "kiroro": {
+      "source": "https://www.kiroro.co.jp/dashboard/",
       "areas": [
         {
-          "area": "Highland Zone",
+          "area": "Kiroro Snow World",
           "lifts": [
             {
-              "name": "Panorama #1",
+              "name": "Kiroro Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Asari #2 Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yoichi #1 Express",
               "status": "closed",
               "hours": "9:00–15:30"
             },
             {
-              "name": "Panorama #2",
-              "status": "standby",
+              "name": "Yoichi #2 Lift",
+              "status": "closed",
+              "hours": "9:15–15:30"
+            },
+            {
+              "name": "Center Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Nagamine #1 Express",
+              "status": "closed",
               "hours": "9:00–15:30"
             },
             {
-              "name": "Summit Express",
-              "status": "standby",
+              "name": "Nagamine #2 Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Family Lift",
+              "status": "closed",
               "hours": "9:00–15:30"
             },
             {
-              "name": "Paradise",
-              "status": "standby",
-              "hours": "9:00–16:00"
-            }
-          ]
-        },
-        {
-          "area": "Olympia Zone",
-          "lifts": [
-            {
-              "name": "Eight Gondola",
+              "name": "Gateway Express",
               "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shirakaba #1",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shirakaba #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shirakaba #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Seikadai #1",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ],
-      "snowSummitCm": 70
-    },
-    "kokusai": {
-      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
-      "areas": [
-        {
-          "area": "Sapporo Kokusai",
-          "lifts": [
-            {
-              "name": "Sky Cabin 8 Gondola",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Marchen Quad Lift",
-              "status": "open",
-              "hours": "9:00–17:00"
-            },
-            {
-              "name": "Echo Quad Lift",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Woody Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
+              "hours": "8:30–16:15"
             }
           ]
         }
@@ -467,6 +376,97 @@
             },
             {
               "name": "Nipo Chair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "teine": {
+      "source": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
+      "areas": [
+        {
+          "area": "Highland Zone",
+          "lifts": [
+            {
+              "name": "Panorama #1",
+              "status": "closed",
+              "hours": "9:00–15:30"
+            },
+            {
+              "name": "Panorama #2",
+              "status": "standby",
+              "hours": "9:00–15:30"
+            },
+            {
+              "name": "Summit Express",
+              "status": "standby",
+              "hours": "9:00–15:30"
+            },
+            {
+              "name": "Paradise",
+              "status": "standby",
+              "hours": "9:00–16:00"
+            }
+          ]
+        },
+        {
+          "area": "Olympia Zone",
+          "lifts": [
+            {
+              "name": "Eight Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shirakaba #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shirakaba #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shirakaba #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Seikadai #1",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ],
+      "snowSummitCm": 70
+    },
+    "kokusai": {
+      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
+      "areas": [
+        {
+          "area": "Sapporo Kokusai",
+          "lifts": [
+            {
+              "name": "Sky Cabin 8 Gondola",
+              "status": "open",
+              "hours": "9:00–15:20"
+            },
+            {
+              "name": "Marchen Quad Lift",
+              "status": "open",
+              "hours": "9:00–17:00"
+            },
+            {
+              "name": "Echo Quad Lift",
+              "status": "open",
+              "hours": "9:00–15:20"
+            },
+            {
+              "name": "Woody Pair Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -868,366 +868,6 @@
         }
       ]
     },
-    "zao": {
-      "source": "https://zaomountainresort.com/ropeway-lift-information/",
-      "areas": [
-        {
-          "area": "Zao Onsen",
-          "lifts": [
-            {
-              "name": "Zao Ropeway Sanroku",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Ropeway Sancho",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Chuo Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Sky Cable",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #4 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #1 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Omori Quattro",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Paradise #3 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #1 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #2 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "suginohara": {
-      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
-      "areas": [
-        {
-          "area": "Myoko Suginohara",
-          "lifts": [
-            {
-              "name": "Suginohara Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #2 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #3 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #1 Romance",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #2 Romance",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
-      "areas": [
-        {
-          "area": "Lotte Arai Resort",
-          "lifts": [
-            {
-              "name": "Arai Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #1 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sanroku #2 Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zendana Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kokenashi Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "yokoteyama": {
-      "source": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
-      "areas": [
-        {
-          "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
-          "lifts": [
-            {
-              "name": "Yokoteyama #1 Sky A",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Yokoteyama #1 Sky B",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Yokoteyama #2 Sky Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #3 Sky Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #4 Pair Lift",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Yokoteyama #5 Single",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #6 Single",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama Sky-rator",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shibutoge #1 Romance Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "熊の湯 Kumanoyu",
-          "lifts": [
-            {
-              "name": "Kumanoyu #1 Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kumanoyu #2 Pair A",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Kumanoyu #2 Pair B",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Kumanoyu #3 Quad Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kumanoyu #4 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "madarao": {
-      "source": "https://www.madarao.jp/ski",
-      "areas": [
-        {
-          "area": "Madarao Mountain",
-          "lifts": [
-            {
-              "name": "Super Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #1",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #5",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #11",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #12",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #13",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #15",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "yongpyong": {
-      "source": "https://www.yongpyong.co.kr/eng/skiNboard/openStatusBoard.do",
-      "areas": [
-        {
-          "area": "Mona Yongpyong",
-          "lifts": [
-            {
-              "name": "Rainbow Gondola",
-              "status": "open",
-              "hours": "09:00-16:00"
-            },
-            {
-              "name": "Rainbow",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Gold",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "New Gold",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Red",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "New Red",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Silver",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Green",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mega Green",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Blue",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pink",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Bridge",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yellow",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "New Yellow",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "shiga": {
       "source": "https://www.shigakogen.gr.jp/english/lift_information/",
       "areas": [
@@ -1419,6 +1059,366 @@
       ],
       "snowSummitCm": 30
     },
+    "zao": {
+      "source": "https://zaomountainresort.com/ropeway-lift-information/",
+      "areas": [
+        {
+          "area": "Zao Onsen",
+          "lifts": [
+            {
+              "name": "Zao Ropeway Sanroku",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Ropeway Sancho",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Chuo Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Sky Cable",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #4 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #1 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Omori Quattro",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Paradise #3 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #2 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+      "areas": [
+        {
+          "area": "Lotte Arai Resort",
+          "lifts": [
+            {
+              "name": "Arai Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #1 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sanroku #2 Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zendana Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kokenashi Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "yokoteyama": {
+      "source": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
+      "areas": [
+        {
+          "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
+          "lifts": [
+            {
+              "name": "Yokoteyama #1 Sky A",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Yokoteyama #1 Sky B",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Yokoteyama #2 Sky Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #3 Sky Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #4 Pair Lift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Yokoteyama #5 Single",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #6 Single",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama Sky-rator",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shibutoge #1 Romance Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "熊の湯 Kumanoyu",
+          "lifts": [
+            {
+              "name": "Kumanoyu #1 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kumanoyu #2 Pair A",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Kumanoyu #2 Pair B",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Kumanoyu #3 Quad Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kumanoyu #4 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "madarao": {
+      "source": "https://www.madarao.jp/ski",
+      "areas": [
+        {
+          "area": "Madarao Mountain",
+          "lifts": [
+            {
+              "name": "Super Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #5",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #11",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #12",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #13",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #15",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "stmoritz": {
+      "source": "https://www.engadin.ch/en/reports/snowsports-report",
+      "areas": [
+        {
+          "area": "Corviglia",
+          "lifts": [
+            {
+              "name": "St.Moritz-Chantarella",
+              "status": "open",
+              "hours": "07:40-16:55"
+            },
+            {
+              "name": "Chantarella–Corviglia",
+              "status": "open",
+              "hours": "07:45-16:15"
+            },
+            {
+              "name": "Corviglia-Piz Nair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Signalbahn",
+              "status": "open",
+              "hours": "07:50-16:30"
+            },
+            {
+              "name": "Celerina - Marguns",
+              "status": "open",
+              "hours": "07:45-16:30"
+            },
+            {
+              "name": "Marguns-Corviglia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Trais Fluors",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Glüna",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fuorcla Grischa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lej da la Pêsch",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plateau Nair",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alp Giop",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fis",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Salastrains",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Randolins-Munt da San Murezzan",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Suvretta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suvretta - Randolins",
+              "status": "open",
+              "hours": "07:45-16:00"
+            },
+            {
+              "name": "Saas Runzöl",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Provulèr",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Tschainas",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ponylift Marguns",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        }
+      ]
+    },
     "chamonix": {
       "source": "https://www.montblancnaturalresort.com/en/info-live",
       "areas": [
@@ -1604,116 +1604,81 @@
         }
       ]
     },
-    "stmoritz": {
-      "source": "https://www.engadin.ch/en/reports/snowsports-report",
+    "yongpyong": {
+      "source": "https://www.yongpyong.co.kr/eng/skiNboard/openStatusBoard.do",
       "areas": [
         {
-          "area": "Corviglia",
+          "area": "Mona Yongpyong",
           "lifts": [
             {
-              "name": "St.Moritz-Chantarella",
+              "name": "Rainbow Gondola",
               "status": "open",
-              "hours": "07:40-16:55"
+              "hours": "09:00-16:00"
             },
             {
-              "name": "Chantarella–Corviglia",
-              "status": "open",
-              "hours": "07:45-16:15"
-            },
-            {
-              "name": "Corviglia-Piz Nair",
+              "name": "Rainbow",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Signalbahn",
-              "status": "open",
-              "hours": "07:50-16:30"
-            },
-            {
-              "name": "Celerina - Marguns",
-              "status": "open",
-              "hours": "07:45-16:30"
-            },
-            {
-              "name": "Marguns-Corviglia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Trais Fluors",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Glüna",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fuorcla Grischa",
+              "name": "Gold",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lej da la Pêsch",
+              "name": "New Gold",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Plateau Nair",
+              "name": "Red",
               "status": "open",
               "hours": "08:30-16:30"
             },
             {
-              "name": "Alp Giop",
+              "name": "New Red",
               "status": "open",
               "hours": "08:30-16:30"
             },
             {
-              "name": "Fis",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Salastrains",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Randolins-Munt da San Murezzan",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Suvretta",
+              "name": "Silver",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Suvretta - Randolins",
-              "status": "open",
-              "hours": "07:45-16:00"
-            },
-            {
-              "name": "Saas Runzöl",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Provulèr",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Tschainas",
+              "name": "Green",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Ponylift Marguns",
+              "name": "Mega Green",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Blue",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pink",
               "status": "open",
               "hours": "08:30-16:30"
+            },
+            {
+              "name": "Bridge",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yellow",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "New Yellow",
+              "status": "closed",
+              "hours": "--:--"
             }
           ]
         }
@@ -2019,766 +1984,36 @@
         }
       ]
     },
-    "dolomiti": {
-      "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+    "suginohara": {
+      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
       "areas": [
         {
-          "area": "Val Gardena",
+          "area": "Myoko Suginohara",
           "lifts": [
             {
-              "name": "Val",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Dantercepies I",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Dantercepies II",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Costabella",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Nives",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Larciunei",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cadepunt",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Biancaneve",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Risaccia 1",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Risaccia 2",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Mickey Mouse",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cir",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Val Setus",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Panorama",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fungeia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Piz Sella",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Piz Seteur 1",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pudra",
+              "name": "Suginohara Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Plan de Gralba",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Piz Seteur/Sole",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Città dei Sassi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Gran Paradiso",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Comici 1",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Comici 2",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sotsaslong",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sasso Levante",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Saslong",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sochers/Ciampinoi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sochers",
+              "name": "Mitahara #2 High-Speed",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Campo Freina",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Terza punta",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ciampinoi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Piza Pranseies",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "S. Cristina - Monte Pana",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Tramans",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Mont de Seura",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Tschucky",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Puntea",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cendevaves",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Parallel",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Skibus Saltria-Monte Pana",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ortisei-Furnes",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Furnes - Seceda",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fermeda",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Catores Martin",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Col Raiser",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cisles",
+              "name": "Mitahara #3 High-Speed",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Gherdeina Ronda",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Plan da Tieja",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Resciesa",
+              "name": "Suginohara #1 Romance",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Ortisei - Alpe di Siusi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Furdenan",
+              "name": "Suginohara #2 Romance",
               "status": "closed",
               "hours": "--:--"
-            },
-            {
-              "name": "Palmer",
-              "status": "open",
-              "hours": "08:30-16:30"
-            }
-          ]
-        },
-        {
-          "area": "Alta Badia",
-          "lifts": [
-            {
-              "name": "Col Alto",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Braia Fraida",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Capanna Nera",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pralongiá",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pralongiá I",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pralongiá II",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Crep de Mont",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Boé",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Vallon",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Costoratta",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Costes da l'Ega",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Arlara",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pre Ciablun",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Incisa",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Abrusé",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Borest",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sodlisia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pezzei",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Plans",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Frara",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Col Pradat",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Colfosco",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Forcelles",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Stella Alpina",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Piz La Ila",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ferata Gran Risa",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pre dai Corf",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bamby",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Roby",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "La Rüa",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Colz",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Doninz",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Gardenaccia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Col d'Altin",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Piz Sorega",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Codes",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "La Brancia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Biok",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ciampai",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "La Para",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "La Fraina",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Armentarola",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Baby La Crusc",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "La Crusc 1",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "La Crusc 2",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pradüc",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sponata",
-              "status": "open",
-              "hours": "08:30-16:30"
-            }
-          ]
-        },
-        {
-          "area": "Arabba · Marmolada",
-          "lifts": [
-            {
-              "name": "Porta Vescovo",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Portados",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Carpazza",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sass de la Vegla",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mesola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lezuo",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Maria",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fodom",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Alpenrose",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Burz",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Le Pale",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Campolongo",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Arabba Fly",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cherz 1",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Cherz 2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "La Vizza",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Masarei",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Malga - Serauta",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Serauta- P.Rocca",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Padon",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Campo Scuola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Antercrëp",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Val di Fassa",
-          "lifts": [
-            {
-              "name": "Canazei - Pecol",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pecol - Col dei Rossi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Alba - Col dei Rossi",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Passo Pordoi - Sass Pordoi",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Toè",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pian Frataces - Gherdecia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Kristiania",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Sass Becé",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Belvedere",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Gonzaga",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Avisio",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Campitello - Col Rodella",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Rodella - Des Alpes",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Norei - Cinque Dita",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ciavazes - Grohmann",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Pradel - Salei",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Salei - Rodella",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Gabia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Col de Lin",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Campitello - Pozza",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alba - Ciampac",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Roseal - Giumela",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Ciampac - Sella Brunech",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Delle Baite",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sasso di Rocca",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Orsa Maggiore",
-              "status": "open",
-              "hours": "08:30-16:30"
             }
           ]
         }
@@ -3729,6 +2964,771 @@
               "name": "Nyalts Chair",
               "status": "closed",
               "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "dolomiti": {
+      "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+      "areas": [
+        {
+          "area": "Val Gardena",
+          "lifts": [
+            {
+              "name": "Val",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Dantercepies I",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Dantercepies II",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costabella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Nives",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Larciunei",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cadepunt",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Biancaneve",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Risaccia 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Risaccia 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Mickey Mouse",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cir",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Val Setus",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Panorama",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fungeia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Sella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Seteur 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pudra",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plan de Gralba",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Seteur/Sole",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Città dei Sassi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gran Paradiso",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Comici 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Comici 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sotsaslong",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sasso Levante",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Saslong",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sochers/Ciampinoi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sochers",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campo Freina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Terza punta",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampinoi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piza Pranseies",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "S. Cristina - Monte Pana",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Tramans",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Mont de Seura",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Tschucky",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Puntea",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cendevaves",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Parallel",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Skibus Saltria-Monte Pana",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ortisei-Furnes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Furnes - Seceda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fermeda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Catores Martin",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col Raiser",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cisles",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gherdeina Ronda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Plan da Tieja",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Resciesa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ortisei - Alpe di Siusi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Furdenan",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Palmer",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        },
+        {
+          "area": "Alta Badia",
+          "lifts": [
+            {
+              "name": "Col Alto",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Braia Fraida",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Capanna Nera",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pralongiá",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pralongiá I",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pralongiá II",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Crep de Mont",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Boé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Vallon",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costoratta",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costes da l'Ega",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Arlara",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pre Ciablun",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Incisa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Abrusé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Borest",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sodlisia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pezzei",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plans",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Frara",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col Pradat",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Colfosco",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Forcelles",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Stella Alpina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz La Ila",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ferata Gran Risa",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pre dai Corf",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bamby",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Roby",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Rüa",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Colz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Doninz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gardenaccia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col d'Altin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Piz Sorega",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Codes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Brancia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Biok",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampai",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Para",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "La Fraina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Armentarola",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Baby La Crusc",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Crusc 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Crusc 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pradüc",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sponata",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        },
+        {
+          "area": "Arabba · Marmolada",
+          "lifts": [
+            {
+              "name": "Porta Vescovo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Portados",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Carpazza",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sass de la Vegla",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mesola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lezuo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Maria",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fodom",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alpenrose",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Burz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Le Pale",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Campolongo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Arabba Fly",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cherz 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cherz 2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "La Vizza",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Masarei",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Malga - Serauta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Serauta- P.Rocca",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Padon",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campo Scuola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Antercrëp",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Val di Fassa",
+          "lifts": [
+            {
+              "name": "Canazei - Pecol",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pecol - Col dei Rossi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alba - Col dei Rossi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Passo Pordoi - Sass Pordoi",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Toè",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pian Frataces - Gherdecia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Kristiania",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sass Becé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Belvedere",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gonzaga",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Avisio",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campitello - Col Rodella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Rodella - Des Alpes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Norei - Cinque Dita",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciavazes - Grohmann",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pradel - Salei",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Salei - Rodella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gabia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col de Lin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campitello - Pozza",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alba - Ciampac",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Roseal - Giumela",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampac - Sella Brunech",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Delle Baite",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sasso di Rocca",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Orsa Maggiore",
+              "status": "open",
+              "hours": "08:30-16:30"
             }
           ]
         }
