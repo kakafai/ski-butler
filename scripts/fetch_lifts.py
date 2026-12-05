@@ -1109,7 +1109,7 @@ def parse_chamonix():
 
 
 def parse_megeve():
-    return parse_lumiplan(
+    res = parse_lumiplan(
         "megeve",
         [
             ("rochebrune", "Rochebrune"),
@@ -1119,6 +1119,14 @@ def parse_megeve():
         ],
         JP_SOURCES["megeve"],
     )
+    # Early-season Lumiplan may omit mid-winter lifts like Princesse & Mont Joly; keep them visible as closed until live
+    for ar in res.get("areas", []):
+        existing = {l["name"].lower() for l in ar["lifts"]}
+        if ar["area"] == "Mont d'Arbois" and "princesse" not in existing:
+            ar["lifts"].append({"name": "Princesse", "status": "closed", "hours": "--:--"})
+        elif ar["area"] == "Saint-Gervais" and "mont joly" not in existing:
+            ar["lifts"].append({"name": "Mont Joly", "status": "closed", "hours": "--:--"})
+    return res
 
 
 def main():

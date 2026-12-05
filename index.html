@@ -1242,7 +1242,7 @@
       megeve: [
         { zh: 'Rochebrune', en: 'Rochebrune', coords: [6.6250, 45.8390] },
         { zh: 'Mont d\'Arbois', en: 'Mont d\'Arbois', coords: [6.6480, 45.8510] },
-        { zh: 'Mont Joly 2353m', en: 'Mont Joly 2353m', coords: [6.6870, 45.8220] },
+        { zh: 'Mont Joly 2353m', en: 'Mont Joly 2353m', coords: [6.6845, 45.8335] },
         { zh: 'Jaillet · Combloux', en: 'Jaillet · Combloux', coords: [6.6090, 45.8600] },
         { zh: 'Saint-Gervais · Bettex', en: 'Saint-Gervais · Bettex', coords: [6.6790, 45.8660] }
       ]
@@ -1506,7 +1506,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z2`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z3`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {

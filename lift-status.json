@@ -1669,6 +1669,11 @@
               "name": "Tp Jardineige",
               "status": "closed",
               "hours": "--:--"
+            },
+            {
+              "name": "Princesse",
+              "status": "closed",
+              "hours": "--:--"
             }
           ]
         },
@@ -1713,6 +1718,11 @@
             {
               "name": "Tp Marmottons",
               "status": "standby",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mont Joly",
+              "status": "closed",
               "hours": "--:--"
             }
           ]
