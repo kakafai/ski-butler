@@ -53,6 +53,8 @@ JP_SOURCES = {
     "megeve": "https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&region=alpes&pays=france&lang=en",
     "ischgl": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
     "kitzbuehel": "https://map.kitzski.at/en/winter/",
+    "dolomiti": "https://www.valgardena.it/en/winter-holidays-dolomites/slopes-ski-lifts/open-lifts/",
+    "aosta": "https://www.courmayeur-montblanc.com/en/slopes-lifts/live-situation/",
 }
 
 
@@ -1226,6 +1228,117 @@ def parse_kitzbuehel():
     return {"source": "https://www.kitzbuehel.com/en/live/", "noLiveApi": True, "areas": []}
 
 
+def parse_dolomiti():
+    url = JP_SOURCES["dolomiti"]
+    # Map valgardena.it row-caption sections to the 4 Sella Ronda valleys
+    section_map = [
+        ("selva", "Val Gardena"),
+        ("cristina", "Val Gardena"),
+        ("ortisei", "Val Gardena"),
+        ("corvara", "Alta Badia"),
+        ("colfosco", "Alta Badia"),
+        ("la villa", "Alta Badia"),
+        ("san cassiano", "Alta Badia"),
+        ("badia", "Alta Badia"),
+        ("arabba", "Arabba · Marmolada"),
+        ("marmolada", "Arabba · Marmolada"),
+        ("canazei", "Val di Fassa"),
+        ("campitello", "Val di Fassa"),
+        ("alba", "Val di Fassa"),
+    ]
+    try:
+        raw = fetch_html(url)
+        parts = re.split(r'<div class="row row-caption[^>]*>\s*<div[^>]*>([^<]+)</div>', raw)
+        buckets = {
+            "Val Gardena": [],
+            "Alta Badia": [],
+            "Arabba · Marmolada": [],
+            "Val di Fassa": [],
+        }
+        seen = set()
+        for i in range(1, len(parts), 2):
+            cap = html.unescape(parts[i]).strip().lower()
+            blk = parts[i + 1] if i + 1 < len(parts) else ""
+            valley = None
+            for kw, v in section_map:
+                if kw in cap:
+                    valley = v
+                    break
+            if not valley:
+                continue
+            rows = re.findall(
+                r'data-bs-title="(opened|closed|in preparation)[^"]*".*?cq-col-lgx-4 name">.*?<b>(?:<span[^>]*>)?([^<]+)',
+                blk,
+                re.S,
+            )
+            for st_raw, nm_raw in rows:
+                nm = html.unescape(nm_raw).strip()
+                if not nm or nm.lower() in ("3s cable car", "sellaronda") or nm.lower() in seen:
+                    continue
+                seen.add(nm.lower())
+                st_l = st_raw.lower()
+                st = "open" if "open" in st_l else "standby" if "prep" in st_l else "closed"
+                hrs = "08:30-16:30" if st == "open" else "--:--"
+                buckets[valley].append({"name": nm, "status": st, "hours": hrs})
+        areas = [{"area": k, "lifts": v} for k, v in buckets.items() if v]
+        if areas:
+            return {"source": "https://www.dolomitisuperski.com/en/live-info/lifts", "areas": areas}
+    except Exception:
+        pass
+    return {"source": "https://www.dolomitisuperski.com/en/live-info/lifts", "noLiveApi": True, "areas": []}
+
+
+def parse_aosta():
+    url = JP_SOURCES["aosta"]
+    val_veny_names = {"val veny", "zerotta", "peindeint", "bertolini", "gabba", "plan de la gabba", "prato", "dzeleuna"}
+    try:
+        out = subprocess.check_output(
+            [
+                "curl", "-4", "-sS", "--max-time", "12", "-X", "POST",
+                "https://www.courmayeur-montblanc.com/wp/wp-admin/admin-ajax.php",
+                "-d", "action=get_live_data_lifts",
+            ]
+        )
+        d = json.loads(out)
+        checrouit, val_veny, skyway = [], [], []
+        seen = set()
+        for sec, by_type in (d.get("lifts", {}).get("list") or {}).items():
+            for _lt, arr in (by_type or {}).items():
+                for it in (arr or []):
+                    nm = html.unescape((it.get("name") or "").strip())
+                    if not nm or nm.lower() in seen:
+                        continue
+                    seen.add(nm.lower())
+                    if nm == "Gabba":
+                        nm = "Plan de la Gabba"
+                    elif nm == "Aretu":
+                        nm = "Aretù"
+                    elif nm == "Tzaly":
+                        nm = "Tizaly"
+                    st_raw = (it.get("status") or "").lower()
+                    st = "open" if st_raw == "open" or it.get("state") == 1 else "standby" if st_raw == "info" else "closed"
+                    hrs = "08:45-16:45" if st == "open" else "--:--"
+                    entry = {"name": nm, "status": st, "hours": hrs}
+                    if "skyway" in sec.lower():
+                        skyway.append(entry)
+                    elif nm.lower() in val_veny_names:
+                        val_veny.append(entry)
+                    else:
+                        checrouit.append(entry)
+        areas = []
+        if checrouit:
+            areas.append({"area": "Plan Chécrouit", "lifts": checrouit})
+        if val_veny:
+            areas.append({"area": "Val Veny", "lifts": val_veny})
+        if skyway:
+            areas.append({"area": "Skyway Monte Bianco", "lifts": skyway})
+        if areas:
+            return {"source": url, "areas": areas}
+    except Exception:
+        pass
+    return {"source": url, "noLiveApi": True, "areas": []}
+
+
 def main():
     prev_resorts = {}
     try:
@@ -1265,6 +1378,8 @@ def main():
         ("megeve", parse_megeve),
         ("ischgl", parse_ischgl),
         ("kitzbuehel", parse_kitzbuehel),
+        ("dolomiti", parse_dolomiti),
+        ("aosta", parse_aosta),
     ]
     def _run_one(rid, fn):
         try:

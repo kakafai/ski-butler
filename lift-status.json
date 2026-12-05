@@ -3058,6 +3058,901 @@
           ]
         }
       ]
+    },
+    "dolomiti": {
+      "source": "https://www.dolomitisuperski.com/en/live-info/lifts",
+      "areas": [
+        {
+          "area": "Val Gardena",
+          "lifts": [
+            {
+              "name": "Val",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Dantercepies I",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Dantercepies II",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costabella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Nives",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Larciunei",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cadepunt",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Biancaneve",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Risaccia 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Risaccia 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Mickey Mouse",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cir",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Val Setus",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Panorama",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fungeia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Sella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Seteur 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pudra",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plan de Gralba",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz Seteur/Sole",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Città  dei Sassi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gran Paradiso",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Comici 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Comici 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sotsaslong",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sasso Levante",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Saslong",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sochers/Ciampinoi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sochers",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campo Freina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Terza punta",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampinoi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piza Pranseies",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "S. Cristina - Monte Pana",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Tramans",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Mont de Seura",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Tschucky",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Puntea",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cendevaves",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Parallel",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Skibus Saltria-Monte Pana",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ortisei-Furnes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Furnes - Seceda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fermeda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Catores Martin",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col Raiser",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cisles",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gherdeina Ronda",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Plan da Tieja",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Resciesa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ortisei - Alpe di Siusi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Furdenan",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Palmer",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        },
+        {
+          "area": "Alta Badia",
+          "lifts": [
+            {
+              "name": "Col Alto",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Braia Fraida",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Capanna Nera",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pralongiá",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pralongiá  I",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pralongiá  II",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Crep de Mont",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Boé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Vallon",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costoratta",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Costes da l'Ega",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Arlara",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pre Ciablun",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Incisa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Abrusé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Borest",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sodlisia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pezzei",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plans",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Frara",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col Pradat",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Colfosco",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Forcelles",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Stella Alpina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Piz La Ila",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ferata Gran Risa",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pre dai Corf",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bamby",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Roby",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Rüa",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Colz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Doninz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gardenaccia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col d'Altin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Piz Sorega",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Codes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Brancia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Biok",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampai",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Para",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "La Fraina",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Armentarola",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Baby La Crusc",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Crusc 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "La Crusc 2",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pradüc",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sponata",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        },
+        {
+          "area": "Arabba · Marmolada",
+          "lifts": [
+            {
+              "name": "Porta Vescovo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Portados",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Carpazza",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sass de la Vegla",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mesola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lezuo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Maria",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Fodom",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alpenrose",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Burz",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Le Pale",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Campolongo",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Arabba Fly",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cherz 1",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Cherz 2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "La Vizza",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Masarei",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Malga - Serauta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Serauta- P.Rocca",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Padon",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campo Scuola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Antercrëp",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Val di Fassa",
+          "lifts": [
+            {
+              "name": "Canazei - Pecol",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pecol - Col dei Rossi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Alba - Col dei Rossi",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Passo Pordoi - Sass Pordoi",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Toè",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pian Frataces - Gherdecia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Kristiania",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sass Becé",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Belvedere",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gonzaga",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Avisio",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campitello - Col Rodella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Rodella - Des Alpes",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Norei - Cinque Dita",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciavazes - Grohmann",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Pradel - Salei",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Salei - Rodella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Gabia",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Col de Lin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Campitello - Pozza",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alba - Ciampac",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Roseal - Giumela",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Ciampac - Sella Brunech",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Delle Baite",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sasso di Rocca",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Orsa Maggiore",
+              "status": "open",
+              "hours": "08:30-16:30"
+            }
+          ]
+        }
+      ]
+    },
+    "aosta": {
+      "source": "https://www.courmayeur-montblanc.com/en/slopes-lifts/live-situation/",
+      "areas": [
+        {
+          "area": "Plan Chécrouit",
+          "lifts": [
+            {
+              "name": "Courmayeur",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Arp",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Youla",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Aretù",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Pra Neyron",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Checrouit",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Dolonne",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Maison Vieille",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Chiecco",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Le Greye",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tizaly",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tappeto Maison Vieille",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tappeto Tzaly",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        },
+        {
+          "area": "Val Veny",
+          "lifts": [
+            {
+              "name": "Val Veny",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Dzeleuna",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Bertolini",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Plan de la Gabba",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Peindeint",
+              "status": "standby",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zerotta",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Prato",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        },
+        {
+          "area": "Skyway Monte Bianco",
+          "lifts": [
+            {
+              "name": "Entreves - Pavillon",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Pavillon - Punta Helbronner",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        }
+      ]
     }
   }
 }
