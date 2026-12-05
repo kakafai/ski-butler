@@ -569,7 +569,7 @@
           </div>
         </div>
         <div class="piste-legend" id="pisteLegend">
-          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span class="leg-item"><span class="lift-swatch db"></span>雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>待機/慢行</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
+          <span>🟢 初級</span><span>🔴 中級</span><span>◆ 高級</span><span>◆◆ 雙黑</span><span class="leg-item"><span class="lift-swatch open"></span>運行</span><span class="leg-item"><span class="lift-swatch standby"></span>待機/慢行</span><span class="leg-item"><span class="lift-swatch closed"></span>停運／未開季</span><span class="leg-item" id="restLegendItem" style="display:none;"><span class="rest-dot"></span><span id="restLegendText">餐廳</span></span>
         </div>
         <p class="note-text" id="pisteNote" style="margin-top:8px;">純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。</p>
       </div>
@@ -2554,11 +2554,11 @@
                 id: 'piste-casing',
                 type: 'line',
                 source: 'ski-pistes',
-                filter: ['!=', ['get', 'level'], 'orange'],
+                filter: ['all', ['!=', ['get', 'level'], 'orange'], ['!=', ['get', 'level'], 'double_black']],
                 layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
-                  'line-color': ['match', ['get', 'level'], 'double_black', '#ffffff', 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, ['case', ['==', ['get', 'level'], 'double_black'], 4.2, 3.2], 15, ['case', ['==', ['get', 'level'], 'double_black'], 7.6, 6.2]]
+                  'line-color': ['match', ['get', 'level'], 'black', '#ffffff', 'rgba(255,255,255,0.85)'],
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.2, 15, 6.2]
                 }
               },
               {
@@ -2583,11 +2583,11 @@
                 type: 'line',
                 source: 'ski-pistes',
                 filter: ['==', ['get', 'level'], 'double_black'],
-                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
                 paint: {
                   'line-color': '#09090b',
-                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.4, 15, 4.4],
-                  'line-dasharray': [1.8, 1.4]
+                  'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.1, 15, 3.9],
+                  'line-dasharray': [1.4, 1.8]
                 }
               },
               {
