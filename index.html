@@ -1385,7 +1385,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205k`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205l`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1624,18 +1624,24 @@
         return lower.concat(upper);
       };
       const rawHull = computeConvexHull(hullPts);
-      let hullRing;
+      let hullRing, buildingHull;
       if (rawHull && rawHull.length >= 3) {
         const cx = rawHull.reduce((a, b) => a + b[0], 0) / rawHull.length;
         const cy = rawHull.reduce((a, b) => a + b[1], 0) / rawHull.length;
         const cosL = Math.cos(r.lat * Math.PI / 180);
-        const padDeg = 0.0022;
+        const padDeg = 0.0022, bldPadDeg = 0.0042;
         hullRing = rawHull.map(pt => {
           const dx = (pt[0] - cx) * cosL, dy = pt[1] - cy;
           const len = Math.max(1e-5, Math.hypot(dx, dy));
           return [pt[0] + (dx / len) * (padDeg / cosL), pt[1] + (dy / len) * padDeg];
         });
         hullRing.push(hullRing[0]);
+        buildingHull = rawHull.map(pt => {
+          const dx = (pt[0] - cx) * cosL, dy = pt[1] - cy;
+          const len = Math.max(1e-5, Math.hypot(dx, dy));
+          return [pt[0] + (dx / len) * (bldPadDeg / cosL), pt[1] + (dy / len) * bldPadDeg];
+        });
+        buildingHull.push(buildingHull[0]);
       } else {
         const bPadLon = 0.0032, bPadLat = 0.0026;
         hullRing = [
@@ -1645,6 +1651,7 @@
           [minLon - bPadLon, maxLat + bPadLat],
           [minLon - bPadLon, minLat - bPadLat]
         ];
+        buildingHull = hullRing;
       }
       const areaPoly = { type: 'Polygon', coordinates: [hullRing] };
       const outerWorld = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
@@ -1719,7 +1726,7 @@
           });
         }
       }
-      return { areaPoly, maskPoly, hullRing, trees: { type: 'FeatureCollection', features: treeFeats } };
+      return { areaPoly, maskPoly, hullRing, buildingHull, trees: { type: 'FeatureCollection', features: treeFeats } };
     }
 
     let currentResortHull = null;
@@ -1797,8 +1804,8 @@
       pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
       pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
 
-      const { areaPoly, maskPoly, hullRing, trees } = buildResortTreesAndBounds(r, bundle);
-      currentResortHull = hullRing || null;
+      const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
+      currentResortHull = buildingHull || hullRing || null;
       if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(trees);
       if (pisteMapInstance.getSource('ski-resort-area')) {
         pisteMapInstance.getSource('ski-resort-area').setData(areaPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: areaPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
@@ -2444,7 +2451,7 @@
                 type: 'fill',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 13.0,
+                minzoom: 12.5,
                 paint: {
                   'fill-color': 'rgba(0,0,0,0)',
                   'fill-outline-color': 'rgba(0,0,0,0)',
@@ -2456,7 +2463,7 @@
                 id: 'building-footprint',
                 type: 'fill',
                 source: 'ski-buildings',
-                minzoom: 13.0,
+                minzoom: 12.5,
                 paint: {
                   'fill-color': '#8fa4ba',
                   'fill-opacity': 0.58
@@ -2466,7 +2473,7 @@
                 id: 'building-outline',
                 type: 'line',
                 source: 'ski-buildings',
-                minzoom: 13.0,
+                minzoom: 12.5,
                 paint: {
                   'line-color': '#475569',
                   'line-width': 1.0,
@@ -2477,7 +2484,7 @@
                 id: 'building-3d',
                 type: 'fill-extrusion',
                 source: 'ski-buildings',
-                minzoom: 13.0,
+                minzoom: 12.5,
                 paint: {
                   'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#8fa4ba'],
                   'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
