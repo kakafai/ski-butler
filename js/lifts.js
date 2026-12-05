@@ -418,7 +418,7 @@
       const liftItems = [];
       const matchedFeats = new Set();
       const areaOrder = entry.areas.map(a => a.area);
-      const areaCentroidAcc = {};
+      const areaAnchors = [];
 
       entry.areas.forEach((a, ai) => {
         a.lifts.forEach((l, li) => {
@@ -428,11 +428,8 @@
             matchedFeats.add(feat);
             const c = feat.geometry && feat.geometry.coordinates;
             if (c && c.length) {
-              const mid = c[Math.floor(c.length / 2)];
-              if (!areaCentroidAcc[a.area]) areaCentroidAcc[a.area] = { lon: 0, lat: 0, n: 0 };
-              areaCentroidAcc[a.area].lon += mid[0];
-              areaCentroidAcc[a.area].lat += mid[1];
-              areaCentroidAcc[a.area].n += 1;
+              areaAnchors.push({ area: a.area, pt: c[0] });
+              if (c.length > 1) areaAnchors.push({ area: a.area, pt: c[c.length - 1] });
             }
           }
           const isGond = (feat && feat.properties.kind === 'gondola') || /gondola|ropeway|cable|cabin/i.test(l.name);
@@ -457,7 +454,6 @@
       // Sync remaining named GeoJSON lifts omitted from official feed as closed ("停運")
       if (bundle) {
         const cosLat = Math.cos((r.lat || 45) * Math.PI / 180);
-        const areaCentroids = Object.entries(areaCentroidAcc).map(([name, acc]) => ({ name, lon: acc.lon / acc.n, lat: acc.lat / acc.n }));
         const otherAreaName = isEn ? 'Closed / Other Lifts' : '停運／未開放纜車';
         const geoLifts = getCountableGeoLifts(r, bundle);
         geoLifts.forEach((f, gi) => {
@@ -468,12 +464,12 @@
           if (!disp) return;
           let targetArea = areaOrder[0] || otherAreaName;
           const c = f.geometry && f.geometry.coordinates;
-          if (areaCentroids.length && c && c.length) {
+          if (areaAnchors.length && c && c.length) {
             const mid = c[Math.floor(c.length / 2)];
             let bestD = Infinity;
-            for (const ac of areaCentroids) {
-              const d = Math.hypot((mid[0] - ac.lon) * cosLat, mid[1] - ac.lat);
-              if (d < bestD) { bestD = d; targetArea = ac.name; }
+            for (const an of areaAnchors) {
+              const d = Math.hypot((mid[0] - an.pt[0]) * cosLat, mid[1] - an.pt[1]);
+              if (d < bestD) { bestD = d; targetArea = an.area; }
             }
           } else if (areaOrder.length > 1) {
             targetArea = otherAreaName;
@@ -508,7 +504,20 @@
         else if (!it.isCarpet) chairCnt++;
       });
 
+      const areaOpenCount = {};
+      areaOrder.forEach(nm => { areaOpenCount[nm] = 0; });
+      liftItems.forEach(it => {
+        if (it.st === 'open' || it.st === 'standby') areaOpenCount[it.area] = (areaOpenCount[it.area] || 0) + 1;
+      });
       const activeAreas = areaOrder.filter(nm => liftItems.some(it => it.area === nm));
+      if (activeAreas.length >= 2 && (openCnt + standbyCnt) > 0) {
+        activeAreas.sort((a, b) => {
+          const ao = areaOpenCount[a] || 0, bo = areaOpenCount[b] || 0;
+          if ((ao > 0) !== (bo > 0)) return ao > 0 ? -1 : 1;
+          if (bo !== ao) return bo - ao;
+          return areaOrder.indexOf(a) - areaOrder.indexOf(b);
+        });
+      }
 
       if (filterRow) {
         filterRow.style.display = 'flex';
