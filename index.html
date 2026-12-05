@@ -1149,13 +1149,18 @@
         openEl.href = targetUrl;
         document.getElementById('officialMapCap').textContent = state.lang === 'en' ? info.capEn : info.capZh;
       } else {
+        const wasMapVisible = mapEl.style.display !== 'none';
         mapEl.style.display = 'block';
         offEl.style.display = 'none';
         resetBtn.style.display = 'inline-block';
         syncClearBtn();
         if (pisteMapInstance && pisteMapReady) {
           pisteMapInstance.resize();
-          fitResortBounds(pisteGeoCache[r.id], true);
+          if (wasMapVisible) {
+            pisteMapInstance.easeTo({ pitch: mode === '3d' ? 44 : 0, duration: 420 });
+          } else {
+            fitResortBounds(pisteGeoCache[r.id], true);
+          }
         }
       }
     }
@@ -1200,7 +1205,7 @@
     function fitResortBounds(bundle, animate = true) {
       if (!pisteMapInstance || !pisteMapReady) return;
       const r = getResort();
-      const bearing = pisteMode === '3d' ? calcUphillBearing(r, bundle) : 0;
+      const bearing = calcUphillBearing(r, bundle);
       const pitch = pisteMode === '3d' ? 44 : 0;
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
