@@ -1573,7 +1573,7 @@
       const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z15`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z16`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -2031,15 +2031,18 @@
     function applyPisteGeoData(bundle) {
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       const r = getResort();
+      const hasArrows = r.id === 'niseko' ? 1 : 0;
       bundle.pistes.features.forEach(f => {
         const lbl = formatMapLabel(f.properties.name, r.country).replace(/\/.*$/, '').trim();
         f.properties.label = lbl;
         const cm = r.country === 'CN' && lbl.match(/^([A-Z]\d+|\d+[A-Z])\s+/i);
         f.properties.shortLabel = cm ? cm[1].toUpperCase() : lbl;
+        f.properties.showArrow = hasArrows;
       });
       bundle.lifts.features.forEach(f => {
         f.properties.liveStatus = matchLiveLiftStatus(f.properties.name);
         f.properties.label = formatMapLabel(f.properties.name, r.country);
+        f.properties.showArrow = (hasArrows && f.properties.kind !== 'carpet') ? 1 : 0;
       });
       bundle.stations.features.forEach(f => { f.properties.liveStatus = matchLiveLiftStatus(f.properties.name); });
 
@@ -3083,6 +3086,23 @@
                 }
               },
               {
+                id: 'piste-arrows',
+                type: 'symbol',
+                source: 'ski-pistes',
+                minzoom: 12.2,
+                filter: ['all', ['==', ['get', 'showArrow'], 1], ['!=', ['get', 'level'], 'orange']],
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 95,
+                  'icon-image': ['match', ['get', 'level'], 'green', 'piste-arrow-green', 'red', 'piste-arrow-red', 'piste-arrow-black'],
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 12.2, 0.48, 15.5, 0.78],
+                  'icon-keep-upright': false,
+                  'icon-rotation-alignment': 'map',
+                  'icon-pitch-alignment': 'map',
+                  'icon-allow-overlap': true
+                }
+              },
+              {
                 id: 'piste-hit',
                 type: 'line',
                 source: 'ski-pistes',
@@ -3201,6 +3221,23 @@
                   ],
                   'line-dasharray': [1.6, 1.6],
                   'line-width': ['case', ['==', ['get', 'kind'], 'gondola'], 3.6, 2.6]
+                }
+              },
+              {
+                id: 'lift-arrows',
+                type: 'symbol',
+                source: 'ski-lifts',
+                minzoom: 11.8,
+                filter: ['==', ['get', 'showArrow'], 1],
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 100,
+                  'icon-image': ['match', ['get', 'liveStatus'], 'open', 'lift-arrow-open', 'standby', 'lift-arrow-standby', 'lift-arrow-closed'],
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.8, 0.50, 15.5, 0.80],
+                  'icon-keep-upright': false,
+                  'icon-rotation-alignment': 'map',
+                  'icon-pitch-alignment': 'map',
+                  'icon-allow-overlap': true
                 }
               },
               {
@@ -3558,6 +3595,30 @@
             ctx.fillStyle = '#fde047';
             ctx.beginPath(); ctx.arc(38, 36, 3.2, 0, Math.PI * 2); ctx.fill();
           }), { pixelRatio: 2 });
+          const mkLineArrow = (fill, stroke) => {
+            const c = document.createElement('canvas');
+            c.width = 32; c.height = 32;
+            const ctx = c.getContext('2d');
+            ctx.beginPath();
+            ctx.moveTo(7, 7.5);
+            ctx.lineTo(25.5, 16);
+            ctx.lineTo(7, 24.5);
+            ctx.lineTo(12.2, 16);
+            ctx.closePath();
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 4.6;
+            ctx.strokeStyle = stroke;
+            ctx.stroke();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            return ctx.getImageData(0, 0, 32, 32);
+          };
+          pisteMapInstance.addImage('piste-arrow-green', mkLineArrow('#15803d', '#ffffff'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('piste-arrow-red', mkLineArrow('#dc2626', '#ffffff'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('piste-arrow-black', mkLineArrow('#09090b', '#ffffff'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('lift-arrow-open', mkLineArrow('#ffffff', '#9a3412'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('lift-arrow-standby', mkLineArrow('#ffffff', '#14532d'), { pixelRatio: 2 });
+          pisteMapInstance.addImage('lift-arrow-closed', mkLineArrow('#cbd5e1', '#0f172a'), { pixelRatio: 2 });
           // 3 varied upright snow-dusted alpine conifer sprites (with directional shadow)
           const mkPine = (scale, shadeA, shadeB) => {
             const c = document.createElement('canvas');
@@ -4422,13 +4483,23 @@
         if (pts.length < 2) return null;
         const xy = pts.map(toXY);
         const pStr = xy.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+        const midI = Math.max(0, Math.floor((xy.length - 1) / 2));
+        const aPt = xy[midI], bPt = xy[Math.min(xy.length - 1, midI + 1)];
+        const mx = ((aPt[0] + bPt[0]) * 0.5).toFixed(1);
+        const my = ((aPt[1] + bPt[1]) * 0.5).toFixed(1);
+        const ang = (Math.atan2(xy[xy.length - 1][1] - xy[0][1], xy[xy.length - 1][0] - xy[0][0]) * 180 / Math.PI).toFixed(1);
+        const pxLen = Math.hypot(xy[xy.length - 1][0] - xy[0][0], xy[xy.length - 1][1] - xy[0][1]);
         return {
           feat: f,
           pStr,
           x1: xy[0][0].toFixed(1),
           y1: xy[0][1].toFixed(1),
           x2: xy[xy.length - 1][0].toFixed(1),
-          y2: xy[xy.length - 1][1].toFixed(1)
+          y2: xy[xy.length - 1][1].toFixed(1),
+          mx,
+          my,
+          ang,
+          pxLen
         };
       }).filter(Boolean);
       const res = { bundle, W, H, pistePathSvg, liftGeoms };
@@ -4454,6 +4525,7 @@
       const base = getLiftMiniBase(r, bundle);
       const featToItem = new Map();
       liftItems.forEach(it => { if (it.feat) featToItem.set(it.feat, it); });
+      const showMiniArrows = r.id === 'niseko';
       const liftSvg = base.liftGeoms.map(g => {
         const f = g.feat;
         const it = featToItem.get(f);
@@ -4462,7 +4534,10 @@
         const col = isSel ? '#fde047' : st === 'open' ? '#fb923c' : st === 'standby' ? '#bef264' : '#64748b';
         const sw = (f.properties.kind === 'gondola' ? 4.2 : 2.6) + (isSel ? 1.8 : 0);
         const clickAttr = it ? `onclick="event.stopPropagation();toggleSelectLift('${it.key.replace(/'/g, "\\'")}')" style="cursor:pointer;"` : '';
-        return `<g ${clickAttr}>${isSel ? `<polyline points="${g.pStr}" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="${sw + 6}" stroke-linecap="round"/>` : ''}<polyline points="${g.pStr}" fill="none" stroke="transparent" stroke-width="14"/><polyline points="${g.pStr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${isSel || st === 'open' || st === 'standby' ? 1 : 0.65}"/><circle cx="${g.x1}" cy="${g.y1}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/><circle cx="${g.x2}" cy="${g.y2}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/></g>`;
+        const arrowSvg = (showMiniArrows && g.pxLen >= 16 && f.properties.kind !== 'carpet')
+          ? `<polygon points="4.6,0 -3.2,-3.1 -1.5,0 -3.2,3.1" transform="translate(${g.mx},${g.my}) rotate(${g.ang})" fill="${isSel ? '#fef08a' : '#ffffff'}" stroke="#0c100f" stroke-width="1" stroke-linejoin="round"/>`
+          : '';
+        return `<g ${clickAttr}>${isSel ? `<polyline points="${g.pStr}" fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="${sw + 6}" stroke-linecap="round"/>` : ''}<polyline points="${g.pStr}" fill="none" stroke="transparent" stroke-width="14"/><polyline points="${g.pStr}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${isSel || st === 'open' || st === 'standby' ? 1 : 0.65}"/>${arrowSvg}<circle cx="${g.x1}" cy="${g.y1}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/><circle cx="${g.x2}" cy="${g.y2}" r="${isSel ? 3.8 : 2.4}" fill="${col}" stroke="#0c100f" stroke-width="1"/></g>`;
       }).join('');
 
       const selItem = liftItems.find(it => it.key === selectedLiftKey);
