@@ -866,130 +866,179 @@
     },
     "zermatt": {
       "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
-      "noLiveApi": true,
       "areas": [
         {
-          "area": "冰川天堂 Matterhorn Glacier Paradise",
+          "area": "Matterhorn Glacier Paradise (CH)",
           "lifts": [
             {
-              "name": "Zermatt - Furi",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Zermatt - Furi (Matterhorn-Express)",
+              "status": "standby",
+              "hours": "08:30-16:50"
             },
             {
-              "name": "Matterhorn Express 1",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Furi - Schwarzsee",
+              "status": "standby",
+              "hours": "08:40-16:20"
             },
             {
-              "name": "Matterhorn Express 2",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Schwarzsee - Furgg",
+              "status": "standby",
+              "hours": "08:50-16:15"
             },
             {
-              "name": "Matterhorn Express 3",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Furgg - Trockener Steg",
+              "status": "standby",
+              "hours": "08:50-16:15"
             },
             {
-              "name": "Matterhorn Express 4",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Furi - Riffelberg",
+              "status": "standby",
+              "hours": "08:40-15:45"
             },
             {
-              "name": "Furi - Trockener Steg",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "Trockener Steg - Klein Matterhorn Glacier Ride",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Matterhorn Glacier Ride I",
+              "status": "closed",
+              "hours": "09:00-15:30"
             },
             {
               "name": "Matterhorn Glacier Ride II",
-              "status": "unknown",
-              "hours": "--:--"
+              "status": "closed",
+              "hours": "09:10-15:30"
             },
             {
-              "name": "Furggsattel Gletscherbahn",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "Hirli",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Furggsattel",
+              "status": "closed",
+              "hours": "09:00-15:20"
             }
           ]
         },
         {
-          "area": "戈爾內格拉特 Gornergrat",
+          "area": "Sunnegga – Rothorn (CH)",
           "lifts": [
             {
-              "name": "Riffelberg-Express",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Zermatt - Sunnegga",
+              "status": "standby",
+              "hours": "08:30-15:40"
             },
             {
-              "name": "Gifthittli",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "Gant - Hohtälli",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "Rote Nase",
-              "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "洛特峰 Sunnegga – Rothorn",
-          "lifts": [
-            {
-              "name": "Zermatt–Sunnegga funicular",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sunnegga-Blauherd",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Sunnegga - Blauherd",
+              "status": "standby",
+              "hours": "08:40-15:50"
             },
             {
               "name": "Blauherd - Rothorn",
-              "status": "unknown",
-              "hours": "--:--"
+              "status": "standby",
+              "hours": "08:50-15:40"
             },
             {
-              "name": "Findelbahn (Eja-Sunnegga)",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Hublot-Express: Gant - Blauherd",
+              "status": "closed",
+              "hours": "09:10-15:45"
             },
             {
-              "name": "Hublot-Express (Gant - Blauherd)",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Eja - Sunnegga",
+              "status": "closed",
+              "hours": "09:00-16:00"
             },
             {
-              "name": "Kumme",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Eja - Breitenboden",
+              "status": "closed",
+              "hours": "09:00-15:20"
             },
             {
-              "name": "Patrullarve",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Leisee-Shuttle",
+              "status": "closed",
+              "hours": "09:00-16:00"
+            }
+          ]
+        },
+        {
+          "area": "Gornergrat (CH)",
+          "lifts": [
+            {
+              "name": "Gifthittli",
+              "status": "standby",
+              "hours": "08:50-15:40"
             },
             {
-              "name": "Eisfluh",
-              "status": "unknown",
-              "hours": "--:--"
+              "name": "Zermatt - Riffelalp",
+              "status": "closed",
+              "hours": "08:24-17:46"
+            },
+            {
+              "name": "Riffelalp - Riffelberg",
+              "status": "closed",
+              "hours": "08:39-17:36"
+            },
+            {
+              "name": "Riffelberg - Rotenboden",
+              "status": "closed",
+              "hours": "08:47-17:29"
+            },
+            {
+              "name": "Rotenboden - Gornergrat",
+              "status": "closed",
+              "hours": "08:52-17:24"
+            },
+            {
+              "name": "Gant - Hohtälli",
+              "status": "closed",
+              "hours": "09:10-15:20"
+            }
+          ]
+        },
+        {
+          "area": "Breuil-Cervinia (IT)",
+          "lifts": [
+            {
+              "name": "Plan Maison",
+              "status": "closed",
+              "hours": "09:10-15:40"
+            },
+            {
+              "name": "Breuil-Cervinia - Plan Maison",
+              "status": "closed",
+              "hours": "08:30-16:50"
+            },
+            {
+              "name": "Plan Maison - Cime Bianche Laghi",
+              "status": "closed",
+              "hours": "09:00-16:20"
+            },
+            {
+              "name": "Cime Bianche Laghi  - Plateau Rosa",
+              "status": "closed",
+              "hours": "09:00-16:10"
+            },
+            {
+              "name": "Fornet",
+              "status": "closed",
+              "hours": "09:15-15:50"
+            },
+            {
+              "name": "Bontadini",
+              "status": "closed",
+              "hours": "09:20-15:50"
+            },
+            {
+              "name": "Cretaz",
+              "status": "closed",
+              "hours": "09:00-16:00"
+            },
+            {
+              "name": "Pancheron",
+              "status": "closed",
+              "hours": "09:00-15:50"
+            }
+          ]
+        },
+        {
+          "area": "Valtournenche (IT)",
+          "lifts": [
+            {
+              "name": "Gran Sometta",
+              "status": "closed",
+              "hours": "09:30-16:00"
             }
           ]
         }

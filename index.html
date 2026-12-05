@@ -687,7 +687,7 @@
       { id: 'mthutt', tags: ['nz'], ikon: true, country: 'NZ', regionZh: '坎特伯雷', regionEn: 'Canterbury', nameZh: 'Mt Hutt', nameEn: 'Mt Hutt', baseZh: 'Methven', baseEn: 'Methven', commuteZh: 'Methven 上山約 35 分鐘／基督城約 90 分鐘；2,086m 高海拔雪期最長，大風日留意開山公告', commuteEn: '~35 min from Methven / 90 min Christchurch; 2,086m summit, check morning wind/road report', lat: -43.4970, lon: 171.5370, baseLat: -43.6333, baseLon: 171.6500, summitElev: 2086, baseElev: 1438, townElev: 320, tz: 'Pacific/Auckland', camUrl: 'https://www.mthutt.co.nz/weather-report' },
 
       // Europe (9)
-      { id: 'zermatt', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇨🇭 瑞士', regionEn: '🇨🇭 Switzerland', nameZh: '策馬特 Zermatt', nameEn: 'Zermatt Matterhorn', baseZh: '策馬特鎮 (無車鎮)', baseEn: 'Zermatt (Car-Free)', commuteZh: '自駕須停 Täsch 轉火車 12 分鐘入鎮；3,883m 冰川區防風保暖極關鍵', commuteEn: 'Park at Täsch + 12-min train; 3,883m glacier requires serious wind gear', lat: 45.9850, lon: 7.7520, baseLat: 46.0207, baseLon: 7.7491, summitElev: 3883, baseElev: 1620, townElev: 1608, tz: 'Europe/Zurich', camUrl: 'https://www.matterhornparadise.ch/en/information/lifts-and-pistes' },
+      { id: 'zermatt', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇨🇭 瑞士 · 🇮🇹 意', regionEn: '🇨🇭 CH · 🇮🇹 IT', nameZh: '策馬特 Zermatt', nameEn: 'Zermatt – Cervinia', baseZh: '策馬特鎮 (無車鎮)', baseEn: 'Zermatt (Car-Free)', commuteZh: '自駕須停 Täsch 轉火車 12 分鐘入鎮；可經 Testa Grigia (3,480m) 跨境直滑意大利 Breuil-Cervinia', commuteEn: 'Park at Täsch + 12-min train; ski cross-border to Breuil-Cervinia (Italy) via Testa Grigia (3,480m)', lat: 45.9683, lon: 7.7309, baseLat: 46.0207, baseLon: 7.7491, summitElev: 3883, baseElev: 1620, townElev: 1608, tz: 'Europe/Zurich', camUrl: 'https://www.matterhornparadise.ch/en/information/lifts-and-pistes' },
       { id: 'stmoritz', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇨🇭 瑞士', regionEn: '🇨🇭 Switzerland', nameZh: '聖莫里茨 St. Moritz', nameEn: 'St. Moritz Corviglia', baseZh: '聖莫里茨鎮', baseEn: 'St. Moritz', commuteZh: '蘇黎世約 3 小時（火車或自駕過 Julier Pass 留意大雪封路）', commuteEn: '~3 hrs from Zurich; watch snow closures on Julier Pass', lat: 46.5060, lon: 9.8180, baseLat: 46.4908, baseLon: 9.8355, summitElev: 3057, baseElev: 1720, townElev: 1822, tz: 'Europe/Zurich', camUrl: 'https://www.mountains.ch/en/webcam' },
       { id: 'chamonix', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇫🇷 法國', regionEn: '🇫🇷 France', nameZh: '霞慕尼 Chamonix', nameEn: 'Chamonix Mont-Blanc', baseZh: '霞慕尼鎮', baseEn: 'Chamonix Town', commuteZh: '日內瓦機場約 75 分鐘；各雪區靠免費雪巴串連，高山區極度視乎風速', commuteEn: '~75 min from Geneva; free valley bus links areas, watch high-alpine wind', lat: 45.9237, lon: 6.8694, baseLat: 45.9237, baseLon: 6.8694, summitElev: 3275, baseElev: 1035, townElev: 1035, tz: 'Europe/Paris', camUrl: 'https://en.chamonix.com/informations-remontees-mecaniques-en-temps-reel' },
       { id: 'megeve', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇫🇷 法國', regionEn: '🇫🇷 France', nameZh: '梅傑夫 Megève', nameEn: 'Megève', baseZh: '梅傑夫村', baseEn: 'Megève Village', commuteZh: '日內瓦機場約 1 小時；林間雪道居多，能見度比高海拔冰川雪場穩陣', commuteEn: '~1 hr from Geneva; tree-lined pistes hold better visibility in storms', lat: 45.8567, lon: 6.6176, baseLat: 45.8567, baseLon: 6.6176, summitElev: 2350, baseElev: 1113, townElev: 1113, tz: 'Europe/Paris', camUrl: 'https://www.ikonpass.com/en/destinations' },
@@ -1217,15 +1217,18 @@
         { zh: '主基地區 Base', en: 'Base (Red / Green / Yellow)', coords: [128.6795, 37.6415] }
       ],
       zermatt: [
-        { zh: '冰川天堂 Glacier Paradise', en: 'Glacier Paradise 3883m', coords: [7.7216, 45.9550] },
-        { zh: '戈爾內格拉特 Gornergrat', en: 'Gornergrat 3100m', coords: [7.7720, 45.9870] },
-        { zh: '洛特峰 Sunnegga–Rothorn', en: 'Sunnegga – Rothorn', coords: [7.7810, 46.0170] }
+        { zh: 'Sunnegga – Rothorn (CH)', en: 'Sunnegga – Rothorn (CH)', coords: [7.7810, 46.0170] },
+        { zh: 'Gornergrat (CH)', en: 'Gornergrat (CH)', coords: [7.7720, 45.9870] },
+        { zh: 'Glacier Paradise (CH)', en: 'Glacier Paradise (CH)', coords: [7.7216, 45.9550] },
+        { zh: 'Testa Grigia · CH/IT Border', en: 'Testa Grigia · CH/IT Border', coords: [7.7075, 45.9355] },
+        { zh: 'Breuil-Cervinia (IT)', en: 'Breuil-Cervinia (IT)', coords: [7.6380, 45.9350] },
+        { zh: 'Valtournenche (IT)', en: 'Valtournenche (IT)', coords: [7.6240, 45.8960] }
       ],
       stmoritz: [
-        { zh: '內爾峰 Piz Nair', en: 'Piz Nair 3057m', coords: [9.7920, 46.5080] },
-        { zh: 'Corviglia 核心', en: 'Corviglia', coords: [9.8194, 46.5048] },
-        { zh: 'Marguns 陽光區', en: 'Marguns', coords: [9.8260, 46.5165] },
-        { zh: 'Suvretta 區', en: 'Suvretta', coords: [9.8120, 46.4910] }
+        { zh: 'Piz Nair 3057m', en: 'Piz Nair 3057m', coords: [9.7920, 46.5080] },
+        { zh: 'Corviglia', en: 'Corviglia', coords: [9.8194, 46.5048] },
+        { zh: 'Marguns', en: 'Marguns', coords: [9.8260, 46.5165] },
+        { zh: 'Suvretta', en: 'Suvretta', coords: [9.8120, 46.4910] }
       ]
     };
 
@@ -1463,7 +1466,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205u`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205v`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1924,6 +1927,9 @@
             properties: { label: isEn ? sh.en : sh.zh }
           }))
         });
+      }
+      if (pisteMapInstance.getSource('ski-borders')) {
+        pisteMapInstance.getSource('ski-borders').setData(bundle.borders || { type: 'FeatureCollection', features: [] });
       }
 
       const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
@@ -2506,6 +2512,7 @@
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-sectors': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-shuttles': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-borders': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carparks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carpark-pads': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2956,6 +2963,35 @@
                   'text-optional': true
                 },
                 paint: { 'text-color': '#fef08a', 'text-halo-color': '#0f172a', 'text-halo-width': 2.0 }
+              },
+              {
+                id: 'border-line-casing',
+                type: 'line',
+                source: 'ski-borders',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: { 'line-color': '#ffffff', 'line-width': 4.4, 'line-opacity': 0.85 }
+              },
+              {
+                id: 'border-line',
+                type: 'line',
+                source: 'ski-borders',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: { 'line-color': '#ef4444', 'line-width': 2.2, 'line-dasharray': [3.0, 2.0], 'line-opacity': 0.95 }
+              },
+              {
+                id: 'border-label',
+                type: 'symbol',
+                source: 'ski-borders',
+                minzoom: 10.5,
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 260,
+                  'text-field': ['get', 'name'],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 9.5, 13.5, 11.5],
+                  'text-font': ['Open Sans Semibold'],
+                  'text-optional': true
+                },
+                paint: { 'text-color': '#fecaca', 'text-halo-color': '#7f1d1d', 'text-halo-width': 2.0 }
               },
               {
                 id: 'sector-labels',

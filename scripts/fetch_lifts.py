@@ -933,49 +933,48 @@ def parse_yokoteyama():
 
 
 def parse_zermatt():
-    return {
-        "source": JP_SOURCES["zermatt"],
-        "noLiveApi": True,
-        "areas": [
-            {
-                "area": "冰川天堂 Matterhorn Glacier Paradise",
-                "lifts": [
-                    {"name": "Zermatt - Furi", "status": "unknown", "hours": "--:--"},
-                    {"name": "Matterhorn Express 1", "status": "unknown", "hours": "--:--"},
-                    {"name": "Matterhorn Express 2", "status": "unknown", "hours": "--:--"},
-                    {"name": "Matterhorn Express 3", "status": "unknown", "hours": "--:--"},
-                    {"name": "Matterhorn Express 4", "status": "unknown", "hours": "--:--"},
-                    {"name": "Furi - Trockener Steg", "status": "unknown", "hours": "--:--"},
-                    {"name": "Trockener Steg - Klein Matterhorn Glacier Ride", "status": "unknown", "hours": "--:--"},
-                    {"name": "Matterhorn Glacier Ride II", "status": "unknown", "hours": "--:--"},
-                    {"name": "Furggsattel Gletscherbahn", "status": "unknown", "hours": "--:--"},
-                    {"name": "Hirli", "status": "unknown", "hours": "--:--"},
-                ],
-            },
-            {
-                "area": "戈爾內格拉特 Gornergrat",
-                "lifts": [
-                    {"name": "Riffelberg-Express", "status": "unknown", "hours": "--:--"},
-                    {"name": "Gifthittli", "status": "unknown", "hours": "--:--"},
-                    {"name": "Gant - Hohtälli", "status": "unknown", "hours": "--:--"},
-                    {"name": "Rote Nase", "status": "unknown", "hours": "--:--"},
-                ],
-            },
-            {
-                "area": "洛特峰 Sunnegga – Rothorn",
-                "lifts": [
-                    {"name": "Zermatt–Sunnegga funicular", "status": "unknown", "hours": "--:--"},
-                    {"name": "Sunnegga-Blauherd", "status": "unknown", "hours": "--:--"},
-                    {"name": "Blauherd - Rothorn", "status": "unknown", "hours": "--:--"},
-                    {"name": "Findelbahn (Eja-Sunnegga)", "status": "unknown", "hours": "--:--"},
-                    {"name": "Hublot-Express (Gant - Blauherd)", "status": "unknown", "hours": "--:--"},
-                    {"name": "Kumme", "status": "unknown", "hours": "--:--"},
-                    {"name": "Patrullarve", "status": "unknown", "hours": "--:--"},
-                    {"name": "Eisfluh", "status": "unknown", "hours": "--:--"},
-                ],
-            },
-        ],
-    }
+    url = JP_SOURCES["zermatt"]
+    tabs = [
+        ("3000416", "Matterhorn Glacier Paradise (CH)"),
+        ("3000415", "Sunnegga – Rothorn (CH)"),
+        ("3000412", "Gornergrat (CH)"),
+        ("3000414", "Breuil-Cervinia (IT)"),
+        ("3000413", "Valtournenche (IT)"),
+    ]
+    areas = []
+    for tid, label in tabs:
+        try:
+            ep = f"https://www.matterhornparadise.ch/en/facility-tab?tab={tid}&date="
+            h = json.loads(fetch_html(ep)).get("html", "")
+            if 'id="lifts"' not in h:
+                continue
+            sec = h.split('id="lifts"', 1)[1].split("</section>", 1)[0]
+            items = sec.split("facilities-collapse-item__header d-none d-md-grid")[1:]
+            lifts = []
+            for it in items:
+                chunk = it.split("facilities-collapse-item__header--compact", 1)[0]
+                nm_m = re.search(r'facilities-collapse-item__name">([^<]+)<', chunk)
+                if not nm_m:
+                    continue
+                nm = html.unescape(nm_m.group(1)).strip()
+                st_m = re.search(r'facilities-collapse-item__text">([^<]+)<', chunk)
+                st_raw = st_m.group(1).strip().lower() if st_m else "closed"
+                if st_raw == "open":
+                    st = "open"
+                elif any(k in st_raw for k in ("preparation", "standby", "wind", "delay", "wait")):
+                    st = "standby"
+                else:
+                    st = "closed"
+                hr_m = re.search(r"(\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2})", chunk)
+                hrs = re.sub(r"\s+", "", hr_m.group(1)) if hr_m else "--:--"
+                lifts.append({"name": nm, "status": st, "hours": hrs})
+            if lifts:
+                areas.append({"area": label, "lifts": lifts})
+        except Exception:
+            continue
+    if areas:
+        return {"source": url, "areas": areas}
+    return {"source": url, "noLiveApi": True, "areas": []}
 
 
 def parse_stmoritz():
