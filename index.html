@@ -1337,7 +1337,9 @@
           const pts = f.geometry.type === 'Point' ? [coords] : coords;
           pts.forEach(pt => {
             if (!Array.isArray(pt) || pt.length < 2) return;
-            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > 0.06) return;
+            const maxDLon = r.country === 'EU' ? 0.30 : 0.08;
+            const maxDLat = r.country === 'EU' ? 0.25 : 0.06;
+            if (Math.abs(pt[0] - r.lon) > maxDLon || Math.abs(pt[1] - r.lat) > maxDLat) return;
             if (pt[0] < minLon) minLon = pt[0];
             if (pt[0] > maxLon) maxLon = pt[0];
             if (pt[1] < minLat) minLat = pt[1];
@@ -3104,7 +3106,7 @@
                   'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 11.5, 13.0, 13.5, 14.5, 12.0],
                   'text-font': ['Open Sans Semibold'],
                   'text-padding': 6,
-                  'text-allow-overlap': false,
+                  'text-allow-overlap': true,
                   'text-optional': true
                 },
                 paint: {
@@ -4038,7 +4040,9 @@
       const inMiniZone = pt => {
         if (r.id === 'yokoteyama') return pt[1] < 36.700;
         if (r.id === 'shiga') return pt[1] >= 36.700;
-        return Math.abs(pt[0] - r.lon) <= 0.08 && Math.abs(pt[1] - r.lat) <= 0.06;
+        const maxDLon = r.country === 'EU' ? 0.30 : 0.08;
+        const maxDLat = r.country === 'EU' ? 0.25 : 0.06;
+        return Math.abs(pt[0] - r.lon) <= maxDLon && Math.abs(pt[1] - r.lat) <= maxDLat;
       };
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       const addBounds = fc => (fc && fc.features || []).forEach(f => (f.geometry.coordinates || []).forEach(pt => {
