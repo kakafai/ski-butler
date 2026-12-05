@@ -1160,7 +1160,16 @@
       }
     }
 
+    const OFFICIAL_MAP_BEARINGS = {
+      remarkables: 145,
+      cardrona: -35,
+      coronet: 5,
+      mthutt: -38,
+      treblecone: -105
+    };
+
     function calcUphillBearing(r, bundle) {
+      if (r && r.id in OFFICIAL_MAP_BEARINGS) return OFFICIAL_MAP_BEARINGS[r.id];
       // Compute true uphill camera bearing from actual lift vectors (bottom station -> top station)
       const lifts = bundle && bundle.lifts && bundle.lifts.features;
       if (lifts && lifts.length) {
@@ -1369,7 +1378,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205b`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1833,6 +1842,16 @@
           properties: { nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
         }))
       });
+      if (pisteMapInstance.getSource('ski-carpark-pads')) {
+        const cosL = Math.cos(((r && r.lat) || -44.8) * Math.PI / 180);
+        const hw = 0.00052 / cosL, hh = 0.00024;
+        const pads = list.map(cp => {
+          const [cx, cy] = cp.coords;
+          const ring = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx - hw, cy - hh]];
+          return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { nameZh: cp.nameZh } };
+        });
+        pisteMapInstance.getSource('ski-carpark-pads').setData({ type: 'FeatureCollection', features: pads });
+      }
     }
 
     async function fetchResortRestaurants(r) {
@@ -2348,6 +2367,7 @@
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carparks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-carpark-pads': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-route-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-focus-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gates': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2454,6 +2474,28 @@
                   'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
                   'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
                   'fill-extrusion-opacity': 0.92,
+                  'fill-extrusion-vertical-gradient': true
+                }
+              },
+              {
+                id: 'carpark-pad-outline',
+                type: 'line',
+                source: 'ski-carpark-pads',
+                paint: {
+                  'line-color': '#60a5fa',
+                  'line-width': 1.6,
+                  'line-opacity': 0.85
+                }
+              },
+              {
+                id: 'carpark-pad-3d',
+                type: 'fill-extrusion',
+                source: 'ski-carpark-pads',
+                paint: {
+                  'fill-extrusion-color': '#334155',
+                  'fill-extrusion-height': 3.5,
+                  'fill-extrusion-base': 0,
+                  'fill-extrusion-opacity': 0.88,
                   'fill-extrusion-vertical-gradient': true
                 }
               },
