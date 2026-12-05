@@ -1369,7 +1369,7 @@
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
-        const staticRes = await fetch(`./data/pistes/${r.id}.json?t=${Date.now()}`);
+        const staticRes = await fetch(`./data/pistes/${r.id}.json?v=20261205`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1792,6 +1792,7 @@
         pisteMapInstance.getSource('ski-buildings').setData({ type: 'FeatureCollection', features: [] });
       }
       scheduleBuildingSync(80);
+      updateResortCarparks(r);
 
       const isEn = state.lang === 'en';
       const namedFeats = bundle.pistes.features.filter(f => f.properties.label);
@@ -1801,10 +1802,43 @@
       document.getElementById('pisteBadge').textContent = isEn ? `${pCnt} Runs · ${lCnt} Lifts` : `${pCnt} 雪道 · ${lCnt} 纜車`;
     }
 
+    const NZ_CARPARKS = {
+      remarkables: [
+        { coords: [168.8063, -45.0453], nameZh: 'Homeward / Outward Bound 接駁巴上車點', nameEn: 'Homeward / Outward Bound Shuttle Pick-up', noteZh: '兩條黑色滑出雪道（Homeward Bound & Outward Bound）終點直落上山公路，可乘免費接駁巴返回主基地大樓。', noteEn: 'Free resort shuttle pick-up at the bottom of Homeward Bound & Outward Bound off-piste ski-out runs back to Base.' },
+        { coords: [168.8142, -45.0528], nameZh: '主基地停車場（Carpool 3+）', nameEn: 'Base Car Park (Carpool 3+)', noteZh: '3 人或以上共乘可泊頂部主基地，否則泊下層 Car Park 4 搭免費接駁巴上山。', noteEn: 'Top base parking reserved for 3+ carpool; lower lots served by free mountain shuttle.' }
+      ],
+      cardrona: [
+        { coords: [168.9498, -44.8726], nameZh: 'Cardrona 主基地停車場', nameEn: 'Cardrona Base Car Park', noteZh: '鄰近 Base Building 與 McDougall\'s 吊車；旺季建議早到或改泊 Valley View。', noteEn: 'Main car park beside Base Building & McDougall\'s Chondola.' },
+        { coords: [168.9636, -44.8756], nameZh: 'Valley View 停車場（Ski-in/out）', nameEn: 'Valley View Car Park (Ski-in/out)', noteZh: '直接滑落停車場旁嘅 Valley View 吊椅與 Little Meg 咖啡店，免迫主基地。', noteEn: 'Ski straight to Valley View Chairlift & Little Meg café without base crowds.' }
+      ],
+      coronet: [
+        { coords: [168.7365, -44.9278], nameZh: 'Coronet Peak 基地停車場', nameEn: 'Coronet Peak Base Car Park', noteZh: '皇后鎮出發約 20 分鐘全柏油路；下層停車場設全日免費接駁巴直達基地。', noteEn: '20 min sealed road from Queenstown; free shuttle loops from lower lots to Base.' }
+      ],
+      mthutt: [
+        { coords: [171.5408, -43.4956], nameZh: 'Mt Hutt 基地停車場（1,610m）', nameEn: 'Mt Hutt Base Car Park (1,610m)', noteZh: '850 個車位，鄰近主基地大樓與 Summit Six 吊椅；降雪日必須攜帶雪鏈。', noteEn: '850 spaces right beside Base Building & Summit Six Chair; carry chains on snow days.' }
+      ],
+      treblecone: [
+        { coords: [168.8968, -44.6331], nameZh: 'Treble Cone 基地停車場', nameEn: 'Treble Cone Base Car Park', noteZh: 'Home Basin Express 山腳旁；上山碎石路降雪日必須帶雪鏈，可於山腳搭免費接駁車。', noteEn: 'Beside Home Basin Express base; carry chains on the unsealed access road.' }
+      ]
+    };
+
+    function updateResortCarparks(r) {
+      if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-carparks')) return;
+      const list = (r && NZ_CARPARKS[r.id]) || [];
+      pisteMapInstance.getSource('ski-carparks').setData({
+        type: 'FeatureCollection',
+        features: list.map(cp => ({
+          type: 'Feature',
+          geometry: { type: 'Point', coordinates: cp.coords },
+          properties: { nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
+        }))
+      });
+    }
+
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
-        const res = await fetch(`./data/restaurants/${r.id}.json?t=${Date.now()}`);
+        const res = await fetch(`./data/restaurants/${r.id}.json?v=20261205`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -1969,7 +2003,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?t=${Date.now()}`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -2290,7 +2324,7 @@
           tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
           tileSize: 256,
           encoding: 'terrarium',
-          maxzoom: 14
+          maxzoom: 12
         };
         pisteMapInstance = new maplibregl.Map({
           container: 'pisteMap',
@@ -2298,7 +2332,9 @@
           zoom: 13.1,
           pitch: pisteMode === '3d' ? 54 : 0,
           bearing: pisteMode === '3d' ? -15 : 0,
-          maxPitch: 72,
+          maxPitch: 62,
+          fadeDuration: 120,
+          maxTileCacheSize: 36,
           attributionControl: false,
           style: {
             version: 8,
@@ -2311,6 +2347,7 @@
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-carparks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-route-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-focus-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gates': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2378,7 +2415,7 @@
                 type: 'fill',
                 source: 'openfreemap',
                 'source-layer': 'building',
-                minzoom: 11.5,
+                minzoom: 13.0,
                 paint: {
                   'fill-color': 'rgba(0,0,0,0)',
                   'fill-outline-color': 'rgba(0,0,0,0)',
@@ -2390,7 +2427,7 @@
                 id: 'building-footprint',
                 type: 'fill',
                 source: 'ski-buildings',
-                minzoom: 12.0,
+                minzoom: 13.0,
                 paint: {
                   'fill-color': '#8fa4ba',
                   'fill-opacity': 0.58
@@ -2400,7 +2437,7 @@
                 id: 'building-outline',
                 type: 'line',
                 source: 'ski-buildings',
-                minzoom: 12.0,
+                minzoom: 13.0,
                 paint: {
                   'line-color': '#475569',
                   'line-width': 1.0,
@@ -2411,7 +2448,7 @@
                 id: 'building-3d',
                 type: 'fill-extrusion',
                 source: 'ski-buildings',
-                minzoom: 12.2,
+                minzoom: 13.0,
                 paint: {
                   'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#8fa4ba'],
                   'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
@@ -2744,6 +2781,17 @@
                 }
               },
               {
+                id: 'carpark-pins',
+                type: 'symbol',
+                source: 'ski-carparks',
+                layout: {
+                  'icon-image': 'carpark-icon',
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.50, 13.5, 0.68, 15.5, 0.85],
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true
+                }
+              },
+              {
                 id: 'restaurant-labels',
                 type: 'symbol',
                 source: 'ski-restaurants',
@@ -2833,6 +2881,11 @@
             ctx.beginPath(); ctx.moveTo(32, 14); ctx.lineTo(44, 30); ctx.lineTo(37, 30); ctx.lineTo(46, 42); ctx.lineTo(18, 42); ctx.lineTo(27, 30); ctx.lineTo(20, 30); ctx.closePath(); ctx.fill();
             ctx.fillRect(29, 42, 6, 7);
           }), { pixelRatio: 2 });
+          pisteMapInstance.addImage('carpark-icon', mkBadge('#1d4ed8', ctx => {
+            ctx.font = 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('P', 32, 34);
+          }), { pixelRatio: 2 });
           pisteMapInstance.addImage('station-gondola', mkBadge('#0f172a', ctx => {
             ctx.lineWidth = 2.8;
             ctx.beginPath(); ctx.moveTo(32, 13); ctx.lineTo(32, 21); ctx.moveTo(23, 13); ctx.lineTo(41, 13); ctx.stroke();
@@ -2886,6 +2939,17 @@
             if (e.sourceId === 'openfreemap' && e.isSourceLoaded) scheduleBuildingSync(120);
           });
           pisteMapInstance.on('moveend', () => scheduleBuildingSync(80));
+          pisteMapInstance.on('click', 'carpark-pins', e => {
+            const f = e.features && e.features[0];
+            if (!f) return;
+            const p = f.properties || {}, isEn = state.lang === 'en';
+            const nm = isEn ? (p.nameEn || p.nameZh) : (p.nameZh || p.nameEn);
+            const note = isEn ? (p.noteEn || p.noteZh) : (p.noteZh || p.noteEn);
+            setSteepPin(null); setTapHighlight(null);
+            openMapPopup(f.geometry.coordinates, `<div class="mic-head"><div class="mic-title"><span>🅿️ ${nm}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>`);
+          });
+          pisteMapInstance.on('mouseenter', 'carpark-pins', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
+          pisteMapInstance.on('mouseleave', 'carpark-pins', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
           updatePisteMap();
         });
 
