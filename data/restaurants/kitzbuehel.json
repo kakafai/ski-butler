@@ -1,105 +1,115 @@
 {
-  "resort": "kitzbuehel",
-  "spots": [
+  "type": "FeatureCollection",
+  "features": [
     {
-      "id": "kitz-seidlalm",
-      "name": "Seidlalm",
-      "cat": "restaurant",
-      "area": "Hahnenkamm",
-      "lat": 47.4348,
-      "lon": 12.3782,
-      "must": "世界盃誕生地・傳統蒂羅爾 Kaspressknödel 芝士丸子湯",
-      "tip": "就喺 Streif 賽道正中央！1966 年高山滑雪世界盃就喺呢間木屋構思誕生"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3782, 47.4348] },
+      "properties": {
+        "name": "Seidlalm",
+        "kind": "restaurant",
+        "area": "Hahnenkamm",
+        "noteZh": "世界盃誕生地！就喺 Streif 賽道正中央，1966 年高山滑雪世界盃就喺度誕生，必食芝士丸子湯 Kaspressknödel。",
+        "noteEn": "Historic hut right on the Streif racecourse where the FIS Alpine World Cup was conceived in 1966."
+      }
     },
     {
-      "id": "kitz-hochkitzbuehel",
-      "name": "Hochkitzbühel bei Tomschy",
-      "cat": "restaurant",
-      "area": "Hahnenkamm",
-      "lat": 47.4269,
-      "lon": 12.3727,
-      "must": "全景大露台・奧地利炸豬排 Schnitzel & 香檳",
-      "tip": "Hahnenkammbahn 山頂站正門，眺望 Wilder Kaiser 鋸齒山脈無敵景觀"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3727, 47.4269] },
+      "properties": {
+        "name": "Hochkitzbühel bei Tomschy",
+        "kind": "restaurant",
+        "area": "Hahnenkamm",
+        "noteZh": "Hahnenkammbahn 山頂站正門全景大露台，眺望 Wilder Kaiser 鋸齒山脈，招牌炸豬排 Schnitzel & 香檳。",
+        "noteEn": "Panoramic sun terrace right at Hahnenkammbahn summit overlooking the jagged Wilder Kaiser peaks."
+      }
     },
     {
-      "id": "kitz-sonnbuehel",
-      "name": "Berggasthof Sonnbühel",
-      "cat": "restaurant",
-      "area": "Hahnenkamm · Ehrenbachhöhe",
-      "lat": 47.4224,
-      "lon": 12.3698,
-      "must": "百年頂級木屋・松露意粉、牛扒 & 精選酒單",
-      "tip": "Kitzbühel 最具名氣嘅精品高山餐廳，旺季午餐建議提早訂位"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3698, 47.4224] },
+      "properties": {
+        "name": "Berggasthof Sonnbühel",
+        "kind": "restaurant",
+        "area": "Hahnenkamm · Ehrenbachhöhe",
+        "noteZh": "百年頂級高山餐廳！松露意粉、牛扒 & 精選酒單享負盛名，旺季午餐建議提早訂位。",
+        "noteEn": "Iconic century-old mountain gastronomy spot famous for truffle pasta, steaks and fine wines — book ahead."
+      }
     },
     {
-      "id": "kitz-melkalm",
-      "name": "Melkalm",
-      "cat": "restaurant",
-      "area": "Hahnenkamm · Kirchberg",
-      "lat": 47.4192,
-      "lon": 12.3622,
-      "must": "Kaiserschmarrn 焦糖皇帝鬆餅 & 芝士焗麵",
-      "tip": "37 號藍道旁向陽大木屋，份量足、出餐快，滑雪中途補給超方便"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3622, 47.4192] },
+      "properties": {
+        "name": "Melkalm",
+        "kind": "restaurant",
+        "area": "Hahnenkamm · Kirchberg",
+        "noteZh": "37 號藍道旁向陽大木屋，Kaiserschmarrn 焦糖皇帝鬆餅份量足、出餐快，滑雪中途補給超方便。",
+        "noteEn": "Sunny timber hut beside blue piste 37 with fast service and generous Kaiserschmarrn."
+      }
     },
     {
-      "id": "kitz-pengelstein",
-      "name": "Bergrestaurant Pengelstein",
-      "cat": "restaurant",
-      "area": "Pengelstein",
-      "lat": 47.3905,
-      "lon": 12.3478,
-      "must": "3S-Bahn 頂站全景餐廳・燒雞 & 蒂羅爾燉牛肉",
-      "tip": "就喺 3S-Bahn 與 Pengelstein II 頂站交匯處，搭 3S 前後必經"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3478, 47.3905] },
+      "properties": {
+        "name": "Bergrestaurant Pengelstein",
+        "kind": "restaurant",
+        "area": "Pengelstein",
+        "noteZh": "3S-Bahn 與 Pengelstein II 頂站交匯全景餐廳，搭 3S 橫越深谷前後必經，燒雞 & 蒂羅爾燉牛肉出色。",
+        "noteEn": "Panoramic summit restaurant right at the 3S-Bahn & Pengelstein II junction — ideal before or after crossing."
+      }
     },
     {
-      "id": "kitz-baerenbadalm",
-      "name": "Bärenbadalm",
-      "cat": "restaurant",
-      "area": "Jochberg",
-      "lat": 47.3474,
-      "lon": 12.3905,
-      "must": "自製煙燻腸、酸菜豬手 & 熱紅酒 Glühwein",
-      "tip": "Jochberg 區最有傳統風味嘅木屋，360° 欣賞阿爾卑斯雪山"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3905, 47.3474] },
+      "properties": {
+        "name": "Bärenbadalm",
+        "kind": "restaurant",
+        "area": "Jochberg",
+        "noteZh": "Jochberg 區最有傳統風味嘅木屋，360° 欣賞阿爾卑斯雪山，必食煙燻腸、酸菜豬手 & 熱紅酒。",
+        "noteEn": "Traditional Jochberg alpine hut with 360° mountain views, hearty Tyrolean pork knuckle and Glühwein."
+      }
     },
     {
-      "id": "kitz-resterhoehe",
-      "name": "Panoramarestaurant Resterhöhe",
-      "cat": "restaurant",
-      "area": "Resterhöhe · Pass Thurn",
-      "lat": 47.3128,
-      "lon": 12.3858,
-      "must": "大鐘山雪峰景觀・自製蘋果批 & 意式烤薄餅",
-      "tip": "Resterhöhe 與 Panoramabahn 交匯點，KitzSki Safari 南端折返打卡位"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3858, 47.3128] },
+      "properties": {
+        "name": "Panoramarestaurant Resterhöhe",
+        "kind": "restaurant",
+        "area": "Resterhöhe · Pass Thurn",
+        "noteZh": "Resterhöhe 與 Panoramabahn 交匯點，KitzSki Safari 南端折返打卡位，遠眺大鐘山冰川！",
+        "noteEn": "Turnaround lunch spot for the KitzSki Safari at Resterhöhe with sweeping views of Großglockner."
+      }
     },
     {
-      "id": "kitz-alpenhaus-horn",
-      "name": "Alpenhaus am Kitzbüheler Horn",
-      "cat": "restaurant",
-      "area": "Kitzbüheler Horn",
-      "lat": 47.4666,
-      "lon": 12.4290,
-      "must": "向陽全景露台・蒂羅爾煎薯仔 Gröstl & 芝士蛋糕",
-      "tip": "Hornbahn II 頂站旁，正對 Hahnenkamm 全山脈，景觀一流"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.429, 47.4666] },
+      "properties": {
+        "name": "Alpenhaus am Kitzbüheler Horn",
+        "kind": "restaurant",
+        "area": "Kitzbüheler Horn",
+        "noteZh": "Hornbahn II 頂站旁向陽全景露台，正對 Hahnenkamm 全山脈，煎薯仔 Gröstl & 芝士蛋糕必試。",
+        "noteEn": "Sunny panorama terrace next to Hornbahn II summit looking straight across at Hahnenkamm."
+      }
     },
     {
-      "id": "kitz-hornkoepfl",
-      "name": "Hornköpflhütte",
-      "cat": "cafe",
-      "area": "Kitzbüheler Horn",
-      "lat": 47.4669,
-      "lon": 12.4328,
-      "must": "傳統手沖咖啡、熱朱古力 & 招牌 Kaiserschmarrn",
-      "tip": "Kitzbüheler Horn 人氣最高嘅地道小木屋，氣氛溫馨又好食"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.4328, 47.4669] },
+      "properties": {
+        "name": "Hornköpflhütte",
+        "kind": "cafe",
+        "area": "Kitzbüheler Horn",
+        "noteZh": "Kitzbüheler Horn 人氣最高嘅地道小木屋，手沖咖啡、熱朱古力 & 招牌 Kaiserschmarrn 氣氛超溫馨。",
+        "noteEn": "Beloved rustic hut on Kitzbüheler Horn serving cozy coffee, hot chocolate and fresh Kaiserschmarrn."
+      }
     },
     {
-      "id": "kitz-streifalm",
-      "name": "Streifalm · The Londoner Après-Ski",
-      "cat": "bar",
-      "area": "Kitzbühel Village",
-      "lat": 47.4435,
-      "lon": 12.3895,
-      "must": "Hahnenkamm 底站 Après-Ski・奧地利生啤 & Hugo Spritz",
-      "tip": "就喺 Hahnenkammbahn 底站出口，滑完 Streif 終點線即時慶功！"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [12.3895, 47.4435] },
+      "properties": {
+        "name": "Streifalm · The Londoner Après-Ski",
+        "kind": "bar",
+        "area": "Kitzbühel Village",
+        "noteZh": "就喺 Hahnenkammbahn 底站出口，滑完 Streif 終點線即時飲生啤、Hugo Spritz 慶功！",
+        "noteEn": "Classic après-ski right at the Hahnenkammbahn finish area for celebratory steins and Hugo Spritz."
+      }
     }
   ]
 }

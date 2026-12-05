@@ -1220,10 +1220,10 @@ def parse_kitzbuehel():
                 buckets["Kitzbüheler Horn"].append(entry)
         areas = [{"area": k, "lifts": v} for k, v in buckets.items() if v]
         if areas:
-            return {"source": "https://www.kitzski.at/en/current-info/kitz-lift-status.html", "areas": areas}
+            return {"source": "https://www.kitzbuehel.com/en/live/", "areas": areas}
     except Exception:
         pass
-    return {"source": "https://www.kitzski.at/en/current-info/kitz-lift-status.html", "noLiveApi": True, "areas": []}
+    return {"source": "https://www.kitzbuehel.com/en/live/", "noLiveApi": True, "areas": []}
 
 
 def main():

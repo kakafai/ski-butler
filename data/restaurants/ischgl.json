@@ -1,105 +1,115 @@
 {
-  "resort": "ischgl",
-  "spots": [
+  "type": "FeatureCollection",
+  "features": [
     {
-      "id": "ischgl-pardorama",
-      "name": "Pardorama Mountain Restaurant",
-      "cat": "restaurant",
-      "area": "Pardatschgrat (AT)",
-      "lat": 46.9916,
-      "lon": 10.3241,
-      "must": "落地玻璃全景餐廳・蒂羅爾牛肉湯 & Wiener Schnitzel",
-      "tip": "Pardatschgratbahn 頂站 2624m 直達，三面玻璃飽覽 Silvretta 群峰"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3241, 46.9916] },
+      "properties": {
+        "name": "Pardorama Mountain Restaurant",
+        "kind": "restaurant",
+        "area": "Pardatschgrat (AT)",
+        "noteZh": "Pardatschgratbahn 頂站 2,624m 三面落地玻璃全景餐廳！必試蒂羅爾牛肉湯 & Wiener Schnitzel。",
+        "noteEn": "Glass-walled panoramic restaurant at Pardatschgrat summit (2,624m) with Tyrolean classics and Silvretta views."
+      }
     },
     {
-      "id": "ischgl-alpenhaus",
-      "name": "Alpenhaus Idalp",
-      "cat": "restaurant",
-      "area": "Idalp (AT)",
-      "lat": 46.9824,
-      "lon": 10.3172,
-      "must": "VIP Mountain Lounge・奧地利 Kaiserschmarrn & 香檳",
-      "tip": "Idalp 核心樞紐地標，二樓設有全服務精緻餐飲與大太陽露台"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3172, 46.9824] },
+      "properties": {
+        "name": "Alpenhaus Idalp",
+        "kind": "restaurant",
+        "area": "Idalp (AT)",
+        "noteZh": "Idalp 核心樞紐地標！二樓設有全服務 VIP Mountain Lounge，招牌 Kaiserschmarrn & 香檳露台。",
+        "noteEn": "Flagship mountain restaurant at Idalp hub featuring an upstairs full-service VIP Lounge and huge sun terrace."
+      }
     },
     {
-      "id": "ischgl-paznauner-taja",
-      "name": "Paznauner Taja",
-      "cat": "bar",
-      "area": "Idalp · Höllkar (AT)",
-      "lat": 46.9720,
-      "lon": 10.2913,
-      "must": "現場 DJ Après-Ski 派對・芝士麵 Käsespätzle & 啤酒",
-      "tip": "Ischgl 最爆紅山腰派對木屋！下午 2 點半後超熱鬧，記得預留時間滑回村"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.2913, 46.972] },
+      "properties": {
+        "name": "Paznauner Taja",
+        "kind": "bar",
+        "area": "Idalp · Höllkar (AT)",
+        "noteZh": "Ischgl 最爆紅山腰派對木屋！現場 DJ Après-Ski、芝士麵 Käsespätzle & 啤酒，下午 2 點半後超熱鬧。",
+        "noteEn": "Ischgl's legendary on-mountain après-ski hut with live DJs, sunny decks, Käsespätzle and steins."
+      }
     },
     {
-      "id": "ischgl-hoellboden",
-      "name": "Restaurant Höllboden",
-      "cat": "restaurant",
-      "area": "Höllkar (AT)",
-      "lat": 46.9750,
-      "lon": 10.3112,
-      "must": "炭烤肋排 Spare Ribs & 熱騰騰 Germknödel 酵母包",
-      "tip": "Höllbodenbahn 與 Höllkarbahn 交匯點，空間寬敞適合中午快速充電"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3112, 46.975] },
+      "properties": {
+        "name": "Restaurant Höllboden",
+        "kind": "restaurant",
+        "area": "Höllkar (AT)",
+        "noteZh": "Höllbodenbahn 與 Höllkarbahn 交匯大本營，必食炭烤肋排 Spare Ribs & 熱騰騰 Germknödel 酵母包。",
+        "noteEn": "Spacious hub restaurant at Höllboden lifts known for chargrilled spare ribs and warm Germknödel."
+      }
     },
     {
-      "id": "ischgl-vider-alp",
-      "name": "Vider Alp",
-      "cat": "cafe",
-      "area": "Idalp (AT)",
-      "lat": 46.9838,
-      "lon": 10.3198,
-      "must": "自製蘋果卷 Apfelstrudel & 熱朱古力配 Rum",
-      "tip": "Idalp 旁邊溫馨木屋，比主廣場安靜得多，朝早嘆咖啡一流"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3198, 46.9838] },
+      "properties": {
+        "name": "Vider Alp",
+        "kind": "cafe",
+        "area": "Idalp (AT)",
+        "noteZh": "Idalp 旁邊溫馨木屋，比主廣場安靜得多，朝早嘆手沖咖啡、蘋果卷 Apfelstrudel & 熱朱古力一流。",
+        "noteEn": "Cozy timber hut just off Idalp — quieter alternative for morning coffee, apple strudel and hot chocolate."
+      }
     },
     {
-      "id": "ischgl-gampenalpe",
-      "name": "Gampenalpe",
-      "cat": "restaurant",
-      "area": "Palinkopf · Gampen (AT)",
-      "lat": 46.9570,
-      "lon": 10.2816,
-      "must": "傳統酪農芝士拼盤 & Gröstl 煎薯仔牛肉",
-      "tip": "Gampenbahn 底站 1990m 原汁原味老木屋，滑完 Piz Val Gronda 必停"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.2816, 46.957] },
+      "properties": {
+        "name": "Gampenalpe",
+        "kind": "restaurant",
+        "area": "Palinkopf · Gampen (AT)",
+        "noteZh": "Gampenbahn 底站 1,990m 原汁原味傳統木屋，滑完 Piz Val Gronda 必停食酪農芝士拼盤 & Gröstl。",
+        "noteEn": "Authentic traditional alpine hut at Gampenbahn base (1,990m) — must-stop after skiing Piz Val Gronda."
+      }
     },
     {
-      "id": "ischgl-alp-trida",
-      "name": "Skihaus Alp Trida",
-      "cat": "restaurant",
-      "area": "Alp Trida (CH)",
-      "lat": 46.9783,
-      "lon": 10.3752,
-      "must": "瑞士 Rösti 芝士煎薯餅 & 格勞賓登肉乾拼盤",
-      "tip": "瑞士 Samnaun 側最大山腰餐廳，越過國境即刻食正宗瑞士菜"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3752, 46.9783] },
+      "properties": {
+        "name": "Skihaus Alp Trida",
+        "kind": "restaurant",
+        "area": "Alp Trida (CH)",
+        "noteZh": "瑞士 Samnaun 側最大山腰餐廳！越過國境即刻食正宗瑞士 Rösti 芝士煎薯餅 & 格勞賓登肉乾。",
+        "noteEn": "Main Swiss-side mountain restaurant at Alp Trida serving authentic Swiss Rösti and Graubünden platters."
+      }
     },
     {
-      "id": "ischgl-alp-bella",
-      "name": "Bergrestaurant Alp Bella",
-      "cat": "restaurant",
-      "area": "Alp Trida (CH)",
-      "lat": 46.9826,
-      "lon": 10.3698,
-      "must": "大太陽露台 Fondue 芝士火鍋 & 意粉",
-      "tip": "瑞士側向陽絕佳位置，坐戶外躺椅望住 Viderjoch 寫意爆棚"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3698, 46.9826] },
+      "properties": {
+        "name": "Bergrestaurant Alp Bella",
+        "kind": "restaurant",
+        "area": "Alp Trida (CH)",
+        "noteZh": "瑞士側向陽絕佳位置，坐戶外躺椅望住 Viderjoch 食瑞士 Fondue 芝士火鍋寫意爆棚。",
+        "noteEn": "Sun-drenched Swiss terrace with loungers overlooking Viderjoch — great for Swiss fondue and pasta."
+      }
     },
     {
-      "id": "ischgl-la-marmotte",
-      "name": "La Marmotte · Samnaun",
-      "cat": "cafe",
-      "area": "Samnaun (CH)",
-      "lat": 46.9702,
-      "lon": 10.3665,
-      "must": "精品濃縮咖啡 & 瑞士免稅雪山甜點",
-      "tip": "Twinliner 雙層纜車頂站旁，滑落 Samnaun 免稅街前補給站"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.3665, 46.9702] },
+      "properties": {
+        "name": "La Marmotte · Samnaun",
+        "kind": "cafe",
+        "area": "Samnaun (CH)",
+        "noteZh": "Twinliner 雙層纜車頂站旁，滑落 Samnaun 免稅街前嘅精品咖啡與甜點補給站。",
+        "noteEn": "Espresso and pastry stop beside the Twinliner summit station before skiing down to duty-free Samnaun."
+      }
     },
     {
-      "id": "ischgl-kuhstall",
-      "name": "Kuhstall · Trofana Alm Après-Ski",
-      "cat": "bar",
-      "area": "Ischgl Village (AT)",
-      "lat": 47.0112,
-      "lon": 10.2912,
-      "must": "阿爾卑斯最強 Après-Ski・Flying Hirsch & 德國生啤",
-      "tip": "Silvrettabahn 與 Fimbabahn 之間，滑完 Eleven 11km 落村直接開 Party"
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [10.2912, 47.0112] },
+      "properties": {
+        "name": "Kuhstall · Trofana Alm Après-Ski",
+        "kind": "bar",
+        "area": "Ischgl Village (AT)",
+        "noteZh": "阿爾卑斯最強 Après-Ski 雙地標！就喺 Silvrettabahn 與 Fimbabahn 之間，滑完 Eleven 落村直接開 Party。",
+        "noteEn": "Two of the Alps' most famous après-ski bars right between Silvrettabahn and Fimbabahn at the finish of Piste 1."
+      }
     }
   ]
 }

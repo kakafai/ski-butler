@@ -830,7 +830,8 @@
       megeve: 'https://www.evasionmontblanc.com/#meteo',
       zermatt: 'https://www.matterhornparadise.ch/en/information/lifts-and-pistes',
       stmoritz: 'https://www.engadin.ch/en/reports/snowsports-report',
-      ischgl: 'https://www.ischgl.com/en/winter/silvretta-arena/open-facilities'
+      ischgl: 'https://www.ischgl.com/en/winter/silvretta-arena/open-facilities',
+      kitzbuehel: 'https://www.kitzbuehel.com/en/live/'
     };
 
     function anonWeatherSvg(type, size = 34) {
@@ -1072,8 +1073,8 @@
       stmoritz: { img: './data/maps/stmoritz.jpg', url: 'https://www.engadin.ch/en/reports/snowsports-report', capZh: 'St. Moritz Corviglia 官方雪道圖（點擊放大原圖）', capEn: 'St. Moritz Corviglia Official Trail Map' },
       megeve: { img: './data/maps/megeve.jpg', url: 'https://lumiplay.link/interactive-map/evasion-mont-blanc/fr', capZh: 'Megève · Évasion Mont-Blanc 26/27 官方雪道圖（點擊放大原圖）', capEn: 'Megève · Évasion Mont-Blanc 26/27 Official Trail Map' },
       chamonix: { img: './data/maps/chamonix.jpg', url: 'https://www.montblancnaturalresort.com/en/info-live', capZh: 'Chamonix Mont-Blanc 五大雪區官方雪道圖（點擊放大原圖）', capEn: 'Chamonix Mont-Blanc 5-Area Official Trail Map' },
-      ischgl: { img: './data/maps/ischgl.jpg', url: 'https://www.ischgl.com/en/winter/silvretta-arena/open-facilities', capZh: 'Silvretta Arena Ischgl–Samnaun 官方雪道圖（點擊放大原圖）', capEn: 'Silvretta Arena Ischgl–Samnaun Official Trail Map' },
-      kitzbuehel: { img: './data/maps/kitzbuehel.jpg', url: 'https://map.kitzski.at/en/winter/', capZh: 'KitzSki Kitzbühel 26/27 官方雪道圖（點擊放大原圖）', capEn: 'KitzSki Kitzbühel 26/27 Official Trail Map' }
+      ischgl: { img: './data/maps/ischgl.jpg?v=20261205b', url: 'https://www.ischgl.com/en/winter/silvretta-arena/piste-map', capZh: 'Silvretta Arena Ischgl–Samnaun 官方雪道圖（點擊放大原圖）', capEn: 'Silvretta Arena Ischgl–Samnaun Official Trail Map' },
+      kitzbuehel: { img: './data/maps/kitzbuehel.jpg?v=20261205b', url: 'https://www.bergfex.com/kitzbuehel-kirchberg/panorama/', capZh: 'KitzSki Kitzbühel 官方全景雪道圖（點擊放大原圖）', capEn: 'KitzSki Kitzbühel Official Trail Map' }
     };
 
     let pisteMode = '3d';
@@ -2186,7 +2187,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z6`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z7`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -2351,7 +2352,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z6`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z7`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
