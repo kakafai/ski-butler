@@ -1511,7 +1511,7 @@
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       try {
         const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z6`);
+        const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z7`);
         if (staticRes.ok) {
           const bundle = await staticRes.json();
           if (bundle && bundle.pistes && bundle.lifts) {
@@ -1788,7 +1788,7 @@
           if (b1) buildingHulls.push(b1);
         });
       } else if (r.id === 'megeve') {
-        const isJaillet = p => (p[0] < 6.617 && p[1] > 45.854) || p[0] < 6.595;
+        const isJaillet = p => p[0] < 6.632 && (p[1] - 45.856) > (p[0] - 6.614) * 1.15;
         const groups = [hullPts.filter(isJaillet), hullPts.filter(p => !isJaillet(p))];
         groups.forEach(gp => {
           const r1 = makePaddedRing(gp, 0.0022), b1 = makePaddedRing(gp, 0.0040);
