@@ -1163,7 +1163,7 @@
       "source": "https://www.engadin.ch/en/reports/snowsports-report",
       "areas": [
         {
-          "area": "St. Moritz Corviglia",
+          "area": "Corviglia",
           "lifts": [
             {
               "name": "St.Moritz-Chantarella",
@@ -1226,7 +1226,7 @@
               "hours": "08:30-16:30"
             },
             {
-              "name": "Fis",
+              "name": "FIS",
               "status": "open",
               "hours": "08:30-16:30"
             },
@@ -1264,6 +1264,76 @@
               "name": "Tschainas",
               "status": "closed",
               "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Corvatsch – Furtschellas",
+          "lifts": [
+            {
+              "name": "Surlej-Murtèl",
+              "status": "open",
+              "hours": "08:20-16:00"
+            },
+            {
+              "name": "Murtèl-Corvatsch",
+              "status": "open",
+              "hours": "08:32-15:52"
+            },
+            {
+              "name": "Alp Surlej",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Mandras",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Giand' Alva",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Curtinella",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Sils-Furtschellas",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Furtschellas",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Chüderun",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rabgiusa",
+              "status": "open",
+              "hours": "08:30-16:30"
+            },
+            {
+              "name": "Grialetsch",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Margun",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cristins",
+              "status": "open",
+              "hours": "08:50-16:15"
             }
           ]
         }
