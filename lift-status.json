@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05 18:01 JST",
+  "updatedAt": "2026-12-05 18:07 JST",
   "resorts": {
     "furano": {
       "source": "https://furapuri.com/ski/",
@@ -51,61 +51,6 @@
               "name": "Link Lift",
               "status": "closed",
               "hours": "9:00–16:00"
-            }
-          ]
-        }
-      ]
-    },
-    "kiroro": {
-      "source": "https://www.kiroro.co.jp/dashboard/",
-      "areas": [
-        {
-          "area": "Kiroro Snow World",
-          "lifts": [
-            {
-              "name": "Kiroro Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Asari #2 Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yoichi #1 Express",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Yoichi #2 Lift",
-              "status": "closed",
-              "hours": "9:15–15:30"
-            },
-            {
-              "name": "Center Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nagamine #1 Express",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Nagamine #2 Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Family Lift",
-              "status": "closed",
-              "hours": "9:00–15:30"
-            },
-            {
-              "name": "Gateway Express",
-              "status": "closed",
-              "hours": "8:30–16:15"
             }
           ]
         }
@@ -271,41 +216,56 @@
         }
       ]
     },
-    "kamui": {
-      "source": "https://www.kamui-skilinks.com/en/today/",
+    "kiroro": {
+      "source": "https://www.kiroro.co.jp/dashboard/",
       "areas": [
         {
-          "area": "Kamui Ski Links",
+          "area": "Kiroro Snow World",
           "lifts": [
             {
-              "name": "Kamui Gondola",
+              "name": "Kiroro Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #1",
+              "name": "Asari #2 Express",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #2",
+              "name": "Yoichi #1 Express",
+              "status": "closed",
+              "hours": "9:00–15:30"
+            },
+            {
+              "name": "Yoichi #2 Lift",
+              "status": "closed",
+              "hours": "9:15–15:30"
+            },
+            {
+              "name": "Center Express",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #3",
+              "name": "Nagamine #1 Express",
+              "status": "closed",
+              "hours": "9:00–15:30"
+            },
+            {
+              "name": "Nagamine #2 Express",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Lift #4",
+              "name": "Family Lift",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "9:00–15:30"
             },
             {
-              "name": "Lift #5",
+              "name": "Gateway Express",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "8:30–16:15"
             }
           ]
         }
@@ -441,6 +401,46 @@
         }
       ]
     },
+    "kamui": {
+      "source": "https://www.kamui-skilinks.com/en/today/",
+      "areas": [
+        {
+          "area": "Kamui Ski Links",
+          "lifts": [
+            {
+              "name": "Kamui Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #4",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #5",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "mtt": {
       "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
       "areas": [
@@ -491,46 +491,6 @@
               "name": "Pair Lift #2",
               "status": "open",
               "hours": "8:30–15:30"
-            }
-          ]
-        }
-      ]
-    },
-    "appi": {
-      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
-      "areas": [
-        {
-          "area": "APPI Resort",
-          "lifts": [
-            {
-              "name": "Appi Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sailer Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Vista Quad",
-              "status": "closed",
-              "hours": "--:--"
             }
           ]
         }
@@ -691,6 +651,76 @@
               "name": "Hanazono Lift #3",
               "status": "closed",
               "hours": "8:40–15:15"
+            }
+          ]
+        }
+      ]
+    },
+    "zao": {
+      "source": "https://zaomountainresort.com/ropeway-lift-information/",
+      "areas": [
+        {
+          "area": "Zao Onsen",
+          "lifts": [
+            {
+              "name": "Zao Ropeway Sanroku",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Ropeway Sancho",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Chuo Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Sky Cable",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #4 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #1 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Omori Quattro",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Paradise #3 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #2 Pair",
+              "status": "closed",
+              "hours": "--:--"
             }
           ]
         }
@@ -858,41 +888,6 @@
             {
               "name": "H索 (H Cable)",
               "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "suginohara": {
-      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
-      "areas": [
-        {
-          "area": "Myoko Suginohara",
-          "lifts": [
-            {
-              "name": "Suginohara Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #2 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mitahara #3 High-Speed",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #1 Romance",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suginohara #2 Romance",
-              "status": "closed",
               "hours": "--:--"
             }
           ]
@@ -1089,69 +1084,34 @@
         }
       ]
     },
-    "zao": {
-      "source": "https://zaomountainresort.com/ropeway-lift-information/",
+    "arai": {
+      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
       "areas": [
         {
-          "area": "Zao Onsen",
+          "area": "Lotte Arai Resort",
           "lifts": [
             {
-              "name": "Zao Ropeway Sanroku",
+              "name": "Arai Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Zao Ropeway Sancho",
+              "name": "Sanroku #1 Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Zao Chuo Ropeway",
+              "name": "Sanroku #2 Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Zao Sky Cable",
+              "name": "Zendana Lift",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Onsen #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #4 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #1 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Omori Quattro",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Paradise #3 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #1 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #2 Pair",
+              "name": "Kokenashi Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1244,151 +1204,41 @@
         }
       ]
     },
-    "arai": {
-      "source": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
+    "appi": {
+      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
       "areas": [
         {
-          "area": "Lotte Arai Resort",
+          "area": "APPI Resort",
           "lifts": [
             {
-              "name": "Arai Gondola",
+              "name": "Appi Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sanroku #1 Lift",
+              "name": "Central Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Sanroku #2 Lift",
+              "name": "Central Lift #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Zendana Lift",
+              "name": "Central Lift #3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Kokenashi Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "stmoritz": {
-      "source": "https://www.engadin.ch/en/reports/snowsports-report",
-      "areas": [
-        {
-          "area": "Corviglia",
-          "lifts": [
-            {
-              "name": "St.Moritz-Chantarella",
-              "status": "open",
-              "hours": "07:40-16:55"
-            },
-            {
-              "name": "Chantarella–Corviglia",
-              "status": "open",
-              "hours": "07:45-16:15"
-            },
-            {
-              "name": "Corviglia-Piz Nair",
+              "name": "Sailer Quad",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Signalbahn",
-              "status": "open",
-              "hours": "07:50-16:30"
-            },
-            {
-              "name": "Celerina - Marguns",
-              "status": "open",
-              "hours": "07:45-16:30"
-            },
-            {
-              "name": "Marguns-Corviglia",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Trais Fluors",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Glüna",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fuorcla Grischa",
+              "name": "Vista Quad",
               "status": "closed",
               "hours": "--:--"
-            },
-            {
-              "name": "Lej da la Pêsch",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Plateau Nair",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Alp Giop",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Fis",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Salastrains",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Randolins-Munt da San Murezzan",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Suvretta",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Suvretta - Randolins",
-              "status": "open",
-              "hours": "07:45-16:00"
-            },
-            {
-              "name": "Saas Runzöl",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Provulèr",
-              "status": "open",
-              "hours": "08:30-16:30"
-            },
-            {
-              "name": "Tschainas",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ponylift Marguns",
-              "status": "open",
-              "hours": "08:30-16:30"
             }
           ]
         }
@@ -1529,746 +1379,6 @@
         }
       ]
     },
-    "kitzbuehel": {
-      "source": "https://www.kitzbuehel.com/en/live/",
-      "areas": [
-        {
-          "area": "Hahnenkamm · Kirchberg",
-          "lifts": [
-            {
-              "name": "Hahnenkammbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Ministreif",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Starthaus",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Märchenwald",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Walde",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Fleckalmbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Maierlbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Ochsalm",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Sonnenrast",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Ehrenbachhöhe",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Steinbergkogel",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Jufen",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Mocking",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Rasmusleiten",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ganslern",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Streiteckmulde",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Pengelstein · 3S",
-          "lifts": [
-            {
-              "name": "Pengelstein II",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Brunn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Silberstube",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Kasereck",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Pengelstein I",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Hieslegg",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Usterkar",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Hochsaukaser",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "3S Bahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Übungslift Aschau",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sun Kid Aschau",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Gaisberg",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Schatzerlift (Übungslift)",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Übungslift Reith",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sun Cord Reith",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Jochberg · Resterhöhe",
-          "lifts": [
-            {
-              "name": "Hausleiten",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Resterhöhe",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Resterkogel",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Hanglalm",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Hartkaser",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Panoramabahn Kitzbüheler Alpen I",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Panoramabahn Kitzbüheler Alpen II",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Wagstättbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Talsen",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bärenbadkogel I",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bärenbadkogel II",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Gauxjoch",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Trattenbach",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pass Thurn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sun Kid Resterhöhe",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zweitausender",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Kitzbüheler Horn",
-          "lifts": [
-            {
-              "name": "Hornbahn I",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Hornbahn II",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Horngipfelbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Brunelle",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Alpenhaus",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Hornköpfl",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "SunKid Windtal Horn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "SunKid Trattalmmulde",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Raintal",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Eggl",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bichlalm",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "ischgl": {
-      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
-      "areas": [
-        {
-          "area": "Ischgl (AT)",
-          "lifts": [
-            {
-              "name": "Silvrettabahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Pardatschgratbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Fimbabahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Velillbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Flimjochbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Idjochbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Greitspitzlift",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Sonnenbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Übungslift Velill",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Übungslift Viderböden",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Gratbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Förderband Übungsareal",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Förderband Viderböden",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Höllbodenbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Höllkarbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Sassgalunbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Nachtweidebahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Lange Wandbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Palinkopfbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zeblasbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Paznauner Thayabahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Höllspitzbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Bodenalpbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Gampenbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Velilleckbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pardoramabahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Schwarzwasserlift",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Piz Val Grondabahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Übungslift Mathon",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Samnaun (CH)",
-          "lifts": [
-            {
-              "name": "Twinliner",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Flimsattelbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Visnitzbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Milolift",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Viderjochbahn 1",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Alp Trida Sattelbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Greitspitzbahn",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Blais Grondalift",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Viderjochbahn 2",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Luftseilbahn Samnaun",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Grivaleabahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mullerbahn",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alp Trider Ecklift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alp Trida Förderband",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Musellalift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Förderband Musella 1",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Förderband Musella 2",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "zermatt": {
-      "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
-      "areas": [
-        {
-          "area": "Matterhorn Glacier Paradise (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Furi (Matterhorn-Express)",
-              "status": "open",
-              "hours": "08:30-16:50"
-            },
-            {
-              "name": "Furi - Schwarzsee",
-              "status": "open",
-              "hours": "08:40-16:20"
-            },
-            {
-              "name": "Schwarzsee - Furgg",
-              "status": "open",
-              "hours": "08:50-16:15"
-            },
-            {
-              "name": "Furgg - Trockener Steg",
-              "status": "open",
-              "hours": "08:50-16:15"
-            },
-            {
-              "name": "Furi - Riffelberg",
-              "status": "open",
-              "hours": "08:40-15:45"
-            },
-            {
-              "name": "Matterhorn Glacier Ride I",
-              "status": "open",
-              "hours": "09:00-15:30"
-            },
-            {
-              "name": "Matterhorn Glacier Ride II",
-              "status": "open",
-              "hours": "09:10-15:30"
-            },
-            {
-              "name": "Furggsattel",
-              "status": "open",
-              "hours": "09:00-15:20"
-            }
-          ]
-        },
-        {
-          "area": "Sunnegga – Rothorn (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Sunnegga",
-              "status": "open",
-              "hours": "08:30-15:40"
-            },
-            {
-              "name": "Sunnegga - Blauherd",
-              "status": "open",
-              "hours": "08:40-15:50"
-            },
-            {
-              "name": "Blauherd - Rothorn",
-              "status": "open",
-              "hours": "08:50-15:40"
-            },
-            {
-              "name": "Hublot-Express: Gant - Blauherd",
-              "status": "open",
-              "hours": "09:10-15:45"
-            },
-            {
-              "name": "Eja - Sunnegga",
-              "status": "open",
-              "hours": "09:00-16:00"
-            },
-            {
-              "name": "Eja - Breitenboden",
-              "status": "open",
-              "hours": "09:00-15:20"
-            },
-            {
-              "name": "Leisee-Shuttle",
-              "status": "open",
-              "hours": "09:00-16:00"
-            }
-          ]
-        },
-        {
-          "area": "Gornergrat (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Riffelalp",
-              "status": "open",
-              "hours": "08:24-17:46"
-            },
-            {
-              "name": "Riffelalp - Riffelberg",
-              "status": "open",
-              "hours": "08:39-17:36"
-            },
-            {
-              "name": "Riffelberg - Rotenboden",
-              "status": "open",
-              "hours": "08:47-17:29"
-            },
-            {
-              "name": "Rotenboden - Gornergrat",
-              "status": "open",
-              "hours": "08:52-17:24"
-            },
-            {
-              "name": "Gifthittli",
-              "status": "open",
-              "hours": "08:50-15:40"
-            },
-            {
-              "name": "Gant - Hohtälli",
-              "status": "open",
-              "hours": "09:10-15:20"
-            }
-          ]
-        },
-        {
-          "area": "Breuil-Cervinia (IT)",
-          "lifts": [
-            {
-              "name": "Plan Maison",
-              "status": "open",
-              "hours": "09:10-15:40"
-            },
-            {
-              "name": "Breuil-Cervinia - Plan Maison",
-              "status": "open",
-              "hours": "08:30-16:50"
-            },
-            {
-              "name": "Plan Maison - Cime Bianche Laghi",
-              "status": "open",
-              "hours": "09:00-16:20"
-            },
-            {
-              "name": "Cime Bianche Laghi - Plateau Rosa",
-              "status": "open",
-              "hours": "09:00-16:10"
-            },
-            {
-              "name": "Fornet",
-              "status": "open",
-              "hours": "09:15-15:50"
-            },
-            {
-              "name": "Bontadini",
-              "status": "open",
-              "hours": "09:20-15:50"
-            },
-            {
-              "name": "Cretaz",
-              "status": "open",
-              "hours": "09:00-16:00"
-            },
-            {
-              "name": "Pancheron",
-              "status": "open",
-              "hours": "09:00-15:50"
-            }
-          ]
-        },
-        {
-          "area": "Valtournenche (IT)",
-          "lifts": [
-            {
-              "name": "Gran Sometta",
-              "status": "open",
-              "hours": "09:30-16:00"
-            }
-          ]
-        }
-      ]
-    },
     "nekoma": {
       "source": "https://en.nekoma.co.jp/liftguide/",
       "areas": [
@@ -2349,711 +1459,116 @@
         }
       ]
     },
-    "megeve": {
-      "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&region=alpes&pays=france&lang=en",
+    "stmoritz": {
+      "source": "https://www.engadin.ch/en/reports/snowsports-report",
       "areas": [
         {
-          "area": "Rochebrune",
+          "area": "Corviglia",
           "lifts": [
             {
-              "name": "Rocharbois",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Rochebrune",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Caboche",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Chamois",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alpette",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Petite Fontaine",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Radaz",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Cote 2000",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Grands Champs",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jardin",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Petit Rochebrune",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Cabochon",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lanchettes",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Moutely",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Rochefort",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tour",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Village",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tp Lady",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tp Schuss",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Mont d'Arbois",
-          "lifts": [
-            {
-              "name": "Mont D Arbois",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ideal",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Debutants",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Etudiants",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Grand Vorasset",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "La Cry",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Petit Vorasset",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tp Jardineige",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Princesse",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Saint-Gervais",
-          "lifts": [
-            {
-              "name": "L'Alpin",
+              "name": "St.Moritz-Chantarella",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "07:40-16:55"
             },
             {
-              "name": "Bettex",
+              "name": "Chantarella–Corviglia",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "07:45-16:15"
             },
             {
-              "name": "Les Nants",
+              "name": "Corviglia-Piz Nair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Signalbahn",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "07:50-16:30"
             },
             {
-              "name": "Mont Joux",
+              "name": "Celerina - Marguns",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "07:45-16:30"
             },
             {
-              "name": "Bosses",
+              "name": "Marguns-Corviglia",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Col",
+              "name": "Trais Fluors",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Freddy",
+              "name": "Glüna",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Tp Marmottons",
+              "name": "Fuorcla Grischa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lej da la Pêsch",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plateau Nair",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Mont Joly",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Portes du Mont-Blanc",
-          "lifts": [
-            {
-              "name": "Beauregard",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jaillet",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Christomet",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pertuis",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Grande Rare",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jouty",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Pres",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ravine",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tete Torraz",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Bonjournal",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Brons",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Charmots",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Creve Coeur",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Garettes",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mowgli",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Torraz",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tp Pattes",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tp Plan",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "chamonix": {
-      "source": "https://www.montblancnaturalresort.com/en/info-live",
-      "areas": [
-        {
-          "area": "Brévent",
-          "lifts": [
-            {
-              "name": "Funi 2000",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Brevent",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Planpraz",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Flégère",
-          "lifts": [
-            {
-              "name": "Flegere",
+              "name": "Alp Giop",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Index",
+              "name": "Fis",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Chavanne",
+              "name": "Salastrains",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Evettes",
+              "name": "Randolins-Munt da San Murezzan",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Trappe",
+              "name": "Suvretta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suvretta - Randolins",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "07:45-16:00"
             },
             {
-              "name": "Floria",
+              "name": "Saas Runzöl",
               "status": "open",
-              "hours": "09:00-16:30"
-            }
-          ]
-        },
-        {
-          "area": "Domaine de Balme",
-          "lifts": [
-            {
-              "name": "Charamillon",
-              "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Vallorcine",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Les Houches",
-          "lifts": [
-            {
-              "name": "Bellevue",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Prarion",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Melezes",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Crozat",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ecole",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kandahar",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Maisonneuve",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Schuss Des Dames",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Voza-Prarion",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Grands Bois",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Mont-Blanc",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Plancerts",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Ecole",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tlc Col De Voza",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Grands Montets",
-          "lifts": [
-            {
-              "name": "Bochard",
+              "name": "Provulèr",
               "status": "open",
-              "hours": "09:00-16:30"
+              "hours": "08:30-16:30"
             },
             {
-              "name": "Lognan",
+              "name": "Tschainas",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Plan Joran",
+              "name": "Ponylift Marguns",
               "status": "open",
-              "hours": "09:00-16:30"
-            },
-            {
-              "name": "Tabe",
-              "status": "open",
-              "hours": "09:00-16:30"
-            },
-            {
-              "name": "Retour Pendant",
-              "status": "open",
-              "hours": "09:00-16:30"
-            },
-            {
-              "name": "Marmottons",
-              "status": "open",
-              "hours": "09:00-16:30"
-            }
-          ]
-        }
-      ]
-    },
-    "bankei": {
-      "source": "https://www.bankei.co.jp/home-english/ski-en/",
-      "areas": [
-        {
-          "area": "Bankei",
-          "lifts": [
-            {
-              "name": "Orange Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "West Single",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "West Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "East Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Green Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Center Triple",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "tenguyama": {
-      "source": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
-      "areas": [
-        {
-          "area": "Tenguyama",
-          "lifts": [
-            {
-              "name": "Panorama Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sightseeing Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Summit Family Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "cardrona": {
-      "source": "https://cardrona-treblecone.com/snow-report",
-      "areas": [
-        {
-          "area": "Cardrona",
-          "lifts": [
-            {
-              "name": "McDougall's Chondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Valley View",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Captain's Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Whitestar Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Wells Pipe",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Willows Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "T-Bar",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Soho Express",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "coronet": {
-      "source": "https://www.coronetpeak.co.nz/weather-report",
-      "areas": [
-        {
-          "area": "Coronet",
-          "lifts": [
-            {
-              "name": "Meadows Express Chairlift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Rocky Gully T-Bar",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Coronet Express Chairlift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Greengates Express",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "mthutt": {
-      "source": "https://www.mthutt.co.nz/weather-report",
-      "areas": [
-        {
-          "area": "Mthutt",
-          "lifts": [
-            {
-              "name": "Summit Six Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Towers Triple Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Norwest Express",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "remarkables": {
-      "source": "https://www.theremarkables.co.nz/weather-report",
-      "areas": [
-        {
-          "area": "Remarkables",
-          "lifts": [
-            {
-              "name": "Sugar Bowl Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Alta",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Curvey Basin",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shadow Basin",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "treblecone": {
-      "source": "https://cardrona-treblecone.com/snow-report",
-      "areas": [
-        {
-          "area": "Treblecone",
-          "lifts": [
-            {
-              "name": "Saddle Basin Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Home Basin Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nice ‘n’ Easy Platter",
-              "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30-16:30"
             }
           ]
         }
@@ -3166,7 +1681,7 @@
               "hours": "08:30-16:30"
             },
             {
-              "name": "Città  dei Sassi",
+              "name": "Città dei Sassi",
               "status": "open",
               "hours": "08:30-16:30"
             },
@@ -3356,12 +1871,12 @@
               "hours": "08:30-16:30"
             },
             {
-              "name": "Pralongiá  I",
+              "name": "Pralongiá I",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Pralongiá  II",
+              "name": "Pralongiá II",
               "status": "closed",
               "hours": "--:--"
             },
@@ -3824,6 +2339,601 @@
         }
       ]
     },
+    "kitzbuehel": {
+      "source": "https://www.kitzbuehel.com/en/live/",
+      "areas": [
+        {
+          "area": "Hahnenkamm · Kirchberg",
+          "lifts": [
+            {
+              "name": "Hahnenkammbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Ministreif",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Starthaus",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Märchenwald",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Walde",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Fleckalmbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Maierlbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Ochsalm",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Sonnenrast",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Ehrenbachhöhe",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Steinbergkogel",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Jufen",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Mocking",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rasmusleiten",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ganslern",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Streiteckmulde",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Pengelstein · 3S",
+          "lifts": [
+            {
+              "name": "Pengelstein II",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Brunn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Silberstube",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Kasereck",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Pengelstein I",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Hieslegg",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Usterkar",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Hochsaukaser",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "3S Bahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Übungslift Aschau",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sun Kid Aschau",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gaisberg",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Schatzerlift (Übungslift)",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Übungslift Reith",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sun Cord Reith",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Jochberg · Resterhöhe",
+          "lifts": [
+            {
+              "name": "Hausleiten",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Resterhöhe",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Resterkogel",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Hanglalm",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Hartkaser",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Panoramabahn Kitzbüheler Alpen I",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Panoramabahn Kitzbüheler Alpen II",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Wagstättbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Talsen",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bärenbadkogel I",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bärenbadkogel II",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gauxjoch",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Trattenbach",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pass Thurn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sun Kid Resterhöhe",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zweitausender",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Kitzbüheler Horn",
+          "lifts": [
+            {
+              "name": "Hornbahn I",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Hornbahn II",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Horngipfelbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Brunelle",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Alpenhaus",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Hornköpfl",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "SunKid Windtal Horn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "SunKid Trattalmmulde",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Raintal",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Eggl",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bichlalm",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "suginohara": {
+      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
+      "areas": [
+        {
+          "area": "Myoko Suginohara",
+          "lifts": [
+            {
+              "name": "Suginohara Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mitahara #2 High-Speed",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mitahara #3 High-Speed",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suginohara #1 Romance",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suginohara #2 Romance",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "ischgl": {
+      "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+      "areas": [
+        {
+          "area": "Ischgl (AT)",
+          "lifts": [
+            {
+              "name": "Silvrettabahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Pardatschgratbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Fimbabahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Velillbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Flimjochbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Idjochbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Greitspitzlift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Sonnenbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Übungslift Velill",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Übungslift Viderböden",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Gratbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Förderband Übungsareal",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Förderband Viderböden",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Höllbodenbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Höllkarbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Sassgalunbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Nachtweidebahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Lange Wandbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Palinkopfbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zeblasbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Paznauner Thayabahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Höllspitzbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Bodenalpbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Gampenbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Velilleckbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pardoramabahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Schwarzwasserlift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Piz Val Grondabahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Übungslift Mathon",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Samnaun (CH)",
+          "lifts": [
+            {
+              "name": "Twinliner",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Flimsattelbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Visnitzbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Milolift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Viderjochbahn 1",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Alp Trida Sattelbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Greitspitzbahn",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Blais Grondalift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Viderjochbahn 2",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Luftseilbahn Samnaun",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Grivaleabahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mullerbahn",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alp Trider Ecklift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alp Trida Förderband",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Musellalift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Förderband Musella 1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Förderband Musella 2",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "aosta": {
       "source": "https://www.courmayeur-montblanc.com/en/slopes-lifts/live-situation/",
       "areas": [
@@ -3949,6 +3059,896 @@
               "name": "Pavillon - Punta Helbronner",
               "status": "open",
               "hours": "08:45-16:45"
+            }
+          ]
+        }
+      ]
+    },
+    "chamonix": {
+      "source": "https://www.montblancnaturalresort.com/en/info-live",
+      "areas": [
+        {
+          "area": "Brévent",
+          "lifts": [
+            {
+              "name": "Funi 2000",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Brevent",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Planpraz",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Flégère",
+          "lifts": [
+            {
+              "name": "Flegere",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Index",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Chavanne",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Evettes",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Trappe",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Floria",
+              "status": "open",
+              "hours": "09:00-16:30"
+            }
+          ]
+        },
+        {
+          "area": "Domaine de Balme",
+          "lifts": [
+            {
+              "name": "Charamillon",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Vallorcine",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Les Houches",
+          "lifts": [
+            {
+              "name": "Bellevue",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Prarion",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Melezes",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Crozat",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ecole",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kandahar",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Maisonneuve",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Schuss Des Dames",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Voza-Prarion",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Grands Bois",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mont-Blanc",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plancerts",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ecole",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tlc Col De Voza",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Grands Montets",
+          "lifts": [
+            {
+              "name": "Bochard",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Lognan",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Plan Joran",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Tabe",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Retour Pendant",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Marmottons",
+              "status": "open",
+              "hours": "09:00-16:30"
+            }
+          ]
+        }
+      ]
+    },
+    "megeve": {
+      "source": "https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&region=alpes&pays=france&lang=en",
+      "areas": [
+        {
+          "area": "Rochebrune",
+          "lifts": [
+            {
+              "name": "Rocharbois",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rochebrune",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Caboche",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Chamois",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alpette",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Petite Fontaine",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Radaz",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cote 2000",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Grands Champs",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Jardin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Petit Rochebrune",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cabochon",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lanchettes",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Moutely",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rochefort",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tour",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Village",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tp Lady",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tp Schuss",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Mont d'Arbois",
+          "lifts": [
+            {
+              "name": "Mont D Arbois",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ideal",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Debutants",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Etudiants",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Grand Vorasset",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "La Cry",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Petit Vorasset",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tp Jardineige",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Princesse",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Saint-Gervais",
+          "lifts": [
+            {
+              "name": "L'Alpin",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Bettex",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Les Nants",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Mont Joux",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bosses",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Col",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Freddy",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Tp Marmottons",
+              "status": "open",
+              "hours": "09:00-16:30"
+            },
+            {
+              "name": "Mont Joly",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Portes du Mont-Blanc",
+          "lifts": [
+            {
+              "name": "Beauregard",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Jaillet",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Christomet",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pertuis",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Grande Rare",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Jouty",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pres",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Ravine",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tete Torraz",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Bonjournal",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Brons",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Charmots",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Creve Coeur",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Garettes",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mowgli",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Torraz",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tp Pattes",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tp Plan",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "zermatt": {
+      "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
+      "areas": [
+        {
+          "area": "Matterhorn Glacier Paradise (CH)",
+          "lifts": [
+            {
+              "name": "Zermatt - Furi (Matterhorn-Express)",
+              "status": "open",
+              "hours": "08:30-16:50"
+            },
+            {
+              "name": "Furi - Schwarzsee",
+              "status": "open",
+              "hours": "08:40-16:20"
+            },
+            {
+              "name": "Schwarzsee - Furgg",
+              "status": "open",
+              "hours": "08:50-16:15"
+            },
+            {
+              "name": "Furgg - Trockener Steg",
+              "status": "open",
+              "hours": "08:50-16:15"
+            },
+            {
+              "name": "Furi - Riffelberg",
+              "status": "open",
+              "hours": "08:40-15:45"
+            },
+            {
+              "name": "Matterhorn Glacier Ride I",
+              "status": "open",
+              "hours": "09:00-15:30"
+            },
+            {
+              "name": "Matterhorn Glacier Ride II",
+              "status": "open",
+              "hours": "09:10-15:30"
+            },
+            {
+              "name": "Furggsattel",
+              "status": "open",
+              "hours": "09:00-15:20"
+            }
+          ]
+        },
+        {
+          "area": "Sunnegga – Rothorn (CH)",
+          "lifts": [
+            {
+              "name": "Zermatt - Sunnegga",
+              "status": "open",
+              "hours": "08:30-15:40"
+            },
+            {
+              "name": "Sunnegga - Blauherd",
+              "status": "open",
+              "hours": "08:40-15:50"
+            },
+            {
+              "name": "Blauherd - Rothorn",
+              "status": "open",
+              "hours": "08:50-15:40"
+            },
+            {
+              "name": "Hublot-Express: Gant - Blauherd",
+              "status": "open",
+              "hours": "09:10-15:45"
+            },
+            {
+              "name": "Eja - Sunnegga",
+              "status": "open",
+              "hours": "09:00-16:00"
+            },
+            {
+              "name": "Eja - Breitenboden",
+              "status": "open",
+              "hours": "09:00-15:20"
+            },
+            {
+              "name": "Leisee-Shuttle",
+              "status": "open",
+              "hours": "09:00-16:00"
+            }
+          ]
+        },
+        {
+          "area": "Gornergrat (CH)",
+          "lifts": [
+            {
+              "name": "Zermatt - Riffelalp",
+              "status": "open",
+              "hours": "08:24-17:46"
+            },
+            {
+              "name": "Riffelalp - Riffelberg",
+              "status": "open",
+              "hours": "08:39-17:36"
+            },
+            {
+              "name": "Riffelberg - Rotenboden",
+              "status": "open",
+              "hours": "08:47-17:29"
+            },
+            {
+              "name": "Rotenboden - Gornergrat",
+              "status": "open",
+              "hours": "08:52-17:24"
+            },
+            {
+              "name": "Gifthittli",
+              "status": "open",
+              "hours": "08:50-15:40"
+            },
+            {
+              "name": "Gant - Hohtälli",
+              "status": "open",
+              "hours": "09:10-15:20"
+            }
+          ]
+        },
+        {
+          "area": "Breuil-Cervinia (IT)",
+          "lifts": [
+            {
+              "name": "Plan Maison",
+              "status": "open",
+              "hours": "09:10-15:40"
+            },
+            {
+              "name": "Breuil-Cervinia - Plan Maison",
+              "status": "open",
+              "hours": "08:30-16:50"
+            },
+            {
+              "name": "Plan Maison - Cime Bianche Laghi",
+              "status": "open",
+              "hours": "09:00-16:20"
+            },
+            {
+              "name": "Cime Bianche Laghi - Plateau Rosa",
+              "status": "open",
+              "hours": "09:00-16:10"
+            },
+            {
+              "name": "Fornet",
+              "status": "open",
+              "hours": "09:15-15:50"
+            },
+            {
+              "name": "Bontadini",
+              "status": "open",
+              "hours": "09:20-15:50"
+            },
+            {
+              "name": "Cretaz",
+              "status": "open",
+              "hours": "09:00-16:00"
+            },
+            {
+              "name": "Pancheron",
+              "status": "open",
+              "hours": "09:00-15:50"
+            }
+          ]
+        },
+        {
+          "area": "Valtournenche (IT)",
+          "lifts": [
+            {
+              "name": "Gran Sometta",
+              "status": "open",
+              "hours": "09:30-16:00"
+            }
+          ]
+        }
+      ]
+    },
+    "bankei": {
+      "source": "https://www.bankei.co.jp/home-english/ski-en/",
+      "areas": [
+        {
+          "area": "Bankei",
+          "lifts": [
+            {
+              "name": "Orange Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "West Single",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "West Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "East Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Green Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Center Triple",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "tenguyama": {
+      "source": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
+      "areas": [
+        {
+          "area": "Tenguyama",
+          "lifts": [
+            {
+              "name": "Panorama Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sightseeing Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Summit Family Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "cardrona": {
+      "source": "https://cardrona-treblecone.com/snow-report",
+      "areas": [
+        {
+          "area": "Cardrona",
+          "lifts": [
+            {
+              "name": "McDougall's Chondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Valley View",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Captain's Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Whitestar Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Wells Pipe",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Willows Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "T-Bar",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Soho Express",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "coronet": {
+      "source": "https://www.coronetpeak.co.nz/weather-report",
+      "areas": [
+        {
+          "area": "Coronet",
+          "lifts": [
+            {
+              "name": "Meadows Express Chairlift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rocky Gully T-Bar",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Coronet Express Chairlift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Greengates Express",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "mthutt": {
+      "source": "https://www.mthutt.co.nz/weather-report",
+      "areas": [
+        {
+          "area": "Mthutt",
+          "lifts": [
+            {
+              "name": "Summit Six Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Towers Triple Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Norwest Express",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "remarkables": {
+      "source": "https://www.theremarkables.co.nz/weather-report",
+      "areas": [
+        {
+          "area": "Remarkables",
+          "lifts": [
+            {
+              "name": "Sugar Bowl Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alta",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Curvey Basin",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shadow Basin",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "treblecone": {
+      "source": "https://cardrona-treblecone.com/snow-report",
+      "areas": [
+        {
+          "area": "Treblecone",
+          "lifts": [
+            {
+              "name": "Saddle Basin Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Home Basin Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Nice ‘n’ Easy Platter",
+              "status": "closed",
+              "hours": "--:--"
             }
           ]
         }
