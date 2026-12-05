@@ -1179,6 +1179,53 @@
       yongpyong: 195
     };
 
+    const RESORT_SECTORS = {
+      niseko: [
+        { zh: '安努普利 Annupuri', en: 'Annupuri', coords: [140.6540, 42.8565] },
+        { zh: '新雪谷村 Village', en: 'Niseko Village', coords: [140.6730, 42.8560] },
+        { zh: '比羅夫 Hirafu', en: 'Grand Hirafu', coords: [140.6880, 42.8675] },
+        { zh: '花園 Hanazono', en: 'Hanazono', coords: [140.6955, 42.8840] }
+      ],
+      shiga: [
+        { zh: '奧志賀 Okushiga', en: 'Okushiga', coords: [138.5230, 36.7740] },
+        { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
+        { zh: '一之瀨 Ichinose', en: 'Ichinose', coords: [138.5130, 36.7390] },
+        { zh: '寺小屋 Terakoya', en: 'Terakoya', coords: [138.5255, 36.7310] },
+        { zh: '高天ヶ原', en: 'Takamagahara', coords: [138.5085, 36.7310] },
+        { zh: '東・西館山', en: 'Higashi / Nishitate', coords: [138.5025, 36.7245] },
+        { zh: 'Giant・蓮池', en: 'Giant / Hasuike', coords: [138.4950, 36.7185] },
+        { zh: '丸池・Sun Valley', en: 'Maruike / Sun Valley', coords: [138.4865, 36.7160] }
+      ],
+      yokoteyama: [
+        { zh: '橫手山 2307m', en: 'Yokoteyama 2307m', coords: [138.5150, 36.6750] },
+        { zh: '渋峠 Shibutoge', en: 'Shibutoge', coords: [138.5300, 36.6680] },
+        { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] }
+      ],
+      rusutsu: [
+        { zh: '西山 West Mt.', en: 'West Mt.', coords: [140.9035, 42.7500] },
+        { zh: '東山 East Mt.', en: 'East Mt.', coords: [140.9200, 42.7420] },
+        { zh: '伊索拉山 Mt. Isola', en: 'Mt. Isola', coords: [140.9270, 42.7175] }
+      ],
+      nekoma: [
+        { zh: '北區 裡磐梯', en: 'North (Urabandai)', coords: [140.0365, 37.6200] },
+        { zh: '南區 Alts', en: 'South (Alts)', coords: [140.0360, 37.5960] }
+      ],
+      furano: [
+        { zh: '富良野區 Furano', en: 'Furano Zone', coords: [142.3330, 43.3290] },
+        { zh: '北之峰區 Kitanomine', en: 'Kitanomine Zone', coords: [142.3490, 43.3385] }
+      ],
+      beidahu: [
+        { zh: '南樓山', en: 'Nanlou Peak', coords: [126.6430, 43.4105] },
+        { zh: '大頂子山', en: 'Dadingzi Peak', coords: [126.6040, 43.4015] },
+        { zh: '西南岔 M/O索', en: 'Xinan Cha (M/O)', coords: [126.5860, 43.4135] }
+      ],
+      yongpyong: [
+        { zh: '發旺山 Rainbow', en: 'Dragon Peak (Rainbow)', coords: [128.6700, 37.6145] },
+        { zh: 'Gold 區', en: 'Gold Zone', coords: [128.6865, 37.6305] },
+        { zh: '主基地區 Base', en: 'Base (Red / Green / Yellow)', coords: [128.6795, 37.6415] }
+      ]
+    };
+
     function calcUphillBearing(r, bundle) {
       if (r && r.id in OFFICIAL_MAP_BEARINGS) return OFFICIAL_MAP_BEARINGS[r.id];
       // Compute true uphill camera bearing from actual lift vectors (bottom station -> top station)
@@ -1807,6 +1854,18 @@
       pisteMapInstance.getSource('ski-pistes').setData(bundle.pistes);
       pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
       pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
+      if (pisteMapInstance.getSource('ski-sectors')) {
+        const secs = RESORT_SECTORS[r.id] || [];
+        const isEn = state.lang === 'en';
+        pisteMapInstance.getSource('ski-sectors').setData({
+          type: 'FeatureCollection',
+          features: secs.map(s => ({
+            type: 'Feature',
+            geometry: { type: 'Point', coordinates: s.coords },
+            properties: { label: isEn ? s.en : s.zh }
+          }))
+        });
+      }
 
       const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
       currentResortHull = buildingHull || hullRing || null;
@@ -2385,6 +2444,7 @@
               'ski-pistes': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-lifts': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-stations': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-sectors': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-restaurants': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carparks': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-carpark-pads': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -2809,6 +2869,26 @@
                 }
               },
               {
+                id: 'sector-labels',
+                type: 'symbol',
+                source: 'ski-sectors',
+                minzoom: 10.2,
+                layout: {
+                  'text-field': ['get', 'label'],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 11.5, 13.0, 13.5, 14.5, 12.0],
+                  'text-font': ['Open Sans Semibold'],
+                  'text-padding': 6,
+                  'text-allow-overlap': false,
+                  'text-optional': true
+                },
+                paint: {
+                  'text-color': '#fef08a',
+                  'text-halo-color': '#0f172a',
+                  'text-halo-width': 2.8,
+                  'text-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0.96, 14.5, 0.22]
+                }
+              },
+              {
                 id: 'focus-pin-glow',
                 type: 'circle',
                 source: 'ski-focus-pin',
@@ -3160,6 +3240,14 @@
           setTapHighlight(full.geometry && full.geometry.type === 'LineString' ? full : null);
           openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title">${liftTypeSvg(isCarpet ? 'carpet' : isGond)}<span>${lnm}</span>${pill}</div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="mic-stats cols-3"><div class="mic-stat"><div class="mic-stat-val">${distKm >= 0.05 ? distKm.toFixed(2) + ' km' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Length' : '長度'}</div></div><div class="mic-stat"><div class="mic-stat-val">${riseM != null && riseM >= 10 ? '+' + riseM + ' m' : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Vertical' : '爬升'}</div></div><div class="mic-stat"><div class="mic-stat-val">${rideMin != null ? '~' + rideMin + (isEn ? ' min' : ' 分鐘') : '--'}</div><div class="mic-stat-lbl">${isEn ? 'Ride Time' : '估算車程'}</div></div></div>`);
         };
+
+        pisteMapInstance.on('click', 'sector-labels', e => {
+          const f = e.features && e.features[0];
+          if (!f || !f.geometry || !f.geometry.coordinates) return;
+          pisteMapInstance.easeTo({ center: f.geometry.coordinates, zoom: Math.max(pisteMapInstance.getZoom(), 14.0), duration: 550 });
+        });
+        pisteMapInstance.on('mouseenter', 'sector-labels', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
+        pisteMapInstance.on('mouseleave', 'sector-labels', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
 
         pisteMapInstance.on('click', 'gate-pins', e => {
           const f = e.features && e.features[0];
