@@ -1,0 +1,62 @@
+{
+  "resortId": "megeve",
+  "routes": [
+    {
+      "id": "megeve-arbois-rochebrune",
+      "category": "scenic",
+      "badgeZh": "🍽 兩大山頭法式木屋美食巡禮",
+      "badgeEn": "🍽 Two-Mountain Gourmet Loop",
+      "level": "red",
+      "levelZh": "初中級 · 1,840m ↔ 1,754m · Mont d'Arbois ↔ Rochebrune",
+      "levelEn": "Easy–Int · 1,840m ↔ 1,754m · Mont d'Arbois ↔ Rochebrune",
+      "nameZh": "阿爾布瓦山跨吊廂連滑羅什布呂納 · Mont d'Arbois ↔ Rochebrune",
+      "nameEn": "Mont d'Arbois ↔ Rochebrune Gourmet Link",
+      "liftZh": "Mont d'Arbois Gondola → Rocharbois Cable Car",
+      "liftEn": "Mont d'Arbois Gondola → Rocharbois Cable Car",
+      "highlightZh": "梅傑夫最經典雙山串連路線！由 Mont d'Arbois 經寬闊林道滑去 Rocharbois 跨谷大吊車直過 Rochebrune，沿途滿佈百年松木山屋餐廳。",
+      "highlightEn": "Megève's signature two-sector circuit linking Mont d'Arbois and Rochebrune via the Rocharbois cable car, lined with classic Savoyard chalet restaurants.",
+      "returnZh": "可經 Caboche 落梅傑夫鎮中心，或搭 Rocharbois 原線折返。",
+      "returnEn": "Ski down via Caboche into Megève village or ride Rocharbois back.",
+      "focusCoords": [6.6320, 45.8450],
+      "path": [[6.6480, 45.8510], [6.6350, 45.8460], [6.6250, 45.8390], [6.6180, 45.8520]]
+    },
+    {
+      "id": "megeve-mont-joly",
+      "category": "scenic",
+      "badgeZh": "🏔 2,353m 最高峰白朗峰全景",
+      "badgeEn": "🏔 2,353m Summit Panorama",
+      "level": "red",
+      "levelZh": "中級 · 2,353m → 1,372m · Mont Joly → St-Nicolas",
+      "levelEn": "Intermediate · 2,353m → 1,372m · Mont Joly",
+      "nameZh": "若利峰全景長滑 · Mont Joly → Épaule → Bettex",
+      "nameEn": "Mont Joly Summit Panorama Run",
+      "liftZh": "Épaule Chair → Mont Joly Chair",
+      "liftEn": "Épaule Chair → Mont Joly Chair",
+      "highlightZh": "全區最高點 2,353m 俯瞰白朗峰群峰與 Aravis 山脈！高海拔開揚寬道接林間順滑紅道，景色與雪質兼備。",
+      "highlightEn": "The highest viewpoint in Évasion Mont-Blanc (2,353m), opening onto wide alpine ridges with panoramic Mont-Blanc views before dropping into pine glades.",
+      "returnZh": "滑至 Mont-Joux 或 Bettex 吊椅返 Mont d'Arbois。",
+      "returnEn": "Loop back via Mont-Joux or Bettex lifts toward Mont d'Arbois.",
+      "focusCoords": [6.6780, 45.8340],
+      "path": [[6.6870, 45.8220], [6.6760, 45.8375], [6.6630, 45.8490], [6.6520, 45.8580]]
+    },
+    {
+      "id": "megeve-princesse-forest",
+      "category": "scenic",
+      "badgeZh": "🌲 夢幻松林長道・落雪日最穩",
+      "badgeEn": "🌲 Sheltered Pine Forest Cruiser",
+      "level": "green",
+      "levelZh": "初中級 · 1,840m → 1,070m · Princesse",
+      "levelEn": "Easy–Int · 1,840m → 1,070m · Princesse",
+      "nameZh": "公主松林順滑長道 · Mont d'Arbois → Princesse",
+      "nameEn": "Princesse Forest Descent",
+      "liftZh": "Princesse Gondola (2 sections)",
+      "liftEn": "Princesse Gondola (2 sections)",
+      "highlightZh": "超過 750 米落差嘅經典樹林寬道，兩旁高聳冷杉極具保護性，大雪或起霧日能見度依然清晰好滑。",
+      "highlightEn": "Over 750m vertical of smooth, tree-lined cruisers framed by tall spruces — the best visibility run in Megève during snowstorms.",
+      "returnZh": "直落 Princesse 吊車站山腳停車場，原車直上山頂。",
+      "returnEn": "Finishes right at the Princesse gondola base & car park.",
+      "focusCoords": [6.6450, 45.8640],
+      "path": [[6.6480, 45.8510], [6.6460, 45.8620], [6.6410, 45.8750]]
+    }
+  ]
+}

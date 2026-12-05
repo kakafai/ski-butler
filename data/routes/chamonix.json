@@ -1,0 +1,62 @@
+{
+  "resortId": "chamonix",
+  "routes": [
+    {
+      "id": "chamonix-brevent-flegere",
+      "category": "scenic",
+      "badgeZh": "🏔 白朗峰正面全景連滑",
+      "badgeEn": "🏔 Mont-Blanc Panoramic Link",
+      "level": "red",
+      "levelZh": "中級 · 2,525m → 1,877m · Brévent ↔ Flégère",
+      "levelEn": "Intermediate · 2,525m → 1,877m · Brévent ↔ Flégère",
+      "nameZh": "布雷旺跨區連滑福萊熱 · Brévent → Flégère",
+      "nameEn": "Brévent to Flégère Mont-Blanc Panorama",
+      "liftZh": "Planpraz Gondola → Brévent Cable Car → Liaison Brévent-Flégère",
+      "liftEn": "Planpraz Gondola → Brévent Cable Car → Liaison Brévent-Flégère",
+      "highlightZh": "朝南陽光雪道全程正對 4,808m 白朗峰冰川與南針峰！由 Brévent 山頂一路滑經 Cornu 再搭橫跨吊廂過 Flégère，係霞慕尼最經典打卡線。",
+      "highlightEn": "South-facing cruisers directly opposite Mont-Blanc (4,808m) and Aiguille du Midi, linking Brévent and Flégère via the scenic Liaison gondola.",
+      "returnZh": "可原路搭 Liaison 吊廂返 Brévent，或由 Flégère 落 Les Praz 搭免費雪巴回鎮。",
+      "returnEn": "Return via Liaison gondola or ski/download to Les Praz for the free Chamonix valley bus.",
+      "focusCoords": [6.8580, 45.9460],
+      "path": [[6.8375, 45.9332], [6.8510, 45.9365], [6.8660, 45.9480], [6.8855, 45.9605]]
+    },
+    {
+      "id": "chamonix-grands-montets",
+      "category": "scenic",
+      "badgeZh": "❄ 阿讓蒂耶爾冰川粉雪名道",
+      "badgeEn": "❄ Argentière Glacier Vertical",
+      "level": "red",
+      "levelZh": "中高階 · 2,765m → 1,235m · Grands Montets",
+      "levelEn": "Int–Adv · 2,765m → 1,235m · Grands Montets",
+      "nameZh": "大蒙特朝北長滑 · Bochard → Lognan → Argentière",
+      "nameEn": "Grands Montets · Bochard → Lognan → Argentière",
+      "liftZh": "Plan Joran Gondola → Bochard Gondola",
+      "liftEn": "Plan Joran Gondola → Bochard Gondola",
+      "highlightZh": "朝北高海拔地形保雪力全谷最強！沿 Argentière 冰川旁由 Bochard 一氣呵成直落山腳 Argentière 村，超過 1,500m 落差過足癮。",
+      "highlightEn": "North-facing high-alpine snowpack right beside the Argentière Glacier, delivering over 1,500m of continuous vertical down to Argentière village.",
+      "returnZh": "直落 Plan Joran 吊車站原車再上。",
+      "returnEn": "Finishes right at Plan Joran gondola base.",
+      "focusCoords": [6.9530, 45.9660],
+      "path": [[6.9680, 45.9520], [6.9560, 45.9650], [6.9420, 45.9740], [6.9310, 45.9810]]
+    },
+    {
+      "id": "chamonix-balme-letour",
+      "category": "scenic",
+      "badgeZh": "☀ 寬闊陽光碗＋瑞士邊境風景",
+      "badgeEn": "☀ Wide Sunny Bowl & Forest Run",
+      "level": "green",
+      "levelZh": "初中級 · 2,270m → 1,260m · Domaine de Balme",
+      "levelEn": "Easy–Int · 2,270m → 1,260m · Domaine de Balme",
+      "nameZh": "勒圖爾陽光大碗直落瓦洛西納 · Le Tour → Vallorcine",
+      "nameEn": "Domaine de Balme · Le Tour → Vallorcine",
+      "liftZh": "Charamillon Gondola → Autannes Chair",
+      "liftEn": "Charamillon Gondola → Autannes Chair",
+      "highlightZh": "山谷最北面嘅開揚大碗雪道，視野直望全條霞慕尼谷與瑞士邊境山脊；過背坡仲可以經優美松林道直滑落 Vallorcine。",
+      "highlightEn": "Wide-open alpine bowls at the head of the Chamonix valley with views down to Mont-Blanc, plus a scenic tree-lined descent into Vallorcine.",
+      "returnZh": "於 Vallorcine 搭吊廂上返 Col de Balme 返回 Le Tour。",
+      "returnEn": "Ride Vallorcine gondola back up to Col de Balme to return to Le Tour.",
+      "focusCoords": [6.9650, 46.0120],
+      "path": [[6.9690, 46.0265], [6.9620, 46.0130], [6.9510, 46.0040]]
+    }
+  ]
+}

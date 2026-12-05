@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.6478, 45.8508] },
+      "properties": {
+        "name": "Idéal 1850",
+        "kind": "restaurant",
+        "area": "Mont d'Arbois",
+        "noteZh": "羅斯柴爾德家族旗下標誌性山頂餐廳，1,850m 露台直望白朗峰，法式精緻料理同甜品枱堪稱全區頂級。",
+        "noteEn": "Iconic Rothschild alpine restaurant at 1,850m with Mont-Blanc terrace views and a legendary French dessert buffet."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.6625, 45.8492] },
+      "properties": {
+        "name": "La Folie Douce Saint-Gervais – Megève",
+        "kind": "bar",
+        "area": "Mont-Joux",
+        "noteZh": "Mont-Joux 吊椅山頂最熱鬧嘅戶外 Après-Ski 派對露台＋自選法式餐廳，下午現場 DJ 氣氛一流。",
+        "noteEn": "Lively open-air après-ski terrace with live DJs and bistronomic dining right at Mont-Joux."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.6252, 45.8392] },
+      "properties": {
+        "name": "Super Megève",
+        "kind": "restaurant",
+        "area": "Rochebrune",
+        "noteZh": "Rochebrune 山頂 1,754m 老字號木屋，炭烤羊架、松露意粉同暖笠笠壁爐位極受本地雪友歡迎。",
+        "noteEn": "Classic timber chalet atop Rochebrune (1,754m) loved for wood-grilled meats, truffle pasta, and cozy fireside tables."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.6095, 45.8595] },
+      "properties": {
+        "name": "Chalet du Jaillet",
+        "kind": "cafe",
+        "area": "Jaillet",
+        "noteZh": "Jaillet 山脊朝南陽光木屋，景觀開揚人流比 Mont d'Arbois 少，飲熱紅酒配薩瓦芝士餅極正。",
+        "noteEn": "Sunny ridge-top chalet on the quieter Jaillet side — ideal for vin chaud and Savoyard tarts."
+      }
+    }
+  ]
+}

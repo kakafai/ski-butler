@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.8378, 45.9330] },
+      "properties": {
+        "name": "Le Panoramic (Brévent 2,525m)",
+        "kind": "restaurant",
+        "area": "Brévent",
+        "noteZh": "Brévent 山頂 2,525m 觀景台餐廳，露台零遮擋直望白朗峰正臉，必試薩瓦芝士鍋同熱朱古力。",
+        "noteEn": "Summit terrace at 2,525m facing Mont-Blanc head-on — iconic spot for Savoyard fondue and hot chocolate."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.8512, 45.9362] },
+      "properties": {
+        "name": "La Bergerie de Planpraz",
+        "kind": "restaurant",
+        "area": "Brévent · Planpraz",
+        "noteZh": "Planpraz 吊車中轉站旁高質木屋餐廳，木烤牛扒同阿爾卑斯漢堡人氣極高，建議提早訂位。",
+        "noteEn": "Popular stone-and-timber chalet right beside Planpraz gondola serving wood-fired steaks and alpine burgers."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.8858, 45.9602] },
+      "properties": {
+        "name": "Chalet de la Flégère",
+        "kind": "cafe",
+        "area": "Flégère",
+        "noteZh": "Flégère 吊車山頂大露台，朝南曬太陽飲咖啡睇 Mer de Glace 冰川谷景，快捷又舒服。",
+        "noteEn": "Sunny south-facing terrace at Flégère top station with sweeping views over the Mer de Glace valley."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [6.9355, 45.9785] },
+      "properties": {
+        "name": "La Crèmerie du Glacier",
+        "kind": "restaurant",
+        "area": "Grands Montets · Argentière",
+        "noteZh": "隱身 Grands Montets 山腳樹林中嘅百年石屋，必食芝士焗馬鈴薯（Croute au fromage）配本地白葡萄酒。",
+        "noteEn": "Historic stone chalet tucked in the forest at the base of Grands Montets, famous for croûte au fromage."
+      }
+    }
+  ]
+}
