@@ -30,7 +30,6 @@ JP_SOURCES = {
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
     "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
-    "yokoteyama": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
     "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
     "madarao": "https://www.madarao.jp/ski",
@@ -648,6 +647,10 @@ def parse_shiga():
                 cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
     if cur_area and cur_lifts:
         areas.append({"area": cur_area, "lifts": cur_lifts})
+    try:
+        areas.extend(parse_yokoteyama().get("areas", []))
+    except Exception:
+        pass
     return {"source": url, "areas": areas}
 
 
@@ -873,7 +876,7 @@ def parse_yongpyong():
 
 
 def parse_yokoteyama():
-    url = JP_SOURCES["yokoteyama"]
+    url = "https://www.shigakogen-ski.or.jp/lift/index-en.php"
     area_specs = [
         ("YOKOTEYAMA SKI AREA", "橫手山 Yokoteyama"),
         ("SHIBUTOGE SKI AREA", "渋峠 Shibutoge"),
@@ -933,7 +936,6 @@ def main():
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
         ("shiga", parse_shiga),
-        ("yokoteyama", parse_yokoteyama),
         ("appi", parse_appi),
         ("zao", parse_zao),
         ("arai", parse_arai),
