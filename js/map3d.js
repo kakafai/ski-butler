@@ -220,6 +220,7 @@
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
               pisteGeoCache[r.id] = bundle;
+              if (getResort().id === r.id && typeof renderLiftStatus === 'function' && liftDataCache) renderLiftStatus();
               return bundle;
             }
           }
@@ -644,7 +645,7 @@
       const namedFeats = bundle.pistes.features.filter(f => f.properties.label);
       const uniqNamed = new Set(namedFeats.map(f => f.properties.label.toLowerCase())).size;
       const pCnt = (namedFeats.length >= bundle.pistes.features.length * 0.45 && uniqNamed >= 5) ? uniqNamed : bundle.pistes.features.length;
-      const lCnt = bundle.lifts.features.length;
+      const lCnt = (typeof getCountableGeoLifts === 'function') ? getCountableGeoLifts(r, bundle).length : bundle.lifts.features.length;
       document.getElementById('pisteBadge').textContent = isEn ? `${pCnt} Runs · ${lCnt} Lifts` : `${pCnt} 雪道 · ${lCnt} 纜車`;
     }
 

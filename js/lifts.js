@@ -122,16 +122,54 @@
     async function loadLiftStatus() {
       try {
         const res = await fetch('./lift-status.json?t=' + Date.now());
-        if (res.ok) { liftDataCache = await res.json(); renderLiftStatus(); if (state.data) renderAll(); const r = getResort(); if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]); }
+        if (res.ok) {
+          liftDataCache = await res.json();
+          const r = getResort();
+          if (!pisteGeoCache[r.id] && !pisteGeoInFlight[r.id] && typeof ensureLiftVectorsAndRender === 'function') ensureLiftVectorsAndRender();
+          renderLiftStatus();
+          if (state.data) renderAll();
+          if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]);
+        }
       } catch {}
     }
 
     let liftFilter = 'all';
+    let liftAreaFilter = 'all';
+    let collapsedLiftAreas = {};
     let selectedLiftKey = null;
 
     function setLiftFilter(f) {
       liftFilter = f;
       renderLiftStatus();
+    }
+
+    function setLiftAreaFilter(area) {
+      liftAreaFilter = area;
+      renderLiftStatus();
+    }
+
+    function toggleLiftAreaCollapse(area) {
+      collapsedLiftAreas[area] = !collapsedLiftAreas[area];
+      renderLiftStatus();
+    }
+
+    function getCountableGeoLifts(r, bundle) {
+      if (!bundle || !bundle.lifts || !bundle.lifts.features) return [];
+      const seenNames = new Set();
+      const out = [];
+      for (const f of bundle.lifts.features) {
+        const raw = (f.properties && f.properties.name) || '';
+        const kind = (f.properties && f.properties.kind) || '';
+        if (kind === 'carpet' && /^magic_carpet$/i.test(raw.trim())) continue;
+        const pts = (f.geometry && f.geometry.coordinates) || [];
+        if (r && r.id === 'yokoteyama' && !pts.some(pt => pt[1] < 36.700)) continue;
+        if (r && r.id === 'shiga' && !pts.some(pt => pt[1] >= 36.700)) continue;
+        const key = (typeof formatMapLabel === 'function' ? formatMapLabel(raw, r.country) : raw).toLowerCase().trim();
+        if (key && seenNames.has(key)) continue;
+        if (key) seenNames.add(key);
+        out.push(f);
+      }
+      return out;
     }
 
     async function ensureLiftVectorsAndRender() {
@@ -369,20 +407,33 @@
       }
 
       const bundle = pisteGeoCache[r.id] || null;
-      let openCnt = 0, standbyCnt = 0, totalCnt = 0;
+      const areaRow = document.getElementById('liftAreaRow');
       const fmtLiftName = nm => r.country === 'JP'
         ? (nm || '').replace(/\b(?:1st|First)\b/gi, '#1').replace(/\b(?:2nd|Second)\b/gi, '#2').replace(/\b(?:3rd|Third)\b/gi, '#3').replace(/\b([4-9])th\b/gi, '#$1').replace(/\s+#/g, ' #').replace(/\s+/g, ' ').trim()
         : (nm || '');
 
       const liftItems = [];
+      const matchedFeats = new Set();
+      const areaOrder = entry.areas.map(a => a.area);
+      const areaCentroidAcc = {};
+
       entry.areas.forEach((a, ai) => {
         a.lifts.forEach((l, li) => {
           const st = effectiveLiftStatus(l, r);
-          totalCnt++;
-          if (st === 'open') openCnt++;
-          else if (st === 'standby') standbyCnt++;
           const feat = findLiftFeature(l.name, bundle);
+          if (feat) {
+            matchedFeats.add(feat);
+            const c = feat.geometry && feat.geometry.coordinates;
+            if (c && c.length) {
+              const mid = c[Math.floor(c.length / 2)];
+              if (!areaCentroidAcc[a.area]) areaCentroidAcc[a.area] = { lon: 0, lat: 0, n: 0 };
+              areaCentroidAcc[a.area].lon += mid[0];
+              areaCentroidAcc[a.area].lat += mid[1];
+              areaCentroidAcc[a.area].n += 1;
+            }
+          }
           const isGond = (feat && feat.properties.kind === 'gondola') || /gondola|ropeway|cable|cabin/i.test(l.name);
+          const isCarpet = (feat && feat.properties.kind === 'carpet') || /tappeto|tapis|carpet|forderband|foerderband|sun\s*kid/i.test(l.name);
           const km = feat ? calcLineKm(feat.geometry.coordinates) : 0;
           liftItems.push({
             key: `${ai}-${li}`,
@@ -391,11 +442,67 @@
             displayName: fmtLiftName(l.name),
             st,
             hours: (l.hours && l.hours !== '--:--') ? l.hours : '',
-            icon: liftTypeSvg(isGond),
+            isGond,
+            isCarpet,
+            icon: liftTypeSvg(isCarpet ? 'carpet' : isGond),
             kmTxt: km >= 0.15 ? `${km.toFixed(1)}km` : '',
             feat
           });
         });
+      });
+
+      // Sync remaining named GeoJSON lifts omitted from official feed as closed ("停運")
+      if (bundle) {
+        const cosLat = Math.cos((r.lat || 45) * Math.PI / 180);
+        const areaCentroids = Object.entries(areaCentroidAcc).map(([name, acc]) => ({ name, lon: acc.lon / acc.n, lat: acc.lat / acc.n }));
+        const otherAreaName = isEn ? 'Closed / Other Lifts' : '停運／未開放纜車';
+        const geoLifts = getCountableGeoLifts(r, bundle);
+        geoLifts.forEach((f, gi) => {
+          if (matchedFeats.has(f)) return;
+          const raw = (f.properties && f.properties.name) || '';
+          let disp = (typeof formatMapLabel === 'function' ? formatMapLabel(raw, r.country) : raw) || raw;
+          disp = fmtLiftName(disp);
+          if (!disp) return;
+          let targetArea = areaOrder[0] || otherAreaName;
+          const c = f.geometry && f.geometry.coordinates;
+          if (areaCentroids.length && c && c.length) {
+            const mid = c[Math.floor(c.length / 2)];
+            let bestD = Infinity;
+            for (const ac of areaCentroids) {
+              const d = Math.hypot((mid[0] - ac.lon) * cosLat, mid[1] - ac.lat);
+              if (d < bestD) { bestD = d; targetArea = ac.name; }
+            }
+          } else if (areaOrder.length > 1) {
+            targetArea = otherAreaName;
+          }
+          if (!areaOrder.includes(targetArea)) areaOrder.push(targetArea);
+          const isGond = f.properties.kind === 'gondola' || /gondola|ropeway|cable|cabin/i.test(disp);
+          const isCarpet = f.properties.kind === 'carpet';
+          const km = calcLineKm(c);
+          liftItems.push({
+            key: `geo-${gi}`,
+            area: targetArea,
+            rawName: raw,
+            displayName: disp,
+            st: 'closed',
+            hours: '',
+            isGond,
+            isCarpet,
+            icon: liftTypeSvg(isCarpet ? 'carpet' : isGond),
+            kmTxt: km >= 0.15 ? `${km.toFixed(1)}km` : '',
+            feat: f
+          });
+        });
+      }
+
+      let openCnt = 0, standbyCnt = 0, closedCnt = 0, gondCnt = 0, chairCnt = 0;
+      const totalCnt = liftItems.length;
+      liftItems.forEach(it => {
+        if (it.st === 'open') openCnt++;
+        else if (it.st === 'standby') standbyCnt++;
+        else closedCnt++;
+        if (it.isGond) gondCnt++;
+        else if (!it.isCarpet) chairCnt++;
       });
 
       if (filterRow) {
@@ -404,21 +511,59 @@
           { id: 'all', zh: `全部 (${totalCnt})`, en: `All (${totalCnt})` },
           { id: 'open', zh: `🟠 運行中 (${openCnt + standbyCnt})`, en: `🟠 Open (${openCnt + standbyCnt})` }
         ];
+        if (closedCnt > 0) opts.push({ id: 'closed', zh: `⚪ 停運 (${closedCnt})`, en: `⚪ Closed (${closedCnt})` });
+        if (totalCnt >= 12 && gondCnt > 0 && chairCnt > 0) {
+          opts.push({ id: 'gondola', zh: `🚠 廂式／高空 (${gondCnt})`, en: `🚠 Gondola (${gondCnt})` });
+          opts.push({ id: 'chair', zh: `🪑 吊椅 (${chairCnt})`, en: `🪑 Chair (${chairCnt})` });
+        }
+        if (!opts.some(o => o.id === liftFilter)) liftFilter = 'all';
         filterRow.innerHTML = opts.map(o => `<button class="filter-btn ${liftFilter === o.id ? 'active' : ''}" onclick="setLiftFilter('${o.id}')">${isEn ? o.en : o.zh}</button>`).join('');
+      }
+
+      const activeAreas = areaOrder.filter(nm => liftItems.some(it => it.area === nm));
+      if (areaRow) {
+        if (activeAreas.length >= 2 && totalCnt >= 14) {
+          if (liftAreaFilter !== 'all' && !activeAreas.includes(liftAreaFilter)) liftAreaFilter = 'all';
+          areaRow.style.display = 'flex';
+          const shortArea = s => s.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*Central Area$/i, '').trim();
+          const areaBtns = [{ id: 'all', lbl: isEn ? `All Areas` : `全區` }].concat(activeAreas.map(nm => {
+            const sub = liftItems.filter(it => it.area === nm);
+            const subOpen = sub.filter(it => it.st === 'open' || it.st === 'standby').length;
+            return { id: nm, lbl: `${shortArea(nm)} (${subOpen}/${sub.length})` };
+          }));
+          areaRow.innerHTML = areaBtns.map(b => `<button class="filter-btn ${liftAreaFilter === b.id ? 'active' : ''}" onclick="setLiftAreaFilter('${b.id.replace(/'/g, "\\'")}')">${b.lbl}</button>`).join('');
+        } else {
+          liftAreaFilter = 'all';
+          areaRow.style.display = 'none';
+          areaRow.innerHTML = '';
+        }
       }
 
       renderLiftMiniMap(r, bundle, liftItems);
 
-      const htmlAreas = entry.areas.map(a => {
-        const areaItems = liftItems.filter(it => it.area === a.area && (liftFilter === 'all' || it.st === 'open' || it.st === 'standby'));
+      const matchLiftFilter = it => {
+        if (liftFilter === 'open') return it.st === 'open' || it.st === 'standby';
+        if (liftFilter === 'closed') return it.st !== 'open' && it.st !== 'standby';
+        if (liftFilter === 'gondola') return it.isGond;
+        if (liftFilter === 'chair') return !it.isGond && !it.isCarpet;
+        return true;
+      };
+
+      const htmlAreas = activeAreas.map(areaName => {
+        if (liftAreaFilter !== 'all' && liftAreaFilter !== areaName) return '';
+        const areaItems = liftItems.filter(it => it.area === areaName && matchLiftFilter(it));
         if (!areaItems.length) return '';
+        const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
+        const isCol = !!collapsedLiftAreas[areaName] && activeAreas.length >= 2 && liftAreaFilter === 'all';
         const rows = areaItems.map(it => {
           const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : (isEn ? 'Closed' : '停運');
           const pillCls = it.st === 'unknown' ? 'closed' : it.st;
           const isSel = selectedLiftKey === it.key;
           return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pillCls}">${stText}</span></div>`;
         }).join('');
-        return `<div class="lift-area-title">${a.area}</div>${rows}`;
+        const safeArea = areaName.replace(/'/g, "\\'");
+        const hdrMeta = activeAreas.length >= 2 ? `<span class="lift-area-meta">${areaOpen}/${areaItems.length} <span>${isCol ? '▸' : '▾'}</span></span>` : `<span class="lift-area-meta">${areaOpen}/${areaItems.length}</span>`;
+        return `<div class="lift-area-group ${isCol ? 'collapsed' : ''}"><div class="lift-area-title" onclick="toggleLiftAreaCollapse('${safeArea}')"><span>${areaName}</span>${hdrMeta}</div><div class="lift-area-rows">${rows}</div></div>`;
       }).join('');
 
       const isNoLiveApi = !!(entry.noLiveApi || r.id === 'yunding' || r.id === 'songhua');
@@ -456,6 +601,6 @@
           }
         }
       }
-      body.innerHTML = noApiBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts currently operating.' : '目前暫無運行中纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
+      body.innerHTML = noApiBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts match this filter.' : '此分類下暫無纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
     }
 
