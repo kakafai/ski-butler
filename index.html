@@ -1658,7 +1658,8 @@
           if (!cs || cs.length < 2) return;
           for (let i = 0; i < cs.length; i++) {
             const pt = cs[i];
-            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > 0.06) continue;
+            const maxDLat = (r.id === 'shiga' || r.id === 'yokoteyama') ? 0.13 : 0.06;
+            if (Math.abs(pt[0] - r.lon) > 0.08 || Math.abs(pt[1] - r.lat) > maxDLat) continue;
             if (pt[0] < minLon) minLon = pt[0]; if (pt[0] > maxLon) maxLon = pt[0];
             if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
             if (i > 0) segs.push([cs[i - 1][0], cs[i - 1][1], pt[0], pt[1], padM]);
@@ -1690,49 +1691,64 @@
         upper.pop(); lower.pop();
         return lower.concat(upper);
       };
-      const rawHull = computeConvexHull(hullPts);
-      let hullRing, buildingHull;
-      if (rawHull && rawHull.length >= 3) {
-        const cx = rawHull.reduce((a, b) => a + b[0], 0) / rawHull.length;
-        const cy = rawHull.reduce((a, b) => a + b[1], 0) / rawHull.length;
+      const makePaddedRing = (pts, padDeg) => {
+        const rh = computeConvexHull(pts);
+        if (!rh || rh.length < 3) return null;
+        const cx = rh.reduce((a, b) => a + b[0], 0) / rh.length;
+        const cy = rh.reduce((a, b) => a + b[1], 0) / rh.length;
         const cosL = Math.cos(r.lat * Math.PI / 180);
-        const padDeg = 0.0022, bldPadDeg = 0.0042;
-        hullRing = rawHull.map(pt => {
+        const ring = rh.map(pt => {
           const dx = (pt[0] - cx) * cosL, dy = pt[1] - cy;
           const len = Math.max(1e-5, Math.hypot(dx, dy));
           return [pt[0] + (dx / len) * (padDeg / cosL), pt[1] + (dy / len) * padDeg];
         });
-        hullRing.push(hullRing[0]);
-        buildingHull = rawHull.map(pt => {
-          const dx = (pt[0] - cx) * cosL, dy = pt[1] - cy;
-          const len = Math.max(1e-5, Math.hypot(dx, dy));
-          return [pt[0] + (dx / len) * (bldPadDeg / cosL), pt[1] + (dy / len) * bldPadDeg];
-        });
-        buildingHull.push(buildingHull[0]);
+        ring.push(ring[0]);
+        return ring;
+      };
+      let hullRings = [], buildingHulls = [];
+      if (r.id === 'shiga' || r.id === 'yokoteyama') {
+        const northPts = hullPts.filter(p => p[1] >= 36.700);
+        const southPts = hullPts.filter(p => p[1] < 36.700);
+        const nRing = makePaddedRing(northPts, 0.0022), sRing = makePaddedRing(southPts, 0.0022);
+        const nBld = makePaddedRing(northPts, 0.0040), sBld = makePaddedRing(southPts, 0.0040);
+        if (nRing) hullRings.push(nRing);
+        if (sRing) hullRings.push(sRing);
+        if (nBld) buildingHulls.push(nBld);
+        if (sBld) buildingHulls.push(sBld);
       } else {
+        const h1 = makePaddedRing(hullPts, 0.0022), b1 = makePaddedRing(hullPts, 0.0042);
+        if (h1) hullRings.push(h1);
+        if (b1) buildingHulls.push(b1);
+      }
+      if (!hullRings.length) {
         const bPadLon = 0.0032, bPadLat = 0.0026;
-        hullRing = [
+        const fb = [
           [minLon - bPadLon, minLat - bPadLat],
           [maxLon + bPadLon, minLat - bPadLat],
           [maxLon + bPadLon, maxLat + bPadLat],
           [minLon - bPadLon, maxLat + bPadLat],
           [minLon - bPadLon, minLat - bPadLat]
         ];
-        buildingHull = hullRing;
+        hullRings = [fb];
+        buildingHulls = [fb];
       }
-      const areaPoly = { type: 'Polygon', coordinates: [hullRing] };
+      const hullRing = hullRings[0];
+      const buildingHull = buildingHulls;
+      const areaPoly = hullRings.length > 1
+        ? { type: 'MultiPolygon', coordinates: hullRings.map(rg => [rg]) }
+        : { type: 'Polygon', coordinates: [hullRings[0]] };
       const outerWorld = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
-      const maskPoly = { type: 'Polygon', coordinates: [outerWorld, hullRing.slice().reverse()] };
+      const maskPoly = { type: 'Polygon', coordinates: [outerWorld, ...hullRings.map(rg => rg.slice().reverse())] };
 
-      const ptInHull = (lon, lat) => {
+      const ptInHull = (lon, lat) => hullRings.some(rg => {
         let inside = false;
-        for (let i = 0, j = hullRing.length - 1; i < hullRing.length; j = i++) {
-          const xi = hullRing[i][0], yi = hullRing[i][1];
-          const xj = hullRing[j][0], yj = hullRing[j][1];
+        for (let i = 0, j = rg.length - 1; i < rg.length; j = i++) {
+          const xi = rg[i][0], yi = rg[i][1];
+          const xj = rg[j][0], yj = rg[j][1];
           if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
         }
         return inside;
-      };
+      });
 
       // Deterministic seeded PRNG per resort for stable, lush natural forests
       let seed = 2166136261;
@@ -1811,11 +1827,15 @@
       if (!pisteMapInstance || !pisteMapReady || !currentResortHull) return;
       const src = pisteMapInstance.getSource('ski-buildings');
       if (!src) return;
+      const bRings = Array.isArray(currentResortHull[0]) && Array.isArray(currentResortHull[0][0]) ? currentResortHull : [currentResortHull];
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
-      for (let i = 0; i < currentResortHull.length; i++) {
-        const c = currentResortHull[i];
-        if (c[0] < minLon) minLon = c[0]; if (c[0] > maxLon) maxLon = c[0];
-        if (c[1] < minLat) minLat = c[1]; if (c[1] > maxLat) maxLat = c[1];
+      for (let rIdx = 0; rIdx < bRings.length; rIdx++) {
+        const rg = bRings[rIdx];
+        for (let i = 0; i < rg.length; i++) {
+          const c = rg[i];
+          if (c[0] < minLon) minLon = c[0]; if (c[0] > maxLon) maxLon = c[0];
+          if (c[1] < minLat) minLat = c[1]; if (c[1] > maxLat) maxLat = c[1];
+        }
       }
       let raw = [];
       try { raw = pisteMapInstance.querySourceFeatures('openfreemap', { sourceLayer: 'building' }) || []; } catch (e) { return; }
@@ -1832,7 +1852,7 @@
         for (let k = 0; k < n; k++) { sx += ring[k][0]; sy += ring[k][1]; }
         const cx = sx / n, cy = sy / n;
         if (cx < minLon || cx > maxLon || cy < minLat || cy > maxLat) continue;
-        if (!ptInRing(cx, cy, currentResortHull)) continue;
+        if (!bRings.some(rg => ptInRing(cx, cy, rg))) continue;
         const key = cx.toFixed(5) + ',' + cy.toFixed(5);
         if (seen.has(key)) continue;
         seen.add(key);
