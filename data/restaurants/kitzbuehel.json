@@ -1,0 +1,105 @@
+{
+  "resort": "kitzbuehel",
+  "spots": [
+    {
+      "id": "kitz-seidlalm",
+      "name": "Seidlalm",
+      "cat": "restaurant",
+      "area": "Hahnenkamm",
+      "lat": 47.4348,
+      "lon": 12.3782,
+      "must": "世界盃誕生地・傳統蒂羅爾 Kaspressknödel 芝士丸子湯",
+      "tip": "就喺 Streif 賽道正中央！1966 年高山滑雪世界盃就喺呢間木屋構思誕生"
+    },
+    {
+      "id": "kitz-hochkitzbuehel",
+      "name": "Hochkitzbühel bei Tomschy",
+      "cat": "restaurant",
+      "area": "Hahnenkamm",
+      "lat": 47.4269,
+      "lon": 12.3727,
+      "must": "全景大露台・奧地利炸豬排 Schnitzel & 香檳",
+      "tip": "Hahnenkammbahn 山頂站正門，眺望 Wilder Kaiser 鋸齒山脈無敵景觀"
+    },
+    {
+      "id": "kitz-sonnbuehel",
+      "name": "Berggasthof Sonnbühel",
+      "cat": "restaurant",
+      "area": "Hahnenkamm · Ehrenbachhöhe",
+      "lat": 47.4224,
+      "lon": 12.3698,
+      "must": "百年頂級木屋・松露意粉、牛扒 & 精選酒單",
+      "tip": "Kitzbühel 最具名氣嘅精品高山餐廳，旺季午餐建議提早訂位"
+    },
+    {
+      "id": "kitz-melkalm",
+      "name": "Melkalm",
+      "cat": "restaurant",
+      "area": "Hahnenkamm · Kirchberg",
+      "lat": 47.4192,
+      "lon": 12.3622,
+      "must": "Kaiserschmarrn 焦糖皇帝鬆餅 & 芝士焗麵",
+      "tip": "37 號藍道旁向陽大木屋，份量足、出餐快，滑雪中途補給超方便"
+    },
+    {
+      "id": "kitz-pengelstein",
+      "name": "Bergrestaurant Pengelstein",
+      "cat": "restaurant",
+      "area": "Pengelstein",
+      "lat": 47.3905,
+      "lon": 12.3478,
+      "must": "3S-Bahn 頂站全景餐廳・燒雞 & 蒂羅爾燉牛肉",
+      "tip": "就喺 3S-Bahn 與 Pengelstein II 頂站交匯處，搭 3S 前後必經"
+    },
+    {
+      "id": "kitz-baerenbadalm",
+      "name": "Bärenbadalm",
+      "cat": "restaurant",
+      "area": "Jochberg",
+      "lat": 47.3474,
+      "lon": 12.3905,
+      "must": "自製煙燻腸、酸菜豬手 & 熱紅酒 Glühwein",
+      "tip": "Jochberg 區最有傳統風味嘅木屋，360° 欣賞阿爾卑斯雪山"
+    },
+    {
+      "id": "kitz-resterhoehe",
+      "name": "Panoramarestaurant Resterhöhe",
+      "cat": "restaurant",
+      "area": "Resterhöhe · Pass Thurn",
+      "lat": 47.3128,
+      "lon": 12.3858,
+      "must": "大鐘山雪峰景觀・自製蘋果批 & 意式烤薄餅",
+      "tip": "Resterhöhe 與 Panoramabahn 交匯點，KitzSki Safari 南端折返打卡位"
+    },
+    {
+      "id": "kitz-alpenhaus-horn",
+      "name": "Alpenhaus am Kitzbüheler Horn",
+      "cat": "restaurant",
+      "area": "Kitzbüheler Horn",
+      "lat": 47.4666,
+      "lon": 12.4290,
+      "must": "向陽全景露台・蒂羅爾煎薯仔 Gröstl & 芝士蛋糕",
+      "tip": "Hornbahn II 頂站旁，正對 Hahnenkamm 全山脈，景觀一流"
+    },
+    {
+      "id": "kitz-hornkoepfl",
+      "name": "Hornköpflhütte",
+      "cat": "cafe",
+      "area": "Kitzbüheler Horn",
+      "lat": 47.4669,
+      "lon": 12.4328,
+      "must": "傳統手沖咖啡、熱朱古力 & 招牌 Kaiserschmarrn",
+      "tip": "Kitzbüheler Horn 人氣最高嘅地道小木屋，氣氛溫馨又好食"
+    },
+    {
+      "id": "kitz-streifalm",
+      "name": "Streifalm · The Londoner Après-Ski",
+      "cat": "bar",
+      "area": "Kitzbühel Village",
+      "lat": 47.4435,
+      "lon": 12.3895,
+      "must": "Hahnenkamm 底站 Après-Ski・奧地利生啤 & Hugo Spritz",
+      "tip": "就喺 Hahnenkammbahn 底站出口，滑完 Streif 終點線即時慶功！"
+    }
+  ]
+}

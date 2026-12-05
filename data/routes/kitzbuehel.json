@@ -1,0 +1,104 @@
+{
+  "resort": "kitzbuehel",
+  "gates": [],
+  "routes": [
+    {
+      "id": "kitz-streif-family",
+      "name": "Streif Family · 世界盃經典速降朝聖道",
+      "level": "red",
+      "duration": "20 分鐘",
+      "distance": "3.5 km",
+      "desc": "全球最著名高山速降賽道 Streif 嘅壓雪版本！從 Hahnenkamm 頂站出發，繞過極陡 Mausefalle 斷崖，經 Seidlalm 及 Hausbergkante 直落 Kitzbühel 鎮底，感受世界盃氣氛！",
+      "highlight": "世界盃傳奇賽道・繞開極陡段全家可滑",
+      "path": [
+        [12.3725, 47.4268],
+        [12.3755, 47.4315],
+        [12.3792, 47.4358],
+        [12.3835, 47.4395],
+        [12.3894, 47.4432]
+      ]
+    },
+    {
+      "id": "kitz-safari-3s",
+      "name": "KitzSki Safari · 跨谷 3S 纜車大縱走",
+      "level": "red",
+      "duration": "2.5 小時",
+      "distance": "24.0 km",
+      "desc": "Kitzbühel 靈魂級橫跨路線！由 Hahnenkamm 經 Steinbergkogel 與 Pengelstein，搭全球離地 400m 嘅 3S-Bahn 橫越深谷去 Jochberg，一路滑到 Pass Thurn / Resterhöhe！",
+      "highlight": "400m 懸空 3S 纜車・橫跨三座山脈",
+      "path": [
+        [12.3725, 47.4268],
+        [12.3674, 47.4023],
+        [12.3480, 47.3906],
+        [12.3806, 47.3656],
+        [12.3905, 47.3474],
+        [12.3803, 47.3397],
+        [12.3583, 47.3311],
+        [12.3862, 47.3130]
+      ]
+    },
+    {
+      "id": "kitz-fleckalm-valley",
+      "name": "Fleckalm 25 號 · 7.1km 森林長下坡",
+      "level": "red",
+      "duration": "25 分鐘",
+      "distance": "7.1 km",
+      "desc": "由 Ehrenbachhöhe（1802m）一路穿過高大松林長滑 7.1km 到 Kirchberg 嘅 Fleckalmbahn 底站，落差 1,000m，節奏流暢又極少平路，Carving 迷最愛！",
+      "highlight": "1,000m 垂直落差・超長林間紅道",
+      "path": [
+        [12.3593, 47.4186],
+        [12.3525, 47.4255],
+        [12.3455, 47.4342],
+        [12.3398, 47.4425],
+        [12.3351, 47.4504]
+      ]
+    },
+    {
+      "id": "kitz-brunn-pengelstein",
+      "name": "Pengelstein → Brunn 27 號寬闊藍紅巡航",
+      "level": "green",
+      "duration": "20 分鐘",
+      "distance": "5.0 km",
+      "desc": "Pengelstein 與 Silberstube 一帶係全場最寬闊開揚嘅向陽坡面！沿 28 / 27 號藍紅道直落 Brunn 高速吊椅，適合中級雪友瘋狂刷道練彎。",
+      "highlight": "超寬向陽雪面・刷道練彎天堂",
+      "path": [
+        [12.3480, 47.3906],
+        [12.3543, 47.3993],
+        [12.3445, 47.4018],
+        [12.3361, 47.4021],
+        [12.3317, 47.3951]
+      ]
+    },
+    {
+      "id": "kitz-resterhoehe-zweitausender",
+      "name": "Zweitausender 2004m → Resterhöhe 高原長滑",
+      "level": "red",
+      "duration": "25 分鐘",
+      "distance": "6.2 km",
+      "desc": "KitzSki 最高點 Zweitausender（2004m）俯瞰大鐘山 Großglockner 冰川群峰，沿 75 → 71 號寬道滑向 Resterhöhe 與 Pass Thurn，雪況最穩定！",
+      "highlight": "全場最高點 2004m・遠眺大鐘山冰川",
+      "path": [
+        [12.3485, 47.3209],
+        [12.3583, 47.3311],
+        [12.3693, 47.3221],
+        [12.3825, 47.3131],
+        [12.4051, 47.3110]
+      ]
+    },
+    {
+      "id": "kitz-horn-panorama",
+      "name": "Kitzbüheler Horn · 向陽全景家庭道",
+      "level": "green",
+      "duration": "20 分鐘",
+      "distance": "4.5 km",
+      "desc": "鎮東側獨立向陽山頭 Kitzbüheler Horn！搭免費 KitzSki Bus 即可到達，由 Alpenhaus 及 Hornköpfl 滑落寬闊藍道 1 / 2a，陽光充沛、人流比主區少一半！",
+      "highlight": "獨立向陽山頭・人少景靚新手友善",
+      "path": [
+        [12.4293, 47.4752],
+        [12.4293, 47.4668],
+        [12.4195, 47.4648],
+        [12.4078, 47.4636]
+      ]
+    }
+  ]
+}

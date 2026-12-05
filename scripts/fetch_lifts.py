@@ -51,6 +51,8 @@ JP_SOURCES = {
     "stmoritz": "https://www.engadin.ch/en/reports/snowsports-report",
     "chamonix": "https://www.montblancnaturalresort.com/en/info-live",
     "megeve": "https://bulletinv3.lumiplan.pro/bulletin.php?station=megeve&region=alpes&pays=france&lang=en",
+    "ischgl": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
+    "kitzbuehel": "https://map.kitzski.at/en/winter/",
 }
 
 
@@ -1129,6 +1131,101 @@ def parse_megeve():
     return res
 
 
+def parse_ischgl():
+    url = JP_SOURCES["ischgl"]
+    name_aliases = {
+        "Double-decker aerial tramway": "Twinliner",
+        "Luftseilbahn": "Luftseilbahn Samnaun",
+        "Alp Trider Sattelbahn": "Alp Trida Sattelbahn",
+        "Milolift (Übungslift)": "Milolift",
+    }
+    try:
+        raw = fetch_html(url)
+        blocks = re.findall(
+            r'facilities-accordion-item__status-icon--([a-z0-9-]+).*?'
+            r'facilities-accordion-grid__typ.*?<span>([^<]*)</span>.*?'
+            r'facilities-accordion-grid__name.*?<h5[^>]*>([^<]+)</h5>',
+            raw,
+            re.S,
+        )
+        at_lifts, ch_lifts = [], []
+        seen = set()
+        for st_raw, code_raw, name_raw in blocks:
+            code = html.unescape(code_raw).strip()
+            nm = html.unescape(name_raw).strip()
+            nm = name_aliases.get(nm, nm)
+            if not nm or nm.lower() in seen:
+                continue
+            seen.add(nm.lower())
+            st_l = st_raw.lower()
+            st = "open" if "open" in st_l else "standby" if any(k in st_l for k in ("wait", "prep", "wind", "delay")) else "closed"
+            hrs = "08:30-16:00" if st == "open" else "--:--"
+            entry = {"name": nm, "status": st, "hours": hrs}
+            if code and code[0].upper() in ("L", "M", "N", "O", "P"):
+                ch_lifts.append(entry)
+            else:
+                at_lifts.append(entry)
+        areas = []
+        if at_lifts:
+            areas.append({"area": "Ischgl (AT)", "lifts": at_lifts})
+        if ch_lifts:
+            areas.append({"area": "Samnaun (CH)", "lifts": ch_lifts})
+        if areas:
+            return {"source": url, "areas": areas}
+    except Exception:
+        pass
+    return {"source": url, "noLiveApi": True, "areas": []}
+
+
+def parse_kitzbuehel():
+    url = JP_SOURCES["kitzbuehel"]
+    try:
+        raw = fetch_html(url)
+        sec = raw.split('<div class="lifts">', 1)[1].split('<div class="pists">', 1)[0]
+        m_all = re.search(r'<div class="data all">(.*?)</div>\s*</div>', sec, re.S)
+        block = m_all.group(1) if m_all else sec
+        items = re.findall(
+            r'<div class="state (state\d+)"></div><div class="name ([^"]+)">([^<]+)</div>',
+            block,
+        )
+        buckets = {
+            "Hahnenkamm · Kirchberg": [],
+            "Pengelstein · 3S": [],
+            "Jochberg · Resterhöhe": [],
+            "Kitzbüheler Horn": [],
+        }
+        seen = set()
+        for st_cls, _typ, raw_nm in items:
+            full_nm = html.unescape(raw_nm).strip()
+            m_code = re.match(r"^([A-H])(\d+)\s+(.+)$", full_nm)
+            if not m_code:
+                continue
+            letter = m_code.group(1).upper()
+            nm = m_code.group(3).strip()
+            # Normalize a few display names to match OSM 3D map features 1-to-1
+            nm = nm.replace("3S-Bahn", "3S Bahn").replace("Panoramabahn I", "Panoramabahn Kitzbüheler Alpen I").replace("Panoramabahn II", "Panoramabahn Kitzbüheler Alpen II")
+            if nm.lower() in seen:
+                continue
+            seen.add(nm.lower())
+            st = "open" if st_cls == "state1" else "standby" if st_cls == "state3" else "closed"
+            hrs = "08:30-16:00" if st == "open" else "--:--"
+            entry = {"name": nm, "status": st, "hours": hrs}
+            if letter in ("A", "B", "C"):
+                buckets["Hahnenkamm · Kirchberg"].append(entry)
+            elif letter in ("D", "E"):
+                buckets["Pengelstein · 3S"].append(entry)
+            elif letter in ("F", "G"):
+                buckets["Jochberg · Resterhöhe"].append(entry)
+            else:
+                buckets["Kitzbüheler Horn"].append(entry)
+        areas = [{"area": k, "lifts": v} for k, v in buckets.items() if v]
+        if areas:
+            return {"source": "https://www.kitzski.at/en/current-info/kitz-lift-status.html", "areas": areas}
+    except Exception:
+        pass
+    return {"source": "https://www.kitzski.at/en/current-info/kitz-lift-status.html", "noLiveApi": True, "areas": []}
+
+
 def main():
     prev_resorts = {}
     try:
@@ -1166,6 +1263,8 @@ def main():
         ("stmoritz", parse_stmoritz),
         ("chamonix", parse_chamonix),
         ("megeve", parse_megeve),
+        ("ischgl", parse_ischgl),
+        ("kitzbuehel", parse_kitzbuehel),
     ]
     def _run_one(rid, fn):
         try:

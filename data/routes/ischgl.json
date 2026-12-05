@@ -1,0 +1,105 @@
+{
+  "resort": "ischgl",
+  "gates": [],
+  "routes": [
+    {
+      "id": "ischgl-eleven",
+      "name": "Eleven · 11km 奧地利最長落差回村雪道",
+      "level": "red",
+      "duration": "35 分鐘",
+      "distance": "11.0 km",
+      "desc": "Ischgl 傳奇招牌路線！由最高點 Greitspitz（2872m）出發，連貫紅道 14b → Idalp → 1 號谷底回村道直落 Ischgl 鎮中心（1400m），一口氣衝足 1,472m 垂直落差！",
+      "highlight": "1,472m 垂直落差・11km 經典長征",
+      "path": [
+        [10.3342, 46.9701],
+        [10.3360, 46.9752],
+        [10.3245, 46.9802],
+        [10.3170, 46.9825],
+        [10.3125, 46.9905],
+        [10.3035, 46.9968],
+        [10.2965, 47.0045],
+        [10.2885, 47.0101]
+      ]
+    },
+    {
+      "id": "ischgl-smuggler-gold",
+      "name": "Smuggler's Circuit · 奧瑞免稅走私者環線",
+      "level": "red",
+      "duration": "2.5 小時",
+      "distance": "35.7 km",
+      "desc": "橫跨奧地利 Ischgl 與瑞士免稅村 Samnaun 嘅殿堂級跨國路線！由 Idalp 越過 Idjoch / Flimjoch 國境直滑瑞士 Alp Trida 同 Duty-Free Samnaun，再搭雙層纜車 Twinliner 返回奧地利！",
+      "highlight": "AT↔CH 跨國免稅村・雙層纜車體驗",
+      "path": [
+        [10.3170, 46.9825],
+        [10.3385, 46.9798],
+        [10.3545, 46.9790],
+        [10.3745, 46.9782],
+        [10.3705, 46.9685],
+        [10.3747, 46.9514]
+      ]
+    },
+    {
+      "id": "ischgl-palinkopf-thaya",
+      "name": "Palinkopf → Paznauner Taja 陽光大碗",
+      "level": "red",
+      "duration": "25 分鐘",
+      "distance": "5.4 km",
+      "desc": "從 2864m 嘅 Palinkopf 山頂沿寬闊紅道 37 / 40 號滑入 Höllkar 碗地，直達 Ischgl 最出名嘅陽光露台木屋 Paznauner Taja，滑完即飲 Aperol Spritz！",
+      "highlight": "高海拔大碗粉雪・最強 Après-Ski 木屋",
+      "path": [
+        [10.3094, 46.9507],
+        [10.3155, 46.9585],
+        [10.3125, 46.9665],
+        [10.3065, 46.9722],
+        [10.2925, 46.9720]
+      ]
+    },
+    {
+      "id": "ischgl-pardatschgrat-velill",
+      "name": "Pardatschgrat → Velilltal 風景藍道",
+      "level": "green",
+      "duration": "20 分鐘",
+      "distance": "4.8 km",
+      "desc": "由 Pardatschgrat（2624m）穿過無敵 Silvretta 群山視角嘅 Velill 山谷藍道（7 號），坡度溫和又開揚，早段熱身或午後輕鬆巡航首選！",
+      "highlight": "絕美山谷藍道・新手中級必滑",
+      "path": [
+        [10.3241, 46.9916],
+        [10.3315, 46.9888],
+        [10.3265, 46.9945],
+        [10.3175, 47.0055],
+        [10.2950, 47.0125]
+      ]
+    },
+    {
+      "id": "ischgl-piz-val-gronda",
+      "name": "Piz Val Gronda → Gampenalpe 秘境長紅道",
+      "level": "red",
+      "duration": "25 分鐘",
+      "distance": "5.2 km",
+      "desc": "乘 Piz Val Gronda 大吊車上到 2812m 遠離人潮嘅南端秘境，經 42 號紅道一路直插海拔 1990m 嘅 Gampenalpe 傳統木屋，雪質最乾爽耐滑！",
+      "highlight": "雪場最南秘境・少人乾粉長滑",
+      "path": [
+        [10.2912, 46.9236],
+        [10.2935, 46.9345],
+        [10.2945, 46.9449],
+        [10.2875, 46.9515],
+        [10.2815, 46.9570]
+      ]
+    },
+    {
+      "id": "ischgl-lange-wand",
+      "name": "Lange Wand 14a 70% 極陡黑道挑戰",
+      "level": "black",
+      "duration": "15 分鐘",
+      "distance": "2.6 km",
+      "desc": "Ischgl 標誌性陡坡 14a（最大坡度 70%！）由 Greitspitz 嶺線直插 Höllboden，雪面壓得極硬極直，係高級 Carving 玩家試刃試膽嘅必衝神道！",
+      "highlight": "70% 坡度黑道・高手 Carving 試煉場",
+      "path": [
+        [10.3340, 46.9703],
+        [10.3265, 46.9722],
+        [10.3195, 46.9738],
+        [10.3112, 46.9750]
+      ]
+    }
+  ]
+}
