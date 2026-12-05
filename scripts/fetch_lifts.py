@@ -769,9 +769,15 @@ def parse_zao():
 
 
 def parse_yunding():
-    return parse_with_fallback("yunding", "Yunding Snow Park", [
-        "Lift 1", "Lift 3", "Lift 5", "6索", "Lift 22",
-    ])
+    lifts = [
+        {"name": "1索 (Lift 1)", "status": "unknown", "hours": "--:--"},
+        {"name": "3索 (Lift 3)", "status": "unknown", "hours": "--:--"},
+        {"name": "5索 (Lift 5)", "status": "unknown", "hours": "--:--"},
+        {"name": "6索 (Lift 6)", "status": "unknown", "hours": "--:--"},
+        {"name": "8索 (Lift 8)", "status": "unknown", "hours": "--:--"},
+        {"name": "22索 (Lift 22)", "status": "unknown", "hours": "--:--"},
+    ]
+    return {"source": JP_SOURCES["yunding"], "noLiveApi": True, "areas": [{"area": "崇禮雲頂 Yunding", "lifts": lifts}]}
 
 
 def parse_beidahu():
