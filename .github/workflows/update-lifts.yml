@@ -3,10 +3,10 @@ on:
   push:
     paths: ["scripts/fetch_lifts.py", ".github/workflows/update-lifts.yml"]
   schedule:
-    # Pre-opening & morning rush: every 10 min from 07:00–09:59 JST (22:00–00:59 UTC)
-    - cron: "*/10 22-23,0 * * *"
-    # Daytime & night ski: every 30 min from 10:00–22:59 JST (01:00–13:59 UTC)
-    - cron: "*/30 1-13 * * *"
+    # Pre-opening & morning rush (07:00–09:59 JST / 22:00–00:59 UTC): staggered minutes to avoid :00/:30 runner congestion
+    - cron: "7,22,37,52 22-23,0 * * *"
+    # Daytime & night ski (10:00–22:59 JST / 01:00–13:59 UTC): every 30 min off-peak
+    - cron: "17,47 1-13 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -19,6 +19,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

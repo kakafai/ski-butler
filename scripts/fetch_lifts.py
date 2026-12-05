@@ -5,6 +5,7 @@ import re
 import ssl
 import subprocess
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
 JST = timezone(timedelta(hours=9))
@@ -39,21 +40,23 @@ JP_SOURCES = {
 }
 
 
-def fetch_bytes(url, lang=None):
+def fetch_bytes(url, lang=None, timeout=12):
     hdrs = dict(HEADERS)
     if lang == "ja":
         hdrs["Accept-Language"] = "ja-JP,ja;q=0.9,en;q=0.5"
     req = urllib.request.Request(url, headers=hdrs)
     raw = None
-    for ctx in (None, UNVERIFIED_SSL):
-        try:
-            raw = urllib.request.urlopen(req, context=ctx, timeout=25).read()
-            break
-        except Exception:
-            continue
+    try:
+        raw = urllib.request.urlopen(req, timeout=timeout).read()
+    except Exception as e:
+        if isinstance(e, ssl.SSLError) or "ssl" in str(e).lower() or "certificate" in str(e).lower():
+            try:
+                raw = urllib.request.urlopen(req, context=UNVERIFIED_SSL, timeout=timeout).read()
+            except Exception:
+                pass
     if raw is None:
         raw = subprocess.check_output([
-            "curl", "-fkSSL", "--max-time", "25",
+            "curl", "-4", "-fkSSL", "--max-time", str(timeout),
             "-A", hdrs["User-Agent"],
             "-H", f"Accept: {hdrs['Accept']}",
             "-H", f"Accept-Language: {hdrs['Accept-Language']}",
@@ -366,6 +369,13 @@ def parse_kiroro():
         "Yoichi No.2 Lift", "Center Express", "Nagamine No.1 Express",
         "Nagamine No.2 Express", "Family Lift", "Gateway Express",
     ]
+    # Primary: Yukiyama API (sid=392) — avoids WAF timeout on GitHub Actions IPs
+    try:
+        ylifts = fetch_yukiyama_lifts(392)
+        if ylifts:
+            return {"source": url, "areas": [{"area": "Kiroro Snow World", "lifts": ylifts}]}
+    except Exception:
+        pass
     raw = fetch_html(url)
     lifts = []
     for item in re.findall(r'<div class="operation-status-item ico-lift[^"]*">[\s\S]*?</div>', raw, flags=re.I):
@@ -394,34 +404,39 @@ def parse_teine():
     url = JP_SOURCES["teine"]
     highland_names = ["PANORAMA No.1", "PANORAMA No.2", "Summit Express", "PARADISE"]
     olympia_names = ["EIGHT gondola", "SHIRAKABA No.1", "SHIRAKABA No.2", "SHIRAKABA No.3", "SEIKADAI No.1"]
-    try:
-        raw = fetch_html(url)
-    except Exception:
-        raw = ""
+    raw = fetch_html(url)
     # Exclude course items (list-label__item--zone) so courses like 'HZ-7 Paradise' never collide with lift 'PARADISE'
     li_blocks = [
         b for b in re.findall(r'<li\b[^>]*class="[^"]*list-label__item[^"]*"[^>]*>[\s\S]*?</li>', raw, flags=re.I)
         if "list-label__item--zone" not in b.lower()
     ] or re.findall(r"<li\b[^>]*>[\s\S]*?</li>", raw, flags=re.I)
+    matched_any = False
     def scan(names):
+        nonlocal matched_any
         out = []
         for target in names:
             found = None
             for blk in li_blocks:
                 if target.lower() in blk.lower():
+                    matched_any = True
                     txt = strip_tags(blk)
                     if 'list-label__status open' in blk.lower():
                         st = "open"
+                    elif 'list-label__status close' in blk.lower():
+                        st = "closed"
                     else:
                         st = infer_status(txt)
                     found = {"name": target, "status": st, "hours": extract_hours(txt)}
                     break
             out.append(found or {"name": target, "status": "closed", "hours": "--:--"})
         return out
-    return {"source": url, "areas": [
+    areas = [
         {"area": "Highland Zone", "lifts": scan(highland_names)},
         {"area": "Olympia Zone", "lifts": scan(olympia_names)},
-    ]}
+    ]
+    if not matched_any:
+        raise RuntimeError("Teine HTML returned no matching lift items")
+    return {"source": url, "areas": areas}
 
 
 def parse_kokusai():
@@ -815,23 +830,24 @@ def main():
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
     ]
-    for rid, fn in parsers:
+    def _run_one(rid, fn):
         try:
             res = fn()
             if not res.get("areas") and prev_resorts.get(rid, {}).get("areas"):
-                print(f"⚠️ {rid} returned empty, keeping previous areas")
-                resorts[rid] = prev_resorts[rid]
-            else:
-                resorts[rid] = res
-                total = sum(len(a["lifts"]) for a in res["areas"])
-                opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
-                print(f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)")
+                return rid, prev_resorts[rid], f"⚠️ {rid} returned empty, keeping previous areas"
+            total = sum(len(a["lifts"]) for a in res["areas"])
+            opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
+            return rid, res, f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)"
         except Exception as e:
-            print(f"⚠️ {rid} failed: {e}")
-            if prev_resorts.get(rid, {}).get("areas"):
-                resorts[rid] = prev_resorts[rid]
-            else:
-                resorts[rid] = {"source": JP_SOURCES[rid], "areas": []}
+            fallback = prev_resorts[rid] if prev_resorts.get(rid, {}).get("areas") else {"source": JP_SOURCES[rid], "areas": []}
+            return rid, fallback, f"⚠️ {rid} failed: {e}"
+
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        futs = {ex.submit(_run_one, rid, fn): rid for rid, fn in parsers}
+        for fut in as_completed(futs):
+            rid, res, msg = fut.result()
+            resorts[rid] = res
+            print(msg)
 
     for rid, url in JP_SOURCES.items():
         if rid not in resorts:

@@ -3646,7 +3646,16 @@
       const sbPart = standbyCnt > 0 ? (isEn ? ` (${standbyCnt} Standby)` : ` (${standbyCnt} 待機)`) : '';
       badge.textContent = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
       const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
-      body.innerHTML = (htmlAreas || `<p class="note-text">${isEn ? 'No lifts currently operating.' : '目前暫無運行中纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}${srcLink}</p>`;
+      let staleHtml = '';
+      const um = String(liftDataCache.updatedAt || '').match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
+      if (um) {
+        const ageMin = Math.floor((Date.now() - Date.parse(`${um[1]}T${um[2]}:00+09:00`)) / 60000);
+        if (ageMin > 45) {
+          const ageTxt = ageMin >= 60 ? `${Math.floor(ageMin / 60)}h ${ageMin % 60}m` : `${ageMin}m`;
+          staleHtml = `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11px;line-height:1.35;">⚠️ ${isEn ? `Lift feed is ${ageTxt} old — tap Official link above to verify.` : `纜車資料已逾 ${ageTxt} 未更新，建議點擊「官網核對」作準。`}</div>`;
+        }
+      }
+      body.innerHTML = (htmlAreas || `<p class="note-text">${isEn ? 'No lifts currently operating.' : '目前暫無運行中纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${liftDataCache.updatedAt}${srcLink}</p>${staleHtml}`;
     }
 
     (function initPullToRefresh() {
