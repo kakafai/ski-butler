@@ -1469,14 +1469,14 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText('i', 32, 34);
           }), { pixelRatio: 2 });
-          pisteMapInstance.addImage('peak-icon', mkBadge('#ea580c', ctx => {
+          pisteMapInstance.addImage('peak-icon', mkBadge('#7c3aed', ctx => {
             ctx.beginPath();
             ctx.moveTo(32, 16);
             ctx.lineTo(48, 44);
             ctx.lineTo(16, 44);
             ctx.closePath();
             ctx.fill();
-            ctx.fillStyle = '#ea580c';
+            ctx.fillStyle = '#7c3aed';
             ctx.beginPath();
             ctx.moveTo(26, 28);
             ctx.lineTo(30, 32);
