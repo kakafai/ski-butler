@@ -4,8 +4,8 @@
 // To revert completely: remove <script src="./js/lock.js"> from index.html.
 (function () {
   const STORAGE_KEY = 'sb_unlock_v1';
-  // SHA-256 of passcode (default test PIN: "2026")
-  const PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+  // SHA-256 of passcode
+  const PASS_HASH = 'caacfd5c39540ef9ece05bb91aa1852c59083159f8cf0bf74a1c657c20ae2cf8';
 
   let pendingAction = null;
 
@@ -168,7 +168,7 @@
       <div class="sb-lock-box" id="sbLockBox">
         <div class="sb-lock-title" id="sbLockTitle"></div>
         <div class="sb-lock-sub" id="sbLockSub"></div>
-        <input id="sbLockInput" class="sb-lock-input" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="••••" />
+        <input id="sbLockInput" class="sb-lock-input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="•••••••" />
         <div class="sb-lock-err" id="sbLockErr"></div>
         <div class="sb-lock-actions">
           <button type="button" class="sb-lock-btn ghost" id="sbLockCancel"></button>
@@ -182,7 +182,7 @@
     const inp = document.getElementById('sbLockInput');
     inp.addEventListener('input', () => {
       document.getElementById('sbLockErr').textContent = '';
-      if (inp.value.length >= 4) tryUnlock(true);
+      if (inp.value.trim().length >= 7) tryUnlock(true);
     });
     inp.addEventListener('keydown', e => {
       if (e.key === 'Enter') tryUnlock(false);
@@ -217,7 +217,7 @@
 
   async function tryUnlock(silentFail) {
     const inp = document.getElementById('sbLockInput');
-    const val = (inp.value || '').trim();
+    const val = (inp.value || '').trim().toLowerCase();
     if (!val) return;
     const h = await sha256Hex(val);
     if (h === PASS_HASH) {
@@ -290,7 +290,7 @@
       const u = new URL(window.location.href);
       const p = u.searchParams.get('pass');
       if (p) {
-        const h = await sha256Hex(p.trim());
+        const h = await sha256Hex(p.trim().toLowerCase());
         if (h === PASS_HASH) setUnlocked(true);
         u.searchParams.delete('pass');
         window.history.replaceState({}, '', u.pathname + u.search + u.hash);
