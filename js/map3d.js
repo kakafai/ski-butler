@@ -604,8 +604,9 @@
         if (cp.kind === 'info' && cp.coords) tightAnchors.push(cp.coords);
       });
 
-      const directD2 = 0.00027 * 0.00027; // ~30m: exact lift station / hut / restaurant
-      const lodgeD2 = 0.00058 * 0.00058;  // ~65m: large base lodge / ski-in hotel only (>=450m2)
+      const directD2 = 0.00032 * 0.00032; // ~35m: exact lift station / mountain hut / restaurant
+      const lodgeD2 = 0.00076 * 0.00076;  // ~85m: base lodge / mid hotel (>=400m2 or >=14m tall)
+      const hotelD2 = 0.00135 * 0.00135;  // ~150m: major ski-in/ski-out resort hotel (>=900m2 or >=16m tall)
       const ringAreaM2 = rg => {
         let a = 0;
         const mLon = 111320 * cosL, mLat = 111320;
@@ -641,9 +642,13 @@
               const d2 = dx * dx + dy * dy;
               if (d2 < bestD2) bestD2 = d2;
             }
-            if (bestD2 > lodgeD2) continue;
+            if (bestD2 > hotelD2) continue;
             const area = ringAreaM2(ring);
-            if (bestD2 > directD2 && area < 450) continue; // drop small detached residential houses
+            if (bestD2 > lodgeD2) {
+              if (area < 900 && rHeight < 16) continue; // 85-150m: major ski-in/ski-out hotels only
+            } else if (bestD2 > directD2) {
+              if (area < 400 && rHeight < 14) continue; // 35-85m: base lodges & ski-in hotels only
+            }
           }
           const key = cx.toFixed(5) + ',' + cy.toFixed(5);
           if (seen.has(key)) continue;
