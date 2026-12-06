@@ -215,7 +215,7 @@
         { zh: '寺小屋 Terakoya', en: 'Terakoya', coords: [138.5234, 36.7302] },
         { zh: '東館山 Higashitateyama', en: 'Higashitateyama', coords: [138.5154, 36.7276] },
         { zh: '西館山 Nishitateyama', en: 'Nishitateyama', coords: [138.5061, 36.7318] },
-        { zh: '發哺・山毛櫸平 Bunadaira', en: 'Bunadaira / Hoppo', coords: [138.5045, 36.7228] },
+        { zh: 'ブナ平 Bunadaira', en: 'Bunadaira', coords: [138.5045, 36.7228] },
         { zh: '巨人雪場 Giant', en: 'Giant', coords: [138.4964, 36.7166] },
         { zh: '蓮池 Hasuike', en: 'Hasuike', coords: [138.4922, 36.7144] },
         { zh: '丸池 Maruike', en: 'Maruike', coords: [138.4890, 36.7154] },
