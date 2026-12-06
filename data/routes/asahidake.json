@@ -13,8 +13,8 @@
       "nameEn": "Sugatami Panorama Powder Run · Course B → C",
       "liftZh": "大雪山旭岳纜車 (101人大型吊車)",
       "liftEn": "Daisetsuzan Asahidake Ropeway",
-      "highlightZh": "由海拔 1,600m 姿見站起步，穿過火山噴氣孔同高山樹冰帶，接駁寬闊壓雪 Course C 直落 1,100m 山麓站，係旭岳最經典 3.3km 巡航線。",
-      "highlightEn": "Starts at 1,600m Sugatami Station past steaming volcanic fumaroles and rime trees, connecting into wide groomed Course C all the way down to 1,100m base.",
+      "highlightZh": "由海拔 1,600m 姿見站起步，沿竹竿標記穿過火山噴氣孔同高山樹冰帶，接駁 Course C 返 1,100m 山麓站（旭岳全山近 9 成非壓雪，僅下段有窄壓雪帶，屬經典高山粉雪巡航線）。",
+      "highlightEn": "Starts at 1,600m Sugatami Station following bamboo poles past fumaroles and rime trees down Course C to base (Asahidake is ~90% ungroomed natural powder terrain with minimal narrow grooming lower down).",
       "returnZh": "直落山麓站返上 101 人大纜車再戰下一轉。",
       "returnEn": "Finishes right at the Ropeway base station for the next tram lap.",
       "pisteMatch": [
@@ -799,56 +799,238 @@
         "geometry": {
           "type": "Point",
           "coordinates": [
+            142.8332,
+            43.66141
+          ]
+        },
+        "properties": {
+          "id": "asahidake-bc-sugatami",
+          "gateCode": "BC-1",
+          "name": "姿見の池・噴氣孔火山碗 (Sugatami Pond BC · 行山 30–45m)",
+          "accessZh": "由姿見站上皮（Skin）或穿雪鞋行山約 30–45 分鐘至姿見の池／地獄谷噴氣孔周邊",
+          "accessEn": "Skin/bootpack 30–45 min above Sugatami Station toward Sugatami Pond & fumaroles",
+          "terrainZh": "旭岳最經典入門行山 BC 路線！圍繞冒煙火山噴氣孔嘅開揚粉雪碗，落差流暢且可反覆上皮刷線，切記遠離高溫硫磺噴氣口及冰裂縫。",
+          "terrainEn": "Asahidake's iconic lift-assisted touring bowl around steaming volcanic fumaroles. Stay well clear of active hot sulfur vents and thin snow bridges.",
+          "noteZh": "必備雪崩三寶（信標／雪鏟／探桿）、登山皮（Skins）及事前於山麓站填寫登山屆。",
+          "noteEn": "Full avalanche gear (beacon/shovel/probe), skins & base mountain entry form required.",
+          "zonePoly": [
+            [
+              142.83357,
+              43.65964
+            ],
+            [
+              142.82999,
+              43.66005
+            ],
+            [
+              142.82757,
+              43.6601
+            ],
+            [
+              142.82465,
+              43.66075
+            ],
+            [
+              142.8243,
+              43.66373
+            ],
+            [
+              142.82743,
+              43.6651
+            ],
+            [
+              142.83101,
+              43.66495
+            ],
+            [
+              142.83469,
+              43.66243
+            ],
+            [
+              142.83357,
+              43.65964
+            ]
+          ],
+          "returnPath": [
+            [
+              142.8332,
+              43.66141
+            ],
+            [
+              142.8305,
+              43.6625
+            ],
+            [
+              142.8275,
+              43.6626
+            ],
+            [
+              142.82547,
+              43.66236
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：由姿見の池／火山碗滑返姿見站，再沿 Course B / C 落山麓",
+          "returnLabelEn": "↩ Suggested line: Ski from Sugatami Pond bowl back to Sugatami Station & Course B/C"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            142.85411,
+            43.66359
+          ]
+        },
+        "properties": {
+          "id": "asahidake-bc-summit",
+          "gateCode": "BC-2",
+          "name": "旭岳山頂・金庫岩 2,291m 大斜面 (Summit Touring · 行山 2–3h)",
+          "accessZh": "由姿見站沿 P-6 → P-7 → P-8 → 金庫岩上皮／冰爪行山 2–3 小時登頂北海道最高峰（2,291m）",
+          "accessEn": "2–3 hr alpine ski tour from Sugatami via P-6 to P-9 & Kinkoiwa to Hokkaido's highest peak (2,291m)",
+          "terrainZh": "北海道殿堂級行山 Backcountry 路線！由 2,291m 火山頂一口氣滑落 1,200m 垂直落差嘅無敵開揚大斜面，僅適合晴朗無風日及具備高山雪崩經驗者（強烈建議聘請持牌 BC 嚮導）。",
+          "terrainEn": "Bucket-list Hokkaido alpine touring descent: 1,200m vertical off the 2,291m volcanic summit. Bluebird low-wind days only; licensed BC guide strongly recommended.",
+          "noteZh": "極端高山氣候（強風／硬冰殼／瞬間白茫），需備齊冰爪、雪崩三寶及 GPS 軌跡，切忌獨行。",
+          "noteEn": "Severe alpine hazards (ice crust, high winds, sudden whiteouts). Ski crampons, avalanche kit & GPS mandatory; never tour solo.",
+          "zonePoly": [
+            [
+              142.85583,
+              43.66228
+            ],
+            [
+              142.849,
+              43.65868
+            ],
+            [
+              142.84382,
+              43.65812
+            ],
+            [
+              142.83983,
+              43.6582
+            ],
+            [
+              142.83296,
+              43.65842
+            ],
+            [
+              142.82406,
+              43.66072
+            ],
+            [
+              142.8245,
+              43.66429
+            ],
+            [
+              142.83344,
+              43.6644
+            ],
+            [
+              142.83999,
+              43.6642
+            ],
+            [
+              142.84354,
+              43.66412
+            ],
+            [
+              142.84762,
+              43.66452
+            ],
+            [
+              142.85466,
+              43.66568
+            ],
+            [
+              142.85583,
+              43.66228
+            ]
+          ],
+          "returnPath": [
+            [
+              142.85411,
+              43.66359
+            ],
+            [
+              142.84831,
+              43.6616
+            ],
+            [
+              142.84368,
+              43.66112
+            ],
+            [
+              142.83991,
+              43.6612
+            ],
+            [
+              142.8332,
+              43.66141
+            ],
+            [
+              142.82547,
+              43.66236
+            ]
+          ],
+          "returnLabelZh": "↩ 建議路線：沿西坡大斜面經姿見の池滑返姿見站，接 Course B / C 直落山麓",
+          "returnLabelEn": "↩ Suggested line: Descend the vast west face via Sugatami Pond back to Sugatami Station & Course B/C"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
             142.82547,
             43.66236
           ]
         },
         "properties": {
           "id": "asahidake-bc-north",
-          "gateCode": "BC-1",
-          "name": "姿見北側火山碗粉雪區 (Sugatami North Bowl)",
-          "accessZh": "由纜車山頂姿見駅北側進入（需自備雪崩三寶）",
-          "accessEn": "Enter north of Sugatami Summit Station (avalanche gear required)",
-          "terrainZh": "開揚高山無樹粉雪碗，雪質極乾極輕，能見度低時極易迷失，切記沿竹竿標記落返 Course B/C 交匯點。",
-          "terrainEn": "Wide-open alpine volcanic powder bowl with ultra-dry snow. Whiteouts are common — follow bamboo markers back to the B/C junction.",
+          "gateCode": "BC-3",
+          "name": "姿見北側火山碗 (North Bowl Sidecountry)",
+          "accessZh": "由纜車山頂姿見駅北側（裾合平方向）切入",
+          "accessEn": "Enter north of Sugatami Summit Station toward Susoaidaira",
+          "terrainZh": "纜車直達嘅北側開揚高山粉雪碗，雪質極乾極輕；白茫能見度低時極易迷失，切記緊跟方向落返 Course B/C 交匯點。",
+          "terrainEn": "Lift-accessed open alpine powder bowl north of Sugatami. Easy to get disoriented in whiteouts — hold bearing back to B/C junction.",
           "noteZh": "屬野雪／Backcountry 區域，須攜帶雪崩三寶並於山麓站填寫登山屆。",
-          "noteEn": "Unpatrolled backcountry terrain; carry beacon/shovel/probe and file a mountain entry form at base.",
+          "noteEn": "Unpatrolled sidecountry; carry avalanche gear and file a mountain entry form at base.",
           "zonePoly": [
             [
-              142.82594,
-              43.66088
+              142.82591,
+              43.6608
             ],
             [
-              142.82351,
-              43.66096
+              142.82352,
+              43.66087
             ],
             [
-              142.82063,
-              43.65966
+              142.82068,
+              43.65958
             ],
             [
-              142.81581,
-              43.65697
+              142.81586,
+              43.6569
             ],
             [
-              142.81424,
-              43.65895
+              142.81419,
+              43.65902
             ],
             [
-              142.81837,
-              43.66334
+              142.81832,
+              43.66342
             ],
             [
-              142.82289,
-              43.66524
+              142.82288,
+              43.66533
             ],
             [
-              142.82672,
-              43.66328
+              142.82674,
+              43.66336
             ],
             [
-              142.82594,
-              43.66088
+              142.82591,
+              43.6608
             ]
           ],
           "returnPath": [
@@ -884,7 +1066,7 @@
         },
         "properties": {
           "id": "asahidake-bc-south",
-          "gateCode": "BC-2",
+          "gateCode": "BC-4",
           "name": "南側白樺樹林粉雪區 (South Birch Sidecountry)",
           "accessZh": "由山頂 Course A 南側邊界切入",
           "accessEn": "Drop off the south boundary of upper Course A",
@@ -894,40 +1076,40 @@
           "noteEn": "Ride with a partner and avalanche gear; avoid dropping too deep into the southern gully.",
           "zonePoly": [
             [
-              142.82761,
-              43.66097
+              142.82769,
+              43.66094
             ],
             [
-              142.82616,
-              43.65582
+              142.82623,
+              43.65576
             ],
             [
-              142.82217,
-              43.65287
+              142.82221,
+              43.65279
             ],
             [
-              142.81717,
-              43.65229
+              142.81719,
+              43.6522
             ],
             [
-              142.81645,
-              43.6547
+              142.81642,
+              43.65479
             ],
             [
-              142.82023,
-              43.65673
+              142.82019,
+              43.65681
             ],
             [
-              142.82284,
-              43.65858
+              142.82277,
+              43.65864
             ],
             [
-              142.82532,
-              43.66202
+              142.82524,
+              43.66206
             ],
             [
-              142.82761,
-              43.66097
+              142.82769,
+              43.66094
             ]
           ],
           "returnPath": [
