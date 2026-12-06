@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6478, 45.8508] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6478,
+          45.8508
+        ]
+      },
       "properties": {
         "name": "Idéal 1850",
         "kind": "restaurant",
@@ -14,7 +20,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6625, 45.8492] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6625,
+          45.8492
+        ]
+      },
       "properties": {
         "name": "La Folie Douce Saint-Gervais – Megève",
         "kind": "bar",
@@ -25,7 +37,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6252, 45.8392] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6252,
+          45.8392
+        ]
+      },
       "properties": {
         "name": "Super Megève",
         "kind": "restaurant",
@@ -36,7 +54,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6318, 45.8332] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6318,
+          45.8332
+        ]
+      },
       "properties": {
         "name": "L'Alpette (Rochebrune)",
         "kind": "restaurant",
@@ -47,7 +71,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6475, 45.8195] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6475,
+          45.8195
+        ]
+      },
       "properties": {
         "name": "Le Radaz (Côte 2000)",
         "kind": "restaurant",
@@ -58,7 +88,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6438, 45.8625] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6438,
+          45.8625
+        ]
+      },
       "properties": {
         "name": "Chalet Sauvage (Princesse)",
         "kind": "restaurant",
@@ -69,7 +105,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6785, 45.8655] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6785,
+          45.8655
+        ]
+      },
       "properties": {
         "name": "L'Igloo du Mont-Joux / Bettex",
         "kind": "cafe",
@@ -80,7 +122,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.7042, 45.8405] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.7042,
+          45.8405
+        ]
+      },
       "properties": {
         "name": "Chez la Tante (Saint-Nicolas)",
         "kind": "restaurant",
@@ -91,7 +139,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.6095, 45.8595] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.6001,
+          45.8695
+        ]
+      },
       "properties": {
         "name": "Chalet du Jaillet",
         "kind": "cafe",
@@ -102,7 +156,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.5645, 45.8648] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.5645,
+          45.8648
+        ]
+      },
       "properties": {
         "name": "Le Gîte du Torraz (La Giettaz)",
         "kind": "restaurant",

@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.8378, 45.9330] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.8378,
+          45.933
+        ]
+      },
       "properties": {
         "name": "Le Panoramic (Brévent 2,525m)",
         "kind": "restaurant",
@@ -14,7 +20,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.8512, 45.9362] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.8512,
+          45.9362
+        ]
+      },
       "properties": {
         "name": "La Bergerie de Planpraz",
         "kind": "restaurant",
@@ -25,7 +37,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.8505, 45.9368] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.8505,
+          45.9368
+        ]
+      },
       "properties": {
         "name": "Planpraz Café & Terrace",
         "kind": "cafe",
@@ -36,7 +54,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.8858, 45.9602] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.8858,
+          45.9602
+        ]
+      },
       "properties": {
         "name": "Chalet de la Flégère",
         "kind": "cafe",
@@ -47,7 +71,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.8842, 45.9612] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.8842,
+          45.9612
+        ]
+      },
       "properties": {
         "name": "L'Adret de la Flégère",
         "kind": "restaurant",
@@ -58,7 +88,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.9355, 45.9785] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.9355,
+          45.9785
+        ]
+      },
       "properties": {
         "name": "La Crèmerie du Glacier",
         "kind": "restaurant",
@@ -69,7 +105,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.9555, 45.9652] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.9555,
+          45.9652
+        ]
+      },
       "properties": {
         "name": "Plan Joran / Lognan Refuge",
         "kind": "cafe",
@@ -80,7 +122,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.9618, 46.0128] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.9564,
+          46.0147
+        ]
+      },
       "properties": {
         "name": "Chalet de Charamillon",
         "kind": "restaurant",
@@ -91,7 +139,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.9685, 46.0260] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.9685,
+          46.026
+        ]
+      },
       "properties": {
         "name": "Alpage de Balme",
         "kind": "cafe",
@@ -102,7 +156,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [6.7748, 45.8752] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.7748,
+          45.8752
+        ]
+      },
       "properties": {
         "name": "Les Vieilles Luges (Les Houches)",
         "kind": "restaurant",
