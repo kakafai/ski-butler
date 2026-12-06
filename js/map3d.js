@@ -578,37 +578,42 @@
       let raw = [];
       try { raw = pisteMapInstance.querySourceFeatures('openfreemap', { sourceLayer: 'building' }) || []; } catch (e) { return; }
 
-      // Build ski-infrastructure anchor points so distant residential towns inside concave hulls (e.g. Furano Kitanomine) are excluded
+      // Keep ONLY lift stations, restaurants, ticket lodges & ski-in/ski-out hotels — exclude residential houses
       const r = getResort();
       const bundle = pisteGeoCache[r.id];
       const cosL = Math.cos(((r && r.lat) || 40) * Math.PI / 180);
-      const anchors = [];
+      const tightAnchors = []; // lift stations, restaurants, ticket offices
       if (bundle) {
         ((bundle.stations && bundle.stations.features) || []).forEach(st => {
           const c = st.geometry && st.geometry.coordinates;
-          if (c && c.length >= 2) anchors.push(c);
+          if (c && c.length >= 2) tightAnchors.push(c);
         });
         ((bundle.lifts && bundle.lifts.features) || []).forEach(lf => {
           const cs = lf.geometry && lf.geometry.coordinates;
-          if (cs && cs.length >= 2) { anchors.push(cs[0], cs[cs.length - 1]); }
-        });
-        ((bundle.pistes && bundle.pistes.features) || []).forEach(pf => {
-          const cs = pf.geometry && pf.geometry.coordinates;
-          if (!cs || !cs.length) return;
-          const step = Math.max(1, Math.floor(cs.length / 8));
-          for (let k = 0; k < cs.length; k += step) anchors.push(cs[k]);
-          anchors.push(cs[cs.length - 1]);
+          if (cs && cs.length >= 2) { tightAnchors.push(cs[0], cs[cs.length - 1]); }
         });
       }
       const restFc = restaurantGeoCache[r.id];
       if (restFc && restFc.features) {
         restFc.features.forEach(rf => {
           const c = rf.geometry && rf.geometry.coordinates;
-          if (c && c.length >= 2) anchors.push(c);
+          if (c && c.length >= 2) tightAnchors.push(c);
         });
       }
-      ((r && NZ_CARPARKS[r.id]) || []).forEach(cp => { if (cp.coords) anchors.push(cp.coords); });
-      const maxD2 = 0.00145 * 0.00145; // ~160m around ski infrastructure
+      ((r && NZ_CARPARKS[r.id]) || []).forEach(cp => {
+        if (cp.kind === 'info' && cp.coords) tightAnchors.push(cp.coords);
+      });
+
+      const directD2 = 0.00032 * 0.00032; // ~35m: exact lift shack / hut / restaurant
+      const lodgeD2 = 0.00072 * 0.00072;  // ~80m: large base lodge / ski-in hotel only (>=350m2)
+      const ringAreaM2 = rg => {
+        let a = 0;
+        const mLon = 111320 * cosL, mLat = 111320;
+        for (let k = 0; k < rg.length - 1; k++) {
+          a += (rg[k][0] * mLon) * (rg[k + 1][1] * mLat) - (rg[k + 1][0] * mLon) * (rg[k][1] * mLat);
+        }
+        return Math.abs(a) * 0.5;
+      };
 
       const seen = new Set();
       const kept = [];
@@ -624,13 +629,16 @@
         const cx = sx / n, cy = sy / n;
         if (cx < minLon || cx > maxLon || cy < minLat || cy > maxLat) continue;
         if (!bRings.some(rg => ptInRing(cx, cy, rg))) continue;
-        if (anchors.length) {
-          let nearSki = false;
-          for (let a = 0; a < anchors.length; a++) {
-            const dx = (cx - anchors[a][0]) * cosL, dy = cy - anchors[a][1];
-            if (dx * dx + dy * dy <= maxD2) { nearSki = true; break; }
+        if (tightAnchors.length) {
+          let bestD2 = Infinity;
+          for (let a = 0; a < tightAnchors.length; a++) {
+            const dx = (cx - tightAnchors[a][0]) * cosL, dy = cy - tightAnchors[a][1];
+            const d2 = dx * dx + dy * dy;
+            if (d2 < bestD2) bestD2 = d2;
           }
-          if (!nearSki) continue;
+          if (bestD2 > lodgeD2) continue;
+          const area = ringAreaM2(ring);
+          if (bestD2 > directD2 && area < 350) continue; // drop small detached residential houses
         }
         const key = cx.toFixed(5) + ',' + cy.toFixed(5);
         if (seen.has(key)) continue;
