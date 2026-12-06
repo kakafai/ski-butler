@@ -1595,7 +1595,7 @@ def main():
         "resorts": resorts,
     }
     with open("lift-status.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+        json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
     print(f"Saved lift-status.json ({len(resorts)} JP resorts) at {payload['updatedAt']}")
 
 

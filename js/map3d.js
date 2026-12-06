@@ -1252,9 +1252,31 @@
       if (getResort().id === r.id) renderRoutesPanel(data);
     }
 
+    const _vendorPromises = {};
+    function loadVendorLib(key, cssUrl, jsUrl) {
+      if (_vendorPromises[key]) return _vendorPromises[key];
+      _vendorPromises[key] = new Promise((resolve, reject) => {
+        if (cssUrl && !document.querySelector(`link[href="${cssUrl}"]`)) {
+          const lk = document.createElement('link');
+          lk.rel = 'stylesheet'; lk.href = cssUrl;
+          document.head.appendChild(lk);
+        }
+        const sc = document.createElement('script');
+        sc.src = jsUrl; sc.async = true;
+        sc.onload = () => resolve();
+        sc.onerror = err => { delete _vendorPromises[key]; reject(err); };
+        document.head.appendChild(sc);
+      });
+      return _vendorPromises[key];
+    }
+
     function initPisteMap() {
       syncOfficialMapBtn();
-      if (typeof maplibregl === 'undefined') return;
+      if (typeof maplibregl === 'undefined') {
+        loadVendorLib('maplibre', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
+          .then(() => initPisteMap()).catch(() => {});
+        return;
+      }
       const r = getResort();
       if (!pisteMapInstance) {
         const demSource = {
@@ -2344,7 +2366,12 @@
     }
 
     function initMap() {
-      if (mapInstance || typeof L === 'undefined') return;
+      if (mapInstance) return;
+      if (typeof L === 'undefined') {
+        loadVendorLib('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')
+          .then(() => initMap()).catch(() => {});
+        return;
+      }
       mapInstance = L.map('skiMap', { zoomControl: true }).setView([43.1, 141.7], 7);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap',
