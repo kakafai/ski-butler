@@ -253,7 +253,7 @@
       ],
       cortina: [
         { zh: '白馬Cortina', en: 'Hakuba Cortina', coords: [137.8825, 36.7815] },
-        { zh: '乗鞍', en: 'Norikura', coords: [137.8730, 36.7665] }
+        { zh: '乗鞍 Norikura', en: 'Norikura', coords: [137.8730, 36.7665] }
       ],
       tsugaike: [
         { zh: '栂の森 Tsuga-no-mori', en: 'Tsuga-no-mori', coords: [137.8345, 36.7655] },
@@ -267,12 +267,12 @@
         { coords: [137.8310, 36.7102], zh: '咲花 Sakka', en: 'Sakka' }
       ],
       kashimayari: [
-        { coords: [137.8249, 36.5968], zh: '中央', en: 'Central' },
-        { coords: [137.8383, 36.5945], zh: '中綱', en: 'Nakatsuna' }
+        { coords: [137.8249, 36.5968], zh: '中央 Central', en: 'Central' },
+        { coords: [137.8383, 36.5945], zh: '中綱 Nakatsuna', en: 'Nakatsuna' }
       ],
       iwatake: [
-        { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8390, 36.7295] },
-        { zh: 'Iwatake Back Bowl', en: 'Iwatake Back Bowl', coords: [137.8355, 36.7310] },
+        { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8395, 36.7290] },
+        { zh: '背面 View 區', en: 'View Area', coords: [137.8330, 36.7325] },
         { zh: '山麓 Noah Base', en: 'Noah Base', coords: [137.8555, 36.7175] }
       ],
       niseko: [
@@ -282,7 +282,7 @@
         { zh: '花園 Hanazono', en: 'Hanazono', coords: [140.6955, 42.8840] }
       ],
       shiga: [
-        { zh: '奧志賀', en: 'Okushiga', coords: [138.5230, 36.7740] },
+        { zh: '奧志賀 Okushiga', en: 'Okushiga', coords: [138.5230, 36.7740] },
         { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
         { zh: '一の瀬 Ichinose', en: 'Ichinose', coords: [138.5167, 36.7370] },
         { zh: '高天ヶ原 Takamagahara', en: 'Takamagahara', coords: [138.5094, 36.7299] },
@@ -294,8 +294,8 @@
         { zh: '蓮池 Hasuike', en: 'Hasuike', coords: [138.4922, 36.7144] },
         { zh: '丸池 Maruike', en: 'Maruike', coords: [138.4890, 36.7154] },
         { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] },
-        { zh: '橫手山', en: 'Yokoteyama', coords: [138.5170, 36.6730] },
-        { zh: '渋峠', en: 'Shibutoge', coords: [138.5260, 36.6660] }
+        { zh: '橫手山 Yokoteyama', en: 'Yokoteyama', coords: [138.5170, 36.6730] },
+        { zh: '渋峠 Shibutoge', en: 'Shibutoge', coords: [138.5260, 36.6660] }
       ],
       rusutsu: [
         { zh: 'West Mt.', en: 'West Mt.', coords: [140.9035, 42.7500] },
@@ -303,8 +303,8 @@
         { zh: 'Mt. Isola', en: 'Mt. Isola', coords: [140.9270, 42.7175] }
       ],
       nekoma: [
-        { zh: '北ゲート', en: 'North Gate', coords: [140.0365, 37.6200] },
-        { zh: '南ゲート', en: 'South Gate', coords: [140.0360, 37.5960] }
+        { zh: '北ゲート North', en: 'North Gate', coords: [140.0365, 37.6200] },
+        { zh: '南ゲート South', en: 'South Gate', coords: [140.0360, 37.5960] }
       ],
       furano: [
         { zh: '富良野區 Furano', en: 'Furano Zone', coords: [142.3330, 43.3290] },
