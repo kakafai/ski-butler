@@ -785,7 +785,7 @@
             ? loadVendorLib('maplibre', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
             : Promise.resolve(),
           typeof buildPisteMapStyle === 'undefined'
-            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m80')
+            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m83')
             : Promise.resolve(),
           ensureMapMeta()
         ]).then(() => initPisteMap()).catch(() => {});
@@ -1187,28 +1187,104 @@
 
     function _nearestResortContext(coords) {
       const r = getResort(), bundle = pisteGeoCache[r.id];
-      let nearPiste = null, nearPisteM = Infinity;
-      let nearLift = null, nearLiftM = Infinity;
-      if (bundle && bundle.pistes && bundle.pistes.features) {
-        for (const f of bundle.pistes.features) {
-          const nm = (f.properties && (f.properties.label || f.properties.name)) || '';
-          if (!nm) continue;
-          const pts = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : (f.geometry.coordinates || []);
-          for (let i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 16))) {
-            const d = _gpsHavM(coords, pts[i]);
-            if (d < nearPisteM) { nearPisteM = d; nearPiste = nm; }
+      if (!bundle || !bundle.pistes) return { nearPiste: null, reachableLift: '' };
+      const pistes = bundle.pistes.features || [];
+      const lifts = (bundle.lifts && bundle.lifts.features) || [];
+
+      // 1. Locate nearest piste & closest vertex index on that piste
+      let bestPisteIdx = -1, bestPtIdx = 0, nearPiste = null, nearPisteM = Infinity;
+      const pistePts = pistes.map(f => f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : (f.geometry.coordinates || []));
+      for (let pi = 0; pi < pistes.length; pi++) {
+        const pts = pistePts[pi];
+        for (let k = 0; k < pts.length; k++) {
+          const d = _gpsHavM(coords, pts[k]);
+          if (d < nearPisteM) {
+            nearPisteM = d;
+            bestPisteIdx = pi;
+            bestPtIdx = k;
+            const nm = (pistes[pi].properties && (pistes[pi].properties.label || pistes[pi].properties.name)) || '';
+            if (nm) nearPiste = nm;
           }
         }
       }
-      if (bundle && bundle.stations && bundle.stations.features) {
-        for (const f of bundle.stations.features) {
-          const c = f.geometry && f.geometry.coordinates;
-          if (!c) continue;
-          const d = _gpsHavM(coords, c);
-          if (d < nearLiftM) { nearLiftM = d; nearLift = (f.properties && f.properties.name) || ''; }
+      // If closest segment was unnamed, find nearest named piste within 180m
+      if (!nearPiste) {
+        let bestNamedM = 180;
+        for (let pi = 0; pi < pistes.length; pi++) {
+          const nm = (pistes[pi].properties && (pistes[pi].properties.label || pistes[pi].properties.name)) || '';
+          if (!nm) continue;
+          const pts = pistePts[pi];
+          for (let k = 0; k < pts.length; k += Math.max(1, Math.floor(pts.length / 10))) {
+            const d = _gpsHavM(coords, pts[k]);
+            if (d < bestNamedM) { bestNamedM = d; nearPiste = nm; }
+          }
         }
       }
-      return { nearPiste, nearPisteM, nearLift: nearLift ? formatMapLabel(nearLift, r.country) : '', nearLiftM };
+
+      // 2. Directed downhill BFS (pistes are DEM-oriented uphill->downhill) to find boarding (bottom) lift stations actually skiable from here
+      const boardStations = lifts
+        .filter(lf => lf.geometry && lf.geometry.coordinates && lf.geometry.coordinates.length >= 2)
+        .map(lf => ({
+          name: formatMapLabel((lf.properties && lf.properties.name) || '', r.country),
+          coord: lf.geometry.coordinates[0] // bottom boarding station
+        }))
+        .filter(s => s.name);
+
+      let reachableLift = '';
+      if (bestPisteIdx >= 0 && boardStations.length) {
+        const visited = new Set([bestPisteIdx]);
+        // Queue entries: { pi, startIdx, hop }
+        const queue = [{ pi: bestPisteIdx, startIdx: bestPtIdx, hop: 0 }];
+        let bestHop = 99, bestDist = Infinity;
+
+        while (queue.length) {
+          const { pi, startIdx, hop } = queue.shift();
+          const tail = pistePts[pi].slice(startIdx);
+          if (!tail.length) continue;
+
+          // Check boarding stations reachable along this downhill tail
+          const step = Math.max(1, Math.floor(tail.length / 12));
+          for (const st of boardStations) {
+            for (let k = 0; k < tail.length; k += step) {
+              const d = _gpsHavM(tail[k], st.coord);
+              if (d <= 140 && (hop < bestHop || (hop === bestHop && d < bestDist))) {
+                bestHop = hop; bestDist = d; reachableLift = st.name;
+              }
+            }
+            const dEnd = _gpsHavM(tail[tail.length - 1], st.coord);
+            if (dEnd <= 140 && (hop < bestHop || (hop === bestHop && dEnd < bestDist))) {
+              bestHop = hop; bestDist = dEnd; reachableLift = st.name;
+            }
+          }
+
+          if (hop >= 3 || (reachableLift && bestHop === 0)) continue;
+
+          // Expand downhill to connecting pistes whose start/upper part touches this tail
+          const tailEnd = tail[tail.length - 1];
+          const tailMid = tail[Math.floor(tail.length / 2)];
+          for (let ni = 0; ni < pistes.length; ni++) {
+            if (visited.has(ni)) continue;
+            const nPts = pistePts[ni];
+            if (!nPts.length) continue;
+            const nHead = nPts[0];
+            // Connect if next piste starts near our downhill tail end/mid, OR our tail end lands on next piste
+            let matchIdx = -1;
+            if (_gpsHavM(tailEnd, nHead) <= 95 || _gpsHavM(tailMid, nHead) <= 85) {
+              matchIdx = 0;
+            } else {
+              const nStep = Math.max(1, Math.floor(nPts.length / 10));
+              for (let k = 0; k < nPts.length - 1; k += nStep) {
+                if (_gpsHavM(tailEnd, nPts[k]) <= 75) { matchIdx = k; break; }
+              }
+            }
+            if (matchIdx >= 0) {
+              visited.add(ni);
+              queue.push({ pi: ni, startIdx: matchIdx, hop: hop + 1 });
+            }
+          }
+        }
+      }
+      return { nearPiste, reachableLift };
     }
 
     function _getGpsBar() {
@@ -1220,7 +1296,7 @@
         bar.id = 'gpsStatusBar';
         bar.className = 'map-info-card';
         bar.style.marginBottom = '8px';
-        bar.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+        bar.style.borderColor = 'rgba(56, 189, 248, 0.38)';
         mic.parentNode.insertBefore(bar, mic);
       }
       return bar;
@@ -1233,13 +1309,13 @@
       const ctx = _nearestResortContext(coords);
       const tag = isDemo
         ? `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(94,234,212,0.18);color:#5eead4;font-weight:700;">${isEn ? 'DEMO' : '模擬滑行'}</span>`
-        : `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(56,189,248,0.2);color:#38bdf8;font-weight:700;">LIVE GPS ±${Math.round(accM || 8)}m</span>`;
-      const altTxt = altM != null ? ` · ⛰ ${Math.round(altM)}m` : '';
-      const pTxt = ctx.nearPiste ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;">🎿 <strong>${isEn ? 'Nearest Run:' : '最近雪道：'}</strong>${ctx.nearPiste} (${Math.round(ctx.nearPisteM)}m)</div>` : '';
-      const lTxt = ctx.nearLift ? `<div class="ml-pop-sub" style="margin-top:3px;color:#93c5fd;">🚡 <strong>${isEn ? 'Nearest Lift:' : '最近纜車站：'}</strong>${ctx.nearLift} (${Math.round(ctx.nearLiftM)}m)</div>` : '';
+        : `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(56,189,248,0.2);color:#38bdf8;font-weight:700;">LIVE GPS</span>`;
+      const altPill = altM != null ? `<span style="font-size:11px;color:#cbd5e1;font-weight:600;">⛰ ${Math.round(altM)}m</span>` : '';
+      const pTxt = ctx.nearPiste ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;">🎿 <strong>${isEn ? 'Run:' : '身處雪道：'}</strong>${ctx.nearPiste}</div>` : '';
+      const lTxt = ctx.reachableLift ? `<div class="ml-pop-sub" style="margin-top:3px;color:#93c5fd;">🚡 <strong>${isEn ? 'Ski down to:' : '可滑落纜車：'}</strong>${ctx.reachableLift}</div>` : '';
       const blueDot = `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#0ea5e9;border:2px solid #fff;box-shadow:0 0 0 4px rgba(56,189,248,0.28),0 0 0 5px rgba(56,189,248,0.65);margin:0 4px 0 3px;vertical-align:middle;flex-shrink:0;"></span>`;
-      bar.innerHTML = `<div class="mic-head"><div class="mic-title"><span style="display:inline-flex;align-items:center;gap:5px;">${blueDot}${isEn ? 'Live Location' : '即時定位'}</span>${tag}</div><button class="mic-close" onclick="stopUserGps()">✕</button></div><div class="ml-pop-sub" style="margin-top:3px;">${coords[1].toFixed(5)}, ${coords[0].toFixed(5)}${altTxt}</div>${pTxt}${lTxt}`;
-      bar.classList.add('show');
+      bar.innerHTML = `<div class="mic-head"><div class="mic-title"><span style="display:inline-flex;align-items:center;gap:5px;">${blueDot}${isEn ? 'Live Location' : '即時定位'}</span>${tag}${altPill}</div><button class="mic-close" onclick="stopUserGps()">✕</button></div>${pTxt}${lTxt}`;
+      bar.style.display = 'block';
     }
 
     function stopUserGps(silent) {
@@ -1255,7 +1331,7 @@
       _setUserLocPoint(null);
       _syncGpsBtn('off');
       const bar = document.getElementById('gpsStatusBar');
-      if (bar) { bar.classList.remove('show'); bar.innerHTML = ''; }
+      if (bar) { bar.style.display = 'none'; bar.innerHTML = ''; }
       if (!silent) closeMapPopup();
     }
 

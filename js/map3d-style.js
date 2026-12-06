@@ -526,12 +526,12 @@ function buildPisteMapStyle(demSource) {
                 type: 'circle',
                 source: 'ski-focus-pin',
                 paint: {
-                  'circle-radius': 13,
-                  'circle-color': '#14b8a6',
-                  'circle-opacity': 0.22,
-                  'circle-stroke-width': 1.8,
-                  'circle-stroke-color': '#ffffff',
-                  'circle-stroke-opacity': 0.9
+                  'circle-radius': 16,
+                  'circle-color': '#fde047',
+                  'circle-opacity': 0.36,
+                  'circle-stroke-width': 2.6,
+                  'circle-stroke-color': '#fef08a',
+                  'circle-stroke-opacity': 0.95
                 }
               },
               {
