@@ -539,6 +539,7 @@
         { coords: [140.6486, 42.8482], kind: 'info', nameZh: 'Annupuri Center House Ticket & Info', nameEn: 'Annupuri Center House Ticket & Info', noteZh: '安努普利 Nook Annupuri 售票與資訊處，直達 Annupuri Gondola。', noteEn: 'Nook Annupuri ticket & info desk beside Annupuri Gondola.' },
         { coords: [140.7012, 42.8642], nameZh: '比羅夫 Hirafu 停車場', nameEn: 'Grand Hirafu Parking', noteZh: 'Ace / King Gondola 山腳停車場，旺季建議 08:15 前到。', noteEn: 'Base parking at Grand Hirafu; arrive early on powder mornings.' },
         { coords: [140.6988, 42.8917], nameZh: '花園 Hanazono 308 免費停車場', nameEn: 'Hanazono 308 Free Parking', noteZh: '花園 308 超大免費停車場，自駕首選（比比羅夫易泊得多）。', noteEn: 'Large free car park at Hanazono 308 — easiest self-drive base.' },
+        { coords: [140.6730, 42.8488], nameZh: '新雪谷村 Niseko Village 免費停車場', nameEn: 'Niseko Village Free Parking', noteZh: 'Hilton 與 Niseko Village Gondola 旁免費日歸停車場。', noteEn: 'Free day parking beside Hilton & Niseko Village Gondola.' },
         { coords: [140.6480, 42.8478], nameZh: '安努普利 Annupuri 免費停車場', nameEn: 'Annupuri Free Parking', noteZh: '安努普利纜車站免費大停車場，泊完即上山。', noteEn: 'Free base car park right at Annupuri Gondola.' }
       ],
       furano: [
@@ -552,8 +553,10 @@
         { coords: [140.8991, 42.7490], nameZh: '留壽都日歸大停車場', nameEn: 'Rusutsu Day Parking', noteZh: '西山／東山纜車站對面大型停車場。', noteEn: 'Large day car park right across from West & East Gondolas.' }
       ],
       teine: [
-        { coords: [141.21114, 43.09503], kind: 'info', nameZh: 'Highland Ski Center Ticket & Info', nameEn: 'Highland Ski Center Ticket & Info', noteZh: '手稻高地區 Highland Center 票務與資訊處，鄰近 Eight Gondola。', noteEn: 'Sapporo Teine Highland Ski Center ticket & info desk.' },
-        { coords: [141.2108, 43.0948], nameZh: '手稻 Highland 免費停車場', nameEn: 'Teine Highland Free Parking', noteZh: '高地區山腳免費大停車場，自駕直上山頂區。', noteEn: 'Free base car park right outside Highland Ski Center.' }
+        { coords: [141.21114, 43.09503], kind: 'info', nameZh: 'Olympia Ski Center Ticket & Info（下區）', nameEn: 'Olympia Ski Center Ticket & Info (Lower)', noteZh: '手稻下區 Olympia 主中心票務、租具及初學者基地（緊鄰 Eight Gondola）。', noteEn: 'Teine lower Olympia Ski Center ticket, rentals & beginner base beside Eight Gondola.' },
+        { coords: [141.20426, 43.08405], kind: 'info', nameZh: 'Highland Ski Center Ticket & Info（上區）', nameEn: 'Highland Ski Center Ticket & Info (Upper)', noteZh: '手稻上區 Highland 主大樓售票與資訊處，直上 Summit Express 及冬奧賽道。', noteEn: 'Teine upper Highland Ski Center ticket & info desk beside Summit Express.' },
+        { coords: [141.2108, 43.0948], nameZh: '手稻 Olympia 免費大停車場（下區）', nameEn: 'Teine Olympia Free Parking (Lower)', noteZh: '下區 Olympia Ski Center 前超大免費停車場，鄰近白樺初級道與 Eight Gondola。', noteEn: 'Large free car park at lower Olympia base beside Eight Gondola.' },
+        { coords: [141.2035, 43.0845], nameZh: '手稻 Highland 免費停車場（上區）', nameEn: 'Teine Highland Free Parking (Upper)', noteZh: '上區 Highland Ski Center 旁免費停車場，自駕直上高海拔粉雪區最快。', noteEn: 'Upper Highland base free parking right beside Summit Express.' }
       ],
       kokusai: [
         { coords: [141.08247, 43.07157], kind: 'info', nameZh: '札幌國際 Ski Center Ticket & Info', nameEn: 'Sapporo Kokusai Ticket & Info', noteZh: '主滑雪中心售票與資訊處，直達 Sky Cabin 8 吊廂。', noteEn: 'Main Ski Center ticket & info desk beside Sky Cabin 8 Gondola.' },
@@ -593,7 +596,9 @@
       ],
       zao: [
         { coords: [140.3984, 38.1712], kind: 'info', nameZh: '藏王纜車山麓站 Ticket & Info', nameEn: 'Zao Ropeway Base Ticket & Info', noteZh: '藏王樹冰纜車及 Sky Cable 票務與資訊處（Ikon Pass 換票點）。', noteEn: 'Zao Ropeway & Sky Cable ticket & Ikon Pass info desk.' },
-        { coords: [140.3976, 38.1705], nameZh: '藏王溫泉主停車場', nameEn: 'Zao Onsen Base Parking', noteZh: '藏王山麓站及溫泉街旁大型停車場。', noteEn: 'Main parking lot beside Zao Ropeway base.' }
+        { coords: [140.3982, 38.1652], kind: 'info', nameZh: '上ノ台 Uwanodai Ticket & Info', nameEn: 'Uwanodai Base Ticket & Info', noteZh: '上ノ台基地售票與租具中心，直上中央／樹冰區。', noteEn: 'Uwanodai base ticket & rental hub.' },
+        { coords: [140.3976, 38.1705], nameZh: '藏王溫泉主停車場', nameEn: 'Zao Onsen Base Parking', noteZh: '藏王山麓站及溫泉街旁大型停車場。', noteEn: 'Main parking lot beside Zao Ropeway base.' },
+        { coords: [140.3945, 38.1525], nameZh: '大森 Omori 大停車場', nameEn: 'Omori Base Parking', noteZh: '大森雪區山腳大型停車場，自駕避開溫泉街擠塞首選。', noteEn: 'Large Omori base car park avoiding hot-spring village traffic.' }
       ],
       nekoma: [
         { coords: [140.0340, 37.5870], kind: 'info', nameZh: 'Nekoma 南區 Resort Center Ticket & Info', nameEn: 'Nekoma South Resort Center Ticket & Info', noteZh: '星野 Nekoma Mountain 南側（原 Alts）主中心票務與 Ikon Pass 換票處。', noteEn: 'Nekoma Mountain South Resort Center ticket & Ikon Pass desk.' },
@@ -620,11 +625,17 @@
       shiga: [
         { coords: [138.49233, 36.7198], kind: 'info', nameZh: '志賀高原山之驛 Ticket & Info', nameEn: 'Shiga Kogen Yamanoeki Ticket & Info', noteZh: '志賀高原 Pulse Gondola 樞紐票務與 Ikon Pass 換領處。', noteEn: 'Shiga Kogen Yamanoeki hub ticket & Ikon Pass desk.' },
         { coords: [138.5230, 36.7510], kind: 'info', nameZh: '燒額山 Yakebitaiyama Ticket & Info', nameEn: 'Yakebitaiyama Ticket & Info', noteZh: '燒額山第 1 吊車站票務處（志賀高原王子酒店旁）。', noteEn: 'Yakebitaiyama Gondola #1 ticket & info desk.' },
-        { coords: [138.4915, 36.7198], nameZh: '山之驛免費大停車場', nameEn: 'Yamanoeki Free Parking', noteZh: '志賀高原中央樞紐大型免費停車場，搭 Pulse Gondola 直上雪區。', noteEn: 'Large free hub parking right at Pulse Gondola.' }
+        { coords: [138.5262, 36.7745], kind: 'info', nameZh: '奧志賀高原 Okushiga Ticket & Info', nameEn: 'Okushiga Kogen Ticket & Info', noteZh: '奧志賀高原主中心票務與吊車站。', noteEn: 'Okushiga Kogen base ticket & gondola center.' },
+        { coords: [138.4915, 36.7198], nameZh: '山之驛免費大停車場', nameEn: 'Yamanoeki Free Parking', noteZh: '志賀高原中央樞紐大型免費停車場，搭 Pulse Gondola 直上雪區。', noteEn: 'Large free hub parking right at Pulse Gondola.' },
+        { coords: [138.5142, 36.7385], nameZh: '一の瀬 Ichinose 免費停車場', nameEn: 'Ichinose Free Parking', noteZh: '中央區核心一の瀬大型免費停車場，連接高天ヶ原／寺小屋／燒額山。', noteEn: 'Central Ichinose hub free parking linking central & northern areas.' },
+        { coords: [138.5236, 36.7505], nameZh: '燒額山免費停車場', nameEn: 'Yakebitaiyama Free Parking', noteZh: '燒額山第 1 吊車站旁大型免費停車場。', noteEn: 'Large free car park beside Yakebitaiyama Gondola #1.' },
+        { coords: [138.5268, 36.7740], nameZh: '奧志賀高原免費停車場', nameEn: 'Okushiga Kogen Free Parking', noteZh: '奧志賀高原山腳免費停車場。', noteEn: 'Free base parking at Okushiga Kogen.' }
       ],
       yokoteyama: [
         { coords: [138.49971, 36.68273], kind: 'info', nameZh: '橫手山陽坂 Base Ticket & Info', nameEn: 'Yokoteyama Yozaka Ticket & Info', noteZh: '橫手山第 1 吊椅底站（陽坂）售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base (Yozaka) ticket & summit weather info desk.' },
-        { coords: [138.4990, 36.6839], nameZh: '橫手山陽坂免費停車場', nameEn: 'Yokoteyama Yozaka Free Parking', noteZh: '國道 292 旁橫手山山腳免費停車場。', noteEn: 'Free roadside car park at Yokoteyama Lift #1 base.' }
+        { coords: [138.4945, 36.6835], kind: 'info', nameZh: '熊の湯 Kumanoyu Ticket & Info', nameEn: 'Kumanoyu Ticket & Info', noteZh: '熊の湯雪場山腳售票與資訊處。', noteEn: 'Kumanoyu base ticket & info desk.' },
+        { coords: [138.4990, 36.6839], nameZh: '橫手山陽坂免費停車場', nameEn: 'Yokoteyama Yozaka Free Parking', noteZh: '國道 292 旁橫手山山腳免費停車場。', noteEn: 'Free roadside car park at Yokoteyama Lift #1 base.' },
+        { coords: [138.4940, 36.6832], nameZh: '熊の湯免費停車場', nameEn: 'Kumanoyu Free Parking', noteZh: '熊の湯雪場正門免費停車場。', noteEn: 'Free base parking right outside Kumanoyu.' }
       ],
       jigatake: [
         { coords: [137.8027, 36.5590], kind: 'info', nameZh: '爺岳 Echo Center Ticket & Info', nameEn: 'Jigatake Base Ticket & Info', noteZh: '爺岳山麓中心大樓售票、雪具租賃與接駁資訊處。', noteEn: 'Jigatake Echo Base ticket, rental & shuttle desk.' },
@@ -633,7 +644,8 @@
       goryu: [
         { coords: [137.83638, 36.66294], kind: 'info', nameZh: 'Escal Plaza 五龍主票務與資訊處', nameEn: 'Escal Plaza Ticket & Info', noteZh: 'Toomi 山腳 Escal Plaza 票務（可辦理 Goryu+47 聯票及 Epic Pass 換領）、更衣室及溫泉中心。', noteEn: 'Main Escal Plaza ticket desk (Goryu/47 pass & Epic exchange) beside Telecabine.' },
         { coords: [137.83602, 36.66813], kind: 'info', nameZh: '飯森 Iimori Ticket & Info', nameEn: 'Iimori Base Ticket & Info', noteZh: 'Iimori 飯森區山腳票務與資訊處。', noteEn: 'Iimori sector base ticket & info desk.' },
-        { coords: [137.8371, 36.6636], nameZh: '五龍 Escal Plaza 免費停車場', nameEn: 'Goryu Escal Plaza Parking', noteZh: 'Toomi 山腳大型免費停車場。', noteEn: 'Main free parking lot right outside Escal Plaza.' }
+        { coords: [137.8371, 36.6636], nameZh: '五龍 Escal Plaza 免費停車場', nameEn: 'Goryu Escal Plaza Parking', noteZh: 'Toomi 山腳大型免費停車場。', noteEn: 'Main free parking lot right outside Escal Plaza.' },
+        { coords: [137.8372, 36.6688], nameZh: '五龍飯森 Iimori 免費停車場', nameEn: 'Goryu Iimori Free Parking', noteZh: '飯森區 Rest House Iimori 旁大型免費停車場，比 Toomi 少人易泊。', noteEn: 'Spacious free parking beside Rest House Iimori.' }
       ],
       hakuba47: [
         { coords: [137.82788, 36.68471], kind: 'info', nameZh: 'Hakuba47 Ticket & Tree-Zone 登記處', nameEn: 'Hakuba47 Ticket & Tree-Zone Desk', noteZh: 'Line-8 吊廂底站售票處及官方樹林粉雪區（Tree Riding Zone）免費登記換背心櫃檯。', noteEn: 'Gondola Line-8 base ticket desk and mandatory free Tree Riding Zone bib registration.' },
