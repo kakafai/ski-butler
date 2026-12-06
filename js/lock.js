@@ -261,6 +261,27 @@
       document.getElementById('sbLiftsVeilBtn').textContent = isEn ? '🔓 Enter Passcode' : '🔓 輸入密碼解鎖';
     }
     syncLiftMapVeilVis();
+    const isDebug = /(?:^|[?&])debug=1(?:&|$)/.test(window.location.search);
+    ['panel-resort', 'panel-lifts'].forEach(pid => {
+      const panel = document.getElementById(pid);
+      if (!panel) return;
+      let wrap = panel.querySelector('.sb-relock-wrap');
+      if (unlocked && isDebug) {
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'sb-relock-wrap';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sb-relock-btn';
+          btn.addEventListener('click', () => setUnlocked(false));
+          wrap.appendChild(btn);
+          panel.appendChild(wrap);
+        }
+        wrap.querySelector('.sb-relock-btn').textContent = isEn ? '🔒 Lock Map Preview Again' : '🔒 重新上鎖地圖預覽';
+      } else if (wrap) {
+        wrap.remove();
+      }
+    });
   }
 
   async function checkUrlPass() {
