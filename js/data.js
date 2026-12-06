@@ -267,8 +267,8 @@
         { coords: [137.8310, 36.7102], zh: '咲花 Sakka', en: 'Sakka' }
       ],
       kashimayari: [
-        { coords: [137.8249, 36.5968], zh: '中央廣場 1130', en: 'Central Plaza 1130' },
-        { coords: [137.8383, 36.5945], zh: '中綱 Nakatsuna', en: 'Nakatsuna' }
+        { coords: [137.8249, 36.5968], zh: '中央', en: 'Central' },
+        { coords: [137.8383, 36.5945], zh: '中綱', en: 'Nakatsuna' }
       ],
       iwatake: [
         { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8390, 36.7295] },
