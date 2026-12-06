@@ -26,8 +26,10 @@
 
       // --- HAKUBA VALLEY (7) ---
       { id: 'jigatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '爺岳 Jigatake', nameEn: 'Jigatake Snow Resort', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站接駁約 15 分鐘；70% 超寬初級道＋Toroika 魔毯，新手同家庭首選', commuteEn: '~15 min from Shinano-Omachi; 70% wide beginner slopes & uncrowded vibe', lat: 36.5605, lon: 137.7980, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1215, baseElev: 920, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/' },
+      { id: 'kashimayari', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '鹿島槍 Kashimayari ⚡', nameEn: 'Kashimayari Family Park', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站雪巴約 25 分鐘；全日本唯一官方比卡超 Pokémon Snow Adventure 親子雪樂園＋5km 中綱湖全景長滑', commuteEn: '~25 min from Shinano-Omachi; Japan\'s only official Pokémon Snow Adventure park + 5km Lake Nakatsuna view run', lat: 36.5973, lon: 137.8250, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1550, baseElev: 830, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.kashimayari.net/snow/' },
       { id: 'goryu', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '五龍 Goryu', nameEn: 'ABLE Hakuba Goryu', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '白馬站雪巴約 15 分鐘；Toomi 設夜場兼 24h Escal Plaza 大廳，山頂與 Hakuba47 互通', commuteEn: '~15 min HV shuttle; Alps-daira summit links with Hakuba47 + Toomi night skiing', lat: 36.6635, lon: 137.8260, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1676, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_goryu_en/' },
       { id: 'hakuba47', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: 'Hakuba47', nameEn: 'Hakuba47', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '白馬站雪巴約 15 分鐘；全白馬最強 Park＋登記制北向樹林粉雪區，山頂直連五龍', commuteEn: '~15 min HV shuttle; top terrain park & registered north-facing tree zone linked to Goryu', lat: 36.6750, lon: 137.8215, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1614, baseElev: 820, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://hakuba47.co.jp/en/mountain-report/' },
+      { id: 'happo', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '白馬八方尾根 Happo-One', nameEn: 'Hakuba Happo-One', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站步行即達；白馬谷王者＋1998 冬奧滑降賽道＋1,071m 垂直落差＋8km 超長景觀滑行', commuteEn: 'Walk from Happo Bus Terminal; Hakuba\'s flagship 1998 Olympic resort with 1,071m vertical & 8km runs', lat: 36.6975, lon: 137.8158, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1831, baseElev: 760, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.happo-one.jp/en/gelande/livecamera/' },
       { id: 'iwatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '岩岳 Iwatake', nameEn: 'Hakuba Iwatake', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站約 10 分鐘；1,289m Mountain Harbor 絕景露台＋City Bakery，人流較少', commuteEn: '~10 min from Happo; Mountain Harbor cliff deck & 360° Northern Alps panorama', lat: 36.7260, lon: 137.8440, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1289, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://iwatake.panomax.com/' },
       { id: 'tsugaike', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '栂池高原 Tsugaike', nameEn: 'Tsugaike Mountain Resort', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '白馬站巴士約 20 分鐘；1.2km 超闊初心者大斜坡＋官方 TSUGAPOW DBD 樹林粉雪區', commuteEn: '~20 min shuttle from Hakuba; 1.2km ultra-wide beginner slope + TSUGAPOW DBD glades', lat: 36.7575, lon: 137.8505, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1704, baseElev: 800, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/' },
       { id: 'norikura', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '乗鞍溫泉 Norikura', nameEn: 'Hakuba Norikura Onsen', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '南小谷站接駁約 15 分鐘；100% 天然雪＋Sky View 38° 粉雪坡，山頂與 Cortina 直通', commuteEn: '~15 min from Minami-Otari; 100% natural snow & uncrowded slopes linked directly to Cortina', lat: 36.7685, lon: 137.8730, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1300, baseElev: 700, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/' },
@@ -138,8 +140,10 @@
       zao: 'https://zaomountainresort.com/ropeway-lift-information/',
       appi: 'https://www.appi.co.jp/snow-mountain-resort/info/',
       jigatake: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/',
+      kashimayari: 'https://www.kashimayari.net/snow/',
       goryu: 'https://www.hakubavalley.com/en/weather_en/detail_goryu_en/',
       hakuba47: 'https://hakuba47.co.jp/en/mountain-report/',
+      happo: 'https://www.happo-one.jp/en/gelande/lift/',
       iwatake: 'https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/',
       tsugaike: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/',
       norikura: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/',
@@ -186,8 +190,10 @@
       shiga: { img: 'https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg', capZh: '志賀高原官方全山雪道圖（點擊放大原圖）', capEn: 'Shiga Kogen Official Trail Map' },
       yokoteyama: { img: './data/maps/yokoteyama.jpg', capZh: '橫手山・渋峠 ＋ 熊の湯 官方雪道圖（點擊放大原圖）', capEn: 'Yokoteyama, Shibutoge & Kumanoyu Official Trail Maps' },
       jigatake: { img: './data/maps/jigatake.jpg?v=20261205b', url: 'https://jiigatake.com/new-site/wp-content/themes/jigatake/assets/images/gelande/map-2026.jpg', capZh: '爺岳 2026 官方雪道圖（點擊放大原圖）', capEn: 'Jigatake 2026 Official Trail Map' },
+      kashimayari: { img: './data/maps/kashimayari.jpg?v=20261206', url: 'https://www.hakubavalley.com/en/weather_en/detail_kashimayari_en/', capZh: '鹿島槍 25/26 官方雪道圖（含 ⚡ 比卡超雪樂園）', capEn: 'Kashimayari 25/26 Official Trail Map (w/ Pokémon Park)' },
       goryu: { img: './data/maps/goryu.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通官方雪道圖（點擊放大原圖）', capEn: 'Goryu & Hakuba47 Official Trail Map' },
       hakuba47: { img: './data/maps/hakuba47.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba47 & Goryu Official Trail Map' },
+      happo: { img: './data/maps/happo.jpg?v=20261206', url: 'https://www.happo-one.jp/en/info/pamphlet/', capZh: '白馬八方尾根 26/27 官方高清雪道圖（點擊放大原圖）', capEn: 'Hakuba Happo-One 26/27 Official HD Trail Map' },
       iwatake: { img: './data/maps/iwatake.jpg?v=20261205b', url: 'https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf', capZh: '白馬岩岳 25/26 官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Iwatake 25/26 Official Trail Map' },
       tsugaike: { img: './data/maps/tsugaike.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
       norikura: { img: './data/maps/norikura.jpg?v=20261205b', url: 'https://www.hakunori.com/cms/wp-content/themes/hakunori/img/hakunori_gelande_map2025_en.pdf', capZh: '白馬乗鞍・Cortina 25/26 聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Norikura & Cortina 25/26 Official Trail Map' },
@@ -213,8 +219,10 @@
 
     const OFFICIAL_MAP_BEARINGS = {
       jigatake: 298,
+      kashimayari: 265,
       goryu: 258,
       hakuba47: 214,
+      happo: 270,
       iwatake: 292,
       tsugaike: 304,
       norikura: 304,
@@ -251,6 +259,17 @@
         { zh: '栂の森 Tsuga-no-mori', en: 'Tsuga-no-mori', coords: [137.8345, 36.7655] },
         { zh: 'ハンの木 Han-no-ki', en: 'Han-no-ki', coords: [137.8485, 36.7555] },
         { zh: '鐘の鳴る丘 Base', en: 'Kane-no-naru-oka', coords: [137.8655, 36.7485] }
+      ],
+            happo: [
+        { coords: [137.8158, 36.6975], zh: '兎平 Usagidaira', en: 'Usagidaira' },
+        { coords: [137.8085, 36.7010], zh: '黒菱 Kurobishi', en: 'Kurobishi' },
+        { coords: [137.8385, 36.6982], zh: '名木山 Nakiyama', en: 'Nakiyama' },
+        { coords: [137.8310, 36.7102], zh: '咲花 Sakka', en: 'Sakka' }
+      ],
+      kashimayari: [
+        { coords: [137.8253, 36.5976], zh: '⚡ 比卡超雪樂園', en: '⚡ Pokémon Park' },
+        { coords: [137.8249, 36.5968], zh: '中央廣場 1130', en: 'Central Plaza 1130' },
+        { coords: [137.8383, 36.5945], zh: '中綱 Nakatsuna', en: 'Nakatsuna' }
       ],
       iwatake: [
         { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8390, 36.7295] },
@@ -650,6 +669,12 @@
       hakuba47: [
         { coords: [137.82788, 36.68471], kind: 'info', nameZh: 'Hakuba47 Ticket & Tree-Zone 登記處', nameEn: 'Hakuba47 Ticket & Tree-Zone Desk', noteZh: 'Line-8 吊廂底站售票處及官方樹林粉雪區（Tree Riding Zone）免費登記換背心櫃檯。', noteEn: 'Gondola Line-8 base ticket desk and mandatory free Tree Riding Zone bib registration.' },
         { coords: [137.8300, 36.6848], nameZh: 'Hakuba47 #1 免費停車場', nameEn: 'Hakuba47 #1 Free Parking', noteZh: 'Line-8 吊廂正門大型免費停車場，早到可泊最前排。', noteEn: 'Main free car park directly beside Gondola Line-8.' }
+      ],
+      happo: [
+        { coords: [137.8370, 36.7018], kind: 'info', nameZh: '八方吊廂 Adam 票務中心', nameEn: 'Adam Gondola Ticket & Info Center', noteZh: '白馬八方主吊廂山腳票務與資訊中心，可換領 Hakuba Valley Pass / Epic Pass。', noteEn: 'Main Adam Gondola ticket & pass exchange hub.' },
+        { coords: [137.8388, 36.6982], kind: 'info', nameZh: '名木山 Nakiyama 票務與雪校中心', nameEn: 'Nakiyama Ticket & Ski School Center', noteZh: '名木山山腳票務處、八方滑雪學校及租借總部。', noteEn: 'Nakiyama base ticket office & Happo-One Ski School.' },
+        { coords: [137.8365, 36.7024], nameZh: '八方第 3 停車場（Adam 吊廂旁）', nameEn: 'Happo #3 Parking (Adam Gondola)', noteZh: '最靠近 Adam 吊廂與白樺雪道，旺季 08:00 前易爆滿。', noteEn: 'Closest parking to Adam Gondola; fills before 08:00 on powder days.' },
+        { coords: [137.8315, 36.7105], nameZh: '咲花 Sakka 免費大型停車場', nameEn: 'Sakka Free Parking', noteZh: '咲花北尾根吊椅山腳大型免費停車場，泊位充足兼直上北尾根。', noteEn: 'Spacious free parking at Sakka base with direct Kitaone Quad access.' }
       ],
       iwatake: [
         { coords: [137.85862, 36.71699], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },

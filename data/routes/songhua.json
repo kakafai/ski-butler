@@ -1,0 +1,84 @@
+{
+  "resortId": "songhua",
+  "routes": [
+    {
+      "id": "songhua-romantic",
+      "category": "scenic",
+      "badgeZh": "❄ 5.2km 招牌長道",
+      "badgeEn": "❄ 5.2km Signature Run",
+      "level": "green",
+      "levelZh": "初級 · 全長 5.2km 湖景道",
+      "levelEn": "Beginner · 5.2km Lake View",
+      "nameZh": "羅曼蒂克大道全景長滑 · A1 羅曼蒂克大道",
+      "nameEn": "Romantic Boulevard · A1 Scenic 5.2km",
+      "liftZh": "A 索高速吊廂直上 935m 山頂",
+      "liftEn": "A Gondola to 935m Summit",
+      "highlightZh": "全中國最出名嘅 5.2 公里初級景觀長道！由吉林 ONE 山頂一路望住松花湖同霧凇悠閒滑返王子飯店，新手都能一氣呵成。",
+      "highlightEn": "China's most famous 5.2km beginner panoramic run winding from 935m Jilin ONE down to Prince Hotel.",
+      "returnZh": "直落 A 索山腳與商業街。",
+      "returnEn": "Finishes at A Gondola base & village.",
+      "pisteMatch": [
+        "A1 羅曼蒂克大道",
+        "=A1"
+      ],
+      "focusCoords": [
+        126.6197,
+        43.672
+      ]
+    },
+    {
+      "id": "songhua-a-zone-carve",
+      "category": "scenic",
+      "badgeZh": "⚡ A 區高速刻滑",
+      "badgeEn": "⚡ A-Zone Carve",
+      "level": "red",
+      "levelZh": "中級 · 寬闊壓雪道",
+      "levelEn": "Intermediate · Wide Groomers",
+      "nameZh": "青山中級主幹刻滑 · A7 → A8 → A10",
+      "nameEn": "A-Zone Main Carve · A7 → A8 → A10",
+      "liftZh": "A 索／B 索",
+      "liftEn": "A Gondola / B Chair",
+      "highlightZh": "道寬雪平、視野開揚，係松花湖最受進階刻滑玩家歡迎嘅連續刷趟區。",
+      "highlightEn": "Wide, immaculate groomers ideal for repeating high-speed carving laps.",
+      "returnZh": "直落 A／B 索山腳。",
+      "returnEn": "Returns to A & B base lifts.",
+      "pisteMatch": [
+        "=A7",
+        "=A8",
+        "=A10",
+        "=B1"
+      ],
+      "focusCoords": [
+        126.621,
+        43.673
+      ]
+    },
+    {
+      "id": "songhua-c-d-forest",
+      "category": "scenic",
+      "badgeZh": "🌲 C/D 區林間巡航",
+      "badgeEn": "🌲 C/D Forest Cruise",
+      "level": "red",
+      "levelZh": "中級 · 人少雪靚",
+      "levelEn": "Intermediate · Quieter Runs",
+      "nameZh": "西區林間寬道連滑 · C1 → C2 → D2",
+      "nameEn": "West Forest Cruise · C1 → C2 → D2",
+      "liftZh": "C 索／D 索高速吊椅",
+      "liftEn": "C / D High-Speed Chairs",
+      "highlightZh": "避開 A 索排隊人潮，C／D 區林間雪道防風性佳、下午依然保持好雪況。",
+      "highlightEn": "Escape the A Gondola crowds on wind-sheltered tree-lined runs that hold snow all afternoon.",
+      "returnZh": "直返 C／D 索山腳。",
+      "returnEn": "Finishes at C & D base chairs.",
+      "pisteMatch": [
+        "=C1",
+        "=C2",
+        "=C3",
+        "=D2"
+      ],
+      "focusCoords": [
+        126.611,
+        43.677
+      ]
+    }
+  ]
+}

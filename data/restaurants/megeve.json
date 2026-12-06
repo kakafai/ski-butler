@@ -15,7 +15,17 @@
         "kind": "restaurant",
         "area": "Mont d'Arbois",
         "noteZh": "羅斯柴爾德家族旗下標誌性山頂餐廳，1,850m 露台直望白朗峰，法式精緻料理同甜品枱堪稱全區頂級。",
-        "noteEn": "Iconic Rothschild alpine restaurant at 1,850m with Mont-Blanc terrace views and a legendary French dessert buffet."
+        "noteEn": "Iconic Rothschild alpine restaurant at 1,850m with Mont-Blanc terrace views and a legendary French dessert buffet.",
+        "category": "restaurant",
+        "zone": "Mont d'Arbois",
+        "locationZh": "Mont d'Arbois",
+        "locationEn": "Mont d'Arbois",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "法式松露通心粉 · 頂級和牛漢堡 · Edmond de Rothschild 精選佳釀",
+        "mustEatEn": "Truffle Macaroni · Gourmet Burger · Rothschild Wines",
+        "commentZh": "羅斯柴爾德家族旗下標誌性山頂餐廳，1,850m 露台直望白朗峰，法式精緻料理同甜品枱堪稱全區頂級。",
+        "commentEn": "Iconic Rothschild alpine restaurant at 1,850m with Mont-Blanc terrace views and a legendary French dessert buffet."
       }
     },
     {
@@ -32,7 +42,17 @@
         "kind": "bar",
         "area": "Mont-Joux · Saint-Gervais",
         "noteZh": "Mont-Joux 吊椅山頂最熱鬧嘅戶外 Après-Ski 派對露台＋自選法式餐廳，下午現場 DJ 氣氛一流。",
-        "noteEn": "Lively open-air après-ski terrace with live DJs and bistronomic dining right at Mont-Joux."
+        "noteEn": "Lively open-air après-ski terrace with live DJs and bistronomic dining right at Mont-Joux.",
+        "category": "bar",
+        "zone": "Mont-Joux · Saint-Gervais",
+        "locationZh": "Mont-Joux · Saint-Gervais",
+        "locationEn": "Mont-Joux · Saint-Gervais",
+        "hours": "11:00–19:30",
+        "hoursEn": "11:00–19:30",
+        "mustEatZh": "DJ 派對香檳 · 炭烤牛排 · 薩瓦芝士拼盤",
+        "mustEatEn": "Party Champagne · Grilled Ribeye · Savoyard Cheese Platter",
+        "commentZh": "Mont-Joux 吊椅山頂最熱鬧嘅戶外 Après-Ski 派對露台＋自選法式餐廳，下午現場 DJ 氣氛一流。",
+        "commentEn": "Lively open-air après-ski terrace with live DJs and bistronomic dining right at Mont-Joux."
       }
     },
     {
@@ -49,7 +69,17 @@
         "kind": "restaurant",
         "area": "Rochebrune",
         "noteZh": "Rochebrune 山頂 1,754m 老字號木屋，炭烤羊架、松露意粉同暖笠笠壁爐位極受本地雪友歡迎。",
-        "noteEn": "Classic timber chalet atop Rochebrune (1,754m) loved for wood-grilled meats, truffle pasta, and fireside tables."
+        "noteEn": "Classic timber chalet atop Rochebrune (1,754m) loved for wood-grilled meats, truffle pasta, and fireside tables.",
+        "category": "restaurant",
+        "zone": "Rochebrune",
+        "locationZh": "Rochebrune",
+        "locationEn": "Rochebrune",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "薩瓦芝士焗薯 (Tartiflette) · 法式洋蔥湯 · 藍莓批",
+        "mustEatEn": "Tartiflette · French Onion Soup · Blueberry Tart",
+        "commentZh": "Rochebrune 山頂 1,754m 老字號木屋，炭烤羊架、松露意粉同暖笠笠壁爐位極受本地雪友歡迎。",
+        "commentEn": "Classic timber chalet atop Rochebrune (1,754m) loved for wood-grilled meats, truffle pasta, and fireside tables."
       }
     },
     {
@@ -66,7 +96,17 @@
         "kind": "restaurant",
         "area": "Rochebrune · Alpette",
         "noteZh": "1,895m Alpette 山頂無敵 360° 全景露台，招牌法式油封鴨同瑞士芝士 Raclette 必試。",
-        "noteEn": "360° panoramic summit terrace at 1,895m serving classic duck confit and melted raclette."
+        "noteEn": "360° panoramic summit terrace at 1,895m serving classic duck confit and melted raclette.",
+        "category": "restaurant",
+        "zone": "Rochebrune · Alpette",
+        "locationZh": "Rochebrune · Alpette",
+        "locationEn": "Rochebrune · Alpette",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "傳統木屋芝士火鍋 · 烤羊排 · 焦糖布丁",
+        "mustEatEn": "Alpine Cheese Fondue · Lamb Chops · Crème Brûlée",
+        "commentZh": "1,895m Alpette 山頂無敵 360° 全景露台，招牌法式油封鴨同瑞士芝士 Raclette 必試。",
+        "commentEn": "360° panoramic summit terrace at 1,895m serving classic duck confit and melted raclette."
       }
     },
     {
@@ -83,7 +123,17 @@
         "kind": "restaurant",
         "area": "Côte 2000",
         "noteZh": "Côte 2000 靜謐雪谷裡嘅人氣地道木屋，自家醃肉拼盤、焗芝士同木烤牛扒份量十足。",
-        "noteEn": "Beloved traditional chalet in the quiet Côte 2000 valley serving generous Savoyard grills and charcuterie."
+        "noteEn": "Beloved traditional chalet in the quiet Côte 2000 valley serving generous Savoyard grills and charcuterie.",
+        "category": "restaurant",
+        "zone": "Côte 2000",
+        "locationZh": "Côte 2000",
+        "locationEn": "Côte 2000",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "薩瓦煙肉芝士捲 (Diots 紅酒腸) · 芝士薯餅 · 熱紅酒",
+        "mustEatEn": "Savoyard Diots Sausage · Cheese Rösti · Vin Chaud",
+        "commentZh": "Côte 2000 靜謐雪谷裡嘅人氣地道木屋，自家醃肉拼盤、焗芝士同木烤牛扒份量十足。",
+        "commentEn": "Beloved traditional chalet in the quiet Côte 2000 valley serving generous Savoyard grills and charcuterie."
       }
     },
     {
@@ -100,7 +150,17 @@
         "kind": "restaurant",
         "area": "Princesse · Mont d'Arbois",
         "noteZh": "Princesse 松林雪道中段型格木屋，炭烤龍蝦卷、松露漢堡配陽光大露台極有法國度假感。",
-        "noteEn": "Stylish forest chalet mid-way down Princesse famous for wood-fired dishes and sun-drenched terrace."
+        "noteEn": "Stylish forest chalet mid-way down Princesse famous for wood-fired dishes and sun-drenched terrace.",
+        "category": "restaurant",
+        "zone": "Princesse · Mont d'Arbois",
+        "locationZh": "Princesse · Mont d'Arbois",
+        "locationEn": "Princesse · Mont d'Arbois",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "炭烤肉眼扒 · 松露意粉 · 法式檸檬撻",
+        "mustEatEn": "Chargrilled Ribeye · Truffle Pasta · Lemon Tart",
+        "commentZh": "Princesse 松林雪道中段型格木屋，炭烤龍蝦卷、松露漢堡配陽光大露台極有法國度假感。",
+        "commentEn": "Stylish forest chalet mid-way down Princesse famous for wood-fired dishes and sun-drenched terrace."
       }
     },
     {
@@ -117,7 +177,17 @@
         "kind": "cafe",
         "area": "Saint-Gervais · Bettex",
         "noteZh": "Bettex 中轉樞紐陽光咖啡輕食站，滑完 Mont Joly 落嚟飲杯熱朱古力食可麗餅剛剛好。",
-        "noteEn": "Convenient sunny café stop at Bettex hub for crêpes, espresso, and vin chaud."
+        "noteEn": "Convenient sunny café stop at Bettex hub for crêpes, espresso, and vin chaud.",
+        "category": "cafe",
+        "zone": "Saint-Gervais · Bettex",
+        "locationZh": "Saint-Gervais · Bettex",
+        "locationEn": "Saint-Gervais · Bettex",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "冰屋景觀芝士火鍋 · 法式薄餅 (Crêpe) · 熱朱古力",
+        "mustEatEn": "Scenic Fondue · French Crêpes · Hot Chocolate",
+        "commentZh": "Bettex 中轉樞紐陽光咖啡輕食站，滑完 Mont Joly 落嚟飲杯熱朱古力食可麗餅剛剛好。",
+        "commentEn": "Convenient sunny café stop at Bettex hub for crêpes, espresso, and vin chaud."
       }
     },
     {
@@ -134,7 +204,17 @@
         "kind": "restaurant",
         "area": "Saint-Nicolas de Véroce",
         "noteZh": "Saint-Nicolas 古村秘境家庭小館，價錢比梅傑夫核心區平一半，正對白朗峰嘆地道法式燉菜。",
-        "noteEn": "Charming family-run chalet in quiet Saint-Nicolas de Véroce with Mont-Blanc views and great value."
+        "noteEn": "Charming family-run chalet in quiet Saint-Nicolas de Véroce with Mont-Blanc views and great value.",
+        "category": "restaurant",
+        "zone": "Saint-Nicolas de Véroce",
+        "locationZh": "Saint-Nicolas de Véroce",
+        "locationEn": "Saint-Nicolas de Véroce",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "阿爾卑斯農莊烤雞 · 薩瓦芝士焗薯 · 藍莓撻",
+        "mustEatEn": "Farmhouse Roast Chicken · Tartiflette · Blueberry Tart",
+        "commentZh": "Saint-Nicolas 古村秘境家庭小館，價錢比梅傑夫核心區平一半，正對白朗峰嘆地道法式燉菜。",
+        "commentEn": "Charming family-run chalet in quiet Saint-Nicolas de Véroce with Mont-Blanc views and great value."
       }
     },
     {
@@ -151,7 +231,17 @@
         "kind": "cafe",
         "area": "Jaillet · Combloux",
         "noteZh": "Jaillet 山脊朝南陽光木屋，景觀開揚人流比 Mont d'Arbois 少，飲熱紅酒配薩瓦芝士餅極正。",
-        "noteEn": "Sunny ridge-top chalet on the quieter Jaillet side — ideal for vin chaud and Savoyard tarts."
+        "noteEn": "Sunny ridge-top chalet on the quieter Jaillet side — ideal for vin chaud and Savoyard tarts.",
+        "category": "cafe",
+        "zone": "Jaillet · Combloux",
+        "locationZh": "Jaillet · Combloux",
+        "locationEn": "Jaillet · Combloux",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "白朗峰全景芝士火鍋 · 炭烤香腸配薯蓉 · 焦糖蘋果批",
+        "mustEatEn": "Mont Blanc View Fondue · Alpine Sausage · Tarte Tatin",
+        "commentZh": "Jaillet 山脊朝南陽光木屋，景觀開揚人流比 Mont d'Arbois 少，飲熱紅酒配薩瓦芝士餅極正。",
+        "commentEn": "Sunny ridge-top chalet on the quieter Jaillet side — ideal for vin chaud and Savoyard tarts."
       }
     },
     {
@@ -168,7 +258,17 @@
         "kind": "restaurant",
         "area": "La Giettaz",
         "noteZh": "Portes du Mont-Blanc 最西面 Tête du Torraz 山脊木屋，360° 俯瞰 Aravis 與白朗峰，遠離人群。",
-        "noteEn": "Panoramic ridge chalet atop Tête du Torraz overlooking Aravis & Mont-Blanc far from the crowds."
+        "noteEn": "Panoramic ridge chalet atop Tête du Torraz overlooking Aravis & Mont-Blanc far from the crowds.",
+        "category": "restaurant",
+        "zone": "La Giettaz",
+        "locationZh": "La Giettaz",
+        "locationEn": "La Giettaz",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "傳統炭烤芝士 (Raclette) · 蕎麥芝士意粉 (Croziflette) · 熱紅酒",
+        "mustEatEn": "Traditional Raclette · Croziflette · Vin Chaud",
+        "commentZh": "Portes du Mont-Blanc 最西面 Tête du Torraz 山脊木屋，360° 俯瞰 Aravis 與白朗峰，遠離人群。",
+        "commentEn": "Panoramic ridge chalet atop Tête du Torraz overlooking Aravis & Mont-Blanc far from the crowds."
       }
     }
   ]

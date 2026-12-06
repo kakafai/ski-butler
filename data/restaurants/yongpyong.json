@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6719,
+          37.6119
+        ]
+      },
+      "properties": {
+        "name": "Dragon Peak 山頂木屋餐廳 (발왕산 드래곤피크 1,458m)",
+        "category": "restaurant",
+        "zone": "發旺山山頂 · 1,458m",
+        "locationZh": "Rainbow Gondola 山頂站（發旺山天空步道旁）",
+        "locationEn": "Rainbow Gondola Summit (by Balwangsan Skywalk)",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "seats": 240,
+        "mustEatZh": "韓式吉列豬扒飯 (돈까스) · 辛辣海鮮烏冬 · 發旺山黑豆咖啡 · 魚糕湯",
+        "mustEatEn": "Korean Donkatsu · Spicy Seafood Udon · Balwangsan Coffee · Hot Eomuk Fish Cake Soup",
+        "commentZh": "韓國最高海拔雪場山頂歐式木屋（《鬼怪》取景地旁），滑 5.6km Rainbow Paradise 前必入嚟飲碗熱魚糕湯兼望雲海。",
+        "commentEn": "Iconic 1,458m European-style chalet beside the Balwangsan Skywalk—classic warm-up stop before Rainbow Paradise."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6815,
+          37.6442
+        ]
+      },
+      "properties": {
+        "name": "Dragon Plaza 美食廣場 (드래곤프라자 푸드코트)",
+        "category": "restaurant",
+        "zone": "主基地 · Base",
+        "locationZh": "Dragon Plaza 2F（Red / Yellow / Gondola 山腳）",
+        "locationEn": "Dragon Plaza 2F (Main Base Hub)",
+        "hours": "08:30–21:00",
+        "hoursEn": "08:30–21:00",
+        "seats": 600,
+        "mustEatZh": "韓式泡菜豬肉鍋 · 辣炒年糕與炸雞 · 石鍋牛肉拌飯 · 牛骨雪濃湯",
+        "mustEatEn": "Kimchi Pork Jjigae · Tteokbokki & Korean Fried Chicken · Stone-Pot Bibimbap · Seolleongtang",
+        "commentZh": "龍平主雪具大樓 2 樓，落板即食地道平昌韓式熱湯鍋同韓式炸雞，夜場滑行中段醫肚最方便。",
+        "commentEn": "Main slope-side food court serving piping hot Korean stews, bibimbap, and fried chicken right into night skiing."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6808,
+          37.6445
+        ]
+      },
+      "properties": {
+        "name": "The Chalet & Holly's Coffee (山腳咖啡露台)",
+        "category": "cafe",
+        "zone": "Dragon Plaza · Café",
+        "locationZh": "Dragon Plaza 1F 雪道出口旁",
+        "locationEn": "Dragon Plaza 1F Slope Terrace",
+        "hours": "08:00–21:30",
+        "hoursEn": "08:00–21:30",
+        "seats": 90,
+        "mustEatZh": "韓式香草拿鐵 · 熱朱古力棉花糖 · 焦糖牛角包窩夫 (Croffle)",
+        "mustEatEn": "Vanilla Delight Latte · Marshmallow Hot Chocolate · Caramel Croffle",
+        "commentZh": "正對 Mega Green 同 Red 雪道終點，飲杯香草拿鐵配熱辣辣牛角包窩夫睇人滑行超正。",
+        "commentEn": "Slope-front café overlooking the Red & Mega Green finish area—famous for sweet vanilla lattes and warm croffles."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          128.6824,
+          37.6448
+        ]
+      },
+      "properties": {
+        "name": "Dragon Valley Hotel 韓牛燒肉與酒吧 (The Chalet Pub)",
+        "category": "bar",
+        "zone": "Dragon Valley · Après",
+        "locationZh": "Dragon Valley Hotel 1F（步行 2 分鐘）",
+        "locationEn": "Dragon Valley Hotel 1F (2 min walk)",
+        "hours": "11:30–22:30",
+        "hoursEn": "11:30–22:30",
+        "seats": 150,
+        "mustEatZh": "平昌炭烤韓牛 · 韓式炸雞配生啤 (Chimaek) · 烤五花肉",
+        "mustEatEn": "Pyeongchang Hanwoo BBQ · Korean Fried Chicken & Draft Beer (Chimaek) · Samgyeopsal",
+        "commentZh": "滑完一日必食平昌最出名嘅炭烤韓牛或者炸雞配生啤，就喺主酒店旁邊超方便。",
+        "commentEn": "Classic Korean après-ski right beside the base slopes—Pyeongchang Hanwoo beef BBQ and crisp chimaek."
+      }
+    }
+  ]
+}

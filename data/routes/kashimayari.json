@@ -1,0 +1,87 @@
+{
+  "resortId": "kashimayari",
+  "routes": [
+    {
+      "id": "kashimayari-pokemon-family",
+      "category": "scenic",
+      "badgeZh": "⚡ 比卡超主題親子必玩",
+      "badgeEn": "⚡ Pokémon Snow Adventure",
+      "level": "green",
+      "levelZh": "親子／初學 · Central Plaza 1130 門口",
+      "levelEn": "Family & Kids · Central Plaza 1130",
+      "nameZh": "⚡ 比卡超 Pokémon Snow Adventure ＋ 黒沢超闊新手緩坡",
+      "nameEn": "⚡ Pokémon Snow Adventure & Kurosawa Family Slope",
+      "liftZh": "Central Plaza 1130 魔毯 ＋ 第 2 / 第 7 吊椅",
+      "liftEn": "Central Plaza 1130 Carpet + Lift #2 / #7",
+      "highlightZh": "鹿島槍最大亮點！全日本唯一官方比卡超主題雪樂園，玩完 150m 巨型雪胎同影完比卡超打卡相，即刻喺隔離超闊平坦嘅黒沢ゲレンデ同丸山坡練習新手轉彎！",
+      "highlightEn": "Japan's only official Pokémon Snow Adventure park! Pair Pikachu tubing & photo spots with ultra-gentle Kurosawa & Maruyama beginner runs right next door.",
+      "returnZh": "直返 Central Plaza 1130 食黑部水壩咖喱同浸展望溫泉。",
+      "returnEn": "Steps from Central Plaza 1130 dining and panoramic bath.",
+      "pisteMatch": [
+        "黒沢ゲレンデ",
+        "丸山ゲレンデコース",
+        "丸山バイパスAコース"
+      ],
+      "focusCoords": [
+        137.826,
+        36.5973
+      ]
+    },
+    {
+      "id": "kashimayari-ippon-buna",
+      "category": "scenic",
+      "badgeZh": "🏞 5km 青木湖／中綱湖全景",
+      "badgeEn": "🏞 5km Lake Panorama Run",
+      "level": "red",
+      "levelZh": "初中級 · 1,550m → 830m · 全長 5km",
+      "levelEn": "Easy–Int · 5km Lake Descent",
+      "nameZh": "湖景 5km 招牌長滑 · 一本ブナダウンヒル → レイクビュー → 中綱",
+      "nameEn": "5km Lake View Run · Ippon-Buna → Lakeview → Nakatsuna",
+      "liftZh": "第 1 クワッド → 第 5 ペア → 一氣直落第 6 山腳",
+      "liftEn": "Lift #1 Quad → #5 Pair → down to #6 Base",
+      "highlightZh": "鹿島槍最經典湖景長道！由高海拔一路望住仁科三湖（中綱湖・木崎湖）滑足 5 公里落山腳，視野極之治癒。",
+      "highlightEn": "Kashimayari's signature 5km descent overlooking frozen Lake Nakatsuna and the Nishina Three Lakes.",
+      "returnZh": "搭第 6 クワッド（中綱高速四人吊椅）直返中央廣場。",
+      "returnEn": "Ride #6 Quad straight back up to Central Plaza.",
+      "pisteMatch": [
+        "一本ブナダウンヒルコース",
+        "レイクビュー",
+        "レイクダウン",
+        "鹿島槍林道コース"
+      ],
+      "focusCoords": [
+        137.832,
+        36.596
+      ]
+    },
+    {
+      "id": "kashimayari-course5-alps",
+      "category": "scenic",
+      "badgeZh": "🏔 北阿爾卑斯近距絕景",
+      "badgeEn": "🏔 Northern Alps Ridge View",
+      "level": "red",
+      "levelZh": "中高級 · 遠見尾根全景",
+      "levelEn": "Int–Adv · Grand View Bowl",
+      "nameZh": "北阿爾卑斯全景刷趟線 · コース 5-A/B/C → 遠見グランドビュー",
+      "nameEn": "Alps Panorama Laps · Course 5-A/B/C → Grand View",
+      "liftZh": "第 5 ペアリフト / 第 1 クワッド",
+      "liftEn": "Lift #5 Pair / Lift #1 Quad",
+      "highlightZh": "近距離直望海拔 2,889m 嘅鹿島槍ヶ岳同五龍岳雙峰！雪道寬闊兼坡度爽快，人少雪靚，中級以上玩家必刷。",
+      "highlightEn": "Up-close views of towering Mt. Kashimayari (2,889m) on uncrowded, sweeping upper-mountain groomers.",
+      "returnZh": "直落 Central Plaza 1130。",
+      "returnEn": "Returns directly to Central Plaza 1130.",
+      "pisteMatch": [
+        "コース5-A",
+        "コース5-B",
+        "コース5-C",
+        "遠見グランドビューA",
+        "遠見グランドビューB",
+        "遠見グランドビューC"
+      ],
+      "focusCoords": [
+        137.823,
+        36.595
+      ]
+    }
+  ]
+}

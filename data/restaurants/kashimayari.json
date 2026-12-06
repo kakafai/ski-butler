@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.8253,
+          36.5976
+        ]
+      },
+      "properties": {
+        "name": "⚡ Pokémon Snow Adventure 比卡超親子雪樂園",
+        "category": "pokemon",
+        "zone": "⚡ 比卡超專區 · 1,130m",
+        "locationZh": "Central Plaza 1130 正門雪道旁（比卡超主題入口）",
+        "locationEn": "Right outside Central Plaza 1130 (Pikachu Snow Park)",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 60,
+        "mustEatZh": "⚡ 比卡超打卡巨型雪雕 · 150m 巨型雪胎滑道 · 寶可夢限定周邊與熱可可",
+        "mustEatEn": "⚡ Giant Pikachu Photo Spots · 150m Snow Tubing · Pokémon Merch & Hot Cocoa",
+        "commentZh": "全日本唯一官方 Pokémon 主題雪樂園！滿場比卡超同寶可夢裝飾，設 6 條巨型雪胎滑道、魔毯初學雪坡同限定周邊商店（入場需另購雪樂園門票）。",
+        "commentEn": "Japan's one-and-only official Pokémon snow park! Features Pikachu photo zones, 6 giant tubing lanes, beginner magic carpet, and exclusive merch (separate snow-play ticket)."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.8249,
+          36.5971
+        ]
+      },
+      "properties": {
+        "name": "Central Plaza 1130 餐廳「Alps」(セントラルプラザ 1130)",
+        "category": "restaurant",
+        "zone": "中央廣場 · 1,130m",
+        "locationZh": "Central Plaza 1130 主大樓 2F（第 1／2／5 吊椅正對面）",
+        "locationEn": "Central Plaza 1130 Main Lodge 2F",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 500,
+        "mustEatZh": "大町黑部水壩咖喱飯 (黒部ダムカレー) · 信州味噌拉麵 · 兒童比卡超餐具套餐 · 炸雞塊",
+        "mustEatEn": "Kurobe Dam Curry · Shinshu Miso Ramen · Kids Set · Crispy Karaage",
+        "commentZh": "鹿島槍最大主餐廳！必試大町市名物「黑部水壩造型咖喱飯」，座位超多兼有親子休息區同觀景大窗。",
+        "commentEn": "Kashimayari's spacious 500-seat main hall—famous for Omachi's iconic Kurobe Dam Curry and family-friendly seating."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.8245,
+          36.5968
+        ]
+      },
+      "properties": {
+        "name": "Red Cedar Café & 1130 麵包咖啡吧",
+        "category": "cafe",
+        "zone": "中央廣場 · Café",
+        "locationZh": "Central Plaza 1130 1F（雪道出口旁）",
+        "locationEn": "Central Plaza 1130 1F Slope Exit",
+        "hours": "08:30–16:30",
+        "hoursEn": "08:30–16:30",
+        "seats": 70,
+        "mustEatZh": "即焗可麗餅 (Crepe) · 信州蘋果批 · 現磨拿鐵 · 熱朱古力",
+        "mustEatEn": "Fresh Crepes · Shinshu Apple Pie · Barista Latte · Hot Chocolate",
+        "commentZh": "陪小朋友玩完比卡超雪樂園即刻入嚟嘆杯熱朱古力同即整可麗餅，暖氣夠足又舒服。",
+        "commentEn": "Cozy slope-side café ideal for warm crepes and hot chocolate after playing at Pokémon Snow Adventure."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.83826,
+          36.59453
+        ]
+      },
+      "properties": {
+        "name": "中綱山腳 CAMP1 餐廳 & ハイランドスパ展望大浴場",
+        "category": "restaurant",
+        "zone": "中綱 Nakatsuna · Base",
+        "locationZh": "第 6 クワッド山腳（中綱湖旁）",
+        "locationEn": "Lift #6 Quad Base (by Lake Nakatsuna)",
+        "hours": "09:00–16:30",
+        "hoursEn": "09:00–16:30",
+        "seats": 150,
+        "mustEatZh": "信州豚薑燒定食 · 熱烏冬 · 滑後展望大浴場浸溫泉",
+        "mustEatEn": "Shinshu Ginger Pork Set · Hot Udon · Post-Ski Panoramic Bath",
+        "commentZh": "中綱湖山腳入口基地，人流比中央廣場更少；滑完 5km 一本ブナ長道落嚟食飯或返 1130 浸展望溫泉都超方便。",
+        "commentEn": "Quieter lakeside base entrance at the bottom of the 5km Ippon-Buna descent."
+      }
+    }
+  ]
+}

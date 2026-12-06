@@ -22,7 +22,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z34`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z35`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -44,11 +44,12 @@
       const c = cat || 'restaurant';
       if (f === 'all') return true;
       if (f === 'bar') return c === 'bar' || c === 'cafe-bar';
-      if (f === 'cafe') return c === 'cafe' || c === 'cafe-bar';
+      if (f === 'cafe') return c === 'cafe' || c === 'cafe-bar' || c === 'pokemon';
       return c === f;
     }
 
     function restCategoryIcon(cat) {
+      if (cat === 'pokemon') return '⚡';
       if (cat === 'cafe') return '☕';
       if (cat === 'bar' || cat === 'cafe-bar') return '🍺';
       return '🍴';

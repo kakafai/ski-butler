@@ -1,0 +1,101 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6137,
+          43.4171
+        ]
+      },
+      "properties": {
+        "name": "滑雪綜合服務中心美食廣場 (Base Lodge Food Court)",
+        "category": "restaurant",
+        "zone": "主基地 · Base",
+        "locationZh": "北大湖滑雪服務中心 2F（大 G 索／E 索山腳）",
+        "locationEn": "Beidahu Ski Center 2F (Big G & E Gondola Base)",
+        "hours": "08:30–17:30",
+        "hoursEn": "08:30–17:30",
+        "seats": 800,
+        "mustEatZh": "東北鐵鍋燉大鵝 · 延吉冷麵與石鍋拌飯 · 吉林鍋包肉 · 酸菜白肉鍋",
+        "mustEatEn": "Dongbei Iron-Pot Stew · Yanji Bibimbap · Sweet & Sour Pork (Guobaorou) · Pork & Sauerkraut Pot",
+        "commentZh": "全中國最大規模雪場美食廣場之一，地道吉林菜、川湘菜、漢堡日料應有盡有，出餐極快。",
+        "commentEn": "Massive ski-in base food hall featuring authentic Jilin comfort food, Korean-Chinese bibimbap, and fast service."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6052,
+          43.3995
+        ]
+      },
+      "properties": {
+        "name": "南樓山頂霧凇木屋咖啡 (Summit Rime Café)",
+        "category": "cafe",
+        "zone": "南樓山頂 · 1,408m",
+        "locationZh": "大 G 索／G 索山頂站旁",
+        "locationEn": "Big G Gondola Summit Station (1,408m)",
+        "hours": "09:30–15:30",
+        "hoursEn": "09:30–15:30",
+        "seats": 90,
+        "mustEatZh": "熱拿鐵 · 焦糖瑪奇朵 · 熱紅酒 · 烤香腸熱狗",
+        "mustEatEn": "Hot Latte · Caramel Macchiato · Mulled Wine · Grilled Sausage Hot Dog",
+        "commentZh": "北大湖必打卡山頂木屋！出門就係滿山東北霧凇奇景，滑完青雲／閃電道前飲杯熱咖啡一流。",
+        "commentEn": "Iconic mountaintop hut surrounded by famous Jilin rime-frosted trees—perfect mid-run coffee break."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6143,
+          43.4174
+        ]
+      },
+      "properties": {
+        "name": "星巴克 & 商業街咖啡館 (Beidahu Village Café)",
+        "category": "cafe",
+        "zone": "小鎮商業街 · Café",
+        "locationZh": "北美時光／山地小鎮商業街（雪具大廳對面）",
+        "locationEn": "Beidahu Village Street (opposite Ski Center)",
+        "hours": "08:00–21:00",
+        "hoursEn": "08:00–21:00",
+        "seats": 70,
+        "mustEatZh": "燕麥拿鐵 · 手沖單品咖啡 · 藍莓芝士蛋糕",
+        "mustEatEn": "Oat Milk Latte · Pour-Over Coffee · Blueberry Cheesecake",
+        "commentZh": "早場開門前集合買咖啡熱點，下午收板後坐喺度睇雪山日落超寫意。",
+        "commentEn": "Go-to morning meetup coffee shop before first chair and cozy post-ski hangout."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          126.6128,
+          43.4176
+        ]
+      },
+      "properties": {
+        "name": "山湖居東北燒烤與精釀吧 (Dongbei BBQ & Craft Bar)",
+        "category": "bar",
+        "zone": "小鎮商業街 · Après",
+        "locationZh": "北大湖小鎮商業街 1F",
+        "locationEn": "Beidahu Resort Village 1F",
+        "hours": "11:30–22:30",
+        "hoursEn": "11:30–22:30",
+        "seats": 120,
+        "mustEatZh": "吉林現烤牛羊肉串 · 烤冷麵 · 精釀白啤 · 人參雞湯",
+        "mustEatEn": "Jilin Charcoal Skewers · Grilled Cold Noodles · Craft Wheat Beer · Ginseng Chicken Soup",
+        "commentZh": "滑完夜場最正嘅宵夜據點，炭火烤串配冰凍精釀啤酒，氣氛超熱鬧。",
+        "commentEn": "Top post-night-ski hangout for sizzling Dongbei charcoal skewers and cold craft beer."
+      }
+    }
+  ]
+}

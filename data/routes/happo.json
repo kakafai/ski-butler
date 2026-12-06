@@ -1,0 +1,249 @@
+{
+  "resortId": "happo",
+  "routes": [
+    {
+      "id": "happo-riesen-slalom",
+      "category": "scenic",
+      "badgeZh": "🏆 八方鎮山之寶 3km",
+      "badgeEn": "🏆 Iconic 3km Riesen Slalom",
+      "level": "red",
+      "levelZh": "中高級 · 全長 3km · 落差 800m",
+      "levelEn": "Int–Adv · 3km · 800m Vertical",
+      "nameZh": "八方經典巨型迴轉高速道 · リーゼンスラローム (Riesen Slalom)",
+      "nameEn": "Riesen Slalom · Iconic 3km High-Speed Cruiser",
+      "liftZh": "八方吊廂 Adam → 兎平 → リーゼン直落名木山",
+      "liftEn": "Adam Gondola → Usagidaira → Riesen to Nakiyama",
+      "highlightZh": "白馬八方尾根最具代表性嘅 3 公里超闊高速壓雪道！一早壓雪剛開門衝第一轉走刃爽到震，直望白馬村全景。",
+      "highlightEn": "Happo-One's signature 3km wide-open high-speed groomer—unbeatable first-chair corduroy with valley panoramas.",
+      "returnZh": "直落名木山山腳站，搭名木山第 3 或八方吊廂返上山。",
+      "returnEn": "Finishes at Nakiyama base; ride Nakiyama #3 or Adam Gondola back up.",
+      "pisteMatch": [
+        "リーゼンスラロームコース",
+        "兎平ゲレンデ",
+        "名木山ゲレンデ"
+      ],
+      "focusCoords": [
+        137.824,
+        36.697
+      ]
+    },
+    {
+      "id": "happo-olympic-downhill",
+      "category": "scenic",
+      "badgeZh": "🏅 1998 長野冬奧賽道",
+      "badgeEn": "🏅 1998 Olympic Downhill",
+      "level": "black",
+      "levelZh": "高級 · 冬奧男女滑降正賽道",
+      "levelEn": "Advanced · Olympic Downhill",
+      "nameZh": "1998 冬奧滑降正賽道 · オリンピックコース I & II → 国際",
+      "nameEn": "1998 Olympic Course I & II → Kokusai",
+      "liftZh": "Alpen Quad / 国際第 3 吊椅",
+      "liftEn": "Alpen Quad / Kokusai #3",
+      "highlightZh": "親身滑上 1998 年長野冬奧高山滑雪正式賽道！連續高速急坡與大彎，考驗控速同刻滑功力。",
+      "highlightEn": "Ski the official 1998 Nagano Winter Olympics alpine downhill track—steep, fast, and exhilarating.",
+      "returnZh": "直落国際第 1 吊椅山腳。",
+      "returnEn": "Finishes at Kokusai #1 base lift.",
+      "pisteMatch": [
+        "オリンピックコースI",
+        "オリンピックコースII",
+        "国際下部"
+      ],
+      "focusCoords": [
+        137.826,
+        36.703
+      ]
+    },
+    {
+      "id": "happo-skyline-sakka",
+      "category": "scenic",
+      "badgeZh": "🏔 8km 全場最長景觀線",
+      "badgeEn": "🏔 8km Longest Scenic Run",
+      "level": "red",
+      "levelZh": "初中級 · 1,830m → 760m · 全長 8km",
+      "levelEn": "Easy–Int · 8km Top-to-Bottom",
+      "nameZh": "山頂直落咲花 8km 大縱走 · リーゼングラート → 黒菱 → スカイライン → 咲花",
+      "nameEn": "8km Summit-to-Sakka · Grat → Kurobishi → Skyline → Sakka",
+      "liftZh": "Adam Gondola → Alpen Quad → Grat Quad 直上 1,830m",
+      "liftEn": "Adam → Alpen → Grat Quad (1,830m)",
+      "highlightZh": "由 1,830m 山頂一路望住北阿爾卑斯白馬三山，經黒菱、Skyline 景觀道一路順滑到北尾根足湯同咲花寬坡，全場最長 8 公里！",
+      "highlightEn": "Happo's longest 8km top-to-bottom journey from 1,830m past Kurobishi, Skyline, and Kitaone footbath down to Sakka.",
+      "returnZh": "直落咲花山腳，搭咲花北尾根クワッド上山。",
+      "returnEn": "Finishes at Sakka base; ride Kitaone Quad back up.",
+      "pisteMatch": [
+        "リーゼングラートコース",
+        "黒菱ゲレンデ",
+        "スカイラインコース",
+        "北尾根コース",
+        "咲花ゲレンデ南",
+        "咲花ゲレンデ北"
+      ],
+      "focusCoords": [
+        137.815,
+        36.705
+      ]
+    },
+    {
+      "id": "happo-urakuro",
+      "category": "offpiste",
+      "badgeZh": "❄ 官方非壓雪粉雪碗",
+      "badgeEn": "❄ Official Ungroomed Powder",
+      "level": "double_black",
+      "levelZh": "上級 · 黒菱北側非壓雪深粉",
+      "levelEn": "Expert · Kurobishi North Powder",
+      "nameZh": "裏黒（Urakuro）官方非壓雪粉雪區",
+      "nameEn": "Urakuro Official Off-Piste Powder Bowl",
+      "liftZh": "黒菱第 2 / 第 3 クワッド",
+      "liftEn": "Kurobishi #2 / #3 Quad",
+      "highlightZh": "八方最著名場內深粉聖地！朝向北面儲雪力極強，大雪日朝早衝入去腰深乾粉超震撼（部分陡坡多自然雪包）。",
+      "highlightEn": "Happo's legendary north-facing ungroomed powder bowl holding deep dry snow on storm mornings.",
+      "returnZh": "滑出接返黒菱林道／Skyline 吊椅。",
+      "returnEn": "Exits onto Kurobishi Rindo & Skyline lift.",
+      "gateId": "happo-urakuro-zone",
+      "focusCoords": [
+        137.8075,
+        36.7005
+      ],
+      "pisteMatch": [
+        "裏黒",
+        "Urakuro"
+      ]
+    },
+    {
+      "id": "happo-bc-gate",
+      "category": "offpiste",
+      "badgeZh": "⚠ 山頂 BC Gate · 1,830m",
+      "badgeEn": "⚠ Summit BC Gate · 1,830m",
+      "level": "double_black",
+      "levelZh": "專家 · 須提交登山屆＋雪崩三寶",
+      "levelEn": "Expert · Beacon/Shovel/Probe Required",
+      "nameZh": "八方尾根山頂 BC Gate（Grat Quad 1,830m · 八方池方向）",
+      "nameEn": "Happo-One Summit BC Gate (Grat Quad 1,830m)",
+      "liftZh": "Grat Quad 山頂站（八方池山莊旁）",
+      "liftEn": "Top of Grat Quad (by Happo-ike Sanso)",
+      "highlightZh": "通往八方尾根經典高山野雪線（Garagara 澤／押出澤）嘅官方登山口！出發前必須於山腳或八方池山莊提交登山屆並帶齊雪崩裝備。",
+      "highlightEn": "Official backcountry trailhead above Grat Quad (1,830m) accessing Garagara & Oshidashi bowls—climbing permit & avalanche gear mandatory.",
+      "returnZh": "由北側澤谷滑返二股／咲花方向（務必跟隨嚮導）。",
+      "returnEn": "Long valley exit toward Futamata/Sakka—hire a certified local guide.",
+      "gateId": "happo-summit-gate",
+      "focusCoords": [
+        137.79927,
+        36.69697
+      ]
+    }
+  ],
+  "gates": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            137.8075,
+            36.7005
+          ]
+        },
+        "properties": {
+          "id": "happo-urakuro-zone",
+          "kind": "tree",
+          "code": "URAKURO",
+          "nameZh": "裏黒（Urakuro）非壓雪粉雪區",
+          "nameEn": "Urakuro Ungroomed Powder Zone",
+          "noteZh": "黒菱第 3 吊椅北側官方非壓雪區，落雪日粉雪極深，出谷接 Skyline / 黒菱林道。",
+          "noteEn": "Official ungroomed north bowl off Kurobishi #3; exits to Skyline / Kurobishi Rindo.",
+          "zonePoly": [
+            [
+              137.805,
+              36.699
+            ],
+            [
+              137.8095,
+              36.6992
+            ],
+            [
+              137.8115,
+              36.7025
+            ],
+            [
+              137.8065,
+              36.7028
+            ],
+            [
+              137.805,
+              36.699
+            ]
+          ],
+          "returnPath": [
+            [
+              137.8075,
+              36.7005
+            ],
+            [
+              137.809,
+              36.7012
+            ],
+            [
+              137.8105,
+              36.7011
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            137.79927,
+            36.69697
+          ]
+        },
+        "properties": {
+          "id": "happo-summit-gate",
+          "kind": "gate",
+          "code": "BC",
+          "nameZh": "八方尾根山頂 BC Gate（1,830m）",
+          "nameEn": "Happo-One Summit BC Gate (1,830m)",
+          "noteZh": "須於 Adam 山腳或八方池山莊提交登山屆並攜帶雪崩三寶，嚴禁單獨進入。",
+          "noteEn": "Climbing registration and avalanche transceiver/shovel/probe mandatory.",
+          "zonePoly": [
+            [
+              137.7945,
+              36.696
+            ],
+            [
+              137.7998,
+              36.6965
+            ],
+            [
+              137.801,
+              36.7015
+            ],
+            [
+              137.7955,
+              36.701
+            ],
+            [
+              137.7945,
+              36.696
+            ]
+          ],
+          "returnPath": [
+            [
+              137.79927,
+              36.69697
+            ],
+            [
+              137.7985,
+              36.699
+            ],
+            [
+              137.8005,
+              36.7008
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

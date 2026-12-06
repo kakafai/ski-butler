@@ -1310,26 +1310,6 @@
                 paint: { 'text-color': '#f5d0fe', 'text-halo-color': '#581c87', 'text-halo-width': 2.0 }
               },
               {
-                id: 'sector-labels',
-                type: 'symbol',
-                source: 'ski-sectors',
-                minzoom: 10.2,
-                layout: {
-                  'text-field': ['get', 'label'],
-                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 11.5, 13.0, 13.5, 14.5, 12.0],
-                  'text-font': ['Open Sans Semibold'],
-                  'text-padding': 6,
-                  'text-allow-overlap': true,
-                  'text-optional': true
-                },
-                paint: {
-                  'text-color': '#fef08a',
-                  'text-halo-color': '#0f172a',
-                  'text-halo-width': 2.8,
-                  'text-opacity': ['interpolate', ['linear'], ['zoom'], 13.5, 0.96, 14.5, 0.22]
-                }
-              },
-              {
                 id: 'focus-pin-glow',
                 type: 'circle',
                 source: 'ski-focus-pin',
@@ -1347,7 +1327,7 @@
                 type: 'symbol',
                 source: 'ski-restaurants',
                 layout: {
-                  'icon-image': ['match', ['get', 'category'], 'cafe', 'cafe-icon', 'bar', 'bar-icon', 'cafe-bar', 'bar-icon', 'rest-icon'],
+                  'icon-image': ['match', ['coalesce', ['get', 'category'], ['get', 'kind'], 'restaurant'], 'pokemon', 'pikachu-icon', 'cafe', 'cafe-icon', 'bar', 'bar-icon', 'cafe-bar', 'bar-icon', 'rest-icon'],
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.44, 13.5, 0.62, 15.5, 0.80],
                   'icon-allow-overlap': true,
                   'icon-ignore-placement': true
@@ -1384,6 +1364,29 @@
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.50, 13.5, 0.68, 15.5, 0.85],
                   'icon-allow-overlap': true,
                   'icon-ignore-placement': true
+                }
+              },
+              {
+                id: 'sector-labels',
+                type: 'symbol',
+                source: 'ski-sectors',
+                minzoom: 10.2,
+                layout: {
+                  'icon-image': 'sector-pill',
+                  'icon-text-fit': 'both',
+                  'icon-text-fit-padding': [3, 8, 3, 8],
+                  'icon-allow-overlap': true,
+                  'text-field': ['get', 'label'],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 10.5, 13.0, 11.8, 14.5, 10.5],
+                  'text-font': ['Open Sans Semibold'],
+                  'text-offset': [0, -1.55],
+                  'text-padding': 6,
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#f8fafc',
+                  'text-opacity': ['interpolate', ['linear'], ['zoom'], 13.7, 0.96, 14.7, 0.0],
+                  'icon-opacity': ['interpolate', ['linear'], ['zoom'], 13.7, 0.94, 14.7, 0.0]
                 }
               },
               {
@@ -1529,6 +1532,37 @@
           pisteMapInstance.addImage('lift-arrow-open', mkLineArrow('#ffffff', '#9a3412'), { pixelRatio: 2 });
           pisteMapInstance.addImage('lift-arrow-standby', mkLineArrow('#ffffff', '#14532d'), { pixelRatio: 2 });
           pisteMapInstance.addImage('lift-arrow-closed', mkLineArrow('#cbd5e1', '#0f172a'), { pixelRatio: 2 });
+          const spC = document.createElement('canvas'); spC.width = 48; spC.height = 36;
+          const spX = spC.getContext('2d');
+          spX.beginPath(); spX.roundRect(2, 2, 44, 32, 16);
+          spX.fillStyle = 'rgba(15, 23, 42, 0.86)'; spX.fill();
+          spX.lineWidth = 2; spX.strokeStyle = 'rgba(94, 234, 212, 0.58)'; spX.stroke();
+          pisteMapInstance.addImage('sector-pill', spX.getImageData(0, 0, 48, 36), {
+            pixelRatio: 2, stretchX: [[18, 30]], stretchY: [[14, 22]], content: [14, 8, 34, 28]
+          });
+          pisteMapInstance.addImage('pikachu-icon', mkBadge('#facc15', ctx => {
+            // Pointy Pikachu ears with black tips
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(15, 22); ctx.lineTo(10, 7); ctx.lineTo(24, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(41, 22); ctx.lineTo(46, 7); ctx.lineTo(32, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#18181b';
+            ctx.beginPath(); ctx.moveTo(10, 7); ctx.lineTo(15, 11); ctx.lineTo(12, 14); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(46, 7); ctx.lineTo(41, 11); ctx.lineTo(44, 14); ctx.closePath(); ctx.fill();
+            // Round yellow face
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.arc(28, 31, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // Eyes
+            ctx.fillStyle = '#18181b';
+            ctx.beginPath(); ctx.arc(22.5, 29, 2.5, 0, Math.PI * 2); ctx.arc(33.5, 29, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(21.8, 28.2, 0.9, 0, Math.PI * 2); ctx.arc(32.8, 28.2, 0.9, 0, Math.PI * 2); ctx.fill();
+            // Red cheeks
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath(); ctx.arc(17.5, 34, 3.1, 0, Math.PI * 2); ctx.arc(38.5, 34, 3.1, 0, Math.PI * 2); ctx.fill();
+            // Cute w-smile
+            ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.8; ctx.beginPath();
+            ctx.moveTo(24, 35.5); ctx.quadraticCurveTo(26, 38, 28, 35.8); ctx.quadraticCurveTo(30, 38, 32, 35.5); ctx.stroke();
+          }));
           pisteMapReady = true;
           pisteMapInstance.on('sourcedata', e => {
             if (e.sourceId === 'openfreemap' && e.isSourceLoaded) scheduleBuildingSync(120);

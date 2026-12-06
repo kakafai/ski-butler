@@ -15,7 +15,17 @@
         "kind": "restaurant",
         "area": "Brévent",
         "noteZh": "Brévent 山頂 2,525m 觀景台餐廳，露台零遮擋直望白朗峰正臉，必試薩瓦芝士鍋同熱朱古力。",
-        "noteEn": "Summit terrace at 2,525m facing Mont-Blanc head-on — iconic spot for Savoyard fondue and hot chocolate."
+        "noteEn": "Summit terrace at 2,525m facing Mont-Blanc head-on — iconic spot for Savoyard fondue and hot chocolate.",
+        "category": "restaurant",
+        "zone": "Brévent",
+        "locationZh": "Brévent",
+        "locationEn": "Brévent",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "薩瓦芝士焗薯 (Tartiflette) · 勃艮第燉牛肉 · 烤鴨胸",
+        "mustEatEn": "Savoyard Tartiflette · Boeuf Bourguignon · Roast Duck Breast",
+        "commentZh": "Brévent 山頂 2,525m 觀景台餐廳，露台零遮擋直望白朗峰正臉，必試薩瓦芝士鍋同熱朱古力。",
+        "commentEn": "Summit terrace at 2,525m facing Mont-Blanc head-on — iconic spot for Savoyard fondue and hot chocolate."
       }
     },
     {
@@ -32,7 +42,17 @@
         "kind": "restaurant",
         "area": "Brévent",
         "noteZh": "Planpraz 吊車中轉站旁高質木屋餐廳，木烤牛扒同阿爾卑斯漢堡人氣極高，建議提早訂位。",
-        "noteEn": "Popular stone-and-timber chalet right beside Planpraz gondola serving wood-fired steaks and alpine burgers."
+        "noteEn": "Popular stone-and-timber chalet right beside Planpraz gondola serving wood-fired steaks and alpine burgers.",
+        "category": "restaurant",
+        "zone": "Brévent",
+        "locationZh": "Brévent",
+        "locationEn": "Brévent",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "傳統炭烤芝士 (Raclette) · 薩瓦芝士火鍋 · 藍莓批",
+        "mustEatEn": "Traditional Raclette · Savoyard Fondue · Blueberry Tart",
+        "commentZh": "Planpraz 吊車中轉站旁高質木屋餐廳，木烤牛扒同阿爾卑斯漢堡人氣極高，建議提早訂位。",
+        "commentEn": "Popular stone-and-timber chalet right beside Planpraz gondola serving wood-fired steaks and alpine burgers."
       }
     },
     {
@@ -49,7 +69,17 @@
         "kind": "cafe",
         "area": "Brévent",
         "noteZh": "Planpraz 2,000m 露天咖啡座，早上起飛前飲杯 Espresso 睇滑翔傘衝出白朗峰谷。",
-        "noteEn": "Sunny 2,000m coffee terrace at Planpraz watching paragliders launch toward Mont-Blanc."
+        "noteEn": "Sunny 2,000m coffee terrace at Planpraz watching paragliders launch toward Mont-Blanc.",
+        "category": "cafe",
+        "zone": "Brévent",
+        "locationZh": "Brévent",
+        "locationEn": "Brévent",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "熱朱古力配鮮忌廉 · 薩瓦芝士三文治 · 法式焦糖布丁",
+        "mustEatEn": "Whipped-Cream Hot Chocolate · Savoyard Toastie · Crème Brûlée",
+        "commentZh": "Planpraz 2,000m 露天咖啡座，早上起飛前飲杯 Espresso 睇滑翔傘衝出白朗峰谷。",
+        "commentEn": "Sunny 2,000m coffee terrace at Planpraz watching paragliders launch toward Mont-Blanc."
       }
     },
     {
@@ -66,7 +96,17 @@
         "kind": "cafe",
         "area": "Flégère",
         "noteZh": "Flégère 吊車山頂大露台，朝南曬太陽飲咖啡睇 Mer de Glace 冰川谷景，快捷又舒服。",
-        "noteEn": "Sunny south-facing terrace at Flégère top station with sweeping views over the Mer de Glace valley."
+        "noteEn": "Sunny south-facing terrace at Flégère top station with sweeping views over the Mer de Glace valley.",
+        "category": "cafe",
+        "zone": "Flégère",
+        "locationZh": "Flégère",
+        "locationEn": "Flégère",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "薩瓦芝士焗薯 (Tartiflette) · 洋蔥濃湯 · 熱紅酒 (Vin Chaud)",
+        "mustEatEn": "Tartiflette · French Onion Soup · Vin Chaud",
+        "commentZh": "Flégère 吊車山頂大露台，朝南曬太陽飲咖啡睇 Mer de Glace 冰川谷景，快捷又舒服。",
+        "commentEn": "Sunny south-facing terrace at Flégère top station with sweeping views over the Mer de Glace valley."
       }
     },
     {
@@ -83,7 +123,17 @@
         "kind": "restaurant",
         "area": "Flégère",
         "noteZh": "Flégère 雪道旁地道法式山屋，必食芝士烤馬鈴薯 Tartiflette 配本地紅酒，上菜快又夠味。",
-        "noteEn": "Friendly slopeside restaurant at Flégère serving hearty tartiflette and Savoyard classics."
+        "noteEn": "Friendly slopeside restaurant at Flégère serving hearty tartiflette and Savoyard classics.",
+        "category": "restaurant",
+        "zone": "Flégère",
+        "locationZh": "Flégère",
+        "locationEn": "Flégère",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "法式炭烤牛肉漢堡 · 薩瓦芝士拼盤 · 自家製蘋果撻",
+        "mustEatEn": "Alpine Beef Burger · Savoyard Cheese Board · Apple Tart",
+        "commentZh": "Flégère 雪道旁地道法式山屋，必食芝士烤馬鈴薯 Tartiflette 配本地紅酒，上菜快又夠味。",
+        "commentEn": "Friendly slopeside restaurant at Flégère serving hearty tartiflette and Savoyard classics."
       }
     },
     {
@@ -100,7 +150,17 @@
         "kind": "restaurant",
         "area": "Grands Montets",
         "noteZh": "隱身 Grands Montets 山腳樹林中嘅百年石屋，必食芝士焗馬鈴薯（Croûte au fromage）配本地白葡萄酒。",
-        "noteEn": "Historic stone chalet tucked in the forest at the base of Grands Montets, famous for croûte au fromage."
+        "noteEn": "Historic stone chalet tucked in the forest at the base of Grands Montets, famous for croûte au fromage.",
+        "category": "restaurant",
+        "zone": "Grands Montets",
+        "locationZh": "Grands Montets",
+        "locationEn": "Grands Montets",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "冰川木屋芝士火鍋 · 煙肉芝士薄餅 (Flammekueche) · 藍莓批",
+        "mustEatEn": "Glacier Hut Fondue · Flammekueche · Blueberry Tart",
+        "commentZh": "隱身 Grands Montets 山腳樹林中嘅百年石屋，必食芝士焗馬鈴薯（Croûte au fromage）配本地白葡萄酒。",
+        "commentEn": "Historic stone chalet tucked in the forest at the base of Grands Montets, famous for croûte au fromage."
       }
     },
     {
@@ -117,7 +177,17 @@
         "kind": "cafe",
         "area": "Grands Montets",
         "noteZh": "Grands Montets 中轉站熱飲簡餐站，粉雪日快食熱湯三文治唔浪費時間即刻再衝。",
-        "noteEn": "Fast mid-mountain refuel spot at Lognan for soups, paninis, and espresso on powder mornings."
+        "noteEn": "Fast mid-mountain refuel spot at Lognan for soups, paninis, and espresso on powder mornings.",
+        "category": "cafe",
+        "zone": "Grands Montets",
+        "locationZh": "Grands Montets",
+        "locationEn": "Grands Montets",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "法式油封鴨腿 · 芝士通粉 (Croziflette) · 熱紅酒",
+        "mustEatEn": "Duck Confit · Croziflette · Mulled Wine",
+        "commentZh": "Grands Montets 中轉站熱飲簡餐站，粉雪日快食熱湯三文治唔浪費時間即刻再衝。",
+        "commentEn": "Fast mid-mountain refuel spot at Lognan for soups, paninis, and espresso on powder mornings."
       }
     },
     {
@@ -134,7 +204,17 @@
         "kind": "restaurant",
         "area": "Le Domaine de Balme",
         "noteZh": "Le Tour 吊車山頂大露台餐廳，全谷最開揚陽光視角，適合家庭及中級雪友慢慢嘆 Lunch。",
-        "noteEn": "Spacious sunny terrace right at Charamillon top station overlooking the entire Chamonix valley."
+        "noteEn": "Spacious sunny terrace right at Charamillon top station overlooking the entire Chamonix valley.",
+        "category": "restaurant",
+        "zone": "Le Domaine de Balme",
+        "locationZh": "Le Domaine de Balme",
+        "locationEn": "Le Domaine de Balme",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "薩瓦芝士漢堡 · 焗薯配芝士煙肉 · 熱朱古力",
+        "mustEatEn": "Savoyard Cheeseburger · Loaded Tartiflette · Hot Chocolate",
+        "commentZh": "Le Tour 吊車山頂大露台餐廳，全谷最開揚陽光視角，適合家庭及中級雪友慢慢嘆 Lunch。",
+        "commentEn": "Spacious sunny terrace right at Charamillon top station overlooking the entire Chamonix valley."
       }
     },
     {
@@ -151,7 +231,17 @@
         "kind": "cafe",
         "area": "Le Domaine de Balme",
         "noteZh": "法瑞邊境 Col de Balme 山脊小木屋，打卡必飲熱紅酒配瑞士芝士薄餅。",
-        "noteEn": "Scenic ridge-top hut near the French–Swiss border at Col de Balme for vin chaud and crêpes."
+        "noteEn": "Scenic ridge-top hut near the French–Swiss border at Col de Balme for vin chaud and crêpes.",
+        "category": "cafe",
+        "zone": "Le Domaine de Balme",
+        "locationZh": "Le Domaine de Balme",
+        "locationEn": "Le Domaine de Balme",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "牧場自家芝士拼盤 · 煙肉蛋批 · 農莊熱湯",
+        "mustEatEn": "Farmhouse Cheese Board · Quiche Lorraine · Country Soup",
+        "commentZh": "法瑞邊境 Col de Balme 山脊小木屋，打卡必飲熱紅酒配瑞士芝士薄餅。",
+        "commentEn": "Scenic ridge-top hut near the French–Swiss border at Col de Balme for vin chaud and crêpes."
       }
     },
     {
@@ -168,7 +258,17 @@
         "kind": "restaurant",
         "area": "Les Houches",
         "noteZh": "Les Houches 250 年古農舍餐廳！純樸木火壁爐、自家藍莓批同薩瓦傳統菜，大雪日避風極品。",
-        "noteEn": "250-year-old farmhouse on the Les Houches slopes with a crackling hearth and famous blueberry tart."
+        "noteEn": "250-year-old farmhouse on the Les Houches slopes with a crackling hearth and famous blueberry tart.",
+        "category": "restaurant",
+        "zone": "Les Houches",
+        "locationZh": "Les Houches",
+        "locationEn": "Les Houches",
+        "hours": "09:30–16:00",
+        "hoursEn": "09:30–16:00",
+        "mustEatZh": "傳奇木屋芝士火鍋 · 炭烤小牛排 · 焦糖蘋果批",
+        "mustEatEn": "Legendary Cabin Fondue · Grilled Veal · Tarte Tatin",
+        "commentZh": "Les Houches 250 年古農舍餐廳！純樸木火壁爐、自家藍莓批同薩瓦傳統菜，大雪日避風極品。",
+        "commentEn": "250-year-old farmhouse on the Les Houches slopes with a crackling hearth and famous blueberry tart."
       }
     }
   ]
