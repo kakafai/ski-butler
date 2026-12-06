@@ -363,7 +363,13 @@
       wrap.style.display = 'block';
       const base = getLiftMiniBase(r, bundle);
       const featToItem = new Map();
-      liftItems.forEach(it => { if (it.feat) featToItem.set(it.feat, it); });
+      liftItems.forEach(it => {
+        if (!it.feat) return;
+        const prev = featToItem.get(it.feat);
+        if (!prev || it.key === selectedLiftKey || (prev.key !== selectedLiftKey && prev.st !== 'open' && it.st === 'open')) {
+          featToItem.set(it.feat, it);
+        }
+      });
       const showMiniArrows = true;
       const liftSvg = base.liftGeoms.map(g => {
         const f = g.feat;
@@ -380,8 +386,9 @@
       }).join('');
 
       const selItem = liftItems.find(it => it.key === selectedLiftKey);
+      const noVecTxt = r.country === 'EU' ? (isEn ? 'Rail / off-map' : '鐵路或無地圖線') : (isEn ? 'No map track' : '暫無地圖軌跡');
       const barHtml = selItem
-        ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : `<span style="font-size:11px;color:var(--muted);white-space:nowrap;">${isEn ? 'Rail / off-map' : '鐵路或無地圖線'}</span>`}</div>`
+        ? `<div class="lift-mini-bar"><div><strong>${selItem.icon} ${selItem.displayName}</strong><span style="color:var(--muted);margin-left:6px;">${selItem.kmTxt}${selItem.hours ? ' · ' + selItem.hours : ''}</span></div>${selItem.feat ? `<button class="lift-3d-btn" onclick="jumpToLift3D('${selItem.rawName.replace(/'/g, "\\'")}')">🏔 3D ↗</button>` : `<span style="font-size:11px;color:var(--muted);white-space:nowrap;">${noVecTxt}</span>`}</div>`
         : `<div class="lift-mini-bar empty">${isEn ? 'Tap any lift on the map or list below to highlight its location' : '點擊圖上線條或下方任何一條纜車，即刻標示位置'}</div>`;
 
       wrap.innerHTML = `<div class="lift-mini-top"><span>▲ ${isEn ? 'Summit' : '山頂方向'}</span><span>🟠 ${isEn ? 'Open' : '運行'} · 🟢 ${isEn ? 'Standby/Slow' : '待機/慢行'} · ⚪ ${isEn ? 'Closed' : '停運'}</span></div><svg class="lift-mini-svg" viewBox="0 0 ${base.W} ${base.H}" onclick="if(selectedLiftKey)toggleSelectLift(selectedLiftKey)">${base.pistePathSvg}${liftSvg}</svg>${barHtml}`;
