@@ -220,7 +220,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z26`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z27`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -1282,8 +1282,8 @@
                 'source-layer': 'landcover',
                 filter: ['==', ['get', 'class'], 'wood'],
                 paint: {
-                  'fill-color': '#2e6b53',
-                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.20, 13.5, 0.30]
+                  'fill-color': '#1b4d3e',
+                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.28, 13.5, 0.42]
                 }
               },
               {
