@@ -210,8 +210,8 @@
       shiga: [
         { zh: '奧志賀高原 Okushiga', en: 'Okushiga Kogen', coords: [138.5230, 36.7740] },
         { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
-        { zh: '一之瀨 Ichinose', en: 'Ichinose', coords: [138.5167, 36.7370] },
-        { zh: '高天原 Takamagahara', en: 'Takamagahara', coords: [138.5094, 36.7299] },
+        { zh: '一の瀬 Ichinose', en: 'Ichinose', coords: [138.5167, 36.7370] },
+        { zh: '高天ヶ原 Takamagahara', en: 'Takamagahara', coords: [138.5094, 36.7299] },
         { zh: '寺小屋 Terakoya', en: 'Terakoya', coords: [138.5234, 36.7302] },
         { zh: '東館山 Higashitateyama', en: 'Higashitateyama', coords: [138.5154, 36.7276] },
         { zh: '西館山 Nishitateyama', en: 'Nishitateyama', coords: [138.5061, 36.7318] },
