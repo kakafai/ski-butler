@@ -220,7 +220,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z21`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z22`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
