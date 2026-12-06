@@ -272,7 +272,7 @@
       ],
       iwatake: [
         { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8395, 36.7290] },
-        { zh: '背面 View 區', en: 'View Area', coords: [137.8330, 36.7325] },
+        { zh: '岩岳後碗 Iwatake Back Bowl', en: 'Iwatake Back Bowl', coords: [137.8330, 36.7325] },
         { zh: '山麓 Noah Base', en: 'Noah Base', coords: [137.8555, 36.7175] }
       ],
       niseko: [
