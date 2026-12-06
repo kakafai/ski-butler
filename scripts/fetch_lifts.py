@@ -41,8 +41,8 @@ JP_SOURCES = {
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
     "jigatake": "https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/",
-    "kashimayari": "https://www.kashimayari.net/snow/",
-    "happo": "https://www.happo-one.jp/en/gelande/lift/",
+    "kashimayari": "https://www.hakubavalley.com/en/weather_en/detail_kashimayari_en/",
+    "happo": "https://www.hakubavalley.com/en/weather_en/detail_happo_en/",
     "goryu": "https://www.hakubavalley.com/en/weather_en/detail_goryu_en/",
     "hakuba47": "https://hakuba47.co.jp/en/mountain-report/",
     "iwatake": "https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/",
@@ -1432,6 +1432,12 @@ def _parse_hakubavalley_detail(rid, area_label):
 def parse_jigatake():
     return _parse_hakubavalley_detail("jigatake", "Jigatake Snow Resort")
 
+def parse_kashimayari():
+    return _parse_hakubavalley_detail("kashimayari", "Kashimayari Snow Resort")
+
+def parse_happo():
+    return _parse_hakubavalley_detail("happo", "Hakuba Happo-One")
+
 
 def parse_iwatake():
     return _parse_hakubavalley_detail("iwatake", "Hakuba Iwatake")
@@ -1538,6 +1544,8 @@ def main():
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
         ("jigatake", parse_jigatake),
+        ("kashimayari", parse_kashimayari),
+        ("happo", parse_happo),
         ("goryu", parse_goryu),
         ("hakuba47", parse_hakuba47),
         ("iwatake", parse_iwatake),
