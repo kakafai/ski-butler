@@ -713,7 +713,7 @@
             });
             const snapped = list.map(cp => {
               let coords = cp.coords;
-              if (cp.kind !== 'info') {
+              if (cp.kind !== 'info' && cp.kind !== 'peak') {
                 let bestC = null, bestD = 320;
                 for (let cIdx = 0; cIdx < centroids.length; cIdx++) {
                   const d = Math.hypot((centroids[cIdx][0] - coords[0]) * 111320 * cosL, (centroids[cIdx][1] - coords[1]) * 111320);
@@ -730,7 +730,7 @@
             pisteMapInstance.getSource('ski-carparks').setData({ type: 'FeatureCollection', features: snapped });
           } else {
             const hw = 0.00052 / cosL, hh = 0.00024;
-            pads = list.filter(cp => cp.kind !== 'info').map(cp => {
+            pads = list.filter(cp => cp.kind !== 'info' && cp.kind !== 'peak').map(cp => {
               const [cx, cy] = cp.coords;
               const ring = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx - hw, cy - hh]];
               return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { nameZh: cp.nameZh } };
@@ -1360,7 +1360,7 @@
                 type: 'symbol',
                 source: 'ski-carparks',
                 layout: {
-                  'icon-image': ['case', ['==', ['get', 'kind'], 'info'], 'info-icon', 'carpark-icon'],
+                  'icon-image': ['match', ['get', 'kind'], 'info', 'info-icon', 'peak', 'peak-icon', 'carpark-icon'],
                   'icon-size': ['interpolate', ['linear'], ['zoom'], 11.5, 0.50, 13.5, 0.68, 15.5, 0.85],
                   'icon-allow-overlap': true,
                   'icon-ignore-placement': true
@@ -1469,6 +1469,24 @@
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
             ctx.fillText('i', 32, 34);
           }), { pixelRatio: 2 });
+          pisteMapInstance.addImage('peak-icon', mkBadge('#ea580c', ctx => {
+            ctx.beginPath();
+            ctx.moveTo(32, 16);
+            ctx.lineTo(48, 44);
+            ctx.lineTo(16, 44);
+            ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = '#ea580c';
+            ctx.beginPath();
+            ctx.moveTo(26, 28);
+            ctx.lineTo(30, 32);
+            ctx.lineTo(34, 28);
+            ctx.lineTo(38, 31);
+            ctx.lineTo(43, 40);
+            ctx.lineTo(21, 40);
+            ctx.closePath();
+            ctx.fill();
+          }), { pixelRatio: 2 });
           pisteMapInstance.addImage('station-gondola', mkBadge('#0f172a', ctx => {
             ctx.lineWidth = 2.8;
             ctx.beginPath(); ctx.moveTo(32, 13); ctx.lineTo(32, 21); ctx.moveTo(23, 13); ctx.lineTo(41, 13); ctx.stroke();
@@ -1576,7 +1594,7 @@
             const nm = isEn ? (p.nameEn || p.nameZh) : (p.nameZh || p.nameEn);
             const note = isEn ? (p.noteEn || p.noteZh) : (p.noteZh || p.noteEn);
             setSteepPin(null); setTapHighlight(null);
-            const ico = p.kind === 'info' ? 'ℹ️' : '🅿️';
+            const ico = p.kind === 'info' ? 'ℹ️' : (p.kind === 'peak' ? '🏔️' : '🅿️');
             openMapPopup(f.geometry.coordinates, `<div class="mic-head"><div class="mic-title"><span>${ico} ${nm}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>${typeof gmapsLinkHtml === "function" ? gmapsLinkHtml(f.geometry.coordinates, p.nameEn || p.nameZh) : ""}`);
           });
           pisteMapInstance.on('mouseenter', 'carpark-pins', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
