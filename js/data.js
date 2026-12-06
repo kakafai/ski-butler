@@ -660,6 +660,13 @@
         { coords: [137.8027, 36.5590], kind: 'info', nameZh: '爺岳 Echo Center Ticket & Info', nameEn: 'Jigatake Base Ticket & Info', noteZh: '爺岳山麓中心大樓售票、雪具租賃與接駁資訊處。', noteEn: 'Jigatake Echo Base ticket, rental & shuttle desk.' },
         { coords: [137.8034, 36.5578], nameZh: '爺岳 P1 免費大停車場', nameEn: 'Jigatake P1 Free Parking', noteZh: '山腳纜車站旁免費大型停車場，落車行幾步即上板。', noteEn: 'Free base parking right beside Lift #1.' }
       ],
+      kashimayari: [
+        { coords: [137.8249, 36.5971], kind: 'info', nameZh: 'Central Plaza 1130 票務與資訊中心', nameEn: 'Central Plaza 1130 Ticket & Info', noteZh: '鹿島槍主大樓（鹿島槍阿爾卑斯飯店）！辦理雪票、租裝備、餐廳與展望大浴場。', noteEn: 'Main base hub for tickets, rentals, Alps dining hall, and panoramic bath.' },
+        { coords: [137.8257, 36.5974], nameZh: '中央停車場（Central Plaza 1130）', nameEn: 'Central Parking (1130)', noteZh: '緊鄰 Central Plaza 1130 主大樓及第 2／7 號吊椅。', noteEn: 'Right beside Central Plaza 1130 and Lifts #2 & #7.' },
+        { coords: [137.8224, 36.5955], nameZh: '黒沢停車場（比卡超樂園旁）', nameEn: 'Kurosawa Parking (by Pokémon Park)', noteZh: '最靠近 Pokémon Snow Adventure 比卡超雪樂園與第 5 號吊椅，親子家庭首選！', noteEn: 'Closest parking to Pokémon Snow Adventure & Lift #5—top pick for families.' },
+        { coords: [137.8382, 36.5945], kind: 'info', nameZh: '中綱 Ski Base Camp 1 票務中心', nameEn: 'Nakatsuna Ski Base Camp 1 Ticket', noteZh: '中綱湖山腳入口（第 6 高速四人吊椅），接駁巴士及雪校集合點。', noteEn: 'Lakeside base ticket office at Lift #6 Quad & shuttle bus stop.' },
+        { coords: [137.8374, 36.5941], nameZh: '中綱停車場（第 6 吊椅旁）', nameEn: 'Nakatsuna Parking (Lift #6)', noteZh: '免行山路、直接泊於第 6 吊椅旁免費停車場。', noteEn: 'Free lakeside parking right next to Lift #6 Quad.' }
+      ],
       goryu: [
         { coords: [137.83638, 36.66294], kind: 'info', nameZh: 'Escal Plaza 五龍主票務與資訊處', nameEn: 'Escal Plaza Ticket & Info', noteZh: 'Toomi 山腳 Escal Plaza 票務（可辦理 Goryu+47 聯票及 Epic Pass 換領）、更衣室及溫泉中心。', noteEn: 'Main Escal Plaza ticket desk (Goryu/47 pass & Epic exchange) beside Telecabine.' },
         { coords: [137.83602, 36.66813], kind: 'info', nameZh: '飯森 Iimori Ticket & Info', nameEn: 'Iimori Base Ticket & Info', noteZh: 'Iimori 飯森區山腳票務與資訊處。', noteEn: 'Iimori sector base ticket & info desk.' },
