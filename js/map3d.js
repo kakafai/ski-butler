@@ -133,6 +133,10 @@
       const pitch = pisteMode === '3d' ? 44 : 0;
       if (r.id === 'yokoteyama') { pisteMapInstance.fitBounds([[138.488, 36.663], [138.537, 36.688]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
       if (r.id === 'shiga') { pisteMapInstance.fitBounds([[138.481, 36.711], [138.537, 36.782]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.809, 36.657], [137.841, 36.671]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.810, 36.663], [137.831, 36.687]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.869, 36.770], [137.890, 36.788]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.856, 36.760], [137.884, 36.778]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
         if (!fc || !fc.features) return;
@@ -216,7 +220,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z20`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z21`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -393,6 +397,22 @@
         if (sRing) hullRings.push(sRing);
         if (nBld) buildingHulls.push(nBld);
         if (sBld) buildingHulls.push(sBld);
+      } else if (r.id === 'goryu' || r.id === 'hakuba47') {
+        const is47 = p => p[1] >= 36.6698 || (p[0] < 137.818 && p[1] >= 36.6648);
+        const groups = [hullPts.filter(p => !is47(p)), hullPts.filter(is47)];
+        groups.forEach(gp => {
+          const r1 = makePaddedRing(gp, 0.0014), b1 = makePaddedRing(gp, 0.0012);
+          if (r1) hullRings.push(r1);
+          if (b1) buildingHulls.push(b1);
+        });
+      } else if (r.id === 'cortina' || r.id === 'norikura') {
+        const isCortina = p => p[1] >= 36.7795 - (p[0] - 137.870) * 0.52;
+        const groups = [hullPts.filter(isCortina), hullPts.filter(p => !isCortina(p))];
+        groups.forEach(gp => {
+          const r1 = makePaddedRing(gp, 0.0014), b1 = makePaddedRing(gp, 0.0012);
+          if (r1) hullRings.push(r1);
+          if (b1) buildingHulls.push(b1);
+        });
       } else if (r.id === 'chamonix') {
         const groups = [
           hullPts.filter(p => p[0] < 6.820),
@@ -600,7 +620,7 @@
       pisteMapInstance.getSource('ski-lifts').setData(bundle.lifts);
       pisteMapInstance.getSource('ski-stations').setData(bundle.stations);
       if (pisteMapInstance.getSource('ski-sectors')) {
-        const secs = RESORT_SECTORS[r.id === 'yokoteyama' ? 'shiga' : r.id] || [];
+        const secs = RESORT_SECTORS[sharedMapId(r.id)] || [];
         const isEn = state.lang === 'en';
         pisteMapInstance.getSource('ski-sectors').setData({
           type: 'FeatureCollection',
@@ -612,7 +632,7 @@
         });
       }
       if (pisteMapInstance.getSource('ski-shuttles')) {
-        const shs = RESORT_SHUTTLES[r.id === 'yokoteyama' ? 'shiga' : r.id] || [];
+        const shs = RESORT_SHUTTLES[sharedMapId(r.id)] || [];
         const isEn = state.lang === 'en';
         pisteMapInstance.getSource('ski-shuttles').setData({
           type: 'FeatureCollection',
@@ -652,7 +672,9 @@
 
     function updateResortCarparks(r) {
       if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-carparks')) return;
-      const list = (r && NZ_CARPARKS[r.id]) || [];
+      let list = (r && NZ_CARPARKS[r.id]) || [];
+      if (r && (r.id === 'goryu' || r.id === 'hakuba47')) list = [...(NZ_CARPARKS.goryu || []), ...(NZ_CARPARKS.hakuba47 || [])];
+      else if (r && (r.id === 'cortina' || r.id === 'norikura')) list = [...(NZ_CARPARKS.cortina || []), ...(NZ_CARPARKS.norikura || [])];
       pisteMapInstance.getSource('ski-carparks').setData({
         type: 'FeatureCollection',
         features: list.map(cp => ({
@@ -676,8 +698,8 @@
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
-        const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z8`);
+        const restId = sharedMapId(r.id);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z21`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
