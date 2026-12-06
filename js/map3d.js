@@ -604,8 +604,8 @@
         if (cp.kind === 'info' && cp.coords) tightAnchors.push(cp.coords);
       });
 
-      const directD2 = 0.00032 * 0.00032; // ~35m: exact lift shack / hut / restaurant
-      const lodgeD2 = 0.00072 * 0.00072;  // ~80m: large base lodge / ski-in hotel only (>=350m2)
+      const directD2 = 0.00027 * 0.00027; // ~30m: exact lift station / hut / restaurant
+      const lodgeD2 = 0.00058 * 0.00058;  // ~65m: large base lodge / ski-in hotel only (>=450m2)
       const ringAreaM2 = rg => {
         let a = 0;
         const mLon = 111320 * cosL, mLat = 111320;
@@ -638,7 +638,7 @@
           }
           if (bestD2 > lodgeD2) continue;
           const area = ringAreaM2(ring);
-          if (bestD2 > directD2 && area < 350) continue; // drop small detached residential houses
+          if (bestD2 > directD2 && area < 450) continue; // drop small detached residential houses
         }
         const key = cx.toFixed(5) + ',' + cy.toFixed(5);
         if (seen.has(key)) continue;
@@ -731,6 +731,18 @@
       document.getElementById('pisteBadge').textContent = isEn ? `${pCnt} Runs · ${lCnt} Lifts` : `${pCnt} 雪道 · ${lCnt} 纜車`;
     }
 
+    let carparkPolyCache = null;
+    let carparkPolyLoading = null;
+    function ensureCarparkPolys() {
+      if (carparkPolyCache) return Promise.resolve(carparkPolyCache);
+      if (carparkPolyLoading) return carparkPolyLoading;
+      carparkPolyLoading = fetch('./data/carparks.json?v=20261205z29')
+        .then(res => res.ok ? res.json() : {})
+        .catch(() => ({}))
+        .then(d => { carparkPolyCache = d || {}; return carparkPolyCache; });
+      return carparkPolyLoading;
+    }
+
     function updateResortCarparks(r) {
       if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-carparks')) return;
       let list = (r && NZ_CARPARKS[r.id]) || [];
@@ -745,14 +757,27 @@
         }))
       });
       if (pisteMapInstance.getSource('ski-carpark-pads')) {
-        const cosL = Math.cos(((r && r.lat) || -44.8) * Math.PI / 180);
-        const hw = 0.00052 / cosL, hh = 0.00024;
-        const pads = list.filter(cp => cp.kind !== 'info').map(cp => {
-          const [cx, cy] = cp.coords;
-          const ring = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx - hw, cy - hh]];
-          return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { nameZh: cp.nameZh } };
-        });
-        pisteMapInstance.getSource('ski-carpark-pads').setData({ type: 'FeatureCollection', features: pads });
+        const applyPads = polyMap => {
+          if (!pisteMapInstance || !pisteMapReady || getResort().id !== (r && r.id)) return;
+          let realRings = (r && polyMap && polyMap[r.id]) || [];
+          if (r && (r.id === 'goryu' || r.id === 'hakuba47')) realRings = [...((polyMap && polyMap.goryu) || []), ...((polyMap && polyMap.hakuba47) || [])];
+          else if (r && (r.id === 'cortina' || r.id === 'norikura')) realRings = [...((polyMap && polyMap.cortina) || []), ...((polyMap && polyMap.norikura) || [])];
+          let pads;
+          if (realRings.length) {
+            pads = realRings.map(ring => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} }));
+          } else {
+            const cosL = Math.cos(((r && r.lat) || -44.8) * Math.PI / 180);
+            const hw = 0.00052 / cosL, hh = 0.00024;
+            pads = list.filter(cp => cp.kind !== 'info').map(cp => {
+              const [cx, cy] = cp.coords;
+              const ring = [[cx - hw, cy - hh], [cx + hw, cy - hh], [cx + hw, cy + hh], [cx - hw, cy + hh], [cx - hw, cy - hh]];
+              return { type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { nameZh: cp.nameZh } };
+            });
+          }
+          pisteMapInstance.getSource('ski-carpark-pads').setData({ type: 'FeatureCollection', features: pads });
+        };
+        if (carparkPolyCache) applyPads(carparkPolyCache);
+        else ensureCarparkPolys().then(applyPads);
       }
     }
 
