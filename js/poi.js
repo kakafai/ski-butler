@@ -56,14 +56,16 @@
 
     function showRestaurantPopup(props, lngLat) {
       const isEn = state.lang === 'en';
-      const icon = restCategoryIcon(props.category);
+      const icon = restCategoryIcon(props.category || props.kind);
+      const zone = props.zone || props.area || '';
       const loc = isEn ? (props.locationEn || '') : (props.locationZh || '');
       const hrs = isEn ? (props.hoursEn || props.hours || '') : (props.hours || '');
       const seats = props.seats ? `${props.seats}${isEn ? ' seats' : ' 席'}` : '';
       const meta = [loc, hrs, seats].filter(Boolean).join(' · ');
       const must = isEn ? (props.mustEatEn || '') : (props.mustEatZh || '');
+      const note = !must ? (isEn ? (props.noteEn || props.commentEn || '') : (props.noteZh || props.commentZh || '')) : '';
       setSteepPin(null); setTapHighlight(null);
-      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${meta ? `<div class="ml-pop-sub" style="margin-top:4px;">${meta}</div>` : ''}${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;font-weight:600;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}${gmapsLinkHtml(lngLat, props.name)}`);
+      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${zone ? `<span class="rest-zone">${zone}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${meta ? `<div class="ml-pop-sub" style="margin-top:4px;">${meta}</div>` : ''}${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;font-weight:600;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}${note ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;line-height:1.45;">${note}</div>` : ''}${gmapsLinkHtml(lngLat, props.name)}`);
     }
 
     function scrollToMapCard() {
@@ -128,8 +130,8 @@
       const isEn = state.lang === 'en';
       card.style.display = 'block';
       if (legItem) legItem.style.display = 'inline-flex';
-      const hasCafe = fc.features.some(f => restCategoryMatch(f.properties.category, 'cafe'));
-      const hasBar = fc.features.some(f => restCategoryMatch(f.properties.category, 'bar'));
+      const hasCafe = fc.features.some(f => restCategoryMatch(f.properties.category || f.properties.kind, 'cafe'));
+      const hasBar = fc.features.some(f => restCategoryMatch(f.properties.category || f.properties.kind, 'bar'));
       if (filterRow) {
         if (hasCafe || hasBar) {
           filterRow.style.display = 'flex';
@@ -144,19 +146,26 @@
           filterRow.style.display = 'none';
         }
       }
-      const indexed = fc.features.map((f, idx) => ({ f, idx })).filter(({ f }) => restCategoryMatch(f.properties.category, restFilter));
+      const indexed = fc.features.map((f, idx) => ({ f, idx })).filter(({ f }) => restCategoryMatch(f.properties.category || f.properties.kind, restFilter));
       badge.textContent = isEn ? `${indexed.length} Spots` : `${indexed.length} 間`;
       list.innerHTML = indexed.map(({ f, idx }) => {
         const p = f.properties;
-        const icon = restCategoryIcon(p.category);
+        const icon = restCategoryIcon(p.category || p.kind);
+        const zone = p.zone || p.area || '';
+        const loc = isEn ? (p.locationEn || '') : (p.locationZh || '');
+        const hrs = isEn ? (p.hoursEn || p.hours || '') : (p.hours || '');
+        const seats = p.seats ? `${p.seats}${isEn ? ' seats' : ' 席'}` : '';
+        const meta = [loc, hrs, seats].filter(Boolean).join(' · ');
+        const must = isEn ? (p.mustEatEn || '') : (p.mustEatZh || '');
+        const comment = isEn ? (p.commentEn || p.noteEn || '') : (p.commentZh || p.noteZh || '');
         return `<div class="rest-item" onclick="focusRestaurant(${idx})">
           <div class="rest-head">
             <span class="rest-name">${icon} ${p.name}</span>
-            <span class="rest-zone">${p.zone}</span>
+            ${zone ? `<span class="rest-zone">${zone}</span>` : ''}
           </div>
-          <div class="rest-meta">${isEn ? p.locationEn : p.locationZh} · ${isEn ? (p.hoursEn || p.hours) : p.hours} · ${p.seats}${isEn ? ' seats' : ' 席'}</div>
-          <div class="rest-must">${isEn ? 'Must-Eat: ' : '必食：'}${isEn ? p.mustEatEn : p.mustEatZh}</div>
-          <div class="rest-comment">${isEn ? p.commentEn : p.commentZh}</div>
+          ${meta ? `<div class="rest-meta">${meta}</div>` : ''}
+          ${must ? `<div class="rest-must">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}
+          ${comment ? `<div class="rest-comment">${comment}</div>` : ''}
           <div class="rest-actions">
             <span class="rest-locate">📍 ${isEn ? 'Locate on Map' : '喺地圖定位'}</span>
             ${p.sourceUrl ? `<a class="rest-src" href="${p.sourceUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${isEn ? 'Source ↗' : '官網/食評 ↗'}</a>` : ''}
