@@ -25,7 +25,8 @@ function buildPisteMapStyle(demSource) {
               'ski-tap-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-resort-mask': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-resort-area': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-buildings': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
+              'ski-buildings': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+              'ski-user-loc': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }
             },
             terrain: { source: 'terrain', exaggeration: 1.55 },
             sky: {
@@ -620,6 +621,28 @@ function buildPisteMapStyle(demSource) {
                   'text-color': '#ffffff',
                   'text-halo-color': '#991b1b',
                   'text-halo-width': 2.0
+                }
+              },
+              {
+                id: 'user-loc-halo',
+                type: 'circle',
+                source: 'ski-user-loc',
+                paint: {
+                  'circle-radius': 20,
+                  'circle-color': 'rgba(56, 189, 248, 0.25)',
+                  'circle-stroke-color': 'rgba(56, 189, 248, 0.7)',
+                  'circle-stroke-width': 1.5
+                }
+              },
+              {
+                id: 'user-loc-dot',
+                type: 'circle',
+                source: 'ski-user-loc',
+                paint: {
+                  'circle-radius': 7.5,
+                  'circle-color': '#0ea5e9',
+                  'circle-stroke-color': '#ffffff',
+                  'circle-stroke-width': 2.8
                 }
               }
             ]

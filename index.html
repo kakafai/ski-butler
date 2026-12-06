@@ -13,13 +13,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=5" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico?v=5" />
   <link rel="apple-touch-icon" href="./icon.png?v=3" />
-  <link rel="stylesheet" href="./css/app.css?v=20261205m79" />
-  <script defer src="./js/data.js?v=20261205m79"></script>
-  <script defer src="./js/weather.js?v=20261205m79"></script>
-  <script defer src="./js/lifts.js?v=20261205m79"></script>
-  <script defer src="./js/map3d.js?v=20261205m79"></script>
-  <script defer src="./js/poi.js?v=20261205m79"></script>
-  <script defer src="./js/lock.js?v=20261205m79"></script>
+  <link rel="stylesheet" href="./css/app.css?v=20261205m80" />
+  <script defer src="./js/data.js?v=20261205m80"></script>
+  <script defer src="./js/weather.js?v=20261205m80"></script>
+  <script defer src="./js/lifts.js?v=20261205m80"></script>
+  <script defer src="./js/map3d.js?v=20261205m80"></script>
+  <script defer src="./js/poi.js?v=20261205m80"></script>
+  <script defer src="./js/lock.js?v=20261205m80"></script>
 </head>
 <body>
   <div class="app">
@@ -169,6 +169,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
             <button class="map-zoom-btn" id="pmClearBtn" style="display:none;border-color:rgba(253,224,71,0.5);color:#fde047;" onclick="clearRouteHighlight()">✕ 清除標示</button>
+            <button class="map-zoom-btn" id="pmLocBtn" onclick="toggleUserGps()">📍 定位</button>
             <button class="map-zoom-btn" id="pmResetBtn" onclick="resetPisteCamera()">↻ 重置視角</button>
           </div>
         </div>

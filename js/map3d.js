@@ -785,7 +785,7 @@
             ? loadVendorLib('maplibre', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
             : Promise.resolve(),
           typeof buildPisteMapStyle === 'undefined'
-            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m74')
+            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m80')
             : Promise.resolve(),
           ensureMapMeta()
         ]).then(() => initPisteMap()).catch(() => {});
@@ -1127,6 +1127,7 @@
     }
 
     async function updatePisteMap() {
+      stopUserGps(true);
       syncOfficialMapBtn();
       if (!pisteMapInstance || !pisteMapReady) return;
       const r = getResort(), isEn = state.lang === 'en';
@@ -1145,3 +1146,169 @@
         document.getElementById('pisteBadge').textContent = isEn ? '3D Terrain' : '3D 地形';
       }
     }
+
+    let userGpsWatchId = null;
+    let userDemoTimer = null;
+    let userGpsCentered = false;
+
+    function _gpsHavM(a, b) {
+      const dLat = (b[1] - a[1]) * 0.0174533, dLon = (b[0] - a[0]) * 0.0174533;
+      const s = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * 0.0174533) * Math.cos(b[1] * 0.0174533) * Math.sin(dLon / 2) ** 2;
+      return 12742000 * Math.asin(Math.sqrt(s));
+    }
+
+    function _syncGpsBtn(mode) {
+      const btn = document.getElementById('pmLocBtn');
+      if (!btn) return;
+      const isEn = state.lang === 'en';
+      if (mode === 'active') {
+        btn.textContent = isEn ? '📍 Live ON' : '📍 定位中';
+        btn.style.borderColor = '#38bdf8';
+        btn.style.color = '#38bdf8';
+      } else if (mode === 'demo') {
+        btn.textContent = isEn ? '🎿 Demo ON' : '🎿 模擬中';
+        btn.style.borderColor = '#5eead4';
+        btn.style.color = '#5eead4';
+      } else {
+        btn.textContent = isEn ? '📍 Locate' : '📍 定位';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    function _setUserLocPoint(coords) {
+      if (!pisteMapInstance || !pisteMapReady) return;
+      const src = pisteMapInstance.getSource('ski-user-loc');
+      if (!src) return;
+      src.setData(coords
+        ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: coords }, properties: {} }] }
+        : { type: 'FeatureCollection', features: [] });
+    }
+
+    function _nearestResortContext(coords) {
+      const r = getResort(), bundle = pisteGeoCache[r.id];
+      let nearPiste = null, nearPisteM = Infinity;
+      let nearLift = null, nearLiftM = Infinity;
+      if (bundle && bundle.pistes && bundle.pistes.features) {
+        for (const f of bundle.pistes.features) {
+          const nm = (f.properties && (f.properties.label || f.properties.name)) || '';
+          if (!nm) continue;
+          const pts = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : (f.geometry.coordinates || []);
+          for (let i = 0; i < pts.length; i += Math.max(1, Math.floor(pts.length / 16))) {
+            const d = _gpsHavM(coords, pts[i]);
+            if (d < nearPisteM) { nearPisteM = d; nearPiste = nm; }
+          }
+        }
+      }
+      if (bundle && bundle.stations && bundle.stations.features) {
+        for (const f of bundle.stations.features) {
+          const c = f.geometry && f.geometry.coordinates;
+          if (!c) continue;
+          const d = _gpsHavM(coords, c);
+          if (d < nearLiftM) { nearLiftM = d; nearLift = (f.properties && f.properties.name) || ''; }
+        }
+      }
+      return { nearPiste, nearPisteM, nearLift: nearLift ? formatMapLabel(nearLift, r.country) : '', nearLiftM };
+    }
+
+    function _renderGpsCard(coords, accM, altM, isDemo) {
+      const isEn = state.lang === 'en';
+      const ctx = _nearestResortContext(coords);
+      const tag = isDemo
+        ? `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(94,234,212,0.18);color:#5eead4;font-weight:700;">${isEn ? 'DEMO' : '模擬滑行'}</span>`
+        : `<span style="font-size:10px;padding:1px 7px;border-radius:999px;background:rgba(56,189,248,0.2);color:#38bdf8;font-weight:700;">LIVE GPS ±${Math.round(accM || 8)}m</span>`;
+      const altTxt = altM != null ? ` · ⛰ ${Math.round(altM)}m` : '';
+      const pTxt = ctx.nearPiste ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;">🎿 <strong>${isEn ? 'Nearest Run:' : '最近雪道：'}</strong>${ctx.nearPiste} (${Math.round(ctx.nearPisteM)}m)</div>` : '';
+      const lTxt = ctx.nearLift ? `<div class="ml-pop-sub" style="margin-top:3px;color:#93c5fd;">🚡 <strong>${isEn ? 'Nearest Lift:' : '最近纜車站：'}</strong>${ctx.nearLift} (${Math.round(ctx.nearLiftM)}m)</div>` : '';
+      openMapPopup(coords, `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'Your Position' : '你嘅即時位置'}</span>${tag}</div><button class="mic-close" onclick="stopUserGps()">✕</button></div><div class="ml-pop-sub" style="margin-top:3px;">${coords[1].toFixed(5)}, ${coords[0].toFixed(5)}${altTxt}</div>${pTxt}${lTxt}`);
+    }
+
+    function stopUserGps(silent) {
+      if (userGpsWatchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(userGpsWatchId);
+        userGpsWatchId = null;
+      }
+      if (userDemoTimer !== null) {
+        clearInterval(userDemoTimer);
+        userDemoTimer = null;
+      }
+      userGpsCentered = false;
+      _setUserLocPoint(null);
+      _syncGpsBtn('off');
+      if (!silent) closeMapPopup();
+    }
+
+    function startDemoGps() {
+      stopUserGps(true);
+      const r = getResort(), bundle = pisteGeoCache[r.id];
+      if (!pisteMapInstance || !pisteMapReady || !bundle) return;
+      if (pisteMode === 'official') setPisteMode('3d');
+      const pistes = (bundle.pistes && bundle.pistes.features) || [];
+      let bestPts = null;
+      for (const f of pistes) {
+        const nm = (f.properties && f.properties.name) || '';
+        const pts = f.geometry.type === 'LineString' ? f.geometry.coordinates : null;
+        if (nm && pts && pts.length >= 6 && (!bestPts || pts.length > bestPts.length)) bestPts = pts;
+      }
+      if (!bestPts) bestPts = [[r.lon, r.lat], [r.lon + 0.003, r.lat + 0.002]];
+      // Sample ~32 smooth frames along the chosen piste
+      const frames = [];
+      for (let i = 0; i < bestPts.length - 1; i++) {
+        const a = bestPts[i], b = bestPts[i + 1];
+        for (let k = 0; k < 3; k++) frames.push([a[0] + (b[0] - a[0]) * (k / 3), a[1] + (b[1] - a[1]) * (k / 3)]);
+      }
+      frames.push(bestPts[bestPts.length - 1]);
+      let idx = 0;
+      _syncGpsBtn('demo');
+      const step = () => {
+        const pt = frames[idx];
+        const frac = idx / Math.max(1, frames.length - 1);
+        const simAlt = r.summitElev && r.baseElev ? r.summitElev - (r.summitElev - r.baseElev) * (0.2 + frac * 0.65) : null;
+        _setUserLocPoint(pt);
+        _renderGpsCard(pt, 6, simAlt, true);
+        if (idx === 0) {
+          pisteMapInstance.easeTo({ center: pt, zoom: 14.4, pitch: pisteMode === '3d' ? 52 : 0, duration: 750 });
+        }
+        idx = (idx + 1) % frames.length;
+      };
+      step();
+      userDemoTimer = setInterval(step, 450);
+    }
+
+    function toggleUserGps() {
+      if (userGpsWatchId !== null || userDemoTimer !== null) {
+        stopUserGps();
+        return;
+      }
+      if (pisteMode === 'official') setPisteMode('3d');
+      const r = getResort(), isEn = state.lang === 'en';
+      if (!navigator.geolocation) {
+        startDemoGps();
+        return;
+      }
+      _syncGpsBtn('active');
+      userGpsCentered = false;
+      userGpsWatchId = navigator.geolocation.watchPosition(pos => {
+        const coords = [pos.coords.longitude, pos.coords.latitude];
+        const distKm = _gpsHavM(coords, [r.lon, r.lat]) / 1000;
+        if (distKm > 30) {
+          // Far from resort (e.g. testing from Hong Kong): keep resort camera & offer 1-tap Demo
+          if (userGpsWatchId !== null) { navigator.geolocation.clearWatch(userGpsWatchId); userGpsWatchId = null; }
+          _syncGpsBtn('off');
+          const demoBtn = `<button class="mic-steep-btn" style="margin-top:8px;background:rgba(45,212,191,0.18);border-color:rgba(94,234,212,0.5);color:#5eead4;" onclick="startDemoGps()">🎿 ${isEn ? 'Simulate On-Mountain GPS Here' : '模擬定位喺本雪場試玩'}</button>`;
+          openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'GPS Active (Off-Resort)' : '已取得即時 GPS（未在雪場內）'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? `You are ~${Math.round(distKm).toLocaleString()} km from ${r.nameEn}. Resort view kept so the map doesn't fly away. Once on the mountain, your live blue dot appears automatically!` : `你目前距離「${r.nameZh}」約 ${Math.round(distKm).toLocaleString()} km，已保留雪場視角唔會飛走。到達雪場後會自動顯示即時藍點！`}</div>${demoBtn}`);
+          return;
+        }
+        _setUserLocPoint(coords);
+        _renderGpsCard(coords, pos.coords.accuracy, pos.coords.altitude, false);
+        if (!userGpsCentered) {
+          userGpsCentered = true;
+          pisteMapInstance.easeTo({ center: coords, zoom: 14.5, pitch: pisteMode === '3d' ? 50 : 0, duration: 750 });
+        }
+      }, () => {
+        stopUserGps(true);
+        const demoBtn = `<button class="mic-steep-btn" style="margin-top:8px;background:rgba(45,212,191,0.18);border-color:rgba(94,234,212,0.5);color:#5eead4;" onclick="startDemoGps()">🎿 ${isEn ? 'Simulate On-Mountain GPS Here' : '模擬定位喺本雪場試玩'}</button>`;
+        openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'Location Unavailable' : '暫未能取得定位權限'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? 'Allow Location in browser settings to track live on the mountain, or test with Demo Mode below:' : '請喺手機設定允許位置權限，或者即刻用模擬定位試玩現場效果：'}</div>${demoBtn}`);
+      }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 });
+    }
+
