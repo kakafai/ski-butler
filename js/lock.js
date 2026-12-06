@@ -1,13 +1,10 @@
-// Self-contained Plan A client-side passcode lock for Resort & Lifts tabs.
+// Self-contained Plan A teaser glass-lock for Resort (3D map + cards) & Lifts tabs.
+// Shows a blurred teaser preview ("比人知小小又睇唔哂"); unlocks permanently via localStorage after 1 passcode entry.
 // To revert completely: remove <script src="./js/lock.js"> from index.html.
 (function () {
-  const LOCKED_TABS = new Set(['resort', 'lifts']);
   const STORAGE_KEY = 'sb_unlock_v1';
   // SHA-256 of passcode (default test PIN: "2026")
   const PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
-
-  let pendingTab = null;
-  let pendingDir = 0;
 
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -35,7 +32,51 @@
     const st = document.createElement('style');
     st.id = 'sbLockStyle';
     st.textContent = `
-      .tab-btn .sb-lock-ico { font-size: 11px; margin-right: 3px; opacity: 0.85; }
+      .sb-map-lock-host { position: relative; }
+      body.sb-locked #pisteMap { filter: blur(1.6px) saturate(0.95); pointer-events: none; user-select: none; }
+      body.sb-locked .piste-toolbar { opacity: 0.5; pointer-events: none; }
+      body.sb-locked #officialMapWrap { filter: blur(4px); pointer-events: none; }
+      .sb-teaser-veil {
+        display: none; position: absolute; inset: 0; z-index: 25;
+        align-items: center; justify-content: center; padding: 16px;
+        border-radius: 14px;
+        background: radial-gradient(circle at 50% 45%, rgba(10, 16, 20, 0.14) 0%, rgba(8, 12, 16, 0.72) 100%);
+        backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
+      }
+      body.sb-locked .sb-teaser-veil { display: flex; }
+      .sb-teaser-card {
+        max-width: 268px; width: 100%; padding: 16px 16px 14px; text-align: center;
+        border-radius: 16px; background: rgba(13, 19, 24, 0.88);
+        border: 1px solid rgba(94, 234, 212, 0.36);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+      }
+      .sb-teaser-title { font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 5px; }
+      .sb-teaser-sub { font-size: 11.8px; color: #cbd5e1; line-height: 1.4; margin-bottom: 11px; }
+      .sb-teaser-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+        padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer;
+        background: #2dd4bf; color: #042f2e; font-size: 12.8px; font-weight: 700;
+        box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
+      }
+      /* Lifts teaser: let top ~2 rows peek through, blur & fade bottom */
+      body.sb-locked #liftStatusCard { position: relative; max-height: 235px; overflow: hidden; }
+      body.sb-locked #liftStatusBody, body.sb-locked #liftFilterRow, body.sb-locked #liftMiniMapWrap { pointer-events: none; user-select: none; }
+      .sb-lifts-veil {
+        display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 155px; z-index: 20;
+        align-items: flex-end; justify-content: center; padding: 0 16px 16px;
+        background: linear-gradient(to bottom, rgba(13, 17, 16, 0) 0%, rgba(13, 17, 16, 0.76) 44%, rgba(13, 17, 16, 0.97) 100%);
+        backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+      }
+      body.sb-locked .sb-lifts-veil { display: flex; }
+      body.sb-locked #liftLinksCard { opacity: 0.45; filter: blur(2px); pointer-events: none; }
+      /* Locked sub-cards in Resort tab show count badge but lock expansion */
+      body.sb-locked #routesCard .collapse-arrow::after,
+      body.sb-locked #restaurantCard .collapse-arrow::after,
+      body.sb-locked #resortLinksCard .collapse-arrow::after { content: ' 🔒'; font-size: 11px; }
+      body.sb-locked #routesCard .card-body-collapse,
+      body.sb-locked #restaurantCard .card-body-collapse,
+      body.sb-locked #resortLinksCard .card-body-collapse { display: none !important; }
+      /* Modal */
       #sbLockModal {
         position: fixed; inset: 0; z-index: 9999; display: none;
         align-items: center; justify-content: center; padding: 20px;
@@ -79,9 +120,47 @@
     document.head.appendChild(st);
   }
 
+  function ensureOverlays() {
+    // 1. Wrap #pisteMap in a relative host with teaser veil
+    const mapEl = document.getElementById('pisteMap');
+    if (mapEl && !document.getElementById('sbMapVeil')) {
+      const host = document.createElement('div');
+      host.className = 'sb-map-lock-host';
+      mapEl.parentNode.insertBefore(host, mapEl);
+      host.appendChild(mapEl);
+      const veil = document.createElement('div');
+      veil.id = 'sbMapVeil';
+      veil.className = 'sb-teaser-veil';
+      veil.innerHTML = `
+        <div class="sb-teaser-card">
+          <div class="sb-teaser-title" id="sbMapVeilTitle"></div>
+          <div class="sb-teaser-sub" id="sbMapVeilSub"></div>
+          <button type="button" class="sb-teaser-btn" id="sbMapVeilBtn"></button>
+        </div>
+      `;
+      veil.addEventListener('click', openModal);
+      host.appendChild(veil);
+    }
+
+    // 2. Add bottom fade veil to #liftStatusCard
+    const liftCard = document.getElementById('liftStatusCard');
+    if (liftCard && !document.getElementById('sbLiftsVeil')) {
+      const veil = document.createElement('div');
+      veil.id = 'sbLiftsVeil';
+      veil.className = 'sb-lifts-veil';
+      veil.innerHTML = `
+        <div class="sb-teaser-card" style="padding:13px 15px 12px;">
+          <div class="sb-teaser-title" id="sbLiftsVeilTitle"></div>
+          <button type="button" class="sb-teaser-btn" id="sbLiftsVeilBtn" style="margin-top:6px;"></button>
+        </div>
+      `;
+      veil.addEventListener('click', openModal);
+      liftCard.appendChild(veil);
+    }
+  }
+
   function ensureModal() {
     if (document.getElementById('sbLockModal')) return;
-    injectStyles();
     const modal = document.createElement('div');
     modal.id = 'sbLockModal';
     modal.innerHTML = `
@@ -112,15 +191,13 @@
     document.getElementById('sbLockCancel').addEventListener('click', closeModal);
   }
 
-  function openModal(tab, dir) {
+  function openModal() {
     ensureModal();
-    pendingTab = tab;
-    pendingDir = dir || 0;
     const isEn = typeof state !== 'undefined' && state.lang === 'en';
-    document.getElementById('sbLockTitle').textContent = isEn ? '🔒 Resort & Lifts Locked' : '🔒 雪場與纜車已上鎖';
+    document.getElementById('sbLockTitle').textContent = isEn ? '🔒 Unlock Full Resort & Lifts' : '🔒 解鎖完整雪場與纜車功能';
     document.getElementById('sbLockSub').textContent = isEn
       ? 'Enter passcode once to unlock permanently on this device.'
-      : '輸入密碼即可永久解鎖（本機只需輸入一次）';
+      : '輸入密碼一次，本機以後自動記住唔使再入';
     document.getElementById('sbLockSubmit').textContent = isEn ? 'Unlock' : '解鎖';
     document.getElementById('sbLockCancel').textContent = isEn ? 'Cancel' : '取消';
     document.getElementById('sbLockErr').textContent = '';
@@ -133,7 +210,6 @@
   function closeModal() {
     const m = document.getElementById('sbLockModal');
     if (m) m.classList.remove('open');
-    pendingTab = null;
   }
 
   async function tryUnlock(silentFail) {
@@ -142,13 +218,8 @@
     if (!val) return;
     const h = await sha256Hex(val);
     if (h === PASS_HASH) {
-      const target = pendingTab;
-      const dir = pendingDir;
       setUnlocked(true);
       closeModal();
-      if (target && typeof window._origSwitchTab === 'function') {
-        window._origSwitchTab(target, dir);
-      }
       return;
     }
     if (!silentFail) {
@@ -163,20 +234,26 @@
   }
 
   function syncLockUi() {
+    ensureOverlays();
     const unlocked = isUnlocked();
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      if (!LOCKED_TABS.has(btn.dataset.tab)) return;
-      const existing = btn.querySelector('.sb-lock-ico');
-      if (!unlocked && !existing) {
-        const sp = document.createElement('span');
-        sp.className = 'sb-lock-ico';
-        sp.textContent = '🔒';
-        btn.prepend(sp);
-      } else if (unlocked && existing) {
-        existing.remove();
-      }
-    });
-    // Add a subtle re-lock button inside Resort & Lifts panels so user can test locking anytime
+    document.body.classList.toggle('sb-locked', !unlocked);
+    const isEn = typeof state !== 'undefined' && state.lang === 'en';
+
+    const mt = document.getElementById('sbMapVeilTitle');
+    if (mt) {
+      mt.textContent = isEn ? '🔒 Interactive 3D Map Preview' : '🔒 3D 雪道互動圖（預覽）';
+      document.getElementById('sbMapVeilSub').textContent = isEn
+        ? 'Unlock to pan, zoom, inspect pistes, BC gates & dining'
+        : '解鎖後可自由旋轉縮放、睇雪道坡度、BC Gate 及餐廳詳情';
+      document.getElementById('sbMapVeilBtn').textContent = isEn ? '🔓 Enter Passcode' : '🔓 輸入密碼解鎖';
+    }
+    const lt = document.getElementById('sbLiftsVeilTitle');
+    if (lt) {
+      lt.textContent = isEn ? '🔒 Full Live Lift Status Locked' : '🔒 完整即時纜車狀態已上鎖';
+      document.getElementById('sbLiftsVeilBtn').textContent = isEn ? '🔓 Unlock All Lifts' : '🔓 解鎖全部纜車';
+    }
+
+    // Subtle re-lock button at bottom of Resort & Lifts panels for testing
     ['panel-resort', 'panel-lifts'].forEach(pid => {
       const panel = document.getElementById(pid);
       if (!panel) return;
@@ -188,15 +265,11 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'sb-relock-btn';
-          btn.addEventListener('click', () => {
-            setUnlocked(false);
-            if (typeof window._origSwitchTab === 'function') window._origSwitchTab('overview', 0);
-          });
+          btn.addEventListener('click', () => setUnlocked(false));
           wrap.appendChild(btn);
           panel.appendChild(wrap);
         }
-        const isEn = typeof state !== 'undefined' && state.lang === 'en';
-        wrap.querySelector('.sb-relock-btn').textContent = isEn ? '🔒 Lock Resort & Lifts' : '🔒 重新上鎖雪場與纜車';
+        wrap.querySelector('.sb-relock-btn').textContent = isEn ? '🔒 Lock Preview Again' : '🔒 重新上鎖預覽';
       } else if (wrap) {
         wrap.remove();
       }
@@ -218,14 +291,16 @@
 
   function initLock() {
     injectStyles();
-    if (typeof window.switchTab === 'function' && !window._origSwitchTab) {
-      window._origSwitchTab = window.switchTab;
-      window.switchTab = function (tab, swipeDir = 0) {
-        if (LOCKED_TABS.has(tab) && !isUnlocked()) {
-          openModal(tab, swipeDir);
+    ensureOverlays();
+    // Intercept expanding locked Resort cards (routes / restaurants / links)
+    if (typeof window.toggleCardCollapse === 'function' && !window._origToggleCardCollapseForLock) {
+      window._origToggleCardCollapseForLock = window.toggleCardCollapse;
+      window.toggleCardCollapse = function (id) {
+        if (!isUnlocked() && (id === 'routesCard' || id === 'restaurantCard' || id === 'resortLinksCard')) {
+          openModal();
           return;
         }
-        return window._origSwitchTab(tab, swipeDir);
+        return window._origToggleCardCollapseForLock.apply(this, arguments);
       };
     }
     if (typeof window.applyStaticLabels === 'function' && !window._origApplyStaticLabelsForLock) {
