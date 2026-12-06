@@ -22,14 +22,14 @@
       { id: 'madarao', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山', baseEn: 'Iiyama', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-madarao/livecam/' },
       { id: 'mtt', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '群馬縣', regionEn: 'Gunma', nameZh: '天神平 Mt.T', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-tenjindaira/livecam/' },
       { id: 'shiga', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（中央・燒額・奧志賀）', nameEn: 'Shiga Kogen (Central & North)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '國道 292 號上山約 35–45 分鐘（中央＋燒額＋奧志賀 15 場相連），冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min, 15 interconnected Central & North areas), snow tires/chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2125, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yakebitaiyama/livecam/' },
-      { id: 'yokoteyama', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（橫手山・熊の湯）', nameEn: 'Shiga Kogen (Yokoteyama & Kumanoyu)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '日本最高 2,307m 雪場（橫手山・渋峠・熊の湯 3 場）；中央區有免費接駁巴直達', commuteEn: 'Japan highest 2,307m ski area (Yokoteyama, Shibutoge & Kumanoyu); free shuttle from Central', lat: 36.6765, lon: 138.5110, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1690, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yokoteyama/livecam/' },
+      { id: 'yokoteyama', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（橫手山・渋峠・熊の湯）', nameEn: 'Shiga Kogen (Yokoteyama & Kumanoyu)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '日本最高 2,307m 雪場（橫手山・渋峠・熊の湯 3 場）；中央區有免費接駁巴直達', commuteEn: 'Japan highest 2,307m ski area (Yokoteyama, Shibutoge & Kumanoyu); free shuttle from Central', lat: 36.6765, lon: 138.5110, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1690, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yokoteyama/livecam/' },
 
       // --- HAKUBA VALLEY (7) ---
       { id: 'jigatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '爺岳 Jigatake', nameEn: 'Jigatake Snow Resort', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站接駁約 15 分鐘；70% 超寬初級道＋Toroika 魔毯，新手同家庭首選', commuteEn: '~15 min from Shinano-Omachi; 70% wide beginner slopes & uncrowded vibe', lat: 36.5605, lon: 137.7980, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1215, baseElev: 920, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/' },
-      { id: 'kashimayari', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '鹿島槍 Kashimayari ⚡', nameEn: 'Kashimayari Family Park', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站雪巴約 25 分鐘；全日本唯一官方比卡超 Pokémon Snow Adventure 親子雪樂園＋5km 中綱湖全景長滑', commuteEn: '~25 min from Shinano-Omachi; Japan\'s only official Pokémon Snow Adventure park + 5km Lake Nakatsuna view run', lat: 36.5973, lon: 137.8250, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1550, baseElev: 830, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.kashimayari.net/snow/' },
+      { id: 'kashimayari', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '鹿島槍 Kashimayari', nameEn: 'Kashimayari Family Park', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站雪巴約 25 分鐘；全日本唯一官方比卡超 Pokémon Snow Adventure 親子雪樂園＋5km 中綱湖全景長滑', commuteEn: '~25 min from Shinano-Omachi; Japan\'s only official Pokémon Snow Adventure park + 5km Lake Nakatsuna view run', lat: 36.5973, lon: 137.8250, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1550, baseElev: 830, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.kashimayari.net/snow/' },
       { id: 'goryu', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '五龍 Goryu', nameEn: 'ABLE Hakuba Goryu', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '白馬站雪巴約 15 分鐘；Toomi 設夜場兼 24h Escal Plaza 大廳，山頂與 Hakuba47 互通', commuteEn: '~15 min HV shuttle; Alps-daira summit links with Hakuba47 + Toomi night skiing', lat: 36.6635, lon: 137.8260, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1676, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_goryu_en/' },
       { id: 'hakuba47', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: 'Hakuba47', nameEn: 'Hakuba47', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '白馬站雪巴約 15 分鐘；全白馬最強 Park＋登記制北向樹林粉雪區，山頂直連五龍', commuteEn: '~15 min HV shuttle; top terrain park & registered north-facing tree zone linked to Goryu', lat: 36.6750, lon: 137.8215, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1614, baseElev: 820, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://hakuba47.co.jp/en/mountain-report/' },
-      { id: 'happo', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '白馬八方尾根 Happo-One', nameEn: 'Hakuba Happo-One', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站步行即達；白馬谷王者＋1998 冬奧滑降賽道＋1,071m 垂直落差＋8km 超長景觀滑行', commuteEn: 'Walk from Happo Bus Terminal; Hakuba\'s flagship 1998 Olympic resort with 1,071m vertical & 8km runs', lat: 36.6975, lon: 137.8158, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1831, baseElev: 760, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.happo-one.jp/en/gelande/livecamera/' },
+      { id: 'happo', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '八方尾根 Happo-One', nameEn: 'Hakuba Happo-One', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站步行即達；白馬谷王者＋1998 冬奧滑降賽道＋1,071m 垂直落差＋8km 超長景觀滑行', commuteEn: 'Walk from Happo Bus Terminal; Hakuba\'s flagship 1998 Olympic resort with 1,071m vertical & 8km runs', lat: 36.6975, lon: 137.8158, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1831, baseElev: 760, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.happo-one.jp/en/gelande/livecamera/' },
       { id: 'iwatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '岩岳 Iwatake', nameEn: 'Hakuba Iwatake', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站約 10 分鐘；1,289m Mountain Harbor 絕景露台＋City Bakery，人流較少', commuteEn: '~10 min from Happo; Mountain Harbor cliff deck & 360° Northern Alps panorama', lat: 36.7260, lon: 137.8440, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1289, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://iwatake.panomax.com/' },
       { id: 'tsugaike', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '栂池高原 Tsugaike', nameEn: 'Tsugaike Mountain Resort', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '白馬站巴士約 20 分鐘；1.2km 超闊初心者大斜坡＋官方 TSUGAPOW DBD 樹林粉雪區', commuteEn: '~20 min shuttle from Hakuba; 1.2km ultra-wide beginner slope + TSUGAPOW DBD glades', lat: 36.7575, lon: 137.8505, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1704, baseElev: 800, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/' },
       { id: 'norikura', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '乗鞍溫泉 Norikura', nameEn: 'Hakuba Norikura Onsen', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '南小谷站接駁約 15 分鐘；100% 天然雪＋Sky View 38° 粉雪坡，山頂與 Cortina 直通', commuteEn: '~15 min from Minami-Otari; 100% natural snow & uncrowded slopes linked directly to Cortina', lat: 36.7685, lon: 137.8730, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1300, baseElev: 700, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/' },
@@ -253,7 +253,7 @@
       ],
       cortina: [
         { zh: '白馬Cortina', en: 'Hakuba Cortina', coords: [137.8825, 36.7815] },
-        { zh: '白馬乗鞍 Norikura', en: 'Hakuba Norikura', coords: [137.8730, 36.7665] }
+        { zh: '乗鞍', en: 'Norikura', coords: [137.8730, 36.7665] }
       ],
       tsugaike: [
         { zh: '栂の森 Tsuga-no-mori', en: 'Tsuga-no-mori', coords: [137.8345, 36.7655] },
@@ -267,7 +267,6 @@
         { coords: [137.8310, 36.7102], zh: '咲花 Sakka', en: 'Sakka' }
       ],
       kashimayari: [
-        { coords: [137.8253, 36.5976], zh: '⚡ 比卡超雪樂園', en: '⚡ Pokémon Park' },
         { coords: [137.8249, 36.5968], zh: '中央廣場 1130', en: 'Central Plaza 1130' },
         { coords: [137.8383, 36.5945], zh: '中綱 Nakatsuna', en: 'Nakatsuna' }
       ],
@@ -283,7 +282,7 @@
         { zh: '花園 Hanazono', en: 'Hanazono', coords: [140.6955, 42.8840] }
       ],
       shiga: [
-        { zh: '奧志賀高原 Okushiga', en: 'Okushiga Kogen', coords: [138.5230, 36.7740] },
+        { zh: '奧志賀', en: 'Okushiga', coords: [138.5230, 36.7740] },
         { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
         { zh: '一の瀬 Ichinose', en: 'Ichinose', coords: [138.5167, 36.7370] },
         { zh: '高天ヶ原 Takamagahara', en: 'Takamagahara', coords: [138.5094, 36.7299] },
@@ -295,16 +294,17 @@
         { zh: '蓮池 Hasuike', en: 'Hasuike', coords: [138.4922, 36.7144] },
         { zh: '丸池 Maruike', en: 'Maruike', coords: [138.4890, 36.7154] },
         { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] },
-        { zh: '橫手山・渋峠 Yokoteyama', en: 'Yokoteyama & Shibutoge', coords: [138.5170, 36.6730] }
+        { zh: '橫手山', en: 'Yokoteyama', coords: [138.5170, 36.6730] },
+        { zh: '渋峠', en: 'Shibutoge', coords: [138.5260, 36.6660] }
       ],
       rusutsu: [
-        { zh: '西山 West Mt.', en: 'West Mt.', coords: [140.9035, 42.7500] },
-        { zh: '東山 East Mt.', en: 'East Mt.', coords: [140.9200, 42.7420] },
-        { zh: '伊索拉山 Mt. Isola', en: 'Mt. Isola', coords: [140.9270, 42.7175] }
+        { zh: 'West Mt.', en: 'West Mt.', coords: [140.9035, 42.7500] },
+        { zh: 'East Mt.', en: 'East Mt.', coords: [140.9200, 42.7420] },
+        { zh: 'Mt. Isola', en: 'Mt. Isola', coords: [140.9270, 42.7175] }
       ],
       nekoma: [
-        { zh: '北區 裡磐梯', en: 'North (Urabandai)', coords: [140.0365, 37.6200] },
-        { zh: '南區 Alts', en: 'South (Alts)', coords: [140.0360, 37.5960] }
+        { zh: '北ゲート', en: 'North Gate', coords: [140.0365, 37.6200] },
+        { zh: '南ゲート', en: 'South Gate', coords: [140.0360, 37.5960] }
       ],
       furano: [
         { zh: '富良野區 Furano', en: 'Furano Zone', coords: [142.3330, 43.3290] },

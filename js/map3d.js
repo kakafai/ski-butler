@@ -1374,19 +1374,19 @@
                 layout: {
                   'icon-image': 'sector-pill',
                   'icon-text-fit': 'both',
-                  'icon-text-fit-padding': [3, 8, 3, 8],
+                  'icon-text-fit-padding': [2, 5, 2, 5],
                   'icon-allow-overlap': true,
                   'text-field': ['get', 'label'],
-                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 10.5, 13.0, 11.8, 14.5, 10.5],
+                  'text-size': ['interpolate', ['linear'], ['zoom'], 10.5, 9.5, 13.0, 10.8, 14.5, 9.5],
                   'text-font': ['Open Sans Semibold'],
-                  'text-offset': [0, -1.55],
-                  'text-padding': 6,
+                  'text-offset': [0, -1.6],
+                  'text-padding': 4,
                   'text-allow-overlap': true
                 },
                 paint: {
                   'text-color': '#f8fafc',
                   'text-opacity': ['interpolate', ['linear'], ['zoom'], 13.7, 0.96, 14.7, 0.0],
-                  'icon-opacity': ['interpolate', ['linear'], ['zoom'], 13.7, 0.94, 14.7, 0.0]
+                  'icon-opacity': ['interpolate', ['linear'], ['zoom'], 13.7, 0.92, 14.7, 0.0]
                 }
               },
               {
@@ -1538,31 +1538,32 @@
           spX.fillStyle = 'rgba(15, 23, 42, 0.86)'; spX.fill();
           spX.lineWidth = 2; spX.strokeStyle = 'rgba(94, 234, 212, 0.58)'; spX.stroke();
           pisteMapInstance.addImage('sector-pill', spX.getImageData(0, 0, 48, 36), {
-            pixelRatio: 2, stretchX: [[18, 30]], stretchY: [[14, 22]], content: [14, 8, 34, 28]
+            pixelRatio: 2, stretchX: [[16, 32]], stretchY: [[12, 24]], content: [12, 6, 36, 30]
           });
           pisteMapInstance.addImage('pikachu-icon', mkBadge('#facc15', ctx => {
-            // Pointy Pikachu ears with black tips
-            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.2;
-            ctx.beginPath(); ctx.moveTo(15, 22); ctx.lineTo(10, 7); ctx.lineTo(24, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(41, 22); ctx.lineTo(46, 7); ctx.lineTo(32, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+            // Centered in 64x64 badge (center 32, 32)
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.4;
+            // Pointy ears with black tips
+            ctx.beginPath(); ctx.moveTo(19, 27); ctx.lineTo(14, 11); ctx.lineTo(28, 21); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(45, 27); ctx.lineTo(50, 11); ctx.lineTo(36, 21); ctx.closePath(); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#18181b';
-            ctx.beginPath(); ctx.moveTo(10, 7); ctx.lineTo(15, 11); ctx.lineTo(12, 14); ctx.closePath(); ctx.fill();
-            ctx.beginPath(); ctx.moveTo(46, 7); ctx.lineTo(41, 11); ctx.lineTo(44, 14); ctx.closePath(); ctx.fill();
-            // Round yellow face
+            ctx.beginPath(); ctx.moveTo(14, 11); ctx.lineTo(19, 15); ctx.lineTo(16, 18); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(50, 11); ctx.lineTo(45, 15); ctx.lineTo(48, 18); ctx.closePath(); ctx.fill();
+            // Round yellow face centered at (32, 36)
             ctx.fillStyle = '#facc15';
-            ctx.beginPath(); ctx.arc(28, 31, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(32, 36, 14.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             // Eyes
             ctx.fillStyle = '#18181b';
-            ctx.beginPath(); ctx.arc(22.5, 29, 2.5, 0, Math.PI * 2); ctx.arc(33.5, 29, 2.5, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(26.5, 34, 2.5, 0, Math.PI * 2); ctx.arc(37.5, 34, 2.5, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(21.8, 28.2, 0.9, 0, Math.PI * 2); ctx.arc(32.8, 28.2, 0.9, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(25.8, 33.2, 0.9, 0, Math.PI * 2); ctx.arc(36.8, 33.2, 0.9, 0, Math.PI * 2); ctx.fill();
             // Red cheeks
             ctx.fillStyle = '#ef4444';
-            ctx.beginPath(); ctx.arc(17.5, 34, 3.1, 0, Math.PI * 2); ctx.arc(38.5, 34, 3.1, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(21.5, 39, 3.1, 0, Math.PI * 2); ctx.arc(42.5, 39, 3.1, 0, Math.PI * 2); ctx.fill();
             // Cute w-smile
             ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.8; ctx.beginPath();
-            ctx.moveTo(24, 35.5); ctx.quadraticCurveTo(26, 38, 28, 35.8); ctx.quadraticCurveTo(30, 38, 32, 35.5); ctx.stroke();
-          }));
+            ctx.moveTo(28, 40.5); ctx.quadraticCurveTo(30, 43, 32, 40.8); ctx.quadraticCurveTo(34, 43, 36, 40.5); ctx.stroke();
+          }), { pixelRatio: 2 });
           pisteMapReady = true;
           pisteMapInstance.on('sourcedata', e => {
             if (e.sourceId === 'openfreemap' && e.isSourceLoaded) scheduleBuildingSync(120);
