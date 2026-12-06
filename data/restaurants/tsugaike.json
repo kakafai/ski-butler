@@ -7,11 +7,11 @@
         "type": "Point",
         "coordinates": [
           137.83195,
-          36.76472
+          36.76471
         ]
       },
       "properties": {
-        "name": "Kitchen Tsuga-no-mori (キッチン栂の森)",
+        "name": "Kitchen Tsuga-no-mori (カフェテリア栂の森)",
         "zone": "Tsuga-no-mori Summit (1,500m)",
         "category": "restaurant",
         "locationZh": "Eve 吊廂山頂站旁（栂の森 1,500m）",
@@ -31,16 +31,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.86123,
-          36.75473
+          137.86106,
+          36.75442
         ]
       },
       "properties": {
-        "name": "Burger King 栂池白樺店",
+        "name": "Burger King 栂池白樺店（雪の広場）",
         "zone": "Shirakaba Mid-Station",
         "category": "restaurant",
-        "locationZh": "Eve 吊廂中站 白樺駅雪屋內",
-        "locationEn": "Eve Gondola Mid-Station (Shirakaba)",
+        "locationZh": "Eve 吊廂中站 白樺駅「雪の広場」大樓",
+        "locationEn": "Eve Gondola Mid-Station (Yuki-no-Hiroba)",
         "hours": "09:30–15:30",
         "hoursEn": "09:30–15:30",
         "seats": 160,
@@ -56,23 +56,23 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.87153,
-          36.74917
+          137.8714,
+          36.74918
         ]
       },
       "properties": {
-        "name": "Tsuga Base (ツガベース)",
+        "name": "Tsuga Base & 栂の湯 (ツガベース)",
         "zone": "Tsugaike Base",
         "category": "cafe",
-        "locationZh": "Eve 吊廂山麓下站旁（鄰近栂の湯溫泉）",
-        "locationEn": "Eve Gondola Base beside Tsuganoyu Onsen",
+        "locationZh": "Eve 吊廂山麓下站旁（栂の湯大樓）",
+        "locationEn": "Eve Gondola Base Building (Tsuganoyu Onsen)",
         "hours": "08:30–16:30",
         "hoursEn": "08:30–16:30",
         "seats": 120,
-        "mustEatZh": "手沖精品咖啡 · 脆皮炸雞漢堡 · 甜品薄餅",
-        "mustEatEn": "Craft Coffee · Crispy Chicken Burger · Crepes",
-        "commentZh": "栂池山腳全新潮流基地食堂，裝修摩登乾淨，隔離就係栂の湯溫泉，滑完直接食埋先浸湯。",
-        "commentEn": "Modern base food hall & café right beside Eve Gondola lower station and Tsuganoyu hot spring.",
+        "mustEatZh": "手沖精品咖啡 · 脆皮炸雞漢堡 · 滑完即浸栂の湯溫泉",
+        "mustEatEn": "Craft Coffee · Crispy Chicken Burger · Tsuganoyu Hot Spring",
+        "commentZh": "栂池山腳潮流基地食堂連溫泉大樓，滑完直接食埋先浸湯。",
+        "commentEn": "Modern base food hall, café & hot spring building right beside Eve Gondola lower station.",
         "sourceUrl": "https://www.tsugaike.gr.jp/"
       }
     }

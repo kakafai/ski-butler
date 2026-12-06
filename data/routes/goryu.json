@@ -487,7 +487,91 @@
           "nameZh": "五龍 Alps-daira 側樹林／BC 閘口",
           "nameEn": "Goryu Alps-daira Tree & BC Gate",
           "descZh": "五龍高山區 1,500m+ 兩側粉雪及官方 BC 閘口（往 Hakuba47 邊界亦可切入）；須遵守白馬谷 Backcountry 安全規定。",
-          "descEn": "High-elevation 1,500m+ powder pockets and official Hakuba Valley BC gate off Alps-daira. Avalanche beacon & buddy required."
+          "descEn": "High-elevation 1,500m+ powder pockets and official Hakuba Valley BC gate off Alps-daira. Avalanche beacon & buddy required.",
+          "noteZh": "五龍高山區 1,500m+ 兩側粉雪及官方 BC 閘口（往 Hakuba47 邊界亦可切入）；須遵守白馬谷 Backcountry 安全規定。",
+          "noteEn": "High-elevation 1,500m+ powder pockets and official Hakuba Valley BC gate off Alps-daira. Avalanche beacon & buddy required.",
+          "returnLabelZh": "由 Alps-daira 山脊閘口滑入粉雪坡，下段切返 Panorama／Toomi 壓雪道返五龍吊廂底",
+          "returnLabelEn": "Drop off Alps-daira ridge powder zone, rejoining Panorama / Toomi piste back to Escal Plaza",
+          "zonePoly": [
+            [
+              137.82196,
+              36.66377
+            ],
+            [
+              137.82538,
+              36.66433
+            ],
+            [
+              137.8288,
+              36.66377
+            ],
+            [
+              137.82922,
+              36.66184
+            ],
+            [
+              137.8288,
+              36.65991
+            ],
+            [
+              137.82538,
+              36.65935
+            ],
+            [
+              137.82196,
+              36.65991
+            ],
+            [
+              137.82154,
+              36.66184
+            ],
+            [
+              137.82196,
+              36.66377
+            ]
+          ],
+          "returnPath": [
+            [
+              137.82336,
+              36.66131
+            ],
+            [
+              137.82354,
+              36.66134
+            ],
+            [
+              137.82399,
+              36.66138
+            ],
+            [
+              137.82462,
+              36.66143
+            ],
+            [
+              137.8249,
+              36.66147
+            ],
+            [
+              137.82543,
+              36.66162
+            ],
+            [
+              137.82574,
+              36.66175
+            ],
+            [
+              137.82616,
+              36.66199
+            ],
+            [
+              137.82663,
+              36.66221
+            ],
+            [
+              137.8274,
+              36.66237
+            ]
+          ]
         }
       }
     ]

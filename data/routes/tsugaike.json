@@ -601,7 +601,107 @@
           "nameZh": "TSUGAPOW DBD（Tsuga-no-mori 樹林粉雪區）",
           "nameEn": "TSUGAPOW DBD (Official Tree Powder Zone)",
           "descZh": "栂池王牌「Double Black Diamond」授權粉雪區！進入前須喺 Snow Square／山麓中心完成安全講習換領藍色臂章，內藏極深白馬北端樹林乾粉。",
-          "descEn": "Tsugaike's celebrated Double Black Diamond backcountry-style tree zone inside resort patrol boundaries. Quick safety briefing + armband pickup required before entry."
+          "descEn": "Tsugaike's celebrated Double Black Diamond backcountry-style tree zone inside resort patrol boundaries. Quick safety briefing + armband pickup required before entry.",
+          "noteZh": "栂池王牌「Double Black Diamond」授權粉雪區！進入前須喺 Snow Square／山麓中心完成安全講習換領藍色臂章，內藏極深白馬北端樹林乾粉。",
+          "noteEn": "Tsugaike's celebrated Double Black Diamond backcountry-style tree zone inside resort patrol boundaries. Quick safety briefing + armband pickup required before entry.",
+          "returnLabelZh": "由 DBD 入口滑入栂の森樹林粉雪區，中後段匯入 Uma-no-se 或 Han-no-ki 雪道返回吊椅站",
+          "returnLabelEn": "Drop through DBD powder glades and merge onto Uma-no-se / Han-no-ki piste back to lifts",
+          "zonePoly": [
+            [
+              137.83733,
+              36.76655
+            ],
+            [
+              137.84019,
+              36.76711
+            ],
+            [
+              137.84305,
+              36.76655
+            ],
+            [
+              137.84347,
+              36.7639
+            ],
+            [
+              137.84305,
+              36.76126
+            ],
+            [
+              137.84019,
+              36.7607
+            ],
+            [
+              137.83733,
+              36.76126
+            ],
+            [
+              137.83691,
+              36.7639
+            ],
+            [
+              137.83733,
+              36.76655
+            ]
+          ],
+          "returnPath": [
+            [
+              137.83873,
+              36.76515
+            ],
+            [
+              137.83879,
+              36.7651
+            ],
+            [
+              137.83892,
+              36.7647
+            ],
+            [
+              137.83908,
+              36.76454
+            ],
+            [
+              137.83926,
+              36.76439
+            ],
+            [
+              137.83946,
+              36.76427
+            ],
+            [
+              137.83962,
+              36.76422
+            ],
+            [
+              137.83995,
+              36.76417
+            ],
+            [
+              137.84041,
+              36.76386
+            ],
+            [
+              137.84055,
+              36.76367
+            ],
+            [
+              137.8408,
+              36.76341
+            ],
+            [
+              137.84109,
+              36.76317
+            ],
+            [
+              137.84147,
+              36.76279
+            ],
+            [
+              137.84165,
+              36.76266
+            ]
+          ]
         }
       }
     ]

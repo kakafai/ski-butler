@@ -12,7 +12,7 @@
       },
       "properties": {
         "name": "Alps 360 (アルプス 360)",
-        "zone": "Alps-daira Summit (1,515m)",
+        "zone": "Goryu Summit (1,515m)",
         "category": "restaurant",
         "locationZh": "五龍吊廂山頂站 1,515m（Alps-daira）",
         "locationEn": "Goryu Telecabine Summit Station (1,515m)",
@@ -32,21 +32,21 @@
         "type": "Point",
         "coordinates": [
           137.83638,
-          36.66329
+          36.66294
         ]
       },
       "properties": {
-        "name": "Escal Plaza (エスカルプラザ 2F/B1)",
-        "zone": "Toomi Base",
+        "name": "Escal Plaza (エスカルプラザ)",
+        "zone": "Goryu Toomi Base",
         "category": "restaurant",
-        "locationZh": "Toomi 山腳主基地（吊廂站正門）",
+        "locationZh": "Toomi 山腳主基地（五龍吊廂站正門）",
         "locationEn": "Toomi Base Hub (Goryu Telecabine Bottom)",
         "hours": "07:30–21:00",
         "hoursEn": "07:30–21:00",
         "seats": 800,
         "mustEatZh": "信州蕎麥麵 · 豚骨拉麵 · 龍神の湯溫泉＋夜滑晚餐",
         "mustEatEn": "Shinshu Soba · Tonkotsu Ramen · Ryujin Onsen & Night-Ski Hall",
-        "commentZh": "五龍最大基地大樓！朝早 6 點已開門供早班車休息，內有拉麵、定食、Subway、免費更衣室及「龍神の湯」溫泉。",
+        "commentZh": "五龍最大基地大樓！內有拉麵、定食、Subway、免費更衣室及「龍神の湯」溫泉。",
         "commentEn": "Massive multi-floor base complex with ramen, cafeteria, Subway, day lounge, and Ryujin-no-Yu hot spring.",
         "sourceUrl": "https://www.hakubaescal.com/winter/restaurant/"
       }
@@ -56,24 +56,74 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.83895,
-          36.66858
+          137.82788,
+          36.68471
         ]
       },
       "properties": {
-        "name": "Iimori Rest House Chandelier",
-        "zone": "Iimori Base",
-        "category": "cafe",
-        "locationZh": "Iimori 飯森區山腳 1 號吊椅底站",
-        "locationEn": "Iimori Base Station beside Pair Lift #1",
+        "name": "Pizza House Luis (ピザハウス ルイス)",
+        "zone": "Hakuba47 Base",
+        "category": "restaurant",
+        "locationZh": "Hakuba47 Line-8 吊廂站主樓",
+        "locationEn": "Hakuba47 Gondola Line-8 Base Building",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 90,
+        "mustEatZh": "窯烤四重芝士 Margherita Pizza · 意大利煙燻火腿薄餅 · 意粉",
+        "mustEatEn": "Stone-Oven Margherita · Prosciutto Pizza · Pasta",
+        "commentZh": "白馬數一數二嘅雪場口碑薄餅屋！石窯現烤脆底 Pizza 芝士極濃，午飯時段好快滿座，建議 11:30 前去。",
+        "commentEn": "Famous stone-oven pizzeria at Hakuba47 base — arguably the best on-mountain pizza in the entire valley.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.82916,
+          36.68459
+        ]
+      },
+      "properties": {
+        "name": "Restaurant Alice & Beer Bar",
+        "zone": "Hakuba47 Base · Bar",
+        "category": "bar",
+        "locationZh": "Hakuba47 山腳中心主餐廳樓",
+        "locationEn": "Hakuba47 Base Center Restaurant",
         "hours": "09:00–16:00",
         "hoursEn": "09:00–16:00",
-        "seats": 320,
-        "mustEatZh": "現烤可頌麵包 · 自家烘焙咖啡 · 日式咖喱",
-        "mustEatEn": "Fresh Croissants · House Roast Coffee · Japanese Curry",
-        "commentZh": "飯森區人流比 Toomi 少一半，落地玻璃望住寬闊緩坡嘆咖啡同麵包最寫意。",
-        "commentEn": "Quieter eastern base lodge at Iimori with fresh pastries and easy parking.",
-        "sourceUrl": "https://www.hakubaescal.com/winter/"
+        "seats": 400,
+        "mustEatZh": "信州豬扒丼 · 辣味擔擔麵 · 長野本地生啤",
+        "mustEatEn": "Shinshu Pork Bowl · Spicy Tantanmen · Local Nagano Draft Beer",
+        "commentZh": "Hakuba47 主餐廳兼啤酒吧，滑完 Route 1–8 落嚟飲杯本地精釀生啤配熱辣辣拉麵好爽。",
+        "commentEn": "Main base cafeteria and après beer bar right beside Line-8 bottom.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.81662,
+          36.67637
+        ]
+      },
+      "properties": {
+        "name": "Cafe47 / Restaurant Carol",
+        "zone": "Hakuba47 Mid-Mountain",
+        "category": "cafe",
+        "locationZh": "Line-8 吊廂山頂站大樓（半山 Park 區）",
+        "locationEn": "Top of Gondola Line-8 Building (Mid-Mountain)",
+        "hours": "09:30–15:30",
+        "hoursEn": "09:30–15:30",
+        "seats": 180,
+        "mustEatZh": "現磨濃縮咖啡 · 熱湯配法包 · 芝士牛肉漢堡",
+        "mustEatEn": "Fresh Espresso · Hot Soup & Baguette · Cheeseburger",
+        "commentZh": "就喺 47PARKS 同 Line-A/B/C 交匯點，唔使滑到底就飲到熱啡兼睇人飛跳台。",
+        "commentEn": "Mid-mountain café and lodge overlooking 47PARKS and the Gondola upper terminal.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
       }
     }
   ]

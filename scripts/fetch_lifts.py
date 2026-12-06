@@ -43,6 +43,7 @@ JP_SOURCES = {
     "hakuba47": "https://hakuba47.co.jp/en/mountain-report/",
     "iwatake": "https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/",
     "tsugaike": "https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/",
+    "norikura": "https://www.hakubavalley.com/en/weather_en/detail_norikura_en/",
     "cortina": "https://www.hakubavalley.com/en/weather_en/detail_cortina_en/",
     "yunding": "https://www.secretgardenresorts.com/",
     "beidahu": "https://www.beidahu.com/about/6.html",
@@ -1436,6 +1437,10 @@ def parse_tsugaike():
     return _parse_hakubavalley_detail("tsugaike", "Tsugaike Mountain Resort")
 
 
+def parse_norikura():
+    return _parse_hakubavalley_detail("norikura", "Hakuba Norikura Onsen")
+
+
 def parse_cortina():
     return _parse_hakubavalley_detail("cortina", "Hakuba Cortina")
 
@@ -1534,6 +1539,7 @@ def main():
         ("iwatake", parse_iwatake),
         ("tsugaike", parse_tsugaike),
         ("cortina", parse_cortina),
+        ("norikura", parse_norikura),
         ("yunding", parse_yunding),
         ("beidahu", parse_beidahu),
         ("songhua", parse_songhua),

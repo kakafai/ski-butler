@@ -208,14 +208,15 @@
       else if (hasOff && pisteMode === 'official') setPisteMode('official');
     }
 
+    const sharedMapId = id => id === 'yokoteyama' ? 'shiga' : id === 'hakuba47' ? 'goryu' : id === 'norikura' ? 'cortina' : id;
     const pisteGeoInFlight = {};
     async function fetchResortSkiVectors(r) {
       if (pisteGeoCache[r.id]) return pisteGeoCache[r.id];
       if (pisteGeoInFlight[r.id]) return pisteGeoInFlight[r.id];
-      const vecId = r.id === 'yokoteyama' ? 'shiga' : r.id;
+      const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z19`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z20`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -841,7 +842,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z9`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z20`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;
@@ -1031,11 +1032,19 @@
       closeMapPopup();
       const isEn = state.lang === 'en';
       if (gFeat || (zPoly && zPoly.length >= 4) || (rPath && rPath.length >= 2)) {
-        const gProps = gFeat ? gFeat.properties : {
-          id: rt.id, kind: 'gate', nameZh: rt.nameZh, nameEn: rt.nameEn,
-          noteZh: rt.highlightZh, noteEn: rt.highlightEn,
-          returnLabelZh: rt.returnZh, returnLabelEn: rt.returnEn,
-          zonePoly: zPoly, returnPath: rPath
+        const baseProps = gFeat ? gFeat.properties : {};
+        const gProps = {
+          ...baseProps,
+          id: baseProps.id || rt.id,
+          kind: baseProps.kind || 'gate',
+          nameZh: baseProps.nameZh || rt.nameZh,
+          nameEn: baseProps.nameEn || rt.nameEn,
+          noteZh: baseProps.noteZh || rt.highlightZh,
+          noteEn: baseProps.noteEn || rt.highlightEn,
+          returnLabelZh: baseProps.returnLabelZh || rt.returnZh,
+          returnLabelEn: baseProps.returnLabelEn || rt.returnEn,
+          zonePoly: zPoly,
+          returnPath: rPath
         };
         const gCoords = gFeat ? gFeat.geometry.coordinates : (rt.focusCoords || [r.lon, r.lat]);
         setFocusPin(gCoords);

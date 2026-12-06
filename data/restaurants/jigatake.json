@@ -6,16 +6,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.8031,
-          36.5588
+          137.80275,
+          36.55892
         ]
       },
       "properties": {
         "name": "Echo Center Restaurant (エコー)",
         "zone": "Jigatake Base",
         "category": "restaurant",
-        "locationZh": "山麓第 1 纜車站旁（Center House）",
-        "locationEn": "Main Base beside Pair Lift #1",
+        "locationZh": "山麓第 1 纜車站旁主大樓（Center House）",
+        "locationEn": "Main Base Building beside Pair Lift #1",
         "hours": "09:30–15:30",
         "hoursEn": "09:30–15:30",
         "seats": 350,
@@ -31,16 +31,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.8026,
-          36.5592
+          137.80285,
+          36.55923
         ]
       },
       "properties": {
         "name": "Toroika Lounge & Café",
         "zone": "Jigatake Base · Café",
         "category": "cafe",
-        "locationZh": "山麓 Toroika 雪上電梯側",
-        "locationEn": "Base Lodge Café beside Toroika",
+        "locationZh": "山麓第 4 吊椅及 Toroika 側雪屋",
+        "locationEn": "Base Lodge Café beside Lift #4 & Toroika",
         "hours": "09:00–16:00",
         "hoursEn": "09:00–16:00",
         "seats": 50,

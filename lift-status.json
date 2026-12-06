@@ -4295,6 +4295,62 @@
           ]
         }
       ]
+    },
+    "norikura": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_norikura_en/",
+      "areas": [
+        {
+          "area": "Hakuba Norikura Onsen",
+          "lifts": [
+            {
+              "name": "Alps No.1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.3 High speed Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.4 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.5 High speed Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.6 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.8 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.9 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.10 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Alps No.11 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ],
+      "snowSummitCm": 30
     }
   }
 }

@@ -971,7 +971,91 @@
           "nameZh": "Hakuba47 官方樹林粉雪區（需登記背心）",
           "nameEn": "Hakuba47 Tree Riding Zone (Upper / Lower)",
           "descZh": "白馬首創「會員登記制」安全樹林區！先喺山腳 School Center 填表換領免費背心即可進入，北向背陽面保存極佳粉雪。",
-          "descEn": "Hakuba's famous registration-based Tree Riding Zone on a sheltered north-facing aspect holding deep dry powder. Free bib registration required at Base School Center."
+          "descEn": "Hakuba's famous registration-based Tree Riding Zone on a sheltered north-facing aspect holding deep dry powder. Free bib registration required at Base School Center.",
+          "noteZh": "白馬首創「會員登記制」安全樹林區！先喺山腳 School Center 填表換領免費背心即可進入，北向背陽面保存極佳粉雪。",
+          "noteEn": "Hakuba's famous registration-based Tree Riding Zone on a sheltered north-facing aspect holding deep dry powder. Free bib registration required at Base School Center.",
+          "returnLabelZh": "由上／下樹林區閘口滑入北向森林粉雪，底段切出 Route 7 或 Route 8 返回 Line-8 吊廂底",
+          "returnLabelEn": "Drop into north-facing tree zone and exit cleanly onto Route 7 / Route 8 back to Line-8 base",
+          "zonePoly": [
+            [
+              137.81677,
+              36.67524
+            ],
+            [
+              137.81855,
+              36.6758
+            ],
+            [
+              137.82033,
+              36.67524
+            ],
+            [
+              137.82075,
+              36.67244
+            ],
+            [
+              137.82033,
+              36.66965
+            ],
+            [
+              137.81855,
+              36.66909
+            ],
+            [
+              137.81677,
+              36.66965
+            ],
+            [
+              137.81635,
+              36.67244
+            ],
+            [
+              137.81677,
+              36.67524
+            ]
+          ],
+          "returnPath": [
+            [
+              137.81817,
+              36.67105
+            ],
+            [
+              137.81829,
+              36.67117
+            ],
+            [
+              137.81836,
+              36.6713
+            ],
+            [
+              137.81845,
+              36.67157
+            ],
+            [
+              137.81848,
+              36.67214
+            ],
+            [
+              137.81868,
+              36.67278
+            ],
+            [
+              137.81874,
+              36.6729
+            ],
+            [
+              137.81893,
+              36.67357
+            ],
+            [
+              137.81893,
+              36.67371
+            ],
+            [
+              137.81889,
+              36.67384
+            ]
+          ]
         }
       }
     ]

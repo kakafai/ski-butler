@@ -30,7 +30,8 @@
       { id: 'hakuba47', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 白馬村', regionEn: 'Hakuba Village', nameZh: 'Hakuba47 冬季公園', nameEn: 'Hakuba47 Winter Sports Park', baseZh: '神城 / 47', baseEn: 'Kamishiro / 47', commuteZh: '白馬站雪巴約 15 分鐘；全白馬最強 Park＋登記制北向樹林粉雪區，山頂直連五龍', commuteEn: '~15 min HV shuttle; top terrain park & registered north-facing tree zone linked to Goryu', lat: 36.6750, lon: 137.8215, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1614, baseElev: 820, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://hakuba47.co.jp/en/mountain-report/' },
       { id: 'iwatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 白馬村', regionEn: 'Hakuba Village', nameZh: '白馬岩岳 Iwatake', nameEn: 'Hakuba Iwatake Snow Field', baseZh: '北城 / 岩岳', baseEn: 'Hokujo / Iwatake', commuteZh: '八方巴士總站約 10 分鐘；1,289m Mountain Harbor 絕景露台＋City Bakery，人流較少', commuteEn: '~10 min from Happo; Mountain Harbor cliff deck & 360° Northern Alps panorama', lat: 36.7260, lon: 137.8440, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1289, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://iwatake.panomax.com/' },
       { id: 'tsugaike', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '栂池高原 Tsugaike', nameEn: 'Tsugaike Mountain Resort', baseZh: '小谷 / 栂池', baseEn: 'Otari / Tsugaike', commuteZh: '白馬站巴士約 20 分鐘；1.2km 超闊初心者大斜坡＋官方 TSUGAPOW DBD 樹林粉雪區', commuteEn: '~20 min shuttle from Hakuba; 1.2km ultra-wide beginner slope + TSUGAPOW DBD glades', lat: 36.7575, lon: 137.8505, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1704, baseElev: 800, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/' },
-      { id: 'cortina', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '白馬 Cortina', nameEn: 'Hakuba Cortina', baseZh: '小谷 / Cortina', baseEn: 'Otari / Cortina', commuteZh: '南小谷站接駁約 20 分鐘；白馬最北端降雪量最高，傳奇深粉樹林全部匯聚酒店正門', commuteEn: '~20 min from Minami-Otari; deepest snowfall & legendary tree runs funneling back to hotel base', lat: 36.7805, lon: 137.8800, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1402, baseElev: 872, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/' },
+      { id: 'norikura', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '白馬乗鞍溫泉 Norikura', nameEn: 'Hakuba Norikura Onsen', baseZh: '小谷 / 乗鞍', baseEn: 'Otari / Norikura', commuteZh: '南小谷站接駁約 15 分鐘；100% 天然雪＋Sky View 38° 粉雪坡，山頂與 Cortina 直通', commuteEn: '~15 min from Minami-Otari; 100% natural snow & uncrowded slopes linked directly to Cortina', lat: 36.7685, lon: 137.8730, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1300, baseElev: 700, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/' },
+      { id: 'cortina', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '白馬 Cortina', nameEn: 'Hakuba Cortina', baseZh: '小谷 / Cortina', baseEn: 'Otari / Cortina', commuteZh: '南小谷站接駁約 20 分鐘；白馬最北端降雪量最高，傳奇深粉樹林全部匯聚酒店正門，並與乗鞍相通', commuteEn: '~20 min from Minami-Otari; deepest snowfall & legendary tree runs funneling back to hotel base, linked to Norikura', lat: 36.7805, lon: 137.8800, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1402, baseElev: 872, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/' },
 
       // --- IKON CHINA ---
       { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '河北省', regionEn: 'Hebei', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮', baseEn: 'Chongli', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
@@ -59,9 +60,9 @@
     ];
 
     const FILTERS = [
-      { id: 'all', zh: '全部 (44)', en: 'All (44)' },
+      { id: 'all', zh: '全部 (45)', en: 'All (45)' },
       { id: 'hokkaido', zh: '北海道 (12)', en: 'Hokkaido (12)' },
-      { id: 'honshu', zh: '日本本州 (15)', en: 'Honshu (15)' },
+      { id: 'honshu', zh: '日本本州 (16)', en: 'Honshu (16)' },
       { id: 'nz', zh: '紐西蘭 (5)', en: 'New Zealand (5)' },
       { id: 'ikon-eu', zh: 'Ikon 歐洲 (8)', en: 'Ikon Europe (8)' },
       { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
@@ -85,7 +86,7 @@
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
         resortSpecsTitle: '雪場資料與今日雪質', resortLinksTitle: '即時 Live Cam 與雪場資源', liftLinksTitle: '官方即時纜車與開道核對', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
-        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '44 個雪場',
+        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '45 個雪場',
         zAll: '全球全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '其他精選雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
@@ -103,7 +104,7 @@
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', resortLinksTitle: 'Live Cams & Resort Info', liftLinksTitle: 'Official Live Lift & Run Status', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
-        mapCardTitle: 'Global Resort Map', mapCountBadge: '44 Resorts',
+        mapCardTitle: 'Global Resort Map', mapCountBadge: '45 Resorts',
         zAll: 'Global', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Resorts', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
@@ -141,6 +142,7 @@
       hakuba47: 'https://hakuba47.co.jp/en/mountain-report/',
       iwatake: 'https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/',
       tsugaike: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/',
+      norikura: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/',
       cortina: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/',
       yunding: 'https://www.secretgardenresorts.com/xdkfqk/?lang=en',
       beidahu: 'https://en.beidahu.com/',
@@ -188,7 +190,8 @@
       hakuba47: { url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba47 & Goryu Trail Map PDF' },
       iwatake: { url: 'https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_IWATAKE_EN.pdf', capZh: '白馬岩岳官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba Iwatake Trail Map PDF' },
       tsugaike: { img: 'https://www.hakubavalley.com/cms/wp-content/themes/hv_themes/common/detail_en/227/map_227.png', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
-      cortina: { url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬 Cortina 官方雪道與粉雪區圖（點擊開啟）', capEn: 'Hakuba Cortina Official Trail Map' },
+      norikura: { url: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/', capZh: '白馬乗鞍溫泉官方雪道與即時雪況頁（點擊開啟）', capEn: 'Hakuba Norikura Official Trail Map & Status' },
+      cortina: { url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬 Cortina・乗鞍聯通雪道圖（點擊開啟）', capEn: 'Hakuba Cortina & Norikura Official Trail Map' },
       yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
       beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
       songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
@@ -227,6 +230,26 @@
     };
 
     const RESORT_SECTORS = {
+      goryu: [
+        { zh: '五龍 Alps-daira (1,515m)', en: 'Goryu Alps-daira', coords: [137.8145, 36.6635] },
+        { zh: '五龍 Toomi 基地', en: 'Goryu Toomi', coords: [137.8325, 36.6635] },
+        { zh: '五龍 Iimori 飯森', en: 'Goryu Iimori', coords: [137.8355, 36.6675] },
+        { zh: 'Hakuba47', en: 'Hakuba47', coords: [137.8235, 36.6785] }
+      ],
+      cortina: [
+        { zh: '白馬 Cortina', en: 'Hakuba Cortina', coords: [137.8825, 36.7815] },
+        { zh: '白馬乗鞍 Norikura', en: 'Hakuba Norikura', coords: [137.8730, 36.7665] }
+      ],
+      tsugaike: [
+        { zh: '栂の森 Tsuga-no-mori', en: 'Tsuga-no-mori', coords: [137.8345, 36.7655] },
+        { zh: 'ハンの木 Han-no-ki', en: 'Han-no-ki', coords: [137.8485, 36.7555] },
+        { zh: '鐘の鳴る丘 Base', en: 'Kane-no-naru-oka', coords: [137.8655, 36.7485] }
+      ],
+      iwatake: [
+        { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8390, 36.7295] },
+        { zh: '背側 View 區', en: 'View Sector', coords: [137.8355, 36.7310] },
+        { zh: '山麓 Noah Base', en: 'Noah Base', coords: [137.8555, 36.7175] }
+      ],
       niseko: [
         { zh: '安努普利 Annupuri', en: 'Annupuri', coords: [140.6540, 42.8565] },
         { zh: '新雪谷村 Village', en: 'Niseko Village', coords: [140.6730, 42.8560] },
@@ -601,24 +624,28 @@
         { coords: [137.8034, 36.5578], nameZh: '爺岳 P1 免費大停車場', nameEn: 'Jigatake P1 Free Parking', noteZh: '山腳纜車站旁免費大型停車場，落車行幾步即上板。', noteEn: 'Free base parking right beside Lift #1.' }
       ],
       goryu: [
-        { coords: [137.8364, 36.6633], kind: 'info', nameZh: 'Escal Plaza 五龍主票務與資訊處', nameEn: 'Escal Plaza Ticket & Info', noteZh: 'Toomi 山腳 Escal Plaza 票務（可辦理 Goryu+47 聯票及 Epic Pass 換領）、更衣室及溫泉中心。', noteEn: 'Main Escal Plaza ticket desk (Goryu/47 pass & Epic exchange) beside Telecabine.' },
+        { coords: [137.83638, 36.66294], kind: 'info', nameZh: 'Escal Plaza 五龍主票務與資訊處', nameEn: 'Escal Plaza Ticket & Info', noteZh: 'Toomi 山腳 Escal Plaza 票務（可辦理 Goryu+47 聯票及 Epic Pass 換領）、更衣室及溫泉中心。', noteEn: 'Main Escal Plaza ticket desk (Goryu/47 pass & Epic exchange) beside Telecabine.' },
         { coords: [137.8389, 36.6686], kind: 'info', nameZh: '飯森 Iimori Ticket & Info', nameEn: 'Iimori Base Ticket & Info', noteZh: 'Iimori 飯森區山腳票務與資訊處。', noteEn: 'Iimori sector base ticket & info desk.' },
         { coords: [137.8371, 36.6636], nameZh: '五龍 Escal Plaza 免費停車場', nameEn: 'Goryu Escal Plaza Parking', noteZh: 'Toomi 山腳大型免費停車場。', noteEn: 'Main free parking lot right outside Escal Plaza.' }
       ],
       hakuba47: [
-        { coords: [137.8280, 36.6847], kind: 'info', nameZh: 'Hakuba47 Ticket & Tree-Zone 登記處', nameEn: 'Hakuba47 Ticket & Tree-Zone Desk', noteZh: 'Line-8 吊廂底站售票處及官方樹林粉雪區（Tree Riding Zone）免費登記換背心櫃檯。', noteEn: 'Gondola Line-8 base ticket desk and mandatory free Tree Riding Zone bib registration.' },
+        { coords: [137.82788, 36.68471], kind: 'info', nameZh: 'Hakuba47 Ticket & Tree-Zone 登記處', nameEn: 'Hakuba47 Ticket & Tree-Zone Desk', noteZh: 'Line-8 吊廂底站售票處及官方樹林粉雪區（Tree Riding Zone）免費登記換背心櫃檯。', noteEn: 'Gondola Line-8 base ticket desk and mandatory free Tree Riding Zone bib registration.' },
         { coords: [137.8300, 36.6848], nameZh: 'Hakuba47 #1 免費停車場', nameEn: 'Hakuba47 #1 Free Parking', noteZh: 'Line-8 吊廂正門大型免費停車場，早到可泊最前排。', noteEn: 'Main free car park directly beside Gondola Line-8.' }
       ],
       iwatake: [
-        { coords: [137.8586, 36.7171], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },
+        { coords: [137.85862, 36.71699], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },
         { coords: [137.8618, 36.7180], nameZh: '白馬岩岳免費大停車場', nameEn: 'Hakuba Iwatake Free Parking', noteZh: 'Noah 吊車站前寬闊免費停車場。', noteEn: 'Large free car park outside Noah Gondola.' }
       ],
       tsugaike: [
-        { coords: [137.8708, 36.7496], kind: 'info', nameZh: '栂池 Eve 吊車站 Ticket & Info', nameEn: 'Tsugaike Eve Gondola Ticket & Info', noteZh: '山麓總站票務與 TSUGAPOW DBD 安全講習登記點（領取臂章）。', noteEn: 'Eve Gondola base ticket office & TSUGAPOW DBD safety briefing desk.' },
+        { coords: [137.87084, 36.74962], kind: 'info', nameZh: '栂池 Eve 吊車站 Ticket & Info', nameEn: 'Tsugaike Eve Gondola Ticket & Info', noteZh: '山麓總站票務與 TSUGAPOW DBD 安全講習登記點（領取臂章）。', noteEn: 'Eve Gondola base ticket office & TSUGAPOW DBD safety briefing desk.' },
         { coords: [137.8713, 36.7487], nameZh: '栂池中央大停車場', nameEn: 'Tsugaike Central Parking', noteZh: '緊鄰 Eve 吊廂總站與 Tsuga Base 大廳。', noteEn: 'Central parking right beside Eve Gondola & Tsuga Base.' }
       ],
+      norikura: [
+        { coords: [137.87677, 36.76436], kind: 'info', nameZh: '白馬乗鞍 Alps Hotel Ticket & Info', nameEn: 'Hakuba Norikura Base Ticket & Info', noteZh: '白馬 Alps Hotel 旁售票處（提供乗鞍＋Cortina 聯通雪票）。', noteEn: 'Norikura main ticket office beside Hakuba Alps Hotel (Norikura + Cortina combo pass).' },
+        { coords: [137.8778, 36.7640], nameZh: '白馬乗鞍免費大停車場', nameEn: 'Hakuba Norikura Free Parking', noteZh: '白馬 Alps Hotel 前寬闊免費停車場，比 Cortina 更容易泊車。', noteEn: 'Spacious free base parking in front of Hakuba Alps Hotel.' }
+      ],
       cortina: [
-        { coords: [137.8874, 36.7764], kind: 'info', nameZh: 'Cortina Hotel Green Plaza Ticket & Info', nameEn: 'Cortina Base Ticket & Info', noteZh: 'Hotel Green Plaza 正門售票處（提供 Cortina+乘鞍聯票）。', noteEn: 'Main ticket & info desk inside Hotel Green Plaza base.' },
+        { coords: [137.88754, 36.77547], kind: 'info', nameZh: 'Cortina Hotel Green Plaza Ticket & Info', nameEn: 'Cortina Base Ticket & Info', noteZh: 'Hotel Green Plaza 正門售票處（提供 Cortina+乘鞍聯票）。', noteEn: 'Main ticket & info desk inside Hotel Green Plaza base.' },
         { coords: [137.8889, 36.7746], nameZh: 'Cortina 日歸大停車場', nameEn: 'Hakuba Cortina Day Parking', noteZh: '酒店前大型日歸停車場，粉雪日建議 08:00 前到。', noteEn: 'Main day car park below Hotel Green Plaza; arrive early on storm days.' }
       ],
       yunding: [

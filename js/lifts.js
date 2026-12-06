@@ -109,6 +109,14 @@
         const a1 = (resortsMap.shiga && resortsMap.shiga.areas) || [];
         const a2 = (resortsMap.yokoteyama && resortsMap.yokoteyama.areas) || [];
         if (a1.length || a2.length) entry = { areas: [...a1, ...a2] };
+      } else if ((r.id === 'goryu' || r.id === 'hakuba47') && resortsMap) {
+        const a1 = (resortsMap.goryu && resortsMap.goryu.areas) || [];
+        const a2 = (resortsMap.hakuba47 && resortsMap.hakuba47.areas) || [];
+        if (a1.length || a2.length) entry = { areas: [...a1, ...a2] };
+      } else if ((r.id === 'cortina' || r.id === 'norikura') && resortsMap) {
+        const a1 = (resortsMap.cortina && resortsMap.cortina.areas) || [];
+        const a2 = (resortsMap.norikura && resortsMap.norikura.areas) || [];
+        if (a1.length || a2.length) entry = { areas: [...a1, ...a2] };
       }
       if (!entry || !entry.areas || !liftName) return 'unknown';
       const allLifts = [];
@@ -173,6 +181,10 @@
         const pts = (f.geometry && f.geometry.coordinates) || [];
         if (r && r.id === 'yokoteyama' && !pts.some(pt => pt[1] < 36.700)) continue;
         if (r && r.id === 'shiga' && !pts.some(pt => pt[1] >= 36.700)) continue;
+        if (r && r.id === 'hakuba47' && !/line|ライン/i.test(raw)) continue;
+        if (r && r.id === 'goryu' && /line|ライン/i.test(raw)) continue;
+        if (r && r.id === 'cortina' && !/cortina|コルチナ/i.test(raw)) continue;
+        if (r && r.id === 'norikura' && /cortina|コルチナ/i.test(raw)) continue;
         const key = (typeof formatMapLabel === 'function' ? formatMapLabel(raw, r.country) : raw).toLowerCase().trim();
         if (key && seenNames.has(key)) continue;
         if (key) seenNames.add(key);

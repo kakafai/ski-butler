@@ -502,7 +502,99 @@
           "nameZh": "Cortina 傳奇急斜粉雪樹林 · 稗田山 2 / Giant",
           "nameEn": "Cortina Legendary Steep Trees (Hieda 2 / Giant)",
           "descZh": "「JAPOW 聖地」核心陡坡（最大 42°）！全場受北面地形漏斗效應影響積雪量全白馬最多，注意樹林間隱藏溪溝及務必結伴同行。",
-          "descEn": "The epicenter of Hakuba JAPOW (up to 42°). Deepest natural snowfall in the valley funnels right back to Hotel Green Plaza — ride with a buddy and watch creek holes."
+          "descEn": "The epicenter of Hakuba JAPOW (up to 42°). Deepest natural snowfall in the valley funnels right back to Hotel Green Plaza — ride with a buddy and watch creek holes.",
+          "noteZh": "「JAPOW 聖地」核心陡坡（最大 42°）！全場受北面地形漏斗效應影響積雪量全白馬最多，注意樹林間隱藏溪溝及務必結伴同行。",
+          "noteEn": "The epicenter of Hakuba JAPOW (up to 42°). Deepest natural snowfall in the valley funnels right back to Hotel Green Plaza — ride with a buddy and watch creek holes.",
+          "returnLabelZh": "沿 Giant / 稗田山 2 急斜樹林粉雪落到 #2 四人吊椅或酒店正門廣場",
+          "returnLabelEn": "Drop the steep Giant / Hiedayama 2 trees straight back to #2 Quad and Hotel Green Plaza",
+          "zonePoly": [
+            [
+              137.87867,
+              36.78701
+            ],
+            [
+              137.88097,
+              36.78757
+            ],
+            [
+              137.88327,
+              36.78701
+            ],
+            [
+              137.88369,
+              36.78321
+            ],
+            [
+              137.88327,
+              36.77941
+            ],
+            [
+              137.88097,
+              36.77885
+            ],
+            [
+              137.87867,
+              36.77941
+            ],
+            [
+              137.87825,
+              36.78321
+            ],
+            [
+              137.87867,
+              36.78701
+            ]
+          ],
+          "returnPath": [
+            [
+              137.88184,
+              36.78561
+            ],
+            [
+              137.88187,
+              36.78528
+            ],
+            [
+              137.88178,
+              36.78496
+            ],
+            [
+              137.88178,
+              36.78449
+            ],
+            [
+              137.88149,
+              36.78397
+            ],
+            [
+              137.88116,
+              36.78359
+            ],
+            [
+              137.88109,
+              36.78347
+            ],
+            [
+              137.88105,
+              36.78337
+            ],
+            [
+              137.88097,
+              36.7827
+            ],
+            [
+              137.88074,
+              36.78205
+            ],
+            [
+              137.8801,
+              36.78144
+            ],
+            [
+              137.88007,
+              36.78081
+            ]
+          ]
         }
       },
       {
@@ -521,7 +613,107 @@
           "nameZh": "Cortina 山頂外圍與尾根樹林（#4 / #5 頂）",
           "nameEn": "Cortina Ridge & Itadaira Powder Glades (#4 / #5)",
           "descZh": "由 #4 山頂沿稗田尾根兩側切入未壓雪樹林，坡度較 Giant 溫和但粉雪同樣深厚；切勿滑出小谷村外圍谷底以免難折返。",
-          "descEn": "Off-piste powder glades along Hieda Ridge off Chair #4 — slightly mellower pitch than Hieda 2 with deep sheltered snow."
+          "descEn": "Off-piste powder glades along Hieda Ridge off Chair #4 — slightly mellower pitch than Hieda 2 with deep sheltered snow.",
+          "noteZh": "由 #4 山頂沿稗田尾根兩側切入未壓雪樹林，坡度較 Giant 溫和但粉雪同樣深厚；切勿滑出小谷村外圍谷底以免難折返。",
+          "noteEn": "Off-piste powder glades along Hieda Ridge off Chair #4 — slightly mellower pitch than Hieda 2 with deep sheltered snow.",
+          "returnLabelZh": "沿稗田尾根林間滑下，中段匯入稗田山間林道返回池の田（Ikenota）主雪道",
+          "returnLabelEn": "Ski Hieda Ridge glades and traverse back onto Mt. Hieda Forest Course to the base",
+          "zonePoly": [
+            [
+              137.86893,
+              36.78442
+            ],
+            [
+              137.87161,
+              36.78498
+            ],
+            [
+              137.8743,
+              36.78442
+            ],
+            [
+              137.87472,
+              36.78133
+            ],
+            [
+              137.8743,
+              36.77825
+            ],
+            [
+              137.87161,
+              36.77769
+            ],
+            [
+              137.86893,
+              36.77825
+            ],
+            [
+              137.86851,
+              36.78133
+            ],
+            [
+              137.86893,
+              36.78442
+            ]
+          ],
+          "returnPath": [
+            [
+              137.87035,
+              36.78302
+            ],
+            [
+              137.87033,
+              36.78292
+            ],
+            [
+              137.87034,
+              36.78282
+            ],
+            [
+              137.87039,
+              36.78272
+            ],
+            [
+              137.87052,
+              36.78253
+            ],
+            [
+              137.87083,
+              36.78217
+            ],
+            [
+              137.87117,
+              36.78159
+            ],
+            [
+              137.87126,
+              36.78139
+            ],
+            [
+              137.87164,
+              36.78093
+            ],
+            [
+              137.87193,
+              36.78068
+            ],
+            [
+              137.87238,
+              36.78038
+            ],
+            [
+              137.87266,
+              36.78002
+            ],
+            [
+              137.87277,
+              36.77983
+            ],
+            [
+              137.8729,
+              36.77965
+            ]
+          ]
         }
       }
     ]
