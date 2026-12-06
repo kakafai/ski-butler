@@ -649,7 +649,7 @@
 
       const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
       currentResortHull = buildingHull || hullRing || null;
-      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData((bundle.trees && bundle.trees.features && bundle.trees.features.length) ? bundle.trees : trees);
+      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(r.id === 'niseko' ? { type: 'FeatureCollection', features: [] } : trees);
       if (pisteMapInstance.getSource('ski-resort-area')) {
         pisteMapInstance.getSource('ski-resort-area').setData(areaPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: areaPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
       }
@@ -1282,8 +1282,8 @@
                 'source-layer': 'landcover',
                 filter: ['==', ['get', 'class'], 'wood'],
                 paint: {
-                  'fill-color': '#3f7662',
-                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.14, 13.5, 0.22]
+                  'fill-color': '#2e6b53',
+                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.20, 13.5, 0.30]
                 }
               },
               {
