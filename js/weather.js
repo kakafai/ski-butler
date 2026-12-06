@@ -550,7 +550,7 @@
         document.getElementById('alertBody').textContent = rs.join(' · ');
       } else {
         document.getElementById('alertTitle').textContent = isEn ? '✓ No Severe Weather Alerts' : '✓ 無極端天氣警報';
-        document.getElementById('alertBody').textContent = isEn ? 'Wind, temperature, and visibility look solid for riding.' : '氣溫、風速與能見度都在舒適滑行範圍內，適合專心練走刃或巡航。';
+        document.getElementById('alertBody').textContent = isEn ? 'Wind, temperature, and visibility look solid for riding.' : '氣溫、風速與能見度都在舒適滑行範圍內，適合專心練走刃或者順滑兜風睇風景。';
       }
 
       renderGearRecommendations();
