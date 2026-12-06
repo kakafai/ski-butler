@@ -1831,26 +1831,6 @@
                 }
               },
               {
-                id: 'restaurant-labels',
-                type: 'symbol',
-                source: 'ski-restaurants',
-                minzoom: 13.7,
-                layout: {
-                  'text-field': ['get', 'name'],
-                  'text-size': ['interpolate', ['linear'], ['zoom'], 13.7, 10, 15.5, 11.5],
-                  'text-font': ['Open Sans Semibold'],
-                  'text-offset': [0, 1.15],
-                  'text-anchor': 'top',
-                  'text-allow-overlap': false,
-                  'text-optional': true
-                },
-                paint: {
-                  'text-color': '#ffffff',
-                  'text-halo-color': ['match', ['get', 'category'], 'cafe', '#451a03', 'bar', '#854d0e', 'cafe-bar', '#854d0e', '#78350f'],
-                  'text-halo-width': 2.0
-                }
-              },
-              {
                 id: 'steep-pin-layer',
                 type: 'symbol',
                 source: 'ski-steep-pin',
@@ -2172,7 +2152,7 @@
         pisteMapInstance.on('mouseenter', 'gate-pins', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
         pisteMapInstance.on('mouseleave', 'gate-pins', () => { pisteMapInstance.getCanvas().style.cursor = ''; });
 
-        ['restaurant-pins', 'restaurant-labels'].forEach(layerId => {
+        ['restaurant-pins'].forEach(layerId => {
           pisteMapInstance.on('click', layerId, e => {
             const f = e.features && e.features[0];
             if (!f) return;
@@ -2184,7 +2164,7 @@
 
         ['lift-lines', 'lift-hit', 'lift-station-icons'].forEach(layerId => {
           pisteMapInstance.on('click', layerId, e => {
-            if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels'] }).length) return;
+            if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins'] }).length) return;
             const f = e.features && e.features[0];
             if (!f) return;
             showLiftTelemetryPopup(f, e.lngLat);
@@ -2195,7 +2175,7 @@
 
         ['piste-lines', 'piste-hit'].forEach(pLayerId => {
         pisteMapInstance.on('click', pLayerId, e => {
-          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'restaurant-labels', 'lift-lines', 'lift-hit', 'lift-station-icons'] }).length) return;
+          if (pisteMapInstance.queryRenderedFeatures(e.point, { layers: ['gate-pins', 'restaurant-pins', 'lift-lines', 'lift-hit', 'lift-station-icons'] }).length) return;
           const f = e.features && e.features[0];
           if (!f) return;
           const isEn = state.lang === 'en';
