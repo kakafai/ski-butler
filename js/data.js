@@ -185,13 +185,13 @@
       mtt: { img: './data/maps/mtt.jpg', capZh: '天神平 Mt.T 官方雪道圖（點擊放大原圖）', capEn: 'Mt.T Official Trail Map' },
       shiga: { img: 'https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg', capZh: '志賀高原官方全山雪道圖（點擊放大原圖）', capEn: 'Shiga Kogen Official Trail Map' },
       yokoteyama: { img: './data/maps/yokoteyama.jpg', capZh: '橫手山・渋峠 ＋ 熊の湯 官方雪道圖（點擊放大原圖）', capEn: 'Yokoteyama, Shibutoge & Kumanoyu Official Trail Maps' },
-      jigatake: { img: './data/maps/jigatake.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/', capZh: '爺岳官方雪道圖（點擊放大原圖）', capEn: 'Jigatake Official Trail Map' },
+      jigatake: { img: './data/maps/jigatake.jpg?v=20261205b', url: 'https://jiigatake.com/new-site/wp-content/themes/jigatake/assets/images/gelande/map-2026.jpg', capZh: '爺岳 2026 官方雪道圖（點擊放大原圖）', capEn: 'Jigatake 2026 Official Trail Map' },
       goryu: { img: './data/maps/goryu.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通官方雪道圖（點擊放大原圖）', capEn: 'Goryu & Hakuba47 Official Trail Map' },
       hakuba47: { img: './data/maps/hakuba47.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba47 & Goryu Official Trail Map' },
-      iwatake: { img: './data/maps/iwatake.jpg', url: 'https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_IWATAKE_EN.pdf', capZh: '白馬岩岳官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Iwatake Official Trail Map' },
+      iwatake: { img: './data/maps/iwatake.jpg?v=20261205b', url: 'https://iwatake-mountain-resort.com/wp-content/uploads/2026/02/2025_JAP_A4_ol_t_s.pdf', capZh: '白馬岩岳 25/26 官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Iwatake 25/26 Official Trail Map' },
       tsugaike: { img: './data/maps/tsugaike.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
-      norikura: { img: './data/maps/norikura.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/', capZh: '白馬乗鞍溫泉官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Norikura Official Trail Map' },
-      cortina: { img: './data/maps/cortina.jpg', url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬Cortina 官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Cortina Official Trail Map' },
+      norikura: { img: './data/maps/norikura.jpg?v=20261205b', url: 'https://www.hakunori.com/cms/wp-content/themes/hakunori/img/hakunori_gelande_map2025_en.pdf', capZh: '白馬乗鞍・Cortina 25/26 聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Norikura & Cortina 25/26 Official Trail Map' },
+      cortina: { img: './data/maps/cortina.jpg?v=20261205b', url: 'https://www.hakunori.com/cms/wp-content/themes/hakunori/img/hakunori_gelande_map2025_en.pdf', capZh: '白馬Cortina・乗鞍 25/26 聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Cortina & Norikura 25/26 Official Trail Map' },
       yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
       beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
       songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
@@ -238,13 +238,13 @@
 
     const RESORT_SECTORS = {
       goryu: [
-        { zh: '五龍 Alps-daira (1,515m)', en: 'Goryu Alps-daira', coords: [137.8145, 36.6635] },
+        { zh: '五龍 Alps-daira', en: 'Goryu Alps-daira', coords: [137.8145, 36.6635] },
         { zh: '五龍 Toomi 基地', en: 'Goryu Toomi', coords: [137.8325, 36.6635] },
         { zh: '五龍 Iimori 飯森', en: 'Goryu Iimori', coords: [137.8355, 36.6675] },
         { zh: 'Hakuba47', en: 'Hakuba47', coords: [137.8235, 36.6785] }
       ],
       cortina: [
-        { zh: '白馬 Cortina', en: 'Hakuba Cortina', coords: [137.8825, 36.7815] },
+        { zh: '白馬Cortina', en: 'Hakuba Cortina', coords: [137.8825, 36.7815] },
         { zh: '白馬乗鞍 Norikura', en: 'Hakuba Norikura', coords: [137.8730, 36.7665] }
       ],
       tsugaike: [
@@ -254,7 +254,7 @@
       ],
       iwatake: [
         { zh: '山頂 Mountain Harbor', en: 'Mountain Harbor', coords: [137.8390, 36.7295] },
-        { zh: '背側 View 區', en: 'View Sector', coords: [137.8355, 36.7310] },
+        { zh: 'Iwatake Back Bowl', en: 'Iwatake Back Bowl', coords: [137.8355, 36.7310] },
         { zh: '山麓 Noah Base', en: 'Noah Base', coords: [137.8555, 36.7175] }
       ],
       niseko: [
