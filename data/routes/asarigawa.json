@@ -312,6 +312,29 @@
           43.14458
         ]
       ]
+    },
+    {
+      "id": "asarigawa-purple-treerun",
+      "category": "gate",
+      "gateId": "asarigawa-purple-treerun",
+      "badgeZh": "🌲 TR-1 場內樹林",
+      "badgeEn": "🌲 TR-1 Tree Run",
+      "level": "black",
+      "levelZh": "上級 · 場內非壓雪白樺樹林",
+      "levelEn": "Advanced · In-bounds Birch Glades",
+      "nameZh": "TR-1 · Purple 山頂白樺樹林粉雪區",
+      "nameEn": "TR-1 · Purple Summit Birch Tree Run",
+      "liftZh": "Red → Green → Purple Lift 至山頂",
+      "liftEn": "Red → Green → Purple Lift to Summit",
+      "highlightZh": "面向日本海迎風面嘅官方非壓雪白樺林粉雪帶，雪質乾輕且滑到底順接 Purple 山麓站。",
+      "highlightEn": "In-bounds ungroomed birch glades facing Sea of Japan snow bands, exiting cleanly to Purple Lift base.",
+      "returnZh": "由 Purple 山頂北側滑入粉雪林，接駁 Purple 纜車站或 Green B。",
+      "returnEn": "Drop north off Purple summit through glades back to Purple base / Green B.",
+      "pisteMatch": [],
+      "focusCoords": [
+        141.0165,
+        43.1318
+      ]
     }
   ],
   "gates": {

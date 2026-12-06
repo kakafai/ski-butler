@@ -371,7 +371,8 @@
           142.8541,
           43.66358
         ]
-      ]
+      ],
+      "gateId": "asahidake-bc-summit"
     },
     {
       "id": "asahidake-b-c",
@@ -1160,6 +1161,75 @@
           142.79968,
           43.6525
         ]
+      ]
+    },
+    {
+      "id": "asahidake-bc-sugatami",
+      "category": "gate",
+      "gateId": "asahidake-bc-sugatami",
+      "badgeZh": "🟠 BC-1 火山碗",
+      "badgeEn": "🟠 BC-1 Crater Bowl",
+      "level": "double_black",
+      "levelZh": "行山 BC · 上升 150m · 30–45m",
+      "levelEn": "Backcountry · +150m · 30–45m",
+      "nameZh": "BC-1 · 姿見の池・噴氣孔火山碗",
+      "nameEn": "BC-1 · Sugatami Pond & Fumarole Bowl",
+      "liftZh": "大雪山旭岳纜車至姿見駅 (1,600m) ＋ 上皮行山 30–45 分鐘",
+      "liftEn": "Asahidake Ropeway to 1,600m + 30–45 min skin",
+      "highlightZh": "旭岳最經典入門行山 BC 粉雪碗，圍繞冒煙火山噴氣孔開揚滑落，可反覆上皮刷線；切記遠離高溫硫磺噴氣口及薄雪裂縫。",
+      "highlightEn": "Iconic lift-assisted touring bowl around steaming volcanic fumaroles; stay clear of hot sulfur vents and thin snow bridges.",
+      "returnZh": "由姿見の池火山碗滑返姿見駅，接駁 Course B / C 返山麓（必備雪崩三寶及填登山屆）。",
+      "returnEn": "Ski back to Sugatami Station & Course B/C to base (avalanche gear & entry form required).",
+      "pisteMatch": [],
+      "focusCoords": [
+        142.8332,
+        43.66141
+      ]
+    },
+    {
+      "id": "asahidake-bc-north",
+      "category": "gate",
+      "gateId": "asahidake-bc-north",
+      "badgeZh": "🟠 BC-3 北側碗",
+      "badgeEn": "🟠 BC-3 North Bowl",
+      "level": "double_black",
+      "levelZh": "野雪 Sidecountry · 纜車直達",
+      "levelEn": "Sidecountry · Lift Accessed",
+      "nameZh": "BC-3 · 姿見北側火山碗",
+      "nameEn": "BC-3 · Sugatami North Bowl Sidecountry",
+      "liftZh": "大雪山旭岳纜車至姿見駅北側切入",
+      "liftEn": "Asahidake Ropeway — drop north of Sugatami Station",
+      "highlightZh": "纜車直達嘅北側開揚高山粉雪碗，雪質極乾極輕；白茫能見度低時極易迷失，切記緊跟方向落返 Course B/C 交匯點。",
+      "highlightEn": "Lift-accessed open alpine powder bowl north of Sugatami; hold bearing back to Course B/C junction in whiteouts.",
+      "returnZh": "由姿見北側碗滑落，接駁 Course B / C 交匯處返回山麓站。",
+      "returnEn": "Drop through North Bowl, rejoining Course B/C junction back to base.",
+      "pisteMatch": [],
+      "focusCoords": [
+        142.82547,
+        43.66236
+      ]
+    },
+    {
+      "id": "asahidake-bc-south",
+      "category": "gate",
+      "gateId": "asahidake-bc-south",
+      "badgeZh": "🌲 BC-4 白樺樹林",
+      "badgeEn": "🌲 BC-4 Birch Glades",
+      "level": "double_black",
+      "levelZh": "野雪樹林 · 暴雪避風首選",
+      "levelEn": "Sidecountry Glades · Storm Shelter",
+      "nameZh": "BC-4 · 南側白樺樹林粉雪區",
+      "nameEn": "BC-4 · South Birch Tree Sidecountry",
+      "liftZh": "大雪山旭岳纜車至山頂，由 Course A 南側邊界切入",
+      "liftEn": "Asahidake Ropeway — drop south of upper Course A",
+      "highlightZh": "暴雪低能見度時嘅首選避風樹林粉雪區，白樺樹距寬闊、坡度流暢，底段順接 Course A / C 匯合口。",
+      "highlightEn": "Best storm-day visibility in spaced birch glades south of Course A, funneling back to the A/C junction.",
+      "returnZh": "沿南側白樺林粉雪滑落，匯入 Course A / C 交匯點返回山麓。",
+      "returnEn": "Ski south birch glades, rejoining Course A/C junction back to base.",
+      "pisteMatch": [],
+      "focusCoords": [
+        142.82609,
+        43.66068
       ]
     }
   ],
