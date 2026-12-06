@@ -414,7 +414,7 @@
       }
 
       document.getElementById('verdictCard').className = `verdict-card ${level}`;
-      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON PASS</span>' : ''}`;
+      document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
       const bullets = isOffSeason ? (isEn ? [
