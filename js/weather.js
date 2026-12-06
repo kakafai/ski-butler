@@ -181,6 +181,8 @@
       if (inp) inp.value = '';
       renderFilters();
       renderResortChips();
+      const grid = document.getElementById('resortModalGrid');
+      if (grid) grid.scrollTop = 0;
       m.classList.add('open');
     }
     function closeResortPicker() {
@@ -204,6 +206,8 @@
     function setFilter(f) {
       state.filter = f; localStorage.setItem('sb_filter', f);
       renderFilters(); renderResortChips();
+      const grid = document.getElementById('resortModalGrid');
+      if (grid) grid.scrollTop = 0;
     }
 
     function renderResortChips() {

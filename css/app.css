@@ -92,12 +92,13 @@
     .resort-modal {
       display: none; position: fixed; inset: 0; z-index: 9999;
       background: rgba(5, 9, 8, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      align-items: flex-end; justify-content: center; padding: 14px 10px;
+      align-items: flex-start; justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 10px 14px;
     }
     .resort-modal.open { display: flex; animation: fadeIn 0.16s ease; }
     @media (min-width: 600px) { .resort-modal { align-items: center; } }
     .resort-sheet {
-      width: 100%; max-width: 500px; max-height: 82vh; display: flex; flex-direction: column;
+      width: 100%; max-width: 500px; height: 80vh; max-height: 80vh; display: flex; flex-direction: column;
       background: #131917; border: 1px solid rgba(94, 234, 212, 0.26);
       border-radius: 22px; padding: 15px 14px 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
