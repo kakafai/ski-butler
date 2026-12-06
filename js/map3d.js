@@ -220,7 +220,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z25`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z26`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -649,7 +649,7 @@
 
       const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
       currentResortHull = buildingHull || hullRing || null;
-      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(trees);
+      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData((bundle.trees && bundle.trees.features && bundle.trees.features.length) ? bundle.trees : trees);
       if (pisteMapInstance.getSource('ski-resort-area')) {
         pisteMapInstance.getSource('ski-resort-area').setData(areaPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: areaPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
       }
@@ -1273,6 +1273,17 @@
                   'hillshade-shadow-color': '#496b8c',
                   'hillshade-highlight-color': '#ffffff',
                   'hillshade-accent-color': '#8fb0cc'
+                }
+              },
+              {
+                id: 'osm-forest-canopy',
+                type: 'fill',
+                source: 'openfreemap',
+                'source-layer': 'landcover',
+                filter: ['==', ['get', 'class'], 'wood'],
+                paint: {
+                  'fill-color': '#3f7662',
+                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.14, 13.5, 0.22]
                 }
               },
               {
