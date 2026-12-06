@@ -6,16 +6,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.8253,
-          36.5976
+          137.8233,
+          36.5964
         ]
       },
       "properties": {
         "name": "⚡ Pokémon Snow Adventure 比卡超親子雪樂園",
         "category": "pokemon",
         "zone": "⚡ 比卡超專區 · 1,130m",
-        "locationZh": "Central Plaza 1130 正門雪道旁（比卡超主題入口）",
-        "locationEn": "Right outside Central Plaza 1130 (Pikachu Snow Park)",
+        "locationZh": "中央ゲレンデ與黒沢停車場之間（第 5 吊椅旁）",
+        "locationEn": "Between Central Slope & Kurosawa Parking (by Lift #5)",
         "hours": "09:00–16:00",
         "hoursEn": "09:00–16:00",
         "seats": 60,

@@ -671,10 +671,14 @@
         { coords: [137.8300, 36.6848], nameZh: 'Hakuba47 #1 免費停車場', nameEn: 'Hakuba47 #1 Free Parking', noteZh: 'Line-8 吊廂正門大型免費停車場，早到可泊最前排。', noteEn: 'Main free car park directly beside Gondola Line-8.' }
       ],
       happo: [
-        { coords: [137.8370, 36.7018], kind: 'info', nameZh: '八方吊廂 Adam 票務中心', nameEn: 'Adam Gondola Ticket & Info Center', noteZh: '白馬八方主吊廂山腳票務與資訊中心，可換領 Hakuba Valley Pass / Epic Pass。', noteEn: 'Main Adam Gondola ticket & pass exchange hub.' },
-        { coords: [137.8388, 36.6982], kind: 'info', nameZh: '名木山 Nakiyama 票務與雪校中心', nameEn: 'Nakiyama Ticket & Ski School Center', noteZh: '名木山山腳票務處、八方滑雪學校及租借總部。', noteEn: 'Nakiyama base ticket office & Happo-One Ski School.' },
-        { coords: [137.8365, 36.7024], nameZh: '八方第 3 停車場（Adam 吊廂旁）', nameEn: 'Happo #3 Parking (Adam Gondola)', noteZh: '最靠近 Adam 吊廂與白樺雪道，旺季 08:00 前易爆滿。', noteEn: 'Closest parking to Adam Gondola; fills before 08:00 on powder days.' },
-        { coords: [137.8315, 36.7105], nameZh: '咲花 Sakka 免費大型停車場', nameEn: 'Sakka Free Parking', noteZh: '咲花北尾根吊椅山腳大型免費停車場，泊位充足兼直上北尾根。', noteEn: 'Spacious free parking at Sakka base with direct Kitaone Quad access.' }
+        { coords: [137.8370, 36.7018], kind: 'info', nameZh: '八方吊廂 Adam 票務中心', nameEn: 'Adam Gondola Ticket & Info Center', noteZh: '白馬八方主吊廂山腳票務與資訊中心，可換領 Hakuba Valley / Epic Pass。', noteEn: 'Main Adam Gondola ticket & Hakuba Valley / Epic Pass exchange hub.' },
+        { coords: [137.8366, 36.7025], nameZh: '八方第 3 停車場（Adam 吊廂旁）', nameEn: 'Happo #3 Parking (Adam Gondola)', noteZh: '最靠近 Adam 吊廂與白樺雪道，旺季 08:00 前易爆滿。', noteEn: 'Closest parking to Adam Gondola; fills before 08:00 on powder days.' },
+        { coords: [137.8388, 36.6982], kind: 'info', nameZh: '名木山 Nakiyama 票務與雪校中心', nameEn: 'Nakiyama Ticket & Ski School Center', noteZh: '名木山第 3 吊椅山腳票務處、八方滑雪學校及租借總部。', noteEn: 'Nakiyama base ticket office & Happo-One Ski School HQ.' },
+        { coords: [137.8364, 36.6940], nameZh: '名木山／跳台旁免費停車場', nameEn: 'Nakiyama / Jump Stadium Free Parking', noteZh: '名木山南側大型免費停車場，步行數分鐘即達名木山吊椅。', noteEn: 'Spacious free parking just south of Nakiyama lifts.' },
+        { coords: [137.8343, 36.7065], kind: 'info', nameZh: '国際 Kokusai 票務中心', nameEn: 'Kokusai Ticket Center', noteZh: '国際第 1 吊椅山腳入口，直上冬奧賽道與 Panorama 區。', noteEn: 'Kokusai #1 lift ticket office with fast access to Olympic & Panorama runs.' },
+        { coords: [137.8352, 36.7069], nameZh: '国際停車場（Kokusai Parking）', nameEn: 'Kokusai Base Parking', noteZh: '国際第 1 吊椅旁停車場，比 Adam 區更易搵位。', noteEn: 'Parking right by Kokusai #1 lift—less crowded than Adam base.' },
+        { coords: [137.8310, 36.7106], kind: 'info', nameZh: '咲花 Sakka 票務中心（北尾根入口）', nameEn: 'Sakka Ticket Center (Kitaone Base)', noteZh: '咲花北尾根クワッド山腳票務處，新手區與親子入口。', noteEn: 'Sakka base ticket center for Kitaone Quad & wide beginner slopes.' },
+        { coords: [137.8322, 36.7102], nameZh: '咲花 Sakka 免費大型停車場', nameEn: 'Sakka Free Parking', noteZh: '咲花山腳超大型免費停車場，車位最充裕兼直上北尾根。', noteEn: 'Largest free parking lot at Happo-One right beside Sakka lifts.' }
       ],
       iwatake: [
         { coords: [137.85862, 36.71699], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },
