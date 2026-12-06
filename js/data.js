@@ -190,7 +190,7 @@
       shiga: { img: 'https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg', capZh: '志賀高原官方全山雪道圖（點擊放大原圖）', capEn: 'Shiga Kogen Official Trail Map' },
       yokoteyama: { img: './data/maps/yokoteyama.jpg', capZh: '橫手山・渋峠 ＋ 熊の湯 官方雪道圖（點擊放大原圖）', capEn: 'Yokoteyama, Shibutoge & Kumanoyu Official Trail Maps' },
       jigatake: { img: './data/maps/jigatake.jpg?v=20261205b', url: 'https://jiigatake.com/new-site/wp-content/themes/jigatake/assets/images/gelande/map-2026.jpg', capZh: '爺岳 2026 官方雪道圖（點擊放大原圖）', capEn: 'Jigatake 2026 Official Trail Map' },
-      kashimayari: { img: './data/maps/kashimayari.jpg?v=20261206', url: 'https://www.hakubavalley.com/en/weather_en/detail_kashimayari_en/', capZh: '鹿島槍 25/26 官方雪道圖（含 ⚡ 比卡超雪樂園）', capEn: 'Kashimayari 25/26 Official Trail Map (w/ Pokémon Park)' },
+      kashimayari: { img: './data/maps/kashimayari.jpg?v=20261206b', url: 'https://www.kashimayari.net/snow/wp-content/themes/kashimayari/assets/img/fields/field_map.pdf', capZh: '鹿島槍官方高清雪道圖（點擊放大原圖）', capEn: 'Kashimayari Official HD Trail Map' },
       goryu: { img: './data/maps/goryu.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通官方雪道圖（點擊放大原圖）', capEn: 'Goryu & Hakuba47 Official Trail Map' },
       hakuba47: { img: './data/maps/hakuba47.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba47 & Goryu Official Trail Map' },
       happo: { img: './data/maps/happo.jpg?v=20261206', url: 'https://www.happo-one.jp/en/info/pamphlet/', capZh: '白馬八方尾根 26/27 官方高清雪道圖（點擊放大原圖）', capEn: 'Hakuba Happo-One 26/27 Official HD Trail Map' },
