@@ -58,14 +58,17 @@
         background: #2dd4bf; color: #042f2e; font-size: 12.8px; font-weight: 700;
         box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
       }
-      /* Lifts teaser: let top ~2 rows peek through, blur & fade bottom */
-      body.sb-locked #liftStatusCard { position: relative; max-height: 235px; overflow: hidden; }
-      body.sb-locked #liftStatusBody, body.sb-locked #liftFilterRow, body.sb-locked #liftMiniMapWrap { pointer-events: none; user-select: none; }
+      /* Lifts teaser: match 3D map centered frosted-glass blur over lift map & list */
+      body.sb-locked #liftStatusCard { position: relative; max-height: 360px; min-height: 240px; overflow: hidden; }
+      body.sb-locked #liftMiniMapWrap, body.sb-locked #liftStatusBody, body.sb-locked #liftFilterRow {
+        filter: blur(1.8px) saturate(0.95); pointer-events: none; user-select: none;
+      }
       .sb-lifts-veil {
-        display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 155px; z-index: 20;
-        align-items: flex-end; justify-content: center; padding: 0 16px 16px;
-        background: linear-gradient(to bottom, rgba(13, 17, 16, 0) 0%, rgba(13, 17, 16, 0.76) 44%, rgba(13, 17, 16, 0.97) 100%);
-        backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+        display: none; position: absolute; inset: 48px 0 0 0; z-index: 25;
+        align-items: center; justify-content: center; padding: 16px;
+        border-radius: 0 0 16px 16px;
+        background: radial-gradient(circle at 50% 45%, rgba(10, 16, 20, 0.16) 0%, rgba(8, 12, 16, 0.76) 100%);
+        backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
       }
       body.sb-locked .sb-lifts-veil { display: flex; }
       body.sb-locked #liftLinksCard { opacity: 0.45; filter: blur(2px); pointer-events: none; }
@@ -149,9 +152,10 @@
       veil.id = 'sbLiftsVeil';
       veil.className = 'sb-lifts-veil';
       veil.innerHTML = `
-        <div class="sb-teaser-card" style="padding:13px 15px 12px;">
+        <div class="sb-teaser-card">
           <div class="sb-teaser-title" id="sbLiftsVeilTitle"></div>
-          <button type="button" class="sb-teaser-btn" id="sbLiftsVeilBtn" style="margin-top:6px;"></button>
+          <div class="sb-teaser-sub" id="sbLiftsVeilSub"></div>
+          <button type="button" class="sb-teaser-btn" id="sbLiftsVeilBtn"></button>
         </div>
       `;
       veil.addEventListener('click', openModal);
@@ -249,8 +253,11 @@
     }
     const lt = document.getElementById('sbLiftsVeilTitle');
     if (lt) {
-      lt.textContent = isEn ? '🔒 Full Live Lift Status Locked' : '🔒 完整即時纜車狀態已上鎖';
-      document.getElementById('sbLiftsVeilBtn').textContent = isEn ? '🔓 Unlock All Lifts' : '🔓 解鎖全部纜車';
+      lt.textContent = isEn ? '🔒 Live Lifts & Map Preview' : '🔒 即時纜車與路線圖（預覽）';
+      document.getElementById('sbLiftsVeilSub').textContent = isEn
+        ? 'Unlock to inspect all live lifts, operating hours & map focus'
+        : '解鎖後可睇全場即時纜車狀態、營業時間及點擊定位';
+      document.getElementById('sbLiftsVeilBtn').textContent = isEn ? '🔓 Enter Passcode' : '🔓 輸入密碼解鎖';
     }
 
     // Subtle re-lock button at bottom of Resort & Lifts panels for testing
