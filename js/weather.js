@@ -18,6 +18,12 @@
     const fmtTemp = c => c == null ? '--' : (state.unit === 'imperial' ? `${Math.round(c * 9 / 5 + 32)}°F` : `${Math.round(c)}°C`);
     const fmtSnow = cm => cm == null ? '--' : (state.unit === 'imperial' ? `${(cm / 2.54).toFixed(1)} in` : `${cm.toFixed(1)} cm`);
     const fmtWind = kmh => kmh == null ? '--' : (state.unit === 'imperial' ? `${Math.round(kmh * 0.621371)} mph` : `${Math.round(kmh)} km/h`);
+    const windBeaufort = kmh => {
+      if (kmh == null) return 0;
+      const b = [1, 6, 12, 20, 29, 39, 50, 62, 75, 89, 103, 118];
+      let f = 0; while (f < b.length && kmh >= b[f]) f++;
+      return f;
+    };
     const fmtElev = m => m == null ? '--' : (state.unit === 'imperial' ? `${Math.round(m * 3.28084).toLocaleString()} ft` : `${Math.round(m).toLocaleString()} m`);
     const fmtVis = m => m == null ? '--' : (state.unit === 'imperial' ? `${(m / 1609.34).toFixed(1)} mi` : `${(m / 1000).toFixed(1)} km`);
 
@@ -510,14 +516,14 @@
       ] : [
         liftBulletZh || `山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳積雪 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>`,
         `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（山下 ${fmtTemp(bCur.temperature_2m)}）`,
-        `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>`
+        `山頂陣風 <strong>${fmtWind(maxGust)}（${windBeaufort(maxGust)} 級風）</strong>，能見度 <strong>${fmtVis(visM)}</strong>`
       ]) : (isEn ? [
         `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
-        `Summit gusts up to <strong>${fmtWind(maxGust)}</strong> — ${maxGust >= 45 ? 'possible upper lift wind holds' : 'low lift-hold risk'}`,
+        `Summit gusts up to <strong>${fmtWind(maxGust)} (Force ${windBeaufort(maxGust)})</strong> — ${maxGust >= 55 ? 'high summit wind-hold risk' : maxGust >= 45 ? 'upper lifts may hold' : maxGust >= 30 ? 'breezy on ridges' : 'lifts normal'}`,
         `Base ${fmtTemp(bCur.temperature_2m)} · Mountain visibility <strong>${fmtVis(visM)}</strong>`
       ] : [
         `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
-        `山頂最大陣風 <strong>${fmtWind(maxGust)}</strong>，${maxGust >= 45 ? '高處纜車有機會減速或停運' : '纜車運行風險低'}`,
+        `山頂最大陣風 <strong>${fmtWind(maxGust)}（${windBeaufort(maxGust)} 級風）</strong>，${maxGust >= 55 ? '高機會封山頂／停吊車' : maxGust >= 45 ? '山頂纜車易減速或停運' : maxGust >= 30 ? '山脊有風吹雪，注意保暖' : '纜車正常運行'}`,
         `山下市鎮 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
       ]);
       document.getElementById('verdictBullets').innerHTML = bullets.map(b => `<li><span class="dot">·</span><span>${b}</span></li>`).join('');
@@ -539,7 +545,7 @@
         if (hasNoSnow) rs.push(isEn ? `No skiable snowpack (${summitSnowCm ?? 0} cm summit)` : `積雪嚴重不足（山頂 ${summitSnowCm ?? 0} cm）`);
         else if (hasThinSnow) rs.push(isEn ? `Thin snow (${summitSnowCm ?? '--'} cm summit, ${baseSnowCm ?? 0} cm base)` : `初季／回暖雪薄（山頂 ${summitSnowCm ?? '--'} cm · 山腳 ${baseSnowCm ?? 0} cm）`);
         if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，雪道積雪深兼能見度較低，滑行小心控制速度`);
-        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意纜車運作公告`);
+        if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)}, Force ${windBeaufort(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}（${windBeaufort(maxGust)} 級風），留意纜車停運公告`);
         if (sCur.apparent_temperature <= -20) rs.push(isEn ? `Severe wind chill (${fmtTemp(sCur.apparent_temperature)})` : `山頂體感低至 ${fmtTemp(sCur.apparent_temperature)}，注意防凍傷`);
         document.getElementById('alertBody').textContent = rs.join(' · ');
       } else {
