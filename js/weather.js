@@ -600,7 +600,7 @@
       document.getElementById('wxCrossLinks').innerHTML = wxCross.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
 
       const iceRisk = (bCur.temperature_2m <= 1 && (todaySnow >= 2 || bCur.snowfall > 0)) ? (isEn ? 'High (Ice/Snow)' : '高（結冰／積雪）')
-        : bCur.temperature_2m <= 0 ? (isEn ? 'Med (Black Ice)' : '中（早晚暗冰）') : (isEn ? 'Low' : '低');
+        : bCur.temperature_2m <= 0 ? (isEn ? 'Med (Black Ice)' : '中（早晚易結薄冰跣胎）') : (isEn ? 'Low' : '低');
       const rb = document.getElementById('roadRiskBadge');
       rb.textContent = iceRisk; rb.className = `badge ${bCur.temperature_2m <= 1 ? 'warn' : ''}`;
       document.getElementById('roadMetrics').innerHTML = `
