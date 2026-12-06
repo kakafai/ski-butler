@@ -535,11 +535,11 @@
       niseko: [
         { coords: [140.7018, 42.8648], kind: 'info', nameZh: 'Hirafu Welcome Center Ticket & Info', nameEn: 'Hirafu Welcome Center Ticket & Info', noteZh: '比羅夫主纜車站山腳中心！可辦理 All-Mountain / Ikon Pass 換領、查詢雪崩 Gate 狀態。', noteEn: 'Grand Hirafu main ticket & info hub for All-Mountain / Ikon Pass & gate status.' },
         { coords: [140.6994, 42.8922], kind: 'info', nameZh: 'Hanazono 308 Ticket & Info', nameEn: 'Hanazono 308 Ticket & Info', noteZh: '花園 308 主大樓售票與資訊處，緊鄰 Symphony Gondola。', noteEn: 'Hanazono 308 base ticket & info center beside Symphony Gondola.' },
-        { coords: [140.6725, 42.8492], kind: 'info', nameZh: 'Niseko Village Gondola Ticket & Info', nameEn: 'Niseko Village Gondola Ticket & Info', noteZh: '新雪谷村 Hilton 旁主吊車站售票處。', noteEn: 'Niseko Village Gondola base ticket & info desk.' },
+        { coords: [140.6842, 42.8470], kind: 'info', nameZh: 'Niseko Village Gondola Ticket & Info', nameEn: 'Niseko Village Gondola Ticket & Info', noteZh: '新雪谷村 Hilton 旁主吊車站售票處。', noteEn: 'Niseko Village Gondola base ticket & info desk.' },
         { coords: [140.6486, 42.8482], kind: 'info', nameZh: 'Annupuri Center House Ticket & Info', nameEn: 'Annupuri Center House Ticket & Info', noteZh: '安努普利 Nook Annupuri 售票與資訊處，直達 Annupuri Gondola。', noteEn: 'Nook Annupuri ticket & info desk beside Annupuri Gondola.' },
         { coords: [140.7012, 42.8642], nameZh: '比羅夫 Hirafu 停車場', nameEn: 'Grand Hirafu Parking', noteZh: 'Ace / King Gondola 山腳停車場，旺季建議 08:15 前到。', noteEn: 'Base parking at Grand Hirafu; arrive early on powder mornings.' },
         { coords: [140.6988, 42.8917], nameZh: '花園 Hanazono 308 免費停車場', nameEn: 'Hanazono 308 Free Parking', noteZh: '花園 308 超大免費停車場，自駕首選（比比羅夫易泊得多）。', noteEn: 'Large free car park at Hanazono 308 — easiest self-drive base.' },
-        { coords: [140.6730, 42.8488], nameZh: '新雪谷村 Niseko Village 免費停車場', nameEn: 'Niseko Village Free Parking', noteZh: 'Hilton 與 Niseko Village Gondola 旁免費日歸停車場。', noteEn: 'Free day parking beside Hilton & Niseko Village Gondola.' },
+        { coords: [140.6848, 42.8465], nameZh: '新雪谷村 Niseko Village 免費停車場', nameEn: 'Niseko Village Free Parking', noteZh: 'Hilton 與 Niseko Village Gondola 旁免費日歸停車場。', noteEn: 'Free day parking beside Hilton & Niseko Village Gondola.' },
         { coords: [140.6480, 42.8478], nameZh: '安努普利 Annupuri 免費停車場', nameEn: 'Annupuri Free Parking', noteZh: '安努普利纜車站免費大停車場，泊完即上山。', noteEn: 'Free base car park right at Annupuri Gondola.' }
       ],
       furano: [
@@ -624,12 +624,12 @@
       ],
       shiga: [
         { coords: [138.49233, 36.7198], kind: 'info', nameZh: '志賀高原山之驛 Ticket & Info', nameEn: 'Shiga Kogen Yamanoeki Ticket & Info', noteZh: '志賀高原 Pulse Gondola 樞紐票務與 Ikon Pass 換領處。', noteEn: 'Shiga Kogen Yamanoeki hub ticket & Ikon Pass desk.' },
-        { coords: [138.5230, 36.7510], kind: 'info', nameZh: '燒額山 Yakebitaiyama Ticket & Info', nameEn: 'Yakebitaiyama Ticket & Info', noteZh: '燒額山第 1 吊車站票務處（志賀高原王子酒店旁）。', noteEn: 'Yakebitaiyama Gondola #1 ticket & info desk.' },
-        { coords: [138.5262, 36.7745], kind: 'info', nameZh: '奧志賀高原 Okushiga Ticket & Info', nameEn: 'Okushiga Kogen Ticket & Info', noteZh: '奧志賀高原主中心票務與吊車站。', noteEn: 'Okushiga Kogen base ticket & gondola center.' },
+        { coords: [138.5270, 36.7506], kind: 'info', nameZh: '燒額山 Yakebitaiyama Ticket & Info', nameEn: 'Yakebitaiyama Ticket & Info', noteZh: '燒額山第 1 吊車站票務處（志賀高原王子酒店旁）。', noteEn: 'Yakebitaiyama Gondola #1 ticket & info desk.' },
+        { coords: [138.5201, 36.7756], kind: 'info', nameZh: '奧志賀高原 Okushiga Ticket & Info', nameEn: 'Okushiga Kogen Ticket & Info', noteZh: '奧志賀高原主中心票務與吊車站。', noteEn: 'Okushiga Kogen base ticket & gondola center.' },
         { coords: [138.4915, 36.7198], nameZh: '山之驛免費大停車場', nameEn: 'Yamanoeki Free Parking', noteZh: '志賀高原中央樞紐大型免費停車場，搭 Pulse Gondola 直上雪區。', noteEn: 'Large free hub parking right at Pulse Gondola.' },
         { coords: [138.5142, 36.7385], nameZh: '一の瀬 Ichinose 免費停車場', nameEn: 'Ichinose Free Parking', noteZh: '中央區核心一の瀬大型免費停車場，連接高天ヶ原／寺小屋／燒額山。', noteEn: 'Central Ichinose hub free parking linking central & northern areas.' },
-        { coords: [138.5236, 36.7505], nameZh: '燒額山免費停車場', nameEn: 'Yakebitaiyama Free Parking', noteZh: '燒額山第 1 吊車站旁大型免費停車場。', noteEn: 'Large free car park beside Yakebitaiyama Gondola #1.' },
-        { coords: [138.5268, 36.7740], nameZh: '奧志賀高原免費停車場', nameEn: 'Okushiga Kogen Free Parking', noteZh: '奧志賀高原山腳免費停車場。', noteEn: 'Free base parking at Okushiga Kogen.' }
+        { coords: [138.5275, 36.7502], nameZh: '燒額山免費停車場', nameEn: 'Yakebitaiyama Free Parking', noteZh: '燒額山第 1 吊車站旁大型免費停車場。', noteEn: 'Large free car park beside Yakebitaiyama Gondola #1.' },
+        { coords: [138.5196, 36.7752], nameZh: '奧志賀高原免費停車場', nameEn: 'Okushiga Kogen Free Parking', noteZh: '奧志賀高原山腳免費停車場。', noteEn: 'Free base parking at Okushiga Kogen.' }
       ],
       yokoteyama: [
         { coords: [138.49971, 36.68273], kind: 'info', nameZh: '橫手山陽坂 Base Ticket & Info', nameEn: 'Yokoteyama Yozaka Ticket & Info', noteZh: '橫手山第 1 吊椅底站（陽坂）售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base (Yozaka) ticket & summit weather info desk.' },
@@ -653,7 +653,7 @@
       ],
       iwatake: [
         { coords: [137.85862, 36.71699], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },
-        { coords: [137.8618, 36.7180], nameZh: '白馬岩岳免費大停車場', nameEn: 'Hakuba Iwatake Free Parking', noteZh: 'Noah 吊車站前寬闊免費停車場。', noteEn: 'Large free car park outside Noah Gondola.' }
+        { coords: [137.8594, 36.7174], nameZh: '白馬岩岳免費大停車場', nameEn: 'Hakuba Iwatake Free Parking', noteZh: 'Noah 吊車站前寬闊免費停車場。', noteEn: 'Large free car park outside Noah Gondola.' }
       ],
       tsugaike: [
         { coords: [137.87084, 36.74962], kind: 'info', nameZh: '栂池 Eve 吊車站 Ticket & Info', nameEn: 'Tsugaike Eve Gondola Ticket & Info', noteZh: '山麓總站票務與 TSUGAPOW DBD 安全講習登記點（領取臂章）。', noteEn: 'Eve Gondola base ticket office & TSUGAPOW DBD safety briefing desk.' },

@@ -9,7 +9,7 @@ const fail = msg => { console.error('[FAIL]', msg); errors++; };
 const ok = msg => console.log('[OK]  ', msg);
 
 // 1. JS syntax validation
-const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js'];
+const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js', 'js/poi.js'];
 for (const f of jsFiles) {
   try { new Function(fs.readFileSync(f, 'utf8')); ok('Syntax ' + f); }
   catch (e) { fail('Syntax ' + f + ': ' + e.message); }
