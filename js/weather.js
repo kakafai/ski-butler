@@ -210,7 +210,9 @@
       const rCur = getResort();
       const isEn = state.lang === 'en';
       const pName = document.getElementById('resortPickerName');
-      if (pName) pName.innerHTML = `${isEn ? rCur.nameEn : rCur.nameZh}${rCur.ikon ? ' <span class="ikon-pill">IKON</span>' : ''}`;
+      if (pName) pName.textContent = isEn ? rCur.nameEn : rCur.nameZh;
+      const pIkon = document.getElementById('resortPickerIkon');
+      if (pIkon) pIkon.style.display = rCur.ikon ? 'inline-block' : 'none';
       const grid = document.getElementById('resortModalGrid');
       if (!grid) return;
       const q = resortSearchQuery;

@@ -49,7 +49,8 @@
       font-size: 10px; font-weight: 800; letter-spacing: 0.4px;
       background: rgba(251, 191, 36, 0.18); color: var(--gold);
       border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 1px 6px; border-radius: 999px;
+      padding: 2px 7px; border-radius: 999px;
+      white-space: nowrap; flex: 0 0 auto;
     }
 
     .seg {
@@ -82,9 +83,10 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
     .resort-picker-btn:active { transform: scale(0.99); border-color: var(--emerald); }
-    .rp-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .rp-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
     .rp-pin { font-size: 14px; flex: 0 0 auto; }
     .rp-name { font-size: 13.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rp-right { display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; }
     .rp-arrow { font-size: 13px; color: var(--emerald); font-weight: 800; flex: 0 0 auto; }
 
     .resort-modal {
