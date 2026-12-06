@@ -286,9 +286,17 @@
       fetchAllData();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, swipeDir = 0) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+      document.querySelectorAll('.panel').forEach(p => {
+        const on = p.id === `panel-${tab}`;
+        p.classList.toggle('active', on);
+        p.classList.remove('swipe-next', 'swipe-prev');
+        if (on && swipeDir) {
+          void p.offsetWidth;
+          p.classList.add(swipeDir > 0 ? 'swipe-next' : 'swipe-prev');
+        }
+      });
       if (tab === 'map') {
         setTimeout(() => {
           initMap();
@@ -646,6 +654,52 @@
           const nextIdx = curIdx + dir;
           if (nextIdx >= 0 && nextIdx < FILTERS.length) {
             setFilter(FILTERS[nextIdx].id, dir);
+          }
+        }
+      }, { passive: true });
+    })();
+
+    (function initTabSwipe() {
+      const MAIN_TABS = ['overview', 'weather', 'resort', 'lifts', 'map'];
+      let startX = 0, startY = 0, startTime = 0, tracking = false;
+      window.addEventListener('touchstart', e => {
+        const modal = document.getElementById('resortModal');
+        if (modal && modal.classList.contains('open')) { tracking = false; return; }
+        if (e.touches.length !== 1) { tracking = false; return; }
+        const t = e.touches[0];
+        if (t.clientX < 24 || t.clientX > window.innerWidth - 24) { tracking = false; return; }
+        if (e.target.closest('#pisteMap, #skiMap, #hourlyStrip, .filter-row, input, textarea, select, #resortModal')) {
+          tracking = false; return;
+        }
+        startX = t.clientX;
+        startY = t.clientY;
+        startTime = Date.now();
+        tracking = true;
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (tracking && e.touches.length > 1) tracking = false;
+      }, { passive: true });
+      window.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+      window.addEventListener('touchend', e => {
+        if (!tracking) return;
+        tracking = false;
+        const modal = document.getElementById('resortModal');
+        if (modal && modal.classList.contains('open')) return;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        const dt = Date.now() - startTime;
+        if (dt < 600 && Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const activeBtn = document.querySelector('.tab-btn.active');
+          const curTab = activeBtn ? activeBtn.dataset.tab : 'overview';
+          const curIdx = MAIN_TABS.indexOf(curTab);
+          if (curIdx === -1) return;
+          const dir = dx < 0 ? 1 : -1;
+          const nextIdx = curIdx + dir;
+          if (nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
+            switchTab(MAIN_TABS[nextIdx], dir);
+            if (window.scrollY > 100) window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
       }, { passive: true });
