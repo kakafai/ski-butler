@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06 09:00 JST",
+  "updatedAt": "2026-12-06 09:15 JST",
   "resorts": {
     "furano": {
       "source": "https://furapuri.com/ski/",
@@ -70,7 +70,7 @@
             },
             {
               "name": "West #1 Quad",
-              "status": "closed",
+              "status": "open",
               "hours": "09:00–15:45"
             },
             {
@@ -181,7 +181,7 @@
             },
             {
               "name": "High-Speed Lift #1",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
@@ -191,12 +191,12 @@
             },
             {
               "name": "Lift #6",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
               "name": "Pair Lift #6",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
@@ -236,7 +236,7 @@
             },
             {
               "name": "Yoichi #1 Express",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
@@ -251,7 +251,7 @@
             },
             {
               "name": "Nagamine #1 Express",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
@@ -261,53 +261,13 @@
             },
             {
               "name": "Family Lift",
-              "status": "standby",
+              "status": "open",
               "hours": "9:00–15:30"
             },
             {
               "name": "Gateway Express",
               "status": "open",
               "hours": "8:30–16:15"
-            }
-          ]
-        }
-      ]
-    },
-    "tomamu": {
-      "source": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
-      "areas": [
-        {
-          "area": "Hoshino Resorts TOMAMU",
-          "lifts": [
-            {
-              "name": "UNKAI Gondola",
-              "status": "standby",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tomamu Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Romance Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Powder Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Tower Express",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Nipo Chair",
-              "status": "standby",
-              "hours": "--:--"
             }
           ]
         }
@@ -374,36 +334,6 @@
       ],
       "snowSummitCm": 70
     },
-    "kokusai": {
-      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
-      "areas": [
-        {
-          "area": "Sapporo Kokusai",
-          "lifts": [
-            {
-              "name": "Sky Cabin 8 Gondola",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Marchen Quad Lift",
-              "status": "open",
-              "hours": "9:00–17:00"
-            },
-            {
-              "name": "Echo Quad Lift",
-              "status": "open",
-              "hours": "9:00–15:20"
-            },
-            {
-              "name": "Woody Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
     "kamui": {
       "source": "https://www.kamui-skilinks.com/en/today/",
       "areas": [
@@ -444,6 +374,46 @@
         }
       ]
     },
+    "tomamu": {
+      "source": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
+      "areas": [
+        {
+          "area": "Hoshino Resorts TOMAMU",
+          "lifts": [
+            {
+              "name": "UNKAI Gondola",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tomamu Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Romance Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Powder Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tower Express",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Nipo Chair",
+              "status": "open",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "mtt": {
       "source": "https://tanigawadake-joch.com/en/mt-t/conditions/",
       "areas": [
@@ -474,124 +444,29 @@
         }
       ]
     },
-    "appi": {
-      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "kokusai": {
+      "source": "https://www.sapporo-kokusai.jp/en/slopes/",
       "areas": [
         {
-          "area": "APPI Resort",
+          "area": "Sapporo Kokusai",
           "lifts": [
             {
-              "name": "Appi Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Central Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Sailer Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Vista Quad",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "yokoteyama": {
-      "source": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
-      "areas": [
-        {
-          "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
-          "lifts": [
-            {
-              "name": "Yokoteyama #1 Sky A",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #1 Sky B",
+              "name": "Sky Cabin 8 Gondola",
               "status": "open",
-              "hours": "08:30-16:00"
+              "hours": "9:00–15:20"
             },
             {
-              "name": "Yokoteyama #2 Sky Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #3 Sky Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #4 Pair Lift",
+              "name": "Marchen Quad Lift",
               "status": "open",
-              "hours": "08:30-16:00"
+              "hours": "9:00–17:00"
             },
             {
-              "name": "Yokoteyama #5 Single",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama #6 Single",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Yokoteyama Sky-rator",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Shibutoge #1 Romance Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "熊の湯 Kumanoyu",
-          "lifts": [
-            {
-              "name": "Kumanoyu #1 Pair Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kumanoyu #2 Pair A",
+              "name": "Echo Quad Lift",
               "status": "open",
-              "hours": "08:30-16:00"
+              "hours": "9:00–15:20"
             },
             {
-              "name": "Kumanoyu #2 Pair B",
-              "status": "open",
-              "hours": "08:30-16:00"
-            },
-            {
-              "name": "Kumanoyu #3 Quad Lift",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kumanoyu #4 Pair",
+              "name": "Woody Pair Lift",
               "status": "closed",
               "hours": "--:--"
             }
@@ -619,405 +494,6 @@
               "name": "Pair Lift #2",
               "status": "open",
               "hours": "8:30–15:30"
-            }
-          ]
-        }
-      ]
-    },
-    "yunding": {
-      "source": "https://www.secretgardenresorts.com/",
-      "noLiveApi": true,
-      "areas": [
-        {
-          "area": "崇禮雲頂 Yunding",
-          "lifts": [
-            {
-              "name": "1索 (Lift #1)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "3索 (Lift #3)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "5索 (Lift #5)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "6索 (Lift #6)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "8索 (Lift #8)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "22索 (Lift #22)",
-              "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "beidahu": {
-      "source": "https://www.beidahu.com/about/6.html",
-      "noLiveApi": true,
-      "areas": [
-        {
-          "area": "吉林北大湖 Beidahu",
-          "lifts": [
-            {
-              "name": "A索 (A Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "B索 (B Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "C索 (C Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "D索 (D Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "E索 (E Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "G索 (G Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "大G索 (Big G)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "H索 (H Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "J索 (J Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "K索 (K Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "M索 (M Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "O索 (O Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "UU索 (UU Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "5索 (Lift #5)",
-              "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "songhua": {
-      "source": "https://www.princehotels.co.jp/syoukako/ski.html",
-      "noLiveApi": true,
-      "areas": [
-        {
-          "area": "吉林松花湖 Songhua",
-          "lifts": [
-            {
-              "name": "A索 (A Gondola)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "B索 (B Chair)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "C索 (C Chair)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "D索 (D Chair)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "F索 (F Chair)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "G索 (G Chair)",
-              "status": "unknown",
-              "hours": "--:--"
-            },
-            {
-              "name": "H索 (H Cable)",
-              "status": "unknown",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "niseko": {
-      "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
-      "areas": [
-        {
-          "area": "Annupuri",
-          "lifts": [
-            {
-              "name": "Annupuri Gondola",
-              "status": "open",
-              "hours": "8:30–15:00"
-            },
-            {
-              "name": "Dream Quad Lift #1",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Jumbo Quad #1",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Jumbo Pair #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jumbo Pair #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Jumbo Pair #4",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Niseko Village",
-          "lifts": [
-            {
-              "name": "Niseko Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Upper Village Gondola",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Village Express",
-              "status": "open",
-              "hours": "8:45–16:00"
-            },
-            {
-              "name": "Community Chair",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Banzai Chair",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Shin Mori No Gondola",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Country Road Chair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Wonderland Chair",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        },
-        {
-          "area": "Grand Hirafu",
-          "lifts": [
-            {
-              "name": "Ace Gondola",
-              "status": "open",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "King Gondola",
-              "status": "open",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Ace Family Quad Lift",
-              "status": "closed",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Ace Quad Lift #3",
-              "status": "open",
-              "hours": "8:40–15:30"
-            },
-            {
-              "name": "Ace Pair Lift #4",
-              "status": "closed",
-              "hours": "9:00–15:00"
-            },
-            {
-              "name": "King Sixpack Lift #3",
-              "status": "open",
-              "hours": "8:30–15:30"
-            },
-            {
-              "name": "King Single Lift #4",
-              "status": "closed",
-              "hours": "8:50–15:00"
-            },
-            {
-              "name": "King Holiday Pair Lift",
-              "status": "open",
-              "hours": "8:30–16:30"
-            },
-            {
-              "name": "Swinging Monkey",
-              "status": "open",
-              "hours": "8:40–15:30"
-            }
-          ]
-        },
-        {
-          "area": "Hanazono",
-          "lifts": [
-            {
-              "name": "Hanazono Symphony Gondola",
-              "status": "open",
-              "hours": "8:30–16:00"
-            },
-            {
-              "name": "Hanazono Lift #1",
-              "status": "open",
-              "hours": "8:30–14:45"
-            },
-            {
-              "name": "Hanazono Lift #2",
-              "status": "open",
-              "hours": "8:40–15:15"
-            },
-            {
-              "name": "Hanazono Lift #3",
-              "status": "open",
-              "hours": "8:40–15:15"
-            }
-          ]
-        }
-      ],
-      "snowSummitCm": 125
-    },
-    "zao": {
-      "source": "https://zaomountainresort.com/ropeway-lift-information/",
-      "areas": [
-        {
-          "area": "Zao Onsen",
-          "lifts": [
-            {
-              "name": "Zao Ropeway Sanroku",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Ropeway Sancho",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Chuo Ropeway",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Zao Sky Cable",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Onsen #4 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #1 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Kurohime #2 Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Omori Quattro",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Paradise #3 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #1 Pair",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Diamond #2 Pair",
-              "status": "closed",
-              "hours": "--:--"
             }
           ]
         }
@@ -1214,34 +690,523 @@
       ],
       "snowSummitCm": 30
     },
-    "suginohara": {
-      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
+    "niseko": {
+      "source": "https://www.niseko.ne.jp/en/niseko-lift-status/",
       "areas": [
         {
-          "area": "Myoko Suginohara",
+          "area": "Annupuri",
           "lifts": [
             {
-              "name": "Suginohara Gondola",
+              "name": "Annupuri Gondola",
+              "status": "open",
+              "hours": "8:30–15:00"
+            },
+            {
+              "name": "Dream Quad Lift #1",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Jumbo Quad #1",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Jumbo Pair #2",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Mitahara #2 High-Speed",
+              "name": "Jumbo Pair #3",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Mitahara #3 High-Speed",
+              "name": "Jumbo Pair #4",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Niseko Village",
+          "lifts": [
+            {
+              "name": "Niseko Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Suginohara #1 Romance",
+              "name": "Upper Village Gondola",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Village Express",
+              "status": "open",
+              "hours": "8:45–16:00"
+            },
+            {
+              "name": "Community Chair",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Banzai Chair",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Shin Mori No Gondola",
               "status": "closed",
               "hours": "--:--"
             },
             {
-              "name": "Suginohara #2 Romance",
+              "name": "Country Road Chair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Wonderland Chair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "Grand Hirafu",
+          "lifts": [
+            {
+              "name": "Ace Gondola",
+              "status": "open",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "King Gondola",
+              "status": "open",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Ace Family Quad Lift",
+              "status": "closed",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Ace Quad Lift #3",
+              "status": "open",
+              "hours": "8:40–15:30"
+            },
+            {
+              "name": "Ace Pair Lift #4",
+              "status": "closed",
+              "hours": "9:00–15:00"
+            },
+            {
+              "name": "King Sixpack Lift #3",
+              "status": "open",
+              "hours": "8:30–15:30"
+            },
+            {
+              "name": "King Single Lift #4",
+              "status": "closed",
+              "hours": "8:50–15:00"
+            },
+            {
+              "name": "King Holiday Pair Lift",
+              "status": "open",
+              "hours": "8:30–16:30"
+            },
+            {
+              "name": "Swinging Monkey",
+              "status": "open",
+              "hours": "8:40–15:30"
+            }
+          ]
+        },
+        {
+          "area": "Hanazono",
+          "lifts": [
+            {
+              "name": "Hanazono Symphony Gondola",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Hanazono Lift #1",
+              "status": "open",
+              "hours": "8:30–14:45"
+            },
+            {
+              "name": "Hanazono Lift #2",
+              "status": "open",
+              "hours": "8:40–15:15"
+            },
+            {
+              "name": "Hanazono Lift #3",
+              "status": "open",
+              "hours": "8:40–15:15"
+            }
+          ]
+        }
+      ],
+      "snowSummitCm": 125
+    },
+    "yunding": {
+      "source": "https://www.secretgardenresorts.com/",
+      "noLiveApi": true,
+      "areas": [
+        {
+          "area": "崇禮雲頂 Yunding",
+          "lifts": [
+            {
+              "name": "1索 (Lift #1)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "3索 (Lift #3)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "5索 (Lift #5)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "6索 (Lift #6)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "8索 (Lift #8)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "22索 (Lift #22)",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "beidahu": {
+      "source": "https://www.beidahu.com/about/6.html",
+      "noLiveApi": true,
+      "areas": [
+        {
+          "area": "吉林北大湖 Beidahu",
+          "lifts": [
+            {
+              "name": "A索 (A Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "B索 (B Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "C索 (C Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "D索 (D Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "E索 (E Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "G索 (G Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "大G索 (Big G)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "H索 (H Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "J索 (J Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "K索 (K Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "M索 (M Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "O索 (O Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "UU索 (UU Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "5索 (Lift #5)",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "songhua": {
+      "source": "https://www.princehotels.co.jp/syoukako/ski.html",
+      "noLiveApi": true,
+      "areas": [
+        {
+          "area": "吉林松花湖 Songhua",
+          "lifts": [
+            {
+              "name": "A索 (A Gondola)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "B索 (B Chair)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "C索 (C Chair)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "D索 (D Chair)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "F索 (F Chair)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "G索 (G Chair)",
+              "status": "unknown",
+              "hours": "--:--"
+            },
+            {
+              "name": "H索 (H Cable)",
+              "status": "unknown",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "appi": {
+      "source": "https://www.appi.co.jp/snow-mountain-resort/info/",
+      "areas": [
+        {
+          "area": "APPI Resort",
+          "lifts": [
+            {
+              "name": "Appi Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Central Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Central Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Central Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sailer Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Vista Quad",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "zao": {
+      "source": "https://zaomountainresort.com/ropeway-lift-information/",
+      "areas": [
+        {
+          "area": "Zao Onsen",
+          "lifts": [
+            {
+              "name": "Zao Ropeway Sanroku",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Ropeway Sancho",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Chuo Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Zao Sky Cable",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Onsen #4 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #1 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kurohime #2 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Omori Quattro",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Paradise #3 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Diamond #2 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "yokoteyama": {
+      "source": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
+      "areas": [
+        {
+          "area": "橫手山・渋峠 Yokoteyama & Shibutoge",
+          "lifts": [
+            {
+              "name": "Yokoteyama #1 Sky A",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #1 Sky B",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Yokoteyama #2 Sky Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #3 Sky Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #4 Pair Lift",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Yokoteyama #5 Single",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama #6 Single",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Yokoteyama Sky-rator",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shibutoge #1 Romance Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        },
+        {
+          "area": "熊の湯 Kumanoyu",
+          "lifts": [
+            {
+              "name": "Kumanoyu #1 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kumanoyu #2 Pair A",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Kumanoyu #2 Pair B",
+              "status": "open",
+              "hours": "08:30-16:00"
+            },
+            {
+              "name": "Kumanoyu #3 Quad Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kumanoyu #4 Pair",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1277,61 +1242,6 @@
             },
             {
               "name": "Kokenashi Lift",
-              "status": "closed",
-              "hours": "--:--"
-            }
-          ]
-        }
-      ]
-    },
-    "madarao": {
-      "source": "https://www.madarao.jp/ski",
-      "areas": [
-        {
-          "area": "Madarao Mountain",
-          "lifts": [
-            {
-              "name": "Super Quad",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #1",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #2",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #3",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #5",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #11",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #12",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #13",
-              "status": "closed",
-              "hours": "--:--"
-            },
-            {
-              "name": "Lift #15",
               "status": "closed",
               "hours": "--:--"
             }
@@ -1412,6 +1322,61 @@
             },
             {
               "name": "New Yellow",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "madarao": {
+      "source": "https://www.madarao.jp/ski",
+      "areas": [
+        {
+          "area": "Madarao Mountain",
+          "lifts": [
+            {
+              "name": "Super Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #5",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #11",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #12",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #13",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Lift #15",
               "status": "closed",
               "hours": "--:--"
             }
@@ -2019,6 +1984,41 @@
         }
       ]
     },
+    "suginohara": {
+      "source": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
+      "areas": [
+        {
+          "area": "Myoko Suginohara",
+          "lifts": [
+            {
+              "name": "Suginohara Gondola",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mitahara #2 High-Speed",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Mitahara #3 High-Speed",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suginohara #1 Romance",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Suginohara #2 Romance",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
     "kitzbuehel": {
       "source": "https://www.kitzbuehel.com/en/live/",
       "areas": [
@@ -2334,6 +2334,136 @@
         }
       ]
     },
+    "aosta": {
+      "source": "https://www.courmayeur-montblanc.com/en/slopes-lifts/live-situation/",
+      "areas": [
+        {
+          "area": "Plan Chécrouit",
+          "lifts": [
+            {
+              "name": "Courmayeur",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Arp",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Youla",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Aretù",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Pra Neyron",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Checrouit",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Dolonne",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Maison Vieille",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Chiecco",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Le Greye",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tizaly",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tappeto Maison Vieille",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Tappeto Tzaly",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        },
+        {
+          "area": "Val Veny",
+          "lifts": [
+            {
+              "name": "Val Veny",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Dzeleuna",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Bertolini",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Plan de la Gabba",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Peindeint",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Zerotta",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Prato",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        },
+        {
+          "area": "Skyway Monte Bianco",
+          "lifts": [
+            {
+              "name": "Entreves - Pavillon",
+              "status": "open",
+              "hours": "08:45-16:45"
+            },
+            {
+              "name": "Pavillon - Punta Helbronner",
+              "status": "open",
+              "hours": "08:45-16:45"
+            }
+          ]
+        }
+      ]
+    },
     "ischgl": {
       "source": "https://www.ischgl.com/en/winter/silvretta-arena/open-facilities",
       "areas": [
@@ -2579,131 +2709,181 @@
         }
       ]
     },
-    "aosta": {
-      "source": "https://www.courmayeur-montblanc.com/en/slopes-lifts/live-situation/",
+    "zermatt": {
+      "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
       "areas": [
         {
-          "area": "Plan Chécrouit",
+          "area": "Matterhorn Glacier Paradise (CH)",
           "lifts": [
             {
-              "name": "Courmayeur",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Arp",
+              "name": "Zermatt - Furi (Matterhorn-Express)",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:30-16:50"
             },
             {
-              "name": "Youla",
+              "name": "Furi - Schwarzsee",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:40-16:20"
             },
             {
-              "name": "Aretù",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Pra Neyron",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Checrouit",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Dolonne",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Maison Vieille",
-              "status": "open",
-              "hours": "08:45-16:45"
-            },
-            {
-              "name": "Chiecco",
+              "name": "Schwarzsee - Furgg",
               "status": "closed",
-              "hours": "--:--"
+              "hours": "08:50-16:15"
             },
             {
-              "name": "Le Greye",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Furgg - Trockener Steg",
+              "status": "closed",
+              "hours": "08:50-16:15"
             },
             {
-              "name": "Tizaly",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Furi - Riffelberg",
+              "status": "closed",
+              "hours": "08:40-15:45"
             },
             {
-              "name": "Tappeto Maison Vieille",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Matterhorn Glacier Ride I",
+              "status": "closed",
+              "hours": "09:00-15:30"
             },
             {
-              "name": "Tappeto Tzaly",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Matterhorn Glacier Ride II",
+              "status": "closed",
+              "hours": "09:10-15:30"
+            },
+            {
+              "name": "Furggsattel",
+              "status": "closed",
+              "hours": "09:00-15:20"
             }
           ]
         },
         {
-          "area": "Val Veny",
+          "area": "Sunnegga – Rothorn (CH)",
           "lifts": [
             {
-              "name": "Val Veny",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Zermatt - Sunnegga",
+              "status": "closed",
+              "hours": "08:30-15:40"
             },
             {
-              "name": "Dzeleuna",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Sunnegga - Blauherd",
+              "status": "closed",
+              "hours": "08:40-15:50"
             },
             {
-              "name": "Bertolini",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Blauherd - Rothorn",
+              "status": "closed",
+              "hours": "08:50-15:40"
             },
             {
-              "name": "Plan de la Gabba",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Hublot-Express: Gant - Blauherd",
+              "status": "closed",
+              "hours": "09:10-15:45"
             },
             {
-              "name": "Peindeint",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Eja - Sunnegga",
+              "status": "closed",
+              "hours": "09:00-16:00"
             },
             {
-              "name": "Zerotta",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Eja - Breitenboden",
+              "status": "closed",
+              "hours": "09:00-15:20"
             },
             {
-              "name": "Prato",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Leisee-Shuttle",
+              "status": "closed",
+              "hours": "09:00-16:00"
             }
           ]
         },
         {
-          "area": "Skyway Monte Bianco",
+          "area": "Gornergrat (CH)",
           "lifts": [
             {
-              "name": "Entreves - Pavillon",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Zermatt - Riffelalp",
+              "status": "closed",
+              "hours": "08:24-17:46"
             },
             {
-              "name": "Pavillon - Punta Helbronner",
-              "status": "open",
-              "hours": "08:45-16:45"
+              "name": "Riffelalp - Riffelberg",
+              "status": "closed",
+              "hours": "08:39-17:36"
+            },
+            {
+              "name": "Riffelberg - Rotenboden",
+              "status": "closed",
+              "hours": "08:47-17:29"
+            },
+            {
+              "name": "Rotenboden - Gornergrat",
+              "status": "closed",
+              "hours": "08:52-17:24"
+            },
+            {
+              "name": "Gifthittli",
+              "status": "closed",
+              "hours": "08:50-15:40"
+            },
+            {
+              "name": "Gant - Hohtälli",
+              "status": "closed",
+              "hours": "09:10-15:20"
+            }
+          ]
+        },
+        {
+          "area": "Breuil-Cervinia (IT)",
+          "lifts": [
+            {
+              "name": "Plan Maison",
+              "status": "closed",
+              "hours": "09:10-15:40"
+            },
+            {
+              "name": "Breuil-Cervinia - Plan Maison",
+              "status": "closed",
+              "hours": "08:30-16:50"
+            },
+            {
+              "name": "Plan Maison - Cime Bianche Laghi",
+              "status": "closed",
+              "hours": "09:00-16:20"
+            },
+            {
+              "name": "Cime Bianche Laghi - Plateau Rosa",
+              "status": "closed",
+              "hours": "09:00-16:10"
+            },
+            {
+              "name": "Fornet",
+              "status": "closed",
+              "hours": "09:15-15:50"
+            },
+            {
+              "name": "Bontadini",
+              "status": "closed",
+              "hours": "09:20-15:50"
+            },
+            {
+              "name": "Cretaz",
+              "status": "closed",
+              "hours": "09:00-16:00"
+            },
+            {
+              "name": "Pancheron",
+              "status": "closed",
+              "hours": "09:00-15:50"
+            }
+          ]
+        },
+        {
+          "area": "Valtournenche (IT)",
+          "lifts": [
+            {
+              "name": "Gran Sometta",
+              "status": "closed",
+              "hours": "09:30-16:00"
             }
           ]
         }
@@ -3549,186 +3729,6 @@
               "name": "Orsa Maggiore",
               "status": "open",
               "hours": "08:30-16:30"
-            }
-          ]
-        }
-      ]
-    },
-    "zermatt": {
-      "source": "https://www.matterhornparadise.ch/en/information/lifts-and-pistes",
-      "areas": [
-        {
-          "area": "Matterhorn Glacier Paradise (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Furi (Matterhorn-Express)",
-              "status": "closed",
-              "hours": "08:30-16:50"
-            },
-            {
-              "name": "Furi - Schwarzsee",
-              "status": "closed",
-              "hours": "08:40-16:20"
-            },
-            {
-              "name": "Schwarzsee - Furgg",
-              "status": "closed",
-              "hours": "08:50-16:15"
-            },
-            {
-              "name": "Furgg - Trockener Steg",
-              "status": "closed",
-              "hours": "08:50-16:15"
-            },
-            {
-              "name": "Furi - Riffelberg",
-              "status": "closed",
-              "hours": "08:40-15:45"
-            },
-            {
-              "name": "Matterhorn Glacier Ride I",
-              "status": "closed",
-              "hours": "09:00-15:30"
-            },
-            {
-              "name": "Matterhorn Glacier Ride II",
-              "status": "closed",
-              "hours": "09:10-15:30"
-            },
-            {
-              "name": "Furggsattel",
-              "status": "closed",
-              "hours": "09:00-15:20"
-            }
-          ]
-        },
-        {
-          "area": "Sunnegga – Rothorn (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Sunnegga",
-              "status": "closed",
-              "hours": "08:30-15:40"
-            },
-            {
-              "name": "Sunnegga - Blauherd",
-              "status": "closed",
-              "hours": "08:40-15:50"
-            },
-            {
-              "name": "Blauherd - Rothorn",
-              "status": "closed",
-              "hours": "08:50-15:40"
-            },
-            {
-              "name": "Hublot-Express: Gant - Blauherd",
-              "status": "closed",
-              "hours": "09:10-15:45"
-            },
-            {
-              "name": "Eja - Sunnegga",
-              "status": "closed",
-              "hours": "09:00-16:00"
-            },
-            {
-              "name": "Eja - Breitenboden",
-              "status": "closed",
-              "hours": "09:00-15:20"
-            },
-            {
-              "name": "Leisee-Shuttle",
-              "status": "closed",
-              "hours": "09:00-16:00"
-            }
-          ]
-        },
-        {
-          "area": "Gornergrat (CH)",
-          "lifts": [
-            {
-              "name": "Zermatt - Riffelalp",
-              "status": "closed",
-              "hours": "08:24-17:46"
-            },
-            {
-              "name": "Riffelalp - Riffelberg",
-              "status": "closed",
-              "hours": "08:39-17:36"
-            },
-            {
-              "name": "Riffelberg - Rotenboden",
-              "status": "closed",
-              "hours": "08:47-17:29"
-            },
-            {
-              "name": "Rotenboden - Gornergrat",
-              "status": "closed",
-              "hours": "08:52-17:24"
-            },
-            {
-              "name": "Gifthittli",
-              "status": "closed",
-              "hours": "08:50-15:40"
-            },
-            {
-              "name": "Gant - Hohtälli",
-              "status": "closed",
-              "hours": "09:10-15:20"
-            }
-          ]
-        },
-        {
-          "area": "Breuil-Cervinia (IT)",
-          "lifts": [
-            {
-              "name": "Plan Maison",
-              "status": "closed",
-              "hours": "09:10-15:40"
-            },
-            {
-              "name": "Breuil-Cervinia - Plan Maison",
-              "status": "closed",
-              "hours": "08:30-16:50"
-            },
-            {
-              "name": "Plan Maison - Cime Bianche Laghi",
-              "status": "closed",
-              "hours": "09:00-16:20"
-            },
-            {
-              "name": "Cime Bianche Laghi - Plateau Rosa",
-              "status": "closed",
-              "hours": "09:00-16:10"
-            },
-            {
-              "name": "Fornet",
-              "status": "closed",
-              "hours": "09:15-15:50"
-            },
-            {
-              "name": "Bontadini",
-              "status": "closed",
-              "hours": "09:20-15:50"
-            },
-            {
-              "name": "Cretaz",
-              "status": "closed",
-              "hours": "09:00-16:00"
-            },
-            {
-              "name": "Pancheron",
-              "status": "closed",
-              "hours": "09:00-15:50"
-            }
-          ]
-        },
-        {
-          "area": "Valtournenche (IT)",
-          "lifts": [
-            {
-              "name": "Gran Sometta",
-              "status": "closed",
-              "hours": "09:30-16:00"
             }
           ]
         }
