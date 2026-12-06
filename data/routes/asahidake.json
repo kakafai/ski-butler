@@ -2,6 +2,66 @@
   "resortId": "asahidake",
   "routes": [
     {
+      "id": "asahidake-bc-summit-route",
+      "category": "offpiste",
+      "badgeZh": "🏔️ 行山 BC 建議路線",
+      "badgeEn": "🏔️ BC Touring Route",
+      "level": "double_black",
+      "levelZh": "行山 BC · 上升 690m · 2–3h",
+      "levelEn": "Backcountry Tour · +690m · 2–3h",
+      "nameZh": "旭岳山頂 2,291m 行山 BC · 姿見駅 → 姿見の池 → 金庫岩 → 山頂",
+      "nameEn": "Mt. Asahidake 2,291m BC Tour · Sugatami → Pond → Kinkoiwa → Summit",
+      "liftZh": "大雪山旭岳纜車至姿見駅 (1,600m) ＋ 上皮（Skins）行山 2–3 小時",
+      "liftEn": "Asahidake Ropeway to 1,600m + 2–3 hr skin/bootpack tour",
+      "highlightZh": "北海道最經典行山 Backcountry 路線！由 1,600m 姿見站出發，經姿見の池沿 P-6 (1,825m) → P-7 (1,935m) → P-8 (2,065m) → 金庫岩 P-9 (2,196m) 登頂 2,291m 北海道最高峰，晴朗無風日由西坡大斜面直滑 1,200m 垂直落差返山麓。",
+      "highlightEn": "Hokkaido's signature alpine ski tour: skin from 1,600m Sugatami Station past Sugatami Pond up P-6 → P-7 → P-8 → Kinkoiwa (2,196m) to the 2,291m volcanic summit, descending the vast 1,200m west face on bluebird low-wind days.",
+      "returnZh": "沿西坡大斜面經姿見の池滑返姿見駅，接駁 Course B / C 直落山麓站（必帶雪崩三寶、冰爪及填登山屆，建議跟持牌嚮導）。",
+      "returnEn": "Ski the open west face via Sugatami Pond back to Sugatami Station & Course B/C to base (avalanche kit, ski crampons & mountain entry form required; guide recommended).",
+      "pisteMatch": [],
+      "focusCoords": [
+        142.84368,
+        43.66112
+      ],
+      "path": [
+        [
+          142.82464,
+          43.66192
+        ],
+        [
+          142.82705,
+          43.66265
+        ],
+        [
+          142.8332,
+          43.66141
+        ],
+        [
+          142.83991,
+          43.6612
+        ],
+        [
+          142.84368,
+          43.66112
+        ],
+        [
+          142.84831,
+          43.6616
+        ],
+        [
+          142.85288,
+          43.66161
+        ],
+        [
+          142.85324,
+          43.6623
+        ],
+        [
+          142.85411,
+          43.66359
+        ]
+      ]
+    },
+    {
       "id": "asahidake-b-c",
       "category": "scenic",
       "badgeZh": "🌋 火山粉雪",
@@ -811,8 +871,8 @@
           "accessEn": "Skin/bootpack 30–45 min above Sugatami Station toward Sugatami Pond & fumaroles",
           "terrainZh": "旭岳最經典入門行山 BC 路線！圍繞冒煙火山噴氣孔嘅開揚粉雪碗，落差流暢且可反覆上皮刷線，切記遠離高溫硫磺噴氣口及冰裂縫。",
           "terrainEn": "Asahidake's iconic lift-assisted touring bowl around steaming volcanic fumaroles. Stay well clear of active hot sulfur vents and thin snow bridges.",
-          "noteZh": "必備雪崩三寶（信標／雪鏟／探桿）、登山皮（Skins）及事前於山麓站填寫登山屆。",
-          "noteEn": "Full avalanche gear (beacon/shovel/probe), skins & base mountain entry form required.",
+          "noteZh": "旭岳最經典入門行山 BC 路線！圍繞冒煙火山噴氣孔嘅開揚粉雪碗，落差流暢且可反覆上皮刷線，切記遠離高溫硫磺噴氣口及冰裂縫。（必備雪崩三寶（信標／雪鏟／探桿）、登山皮（Skins）及事前於山麓站填寫登山屆。）",
+          "noteEn": "Asahidake's iconic lift-assisted touring bowl around steaming volcanic fumaroles. Stay well clear of active hot sulfur vents and thin snow bridges. (Full avalanche gear (beacon/shovel/probe), skins & base mountain entry form required.)",
           "zonePoly": [
             [
               142.83357,
@@ -870,7 +930,11 @@
             ]
           ],
           "returnLabelZh": "↩ 建議路線：由姿見の池／火山碗滑返姿見站，再沿 Course B / C 落山麓",
-          "returnLabelEn": "↩ Suggested line: Ski from Sugatami Pond bowl back to Sugatami Station & Course B/C"
+          "returnLabelEn": "↩ Suggested line: Ski from Sugatami Pond bowl back to Sugatami Station & Course B/C",
+          "code": "BC-1",
+          "kind": "gate",
+          "nameZh": "BC-1 · 姿見の池・噴氣孔火山碗",
+          "nameEn": "BC-1 · Sugatami Pond BC · 行山 30–45m"
         }
       },
       {
@@ -890,8 +954,8 @@
           "accessEn": "2–3 hr alpine ski tour from Sugatami via P-6 to P-9 & Kinkoiwa to Hokkaido's highest peak (2,291m)",
           "terrainZh": "北海道殿堂級行山 Backcountry 路線！由 2,291m 火山頂一口氣滑落 1,200m 垂直落差嘅無敵開揚大斜面，僅適合晴朗無風日及具備高山雪崩經驗者（強烈建議聘請持牌 BC 嚮導）。",
           "terrainEn": "Bucket-list Hokkaido alpine touring descent: 1,200m vertical off the 2,291m volcanic summit. Bluebird low-wind days only; licensed BC guide strongly recommended.",
-          "noteZh": "極端高山氣候（強風／硬冰殼／瞬間白茫），需備齊冰爪、雪崩三寶及 GPS 軌跡，切忌獨行。",
-          "noteEn": "Severe alpine hazards (ice crust, high winds, sudden whiteouts). Ski crampons, avalanche kit & GPS mandatory; never tour solo.",
+          "noteZh": "北海道殿堂級行山 Backcountry 路線！由 2,291m 火山頂一口氣滑落 1,200m 垂直落差嘅無敵開揚大斜面，僅適合晴朗無風日及具備高山雪崩經驗者（強烈建議聘請持牌 BC 嚮導）。（極端高山氣候（強風／硬冰殼／瞬間白茫），需備齊冰爪、雪崩三寶及 GPS 軌跡，切忌獨行。）",
+          "noteEn": "Bucket-list Hokkaido alpine touring descent: 1,200m vertical off the 2,291m volcanic summit. Bluebird low-wind days only; licensed BC guide strongly recommended. (Severe alpine hazards (ice crust, high winds, sudden whiteouts). Ski crampons, avalanche kit & GPS mandatory; never tour solo.)",
           "zonePoly": [
             [
               142.85583,
@@ -973,7 +1037,11 @@
             ]
           ],
           "returnLabelZh": "↩ 建議路線：沿西坡大斜面經姿見の池滑返姿見站，接 Course B / C 直落山麓",
-          "returnLabelEn": "↩ Suggested line: Descend the vast west face via Sugatami Pond back to Sugatami Station & Course B/C"
+          "returnLabelEn": "↩ Suggested line: Descend the vast west face via Sugatami Pond back to Sugatami Station & Course B/C",
+          "code": "BC-2",
+          "kind": "gate",
+          "nameZh": "BC-2 · 旭岳山頂・金庫岩 2,291m 大斜面",
+          "nameEn": "BC-2 · Summit Touring · 行山 2–3h"
         }
       },
       {
@@ -993,8 +1061,8 @@
           "accessEn": "Enter north of Sugatami Summit Station toward Susoaidaira",
           "terrainZh": "纜車直達嘅北側開揚高山粉雪碗，雪質極乾極輕；白茫能見度低時極易迷失，切記緊跟方向落返 Course B/C 交匯點。",
           "terrainEn": "Lift-accessed open alpine powder bowl north of Sugatami. Easy to get disoriented in whiteouts — hold bearing back to B/C junction.",
-          "noteZh": "屬野雪／Backcountry 區域，須攜帶雪崩三寶並於山麓站填寫登山屆。",
-          "noteEn": "Unpatrolled sidecountry; carry avalanche gear and file a mountain entry form at base.",
+          "noteZh": "纜車直達嘅北側開揚高山粉雪碗，雪質極乾極輕；白茫能見度低時極易迷失，切記緊跟方向落返 Course B/C 交匯點。（屬野雪／Backcountry 區域，須攜帶雪崩三寶並於山麓站填寫登山屆。）",
+          "noteEn": "Lift-accessed open alpine powder bowl north of Sugatami. Easy to get disoriented in whiteouts — hold bearing back to B/C junction. (Unpatrolled sidecountry; carry avalanche gear and file a mountain entry form at base.)",
           "zonePoly": [
             [
               142.82591,
@@ -1052,7 +1120,11 @@
             ]
           ],
           "returnLabelZh": "↩ 建議路線：由姿見北側碗滑落，接駁 Course B / C 交匯處返回山麓站",
-          "returnLabelEn": "↩ Suggested line: Drop through North Bowl, rejoining Course B/C junction back to base"
+          "returnLabelEn": "↩ Suggested line: Drop through North Bowl, rejoining Course B/C junction back to base",
+          "code": "BC-3",
+          "kind": "gate",
+          "nameZh": "BC-3 · 姿見北側火山碗",
+          "nameEn": "BC-3 · North Bowl Sidecountry"
         }
       },
       {
@@ -1072,8 +1144,8 @@
           "accessEn": "Drop off the south boundary of upper Course A",
           "terrainZh": "暴雪低能見度時嘅首選樹林避風粉雪區，白樺樹距寬闊、坡度流暢，底段順接 Course A / C 匯合口。",
           "terrainEn": "Best storm-day visibility in spaced birch glades south of Course A, funneling naturally back into the A/C junction.",
-          "noteZh": "請結伴滑行並攜帶雪崩安全裝備，切勿滑過山谷深溝。",
-          "noteEn": "Ride with a partner and avalanche gear; avoid dropping too deep into the southern gully.",
+          "noteZh": "暴雪低能見度時嘅首選樹林避風粉雪區，白樺樹距寬闊、坡度流暢，底段順接 Course A / C 匯合口。（請結伴滑行並攜帶雪崩安全裝備，切勿滑過山谷深溝。）",
+          "noteEn": "Best storm-day visibility in spaced birch glades south of Course A, funneling naturally back into the A/C junction. (Ride with a partner and avalanche gear; avoid dropping too deep into the southern gully.)",
           "zonePoly": [
             [
               142.82769,
@@ -1131,7 +1203,11 @@
             ]
           ],
           "returnLabelZh": "↩ 建議路線：沿南側白樺林粉雪滑落，匯入 Course A / C 交匯點返回山麓",
-          "returnLabelEn": "↩ Suggested line: Ski south birch glades, rejoining Course A/C junction back to base"
+          "returnLabelEn": "↩ Suggested line: Ski south birch glades, rejoining Course A/C junction back to base",
+          "code": "BC-4",
+          "kind": "gate",
+          "nameZh": "BC-4 · 南側白樺樹林粉雪區",
+          "nameEn": "BC-4 · South Birch Sidecountry"
         }
       }
     ]

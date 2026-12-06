@@ -256,8 +256,96 @@
       asahidake: [
         { coords: [142.85411, 43.66359], zh: '旭岳山頂 2,291m (BC)', en: 'Mt. Asahidake 2,291m (BC)' },
         { coords: [142.83320, 43.66141], zh: '姿見の池 Sugatami BC', en: 'Sugatami Pond BC' },
-        { coords: [142.82464, 43.66192], zh: '姿見駅 1,600m', en: 'Sugatami Station 1,600m' },
         { coords: [142.79888, 43.65306], zh: '山麓基地 Sanroku Base', en: 'Sanroku Base' }
+      ],
+      teine: [
+        { coords: [141.19684, 43.07535], zh: '高地區 Highland', en: 'Highland Zone' },
+        { coords: [141.21107, 43.09509], zh: '奧林匹亞 Olympia', en: 'Olympia Zone' }
+      ],
+      kokusai: [
+        { coords: [141.05911, 43.06889], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [141.08222, 43.07160], zh: '山麓 Ski Center', en: 'Base Center' }
+      ],
+      moiwa: [
+        { coords: [140.63274, 42.86229], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [140.63087, 42.84880], zh: '山麓 Base Lodge', en: 'Base Lodge' }
+      ],
+      tomamu: [
+        { coords: [142.59856, 43.07691], zh: 'Tomamu Mountain', en: 'Tomamu Mountain' },
+        { coords: [142.63030, 43.07324], zh: 'Tower Mountain', en: 'Tower Mountain' }
+      ],
+      kamui: [
+        { coords: [142.21230, 43.69528], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [142.20554, 43.70898], zh: '北面粉雪 North Bowl', en: 'North Bowl' },
+        { coords: [142.18762, 43.70490], zh: '山麓 Center House', en: 'Center House' }
+      ],
+      kiroro: [
+        { coords: [141.02670, 43.05667], zh: '朝里岳 Asari', en: 'Asari Peak' },
+        { coords: [141.01937, 43.07234], zh: '長峰岳 Nagamine', en: 'Nagamine Peak' },
+        { coords: [140.99068, 43.06751], zh: '山麓 Mountain Center', en: 'Mountain Center' }
+      ],
+      sahoro: [
+        { coords: [142.78875, 43.18532], zh: '北面粉雪 North', en: 'North Slope' },
+        { coords: [142.78355, 43.17417], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [142.80775, 43.17423], zh: '山麓 Base', en: 'Base' }
+      ],
+      bankei: [
+        { coords: [141.27253, 43.02583], zh: '西面 West', en: 'West Area' },
+        { coords: [141.28117, 43.02632], zh: '東面 East', en: 'East Area' },
+        { coords: [141.27853, 43.03045], zh: '山麓 Center Lodge', en: 'Center Lodge' }
+      ],
+      tenguyama: [
+        { coords: [140.96954, 43.16889], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [140.97510, 43.17781], zh: '山麓 Base', en: 'Base' }
+      ],
+      appi: [
+        { coords: [140.96028, 39.97816], zh: '前森山頂 Maemori', en: 'Maemori Summit' },
+        { coords: [140.96414, 39.97506], zh: '西森 Nishimori', en: 'Nishimori' },
+        { coords: [140.98163, 39.98607], zh: 'ザイラー Sailer', en: 'Sailer' },
+        { coords: [140.97137, 40.00062], zh: '中央 Central', en: 'Central' }
+      ],
+      zao: [
+        { coords: [140.42774, 38.15973], zh: '天堂・樹冰 Paradise', en: 'Paradise / Juhyo' },
+        { coords: [140.41530, 38.16577], zh: '中央 Chuo', en: 'Chuo' },
+        { coords: [140.41397, 38.14928], zh: '烏托邦 Utopia', en: 'Utopia' },
+        { coords: [140.39474, 38.16110], zh: '橫倉 Yokokura', en: 'Yokokura' },
+        { coords: [140.39820, 38.17312], zh: '竜山 Ryuzan', en: 'Ryuzan' }
+      ],
+      arai: [
+        { coords: [138.13858, 36.99319], zh: '膳棚 Zendana', en: 'Zendana' },
+        { coords: [138.14753, 36.98937], zh: '小毛無 Kogenashi', en: 'Kogenashi' },
+        { coords: [138.18020, 36.99084], zh: '山麓 Village', en: 'Village' }
+      ],
+      suginohara: [
+        { coords: [138.11570, 36.87658], zh: '三田原 Mitahara', en: 'Mitahara' },
+        { coords: [138.15699, 36.85565], zh: '杉之原 Suginohara', en: 'Suginohara' }
+      ],
+      madarao: [
+        { coords: [138.27531, 36.84133], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [138.27069, 36.84756], zh: '水晶碗 Crystal Bowl', en: 'Crystal Bowl' },
+        { coords: [138.28478, 36.85041], zh: '山麓 Base', en: 'Base' }
+      ],
+      mtt: [
+        { coords: [138.94608, 36.81565], zh: '天神峠 Tenjin-toge', en: 'Tenjin-toge' },
+        { coords: [138.95462, 36.81621], zh: '高倉山 Takakura', en: 'Takakura' },
+        { coords: [138.94975, 36.81820], zh: '天神平 Tenjindaira', en: 'Tenjindaira' }
+      ],
+      yokoteyama: [
+        { coords: [138.5230, 36.6665], zh: '橫手山 Yokoteyama', en: 'Yokoteyama' },
+        { coords: [138.5320, 36.6605], zh: '渋峠 Shibutoge', en: 'Shibutoge' },
+        { coords: [138.5045, 36.6870], zh: '熊の湯 Kumanoyu', en: 'Kumanoyu' }
+      ],
+      jigatake: [
+        { coords: [137.79052, 36.56282], zh: '山頂 Summit', en: 'Summit' },
+        { coords: [137.80272, 36.55894], zh: '山麓 Base', en: 'Base' }
+      ],
+      hakuba47: [
+        { coords: [137.8235, 36.6785], zh: 'Hakuba47', en: 'Hakuba47' },
+        { coords: [137.8145, 36.6635], zh: '五龍 Alps-daira', en: 'Goryu Alps-daira' }
+      ],
+      norikura: [
+        { coords: [137.8730, 36.7665], zh: '乗鞍 Norikura', en: 'Norikura' },
+        { coords: [137.8825, 36.7815], zh: '白馬Cortina', en: 'Hakuba Cortina' }
       ],
       asarigawa: [
         { coords: [141.01557, 43.13120], zh: '山頂 Purple Summit', en: 'Purple Summit' },
