@@ -476,78 +476,7 @@
         : { type: 'Polygon', coordinates: [hullRings[0]] };
       const outerWorld = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
       const maskPoly = { type: 'Polygon', coordinates: [outerWorld, ...hullRings.map(rg => rg.slice().reverse())] };
-      return { areaPoly, maskPoly, hullRing, buildingHull, trees: { type: 'FeatureCollection', features: [] } };
-
-      const ptInHull = (lon, lat) => hullRings.some(rg => {
-        let inside = false;
-        for (let i = 0, j = rg.length - 1; i < rg.length; j = i++) {
-          const xi = rg[i][0], yi = rg[i][1];
-          const xj = rg[j][0], yj = rg[j][1];
-          if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi + 1e-12) + xi)) inside = !inside;
-        }
-        return inside;
-      });
-
-      // Deterministic seeded PRNG per resort for stable, lush natural forests
-      let seed = 2166136261;
-      for (let i = 0; i < r.id.length; i++) { seed ^= r.id.charCodeAt(i); seed = Math.imul(seed, 16777619); }
-      const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-
-      // NZ ski fields are alpine above treeline -> sparse trees at lower base only
-      const isAlpine = r.country === 'NZ';
-      const cosLat = Math.cos(r.lat * Math.PI / 180);
-      const tPadLon = 0.0024, tPadLat = 0.0020;
-      const x0 = minLon - tPadLon, x1 = maxLon + tPadLon, y0 = minLat - tPadLat, y1 = maxLat + tPadLat;
-      const spanX = x1 - x0, spanY = y1 - y0;
-
-      // Estimate uphill direction so lower/mid slopes are lush and high alpine summit ridge thins naturally
-      const bearRad = (calcUphillBearing(r, bundle) || 0) * Math.PI / 180;
-      const ux = Math.sin(bearRad), uy = Math.cos(bearRad);
-      const cLon = (minLon + maxLon) / 2, cLat = (minLat + maxLat) / 2;
-      const halfSpan = Math.max(0.003, Math.hypot((maxLon - minLon) * cosLat, maxLat - minLat) * 0.5);
-
-      // Area-scaled jittered forest grid so large resorts (e.g. Niseko United) have continuous forest coverage
-      const areaDeg2 = spanX * cosLat * spanY;
-      const targetMax = isAlpine ? 110 : Math.min(2200, Math.max(850, Math.round(areaDeg2 * 520000)));
-      const stepDeg = isAlpine ? 0.0018 : Math.max(0.00072, Math.min(0.00125, Math.sqrt(areaDeg2 / (targetMax * 1.45))));
-      const stepLon = stepDeg / cosLat;
-      const stepLat = stepDeg;
-
-      const treeFeats = [];
-      const icons = ['pine-sm', 'pine-md', 'pine-lg'];
-
-      for (let lat = y0; lat <= y1 && treeFeats.length < targetMax; lat += stepLat) {
-        for (let lon = x0; lon <= x1 && treeFeats.length < targetMax; lon += stepLon) {
-          const jLon = lon + (rand() - 0.5) * stepLon * 0.92;
-          const jLat = lat + (rand() - 0.5) * stepLat * 0.92;
-          if (!ptInHull(jLon, jLat)) continue;
-
-          // Natural treeline thinning near summit ridge; lush & dense across lower/mid mountain
-          const upProj = (((jLon - cLon) * cosLat) * ux + (jLat - cLat) * uy) / halfSpan;
-          const treelineFactor = isAlpine
-            ? Math.max(0, -upProj - 0.12)
-            : Math.max(0.16, 1.0 - Math.max(0, upProj - 0.35) * 1.15);
-          if (rand() > 0.86 * treelineFactor) continue;
-
-          // Keep trees strictly outside cleared ski runs & lift corridors
-          let nearRun = false;
-          for (let s = 0; s < segs.length; s++) {
-            const sg = segs[s];
-            const d2 = ptSegDistSq(jLon, jLat, sg[0], sg[1], sg[2], sg[3], cosLat);
-            if (d2 < sg[4] * sg[4]) { nearRun = true; break; }
-          }
-          if (nearRun) continue;
-
-          const szRoll = rand() * treelineFactor;
-          const icon = szRoll > 0.58 ? icons[2] : szRoll > 0.24 ? icons[1] : icons[0];
-          treeFeats.push({
-            type: 'Feature',
-            geometry: { type: 'Point', coordinates: [jLon, jLat] },
-            properties: { icon }
-          });
-        }
-      }
-      return { areaPoly, maskPoly, hullRing, buildingHull, trees: { type: 'FeatureCollection', features: treeFeats } };
+      return { areaPoly, maskPoly, hullRing, buildingHull };
     }
 
     let currentResortHull = null;
@@ -605,8 +534,8 @@
       });
 
       const directD2 = 0.00032 * 0.00032; // ~35m: exact lift station / mountain hut / restaurant
-      const lodgeD2 = 0.00076 * 0.00076;  // ~85m: base lodge / mid hotel (>=400m2 or >=14m tall)
-      const hotelD2 = 0.00135 * 0.00135;  // ~150m: major ski-in/ski-out resort hotel (>=900m2 or >=16m tall)
+      const lodgeD2 = 0.00080 * 0.00080;  // ~90m: base lodge / mid hotel (>=400m2 or >=14m tall)
+      const hotelD2 = 0.00320 * 0.00320;  // ~350m: flagship ski resort hotel / tower (e.g. Westin Rusutsu, Tomamu Tower)
       const ringAreaM2 = rg => {
         let a = 0;
         const mLon = 111320 * cosL, mLat = 111320;
@@ -645,9 +574,9 @@
             if (bestD2 > hotelD2) continue;
             const area = ringAreaM2(ring);
             if (bestD2 > lodgeD2) {
-              if (area < 900 && rHeight < 16) continue; // 85-150m: major ski-in/ski-out hotels only
+              if (area < 1200 && rHeight < 18) continue; // 90-350m: flagship ski resort hotels/towers only
             } else if (bestD2 > directD2) {
-              if (area < 400 && rHeight < 14) continue; // 35-85m: base lodges & ski-in hotels only
+              if (area < 400 && rHeight < 14) continue; // 35-90m: base lodges & ski-in hotels only
             }
           }
           const key = cx.toFixed(5) + ',' + cy.toFixed(5);
@@ -719,9 +648,8 @@
         pisteMapInstance.getSource('ski-borders').setData(bundle.borders || { type: 'FeatureCollection', features: [] });
       }
 
-      const { areaPoly, maskPoly, hullRing, buildingHull, trees } = buildResortTreesAndBounds(r, bundle);
+      const { areaPoly, maskPoly, hullRing, buildingHull } = buildResortTreesAndBounds(r, bundle);
       currentResortHull = buildingHull || hullRing || null;
-      if (pisteMapInstance.getSource('ski-trees')) pisteMapInstance.getSource('ski-trees').setData(r.id === 'niseko' ? { type: 'FeatureCollection', features: [] } : trees);
       if (pisteMapInstance.getSource('ski-resort-area')) {
         pisteMapInstance.getSource('ski-resort-area').setData(areaPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: areaPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
       }
@@ -1370,7 +1298,6 @@
               'ski-gate-zone': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-gate-return': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-steep-pin': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
-              'ski-trees': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-tap-highlight': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-resort-mask': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
               'ski-resort-area': { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -1502,23 +1429,6 @@
                   'line-width': 1.4,
                   'line-dasharray': [2.5, 1.5],
                   'line-opacity': 0.75
-                }
-              },
-              {
-                id: 'ski-trees-layer',
-                type: 'symbol',
-                source: 'ski-trees',
-                minzoom: 11.0,
-                layout: {
-                  'icon-image': ['get', 'icon'],
-                  'icon-size': ['interpolate', ['linear'], ['zoom'], 11.0, 0.28, 13.4, 0.48, 15.5, 0.72],
-                  'icon-allow-overlap': true,
-                  'icon-ignore-placement': true,
-                  'icon-anchor': 'bottom',
-                  'icon-pitch-alignment': 'viewport'
-                },
-                paint: {
-                  'icon-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0.72, 12.6, 0.94]
                 }
               },
               {
@@ -2106,33 +2016,6 @@
           pisteMapInstance.addImage('lift-arrow-open', mkLineArrow('#ffffff', '#9a3412'), { pixelRatio: 2 });
           pisteMapInstance.addImage('lift-arrow-standby', mkLineArrow('#ffffff', '#14532d'), { pixelRatio: 2 });
           pisteMapInstance.addImage('lift-arrow-closed', mkLineArrow('#cbd5e1', '#0f172a'), { pixelRatio: 2 });
-          // 3 varied upright snow-dusted alpine conifer sprites (with directional shadow)
-          const mkPine = (scale, shadeA, shadeB) => {
-            const c = document.createElement('canvas');
-            c.width = 48; c.height = 56;
-            const ctx = c.getContext('2d');
-            const cx = 22, by = 48;
-            // Soft bottom-right ground shadow matching 315deg hillshade
-            ctx.fillStyle = 'rgba(65, 96, 126, 0.36)';
-            ctx.beginPath(); ctx.ellipse(cx + 8 * scale, by + 1, 11 * scale, 4.5 * scale, 0.15, 0, Math.PI * 2); ctx.fill();
-            // Trunk
-            ctx.fillStyle = '#3b2f2f';
-            ctx.fillRect(cx - 1.6 * scale, by - 5 * scale, 3.2 * scale, 6 * scale);
-            // 3 tiered conifer boughs
-            ctx.fillStyle = shadeA;
-            ctx.beginPath(); ctx.moveTo(cx, by - 25 * scale); ctx.lineTo(cx + 12 * scale, by - 4 * scale); ctx.lineTo(cx - 12 * scale, by - 4 * scale); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = shadeB;
-            ctx.beginPath(); ctx.moveTo(cx, by - 34 * scale); ctx.lineTo(cx + 9.5 * scale, by - 14 * scale); ctx.lineTo(cx - 9.5 * scale, by - 14 * scale); ctx.closePath(); ctx.fill();
-            ctx.beginPath(); ctx.moveTo(cx, by - 41 * scale); ctx.lineTo(cx + 6.8 * scale, by - 25 * scale); ctx.lineTo(cx - 6.8 * scale, by - 25 * scale); ctx.closePath(); ctx.fill();
-            // Snow-dusted upper-left crown
-            ctx.fillStyle = 'rgba(238, 246, 252, 0.82)';
-            ctx.beginPath(); ctx.moveTo(cx, by - 41 * scale); ctx.lineTo(cx + 2.2 * scale, by - 31 * scale); ctx.lineTo(cx - 5.2 * scale, by - 29 * scale); ctx.closePath(); ctx.fill();
-            ctx.beginPath(); ctx.moveTo(cx - 1.5 * scale, by - 29 * scale); ctx.lineTo(cx + 1.5 * scale, by - 20 * scale); ctx.lineTo(cx - 7.8 * scale, by - 18 * scale); ctx.closePath(); ctx.fill();
-            return ctx.getImageData(0, 0, 48, 56);
-          };
-          pisteMapInstance.addImage('pine-sm', mkPine(0.72, '#2d4b44', '#3d6359'), { pixelRatio: 2 });
-          pisteMapInstance.addImage('pine-md', mkPine(0.92, '#28453e', '#385c53'), { pixelRatio: 2 });
-          pisteMapInstance.addImage('pine-lg', mkPine(1.12, '#233d37', '#32544b'), { pixelRatio: 2 });
           pisteMapReady = true;
           pisteMapInstance.on('sourcedata', e => {
             if (e.sourceId === 'openfreemap' && e.isSourceLoaded) scheduleBuildingSync(120);
