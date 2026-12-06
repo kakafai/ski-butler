@@ -210,7 +210,15 @@
       shiga: [
         { zh: '奧志賀高原 Okushiga', en: 'Okushiga Kogen', coords: [138.5230, 36.7740] },
         { zh: '燒額山 Yakebitai', en: 'Yakebitaiyama', coords: [138.5230, 36.7500] },
-        { zh: '中央區 Central Area', en: 'Central Area', coords: [138.5060, 36.7295] },
+        { zh: '一之瀨 Ichinose', en: 'Ichinose', coords: [138.5167, 36.7370] },
+        { zh: '高天原 Takamagahara', en: 'Takamagahara', coords: [138.5094, 36.7299] },
+        { zh: '寺小屋 Terakoya', en: 'Terakoya', coords: [138.5234, 36.7302] },
+        { zh: '東館山 Higashitateyama', en: 'Higashitateyama', coords: [138.5154, 36.7276] },
+        { zh: '西館山 Nishitateyama', en: 'Nishitateyama', coords: [138.5061, 36.7318] },
+        { zh: '發哺・山毛櫸平 Bunadaira', en: 'Bunadaira / Hoppo', coords: [138.5045, 36.7228] },
+        { zh: '巨人雪場 Giant', en: 'Giant', coords: [138.4964, 36.7166] },
+        { zh: '蓮池 Hasuike', en: 'Hasuike', coords: [138.4922, 36.7144] },
+        { zh: '丸池 Maruike', en: 'Maruike', coords: [138.4890, 36.7154] },
         { zh: '熊の湯 Kumanoyu', en: 'Kumanoyu', coords: [138.4955, 36.6795] },
         { zh: '橫手山・渋峠 Yokoteyama', en: 'Yokoteyama & Shibutoge', coords: [138.5170, 36.6730] }
       ],

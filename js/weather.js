@@ -172,8 +172,30 @@
         </div>`;
     }
 
+    let resortSearchQuery = '';
+    function openResortPicker() {
+      const m = document.getElementById('resortModal');
+      if (!m) return;
+      resortSearchQuery = '';
+      const inp = document.getElementById('resortSearchInput');
+      if (inp) inp.value = '';
+      renderFilters();
+      renderResortChips();
+      m.classList.add('open');
+    }
+    function closeResortPicker() {
+      const m = document.getElementById('resortModal');
+      if (m) m.classList.remove('open');
+    }
+    function onResortSearch(val) {
+      resortSearchQuery = (val || '').trim().toLowerCase();
+      renderResortChips();
+    }
+
     function renderFilters() {
-      document.getElementById('filterRow').innerHTML = FILTERS.map(f => `
+      const el = document.getElementById('filterRow');
+      if (!el) return;
+      el.innerHTML = FILTERS.map(f => `
         <button class="filter-btn ${f.id === state.filter ? 'active' : ''}" onclick="setFilter('${f.id}')">
           ${state.lang === 'zh' ? f.zh : f.en}
         </button>`).join('');
@@ -181,27 +203,37 @@
 
     function setFilter(f) {
       state.filter = f; localStorage.setItem('sb_filter', f);
-      let list = f === 'all' ? [...RESORTS] : RESORTS.filter(r => r.tags.includes(f));
-      if (f === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
-      if (!list.some(r => r.id === state.resortId)) {
-        state.resortId = list[0].id; localStorage.setItem('sb_resort', state.resortId);
-        renderLiftStatus();
-        syncOfficialMapBtn();
-        if (pisteMapInstance) updatePisteMap();
-        fetchAllData();
-      }
       renderFilters(); renderResortChips();
-      if (mapInstance) renderMapMarkers();
     }
 
     function renderResortChips() {
-      let list = state.filter === 'all' ? [...RESORTS] : RESORTS.filter(r => r.tags.includes(state.filter));
-      if (state.filter === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
-      document.getElementById('resortScroll').innerHTML = list.map(r => `
-        <button class="resort-chip ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}')">
-          ${r.ikon ? '<span class="chip-dot" title="Ikon Pass"></span>' : ''}
-          ${state.lang === 'zh' ? r.nameZh : r.nameEn}
-        </button>`).join('');
+      const rCur = getResort();
+      const isEn = state.lang === 'en';
+      const pName = document.getElementById('resortPickerName');
+      if (pName) pName.innerHTML = `${isEn ? rCur.nameEn : rCur.nameZh}${rCur.ikon ? ' <span class="ikon-pill">IKON</span>' : ''}`;
+      const grid = document.getElementById('resortModalGrid');
+      if (!grid) return;
+      const q = resortSearchQuery;
+      const matchesQuery = r => !q || [r.nameZh, r.nameEn, r.regionZh, r.regionEn, r.baseZh, r.baseEn].some(s => (s || '').toLowerCase().includes(q));
+      const groups = state.filter === 'all'
+        ? FILTERS.filter(f => f.id !== 'all')
+        : FILTERS.filter(f => f.id === state.filter);
+      const html = groups.map(grp => {
+        let list = RESORTS.filter(r => r.tags.includes(grp.id) && matchesQuery(r));
+        if (grp.id === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
+        if (!list.length) return '';
+        const cards = list.map(r => `
+          <button class="rs-card ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}');closeResortPicker();">
+            <div class="rs-card-top">
+              <span class="rs-card-name">${isEn ? r.nameEn : r.nameZh}</span>
+              ${r.ikon ? '<span class="chip-dot" title="Ikon Pass"></span>' : ''}
+            </div>
+            <div class="rs-card-sub">${isEn ? `${r.regionEn} · ${r.baseEn}` : `${r.regionZh} · ${r.baseZh}`}</div>
+          </button>`).join('');
+        const gTitle = isEn ? grp.en.replace(/\s*\(\d+\)$/, '') : grp.zh.replace(/\s*\(\d+\)$/, '');
+        return `<div class="rs-group"><div class="rs-group-hdr"><span>${gTitle}</span><span class="rs-group-cnt">${list.length} ${isEn ? 'resorts' : '個雪場'}</span></div><div class="rs-grid">${cards}</div></div>`;
+      }).join('');
+      grid.innerHTML = html || `<p class="note-text" style="text-align:center;padding:18px 0;">${isEn ? 'No matching resorts found' : '找不到符合條件的雪場'}</p>`;
     }
 
     function setLang(l) {
@@ -220,6 +252,7 @@
     function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
       selectedLiftKey = null; liftFilter = 'all'; collapsedLiftAreas = {};
+      applyStaticLabels();
       renderResortChips();
       renderLiftStatus();
       loadResortRestaurants();
@@ -251,9 +284,13 @@
     }
 
     function applyStaticLabels() {
-      const t = I18N[state.lang], r = getResort();
-      document.getElementById('appTitle').innerHTML = `${t.appTitle} ${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
+      const t = I18N[state.lang], r = getResort(), isEn = state.lang === 'en';
+      document.getElementById('appTitle').textContent = t.appTitle;
       document.getElementById('refreshLabel').textContent = t.refresh;
+      const mt = document.getElementById('resortModalTitle');
+      if (mt) mt.textContent = isEn ? 'Choose a Resort' : '選擇雪場';
+      const inp = document.getElementById('resortSearchInput');
+      if (inp) inp.placeholder = isEn ? 'Search resort, region or town…' : '搜尋雪場、地區或城市…';
       Object.entries(t.tabs).forEach(([k, v]) => { const el = document.getElementById('tab' + k[0].toUpperCase() + k.slice(1)); if (el) el.textContent = v; });
       ['layerCardTitle','riderMen','riderWomen','wxCompareTitle','hourlyTitle','dailyTitle','roadCardTitle','routesCardTitle','resortSpecsTitle','liftCardTitle','restCardTitle','restLegendText','pisteCardTitle','pisteBadge','pisteNote','resortLinksTitle','liftLinksTitle','mapCardTitle','mapCountBadge','zAll','zHok','zHon','zCnKr','zNz','zEu','zCur','legIkon','legHok']
         .forEach(id => { const el = document.getElementById(id); if (el) el.textContent = t[id]; });
@@ -525,7 +562,7 @@
       if (!bar) return;
       window.addEventListener('touchstart', e => {
         if (window.scrollY > 2 || e.touches.length !== 1) return;
-        if (e.target.closest('#pisteMap, #skiMap, .resort-scroll, .hourly-strip, .filter-row')) return;
+        if (e.target.closest('#pisteMap, #skiMap, #resortModal, .hourly-strip, .filter-row')) return;
         startY = e.touches[0].clientY;
         pulling = true; triggered = false;
       }, { passive: true });

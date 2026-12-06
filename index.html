@@ -17,11 +17,11 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <link rel="stylesheet" href="./css/app.css?v=20261205m8" />
-  <script defer src="./js/data.js?v=20261205m8"></script>
-  <script defer src="./js/weather.js?v=20261205m8"></script>
-  <script defer src="./js/lifts.js?v=20261205m8"></script>
-  <script defer src="./js/map3d.js?v=20261205m8"></script>
+  <link rel="stylesheet" href="./css/app.css?v=20261205m9" />
+  <script defer src="./js/data.js?v=20261205m9"></script>
+  <script defer src="./js/weather.js?v=20261205m9"></script>
+  <script defer src="./js/lifts.js?v=20261205m9"></script>
+  <script defer src="./js/map3d.js?v=20261205m9"></script>
 </head>
 <body>
   <div class="app">
@@ -34,22 +34,40 @@
           <div class="status-line" id="statusLine">載入即時雪況中…</div>
         </div>
       </div>
-    </div>
-
-    <div class="controls">
-      <div class="seg">
-        <button id="langZh" class="active" onclick="setLang('zh')">中文</button>
-        <button id="langEn" onclick="setLang('en')">EN</button>
+      <div class="topbar-actions">
+        <div class="seg mini">
+          <button id="langZh" class="active" onclick="setLang('zh')">中</button>
+          <button id="langEn" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="refresh-btn compact" id="refreshBtn" onclick="manualRefresh()">
+          <span class="spin">↻</span>
+          <span id="refreshLabel">更新</span>
+        </button>
       </div>
-
-      <button class="refresh-btn" id="refreshBtn" onclick="manualRefresh()">
-        <span class="spin">↻</span>
-        <span id="refreshLabel">更新</span>
-      </button>
     </div>
 
-    <div class="filter-row" id="filterRow"></div>
-    <div class="resort-scroll" id="resortScroll"></div>
+    <button class="resort-picker-btn" id="resortPickerBtn" onclick="openResortPicker()">
+      <span class="rp-left">
+        <span class="rp-pin">📍</span>
+        <span class="rp-name" id="resortPickerName">二世古 Niseko United</span>
+      </span>
+      <span class="rp-arrow">▾</span>
+    </button>
+
+    <div class="resort-modal" id="resortModal" onclick="if(event.target===this)closeResortPicker()">
+      <div class="resort-sheet">
+        <div class="rs-head">
+          <h3 class="rs-title" id="resortModalTitle">選擇雪場</h3>
+          <button class="rs-close" onclick="closeResortPicker()" aria-label="Close">✕</button>
+        </div>
+        <div class="rs-search-wrap">
+          <span class="rs-search-ico">🔍</span>
+          <input type="search" id="resortSearchInput" class="rs-search" placeholder="搜尋雪場、地區或城市…" oninput="onResortSearch(this.value)" />
+        </div>
+        <div class="filter-row" id="filterRow"></div>
+        <div class="rs-body" id="resortModalGrid"></div>
+      </div>
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')" id="tabOverview">總覽</button>
