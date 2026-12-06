@@ -663,7 +663,7 @@
       kashimayari: [
         { coords: [137.8249, 36.5971], kind: 'info', nameZh: 'Central Plaza 1130 票務與資訊中心', nameEn: 'Central Plaza 1130 Ticket & Info', noteZh: '鹿島槍主大樓（鹿島槍阿爾卑斯飯店）！辦理雪票、租裝備、餐廳與展望大浴場。', noteEn: 'Main base hub for tickets, rentals, Alps dining hall, and panoramic bath.' },
         { coords: [137.8257, 36.5974], nameZh: '中央停車場（Central Plaza 1130）', nameEn: 'Central Parking (1130)', noteZh: '緊鄰 Central Plaza 1130 主大樓及第 2／7 號吊椅。', noteEn: 'Right beside Central Plaza 1130 and Lifts #2 & #7.' },
-        { coords: [137.8224, 36.5955], nameZh: '黒沢停車場（比卡超樂園旁）', nameEn: 'Kurosawa Parking (by Pokémon Park)', noteZh: '最靠近 Pokémon Snow Adventure 比卡超雪樂園與第 5 號吊椅，親子家庭首選！', noteEn: 'Closest parking to Pokémon Snow Adventure & Lift #5—top pick for families.' },
+        { coords: [137.8220, 36.5975], nameZh: '黒沢停車場（比卡超樂園旁）', nameEn: 'Kurosawa Parking (by Pokémon Park)', noteZh: '最靠近 Pokémon Snow Adventure 比卡超雪樂園嘅免費停車場（主車道沿線），親子家庭首選！', noteEn: 'Free parking on the access road right beside Pokémon Snow Adventure—top pick for families.' },
         { coords: [137.8382, 36.5945], kind: 'info', nameZh: '中綱 Ski Base Camp 1 票務中心', nameEn: 'Nakatsuna Ski Base Camp 1 Ticket', noteZh: '中綱湖山腳入口（第 6 高速四人吊椅），接駁巴士及雪校集合點。', noteEn: 'Lakeside base ticket office at Lift #6 Quad & shuttle bus stop.' },
         { coords: [137.8374, 36.5941], nameZh: '中綱停車場（第 6 吊椅旁）', nameEn: 'Nakatsuna Parking (Lift #6)', noteZh: '免行山路、直接泊於第 6 吊椅旁免費停車場。', noteEn: 'Free lakeside parking right next to Lift #6 Quad.' }
       ],
