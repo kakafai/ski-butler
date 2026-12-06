@@ -14,15 +14,15 @@
         if (!isFinite(lat) || !isFinite(lon)) return '';
         q = `${lat.toFixed(5)},${lon.toFixed(5)}`;
       }
-      const lbl = state.lang === 'en' ? '📍 Open in Google Maps ↗' : '📍 Google Maps 導航 ↗';
-      return `<div style="margin-top:7px;"><a class="rest-src" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${lbl}</a></div>`;
+      const lbl = state.lang === 'en' ? 'Google Maps ↗' : 'Google Maps 導航 ↗';
+      return `<div><a class="mic-gmaps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${lbl}</a></div>`;
     }
 
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z33`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z34`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
