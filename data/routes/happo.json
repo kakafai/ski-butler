@@ -85,7 +85,7 @@
     },
     {
       "id": "happo-urakuro",
-      "category": "offpiste",
+      "category": "gate",
       "badgeZh": "❄ 官方非壓雪粉雪碗",
       "badgeEn": "❄ Official Ungroomed Powder",
       "level": "double_black",
@@ -111,7 +111,7 @@
     },
     {
       "id": "happo-bc-gate",
-      "category": "offpiste",
+      "category": "gate",
       "badgeZh": "⚠ 山頂 BC Gate · 1,830m",
       "badgeEn": "⚠ Summit BC Gate · 1,830m",
       "level": "double_black",
