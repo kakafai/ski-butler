@@ -1211,7 +1211,24 @@
       return { nearPiste, nearPisteM, nearLift: nearLift ? formatMapLabel(nearLift, r.country) : '', nearLiftM };
     }
 
+    function _getGpsBar() {
+      let bar = document.getElementById('gpsStatusBar');
+      if (!bar) {
+        const mic = document.getElementById('mapInfoCard');
+        if (!mic || !mic.parentNode) return null;
+        bar = document.createElement('div');
+        bar.id = 'gpsStatusBar';
+        bar.className = 'map-info-card';
+        bar.style.marginBottom = '8px';
+        bar.style.borderColor = 'rgba(56, 189, 248, 0.35)';
+        mic.parentNode.insertBefore(bar, mic);
+      }
+      return bar;
+    }
+
     function _renderGpsCard(coords, accM, altM, isDemo) {
+      const bar = _getGpsBar();
+      if (!bar) return;
       const isEn = state.lang === 'en';
       const ctx = _nearestResortContext(coords);
       const tag = isDemo
@@ -1221,7 +1238,8 @@
       const pTxt = ctx.nearPiste ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;">🎿 <strong>${isEn ? 'Nearest Run:' : '最近雪道：'}</strong>${ctx.nearPiste} (${Math.round(ctx.nearPisteM)}m)</div>` : '';
       const lTxt = ctx.nearLift ? `<div class="ml-pop-sub" style="margin-top:3px;color:#93c5fd;">🚡 <strong>${isEn ? 'Nearest Lift:' : '最近纜車站：'}</strong>${ctx.nearLift} (${Math.round(ctx.nearLiftM)}m)</div>` : '';
       const blueDot = `<span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#0ea5e9;border:2px solid #fff;box-shadow:0 0 0 4px rgba(56,189,248,0.28),0 0 0 5px rgba(56,189,248,0.65);margin:0 4px 0 3px;vertical-align:middle;flex-shrink:0;"></span>`;
-      openMapPopup(coords, `<div class="mic-head"><div class="mic-title"><span style="display:inline-flex;align-items:center;gap:5px;">${blueDot}${isEn ? 'Live Location' : '即時定位'}</span>${tag}</div><button class="mic-close" onclick="stopUserGps()">✕</button></div><div class="ml-pop-sub" style="margin-top:3px;">${coords[1].toFixed(5)}, ${coords[0].toFixed(5)}${altTxt}</div>${pTxt}${lTxt}`);
+      bar.innerHTML = `<div class="mic-head"><div class="mic-title"><span style="display:inline-flex;align-items:center;gap:5px;">${blueDot}${isEn ? 'Live Location' : '即時定位'}</span>${tag}</div><button class="mic-close" onclick="stopUserGps()">✕</button></div><div class="ml-pop-sub" style="margin-top:3px;">${coords[1].toFixed(5)}, ${coords[0].toFixed(5)}${altTxt}</div>${pTxt}${lTxt}`;
+      bar.classList.add('show');
     }
 
     function stopUserGps(silent) {
@@ -1236,6 +1254,8 @@
       userGpsCentered = false;
       _setUserLocPoint(null);
       _syncGpsBtn('off');
+      const bar = document.getElementById('gpsStatusBar');
+      if (bar) { bar.classList.remove('show'); bar.innerHTML = ''; }
       if (!silent) closeMapPopup();
     }
 
