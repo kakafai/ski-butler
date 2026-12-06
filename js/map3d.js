@@ -133,10 +133,10 @@
       const pitch = pisteMode === '3d' ? 44 : 0;
       if (r.id === 'yokoteyama') { pisteMapInstance.fitBounds([[138.488, 36.663], [138.537, 36.688]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
       if (r.id === 'shiga') { pisteMapInstance.fitBounds([[138.481, 36.711], [138.537, 36.782]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.809, 36.657], [137.841, 36.671]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.810, 36.663], [137.831, 36.687]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.869, 36.770], [137.890, 36.788]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.856, 36.760], [137.884, 36.778]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.810, 36.658], [137.840, 36.670]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.812, 36.668], [137.830, 36.686]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.870, 36.773], [137.889, 36.787]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.857, 36.761], [137.883, 36.777]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
         if (!fc || !fc.features) return;
@@ -220,7 +220,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z22`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z23`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {

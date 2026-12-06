@@ -31,7 +31,7 @@
       { id: 'iwatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '岩岳 Iwatake', nameEn: 'Hakuba Iwatake', baseZh: '白馬村', baseEn: 'Hakuba Village', commuteZh: '八方巴士總站約 10 分鐘；1,289m Mountain Harbor 絕景露台＋City Bakery，人流較少', commuteEn: '~10 min from Happo; Mountain Harbor cliff deck & 360° Northern Alps panorama', lat: 36.7260, lon: 137.8440, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1289, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://iwatake.panomax.com/' },
       { id: 'tsugaike', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '栂池高原 Tsugaike', nameEn: 'Tsugaike Mountain Resort', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '白馬站巴士約 20 分鐘；1.2km 超闊初心者大斜坡＋官方 TSUGAPOW DBD 樹林粉雪區', commuteEn: '~20 min shuttle from Hakuba; 1.2km ultra-wide beginner slope + TSUGAPOW DBD glades', lat: 36.7575, lon: 137.8505, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1704, baseElev: 800, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/' },
       { id: 'norikura', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '乗鞍溫泉 Norikura', nameEn: 'Hakuba Norikura Onsen', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '南小谷站接駁約 15 分鐘；100% 天然雪＋Sky View 38° 粉雪坡，山頂與 Cortina 直通', commuteEn: '~15 min from Minami-Otari; 100% natural snow & uncrowded slopes linked directly to Cortina', lat: 36.7685, lon: 137.8730, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1300, baseElev: 700, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/' },
-      { id: 'cortina', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: 'Cortina', nameEn: 'Hakuba Cortina', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '南小谷站接駁約 20 分鐘；白馬最北端降雪量最高，傳奇深粉樹林全部匯聚酒店正門，並與乗鞍相通', commuteEn: '~20 min from Minami-Otari; deepest snowfall & legendary tree runs funneling back to hotel base, linked to Norikura', lat: 36.7805, lon: 137.8800, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1402, baseElev: 872, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/' },
+      { id: 'cortina', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷', regionEn: 'Hakuba Valley', nameZh: '白馬Cortina', nameEn: 'Hakuba Cortina', baseZh: '小谷村', baseEn: 'Otari', commuteZh: '南小谷站接駁約 20 分鐘；白馬最北端降雪量最高，傳奇深粉樹林全部匯聚酒店正門，並與乗鞍相通', commuteEn: '~20 min from Minami-Otari; deepest snowfall & legendary tree runs funneling back to hotel base, linked to Norikura', lat: 36.7805, lon: 137.8800, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1402, baseElev: 872, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/' },
 
       // --- IKON CHINA ---
       { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '河北省', regionEn: 'Hebei', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮', baseEn: 'Chongli', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
@@ -185,13 +185,13 @@
       mtt: { img: './data/maps/mtt.jpg', capZh: '天神平 Mt.T 官方雪道圖（點擊放大原圖）', capEn: 'Mt.T Official Trail Map' },
       shiga: { img: 'https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg', capZh: '志賀高原官方全山雪道圖（點擊放大原圖）', capEn: 'Shiga Kogen Official Trail Map' },
       yokoteyama: { img: './data/maps/yokoteyama.jpg', capZh: '橫手山・渋峠 ＋ 熊の湯 官方雪道圖（點擊放大原圖）', capEn: 'Yokoteyama, Shibutoge & Kumanoyu Official Trail Maps' },
-      jigatake: { url: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/', capZh: '爺岳官方雪道與即時雪況頁（點擊開啟）', capEn: 'Jigatake Official Trail Map & Status' },
-      goryu: { url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通雪道圖 PDF（點擊開啟／放大）', capEn: 'Goryu & Hakuba47 Trail Map PDF' },
-      hakuba47: { url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba47 & Goryu Trail Map PDF' },
-      iwatake: { url: 'https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_IWATAKE_EN.pdf', capZh: '白馬岩岳官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba Iwatake Trail Map PDF' },
-      tsugaike: { img: 'https://www.hakubavalley.com/cms/wp-content/themes/hv_themes/common/detail_en/227/map_227.png', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
-      norikura: { url: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/', capZh: '白馬乗鞍溫泉官方雪道與即時雪況頁（點擊開啟）', capEn: 'Hakuba Norikura Official Trail Map & Status' },
-      cortina: { url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬 Cortina・乗鞍聯通雪道圖（點擊開啟）', capEn: 'Hakuba Cortina & Norikura Official Trail Map' },
+      jigatake: { img: './data/maps/jigatake.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/', capZh: '爺岳官方雪道圖（點擊放大原圖）', capEn: 'Jigatake Official Trail Map' },
+      goryu: { img: './data/maps/goryu.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通官方雪道圖（點擊放大原圖）', capEn: 'Goryu & Hakuba47 Official Trail Map' },
+      hakuba47: { img: './data/maps/hakuba47.jpg', url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通官方雪道圖（點擊放大原圖）', capEn: 'Hakuba47 & Goryu Official Trail Map' },
+      iwatake: { img: './data/maps/iwatake.jpg', url: 'https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_IWATAKE_EN.pdf', capZh: '白馬岩岳官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Iwatake Official Trail Map' },
+      tsugaike: { img: './data/maps/tsugaike.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
+      norikura: { img: './data/maps/norikura.jpg', url: 'https://www.hakubavalley.com/en/weather_en/detail_norikura_en/', capZh: '白馬乗鞍溫泉官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Norikura Official Trail Map' },
+      cortina: { img: './data/maps/cortina.jpg', url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬Cortina 官方雪道圖（點擊放大原圖）', capEn: 'Hakuba Cortina Official Trail Map' },
       yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
       beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
       songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
@@ -212,6 +212,13 @@
     };
 
     const OFFICIAL_MAP_BEARINGS = {
+      jigatake: 298,
+      goryu: 258,
+      hakuba47: 214,
+      iwatake: 292,
+      tsugaike: 304,
+      norikura: 304,
+      cortina: 316,
       remarkables: 145,
       cardrona: -35,
       coronet: 5,
