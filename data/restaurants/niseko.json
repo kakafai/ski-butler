@@ -56,16 +56,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.69335,
-          42.8626
+          140.6805,
+          42.8675
         ]
       },
       "properties": {
         "name": "Rest House Ace Hill",
         "category": "restaurant",
-        "zone": "Hirafu Mid",
-        "locationZh": "Ace Family Quad 上站旁",
-        "locationEn": "By Ace Family Quad Top",
+        "zone": "Hirafu Upper",
+        "locationZh": "Ace Gondola 山頂站旁",
+        "locationEn": "Next to Ace Gondola Summit Station",
         "hours": "10:30–15:30",
         "hoursEn": "10:30–15:30",
         "seats": 160,
@@ -231,16 +231,16 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          140.6842,
-          42.84695
+          140.66726,
+          42.86567
         ]
       },
       "properties": {
         "name": "The Lookout Cafe",
         "category": "restaurant",
-        "zone": "Niseko Village",
-        "locationZh": "Niseko Gondola 山腳（Hilton 旁）",
-        "locationEn": "Niseko Gondola Base (by Hilton)",
+        "zone": "Niseko Village Upper",
+        "locationZh": "Niseko Gondola 山頂站旁（1,000m）",
+        "locationEn": "By Niseko Gondola Summit Station (1,000m)",
         "hours": "11:00–16:00",
         "hoursEn": "11:00–16:00",
         "seats": 120,

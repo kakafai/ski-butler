@@ -1542,7 +1542,7 @@
             const note = isEn ? (p.noteEn || p.noteZh) : (p.noteZh || p.noteEn);
             setSteepPin(null); setTapHighlight(null);
             const ico = p.kind === 'info' ? 'ℹ️' : '🅿️';
-            openMapPopup(f.geometry.coordinates, `<div class="mic-head"><div class="mic-title"><span>${ico} ${nm}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>${typeof gmapsLinkHtml === "function" ? gmapsLinkHtml(f.geometry.coordinates) : ""}`);
+            openMapPopup(f.geometry.coordinates, `<div class="mic-head"><div class="mic-title"><span>${ico} ${nm}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:5px;line-height:1.45;">${note}</div>${typeof gmapsLinkHtml === "function" ? gmapsLinkHtml(f.geometry.coordinates, p.nameEn || p.nameZh) : ""}`);
           });
           pisteMapInstance.on('mouseenter', 'carpark-pins', () => { pisteMapInstance.getCanvas().style.cursor = 'pointer'; });
           pisteMapInstance.on('mouseleave', 'carpark-pins', () => { pisteMapInstance.getCanvas().style.cursor = ''; });

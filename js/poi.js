@@ -1,17 +1,28 @@
 // POI module: Restaurants, Scenic Routes, Gates & Leaflet Overview Map
-    function gmapsLinkHtml(lngLat) {
-      const lon = Array.isArray(lngLat) ? lngLat[0] : (lngLat && lngLat.lng);
-      const lat = Array.isArray(lngLat) ? lngLat[1] : (lngLat && lngLat.lat);
-      if (!isFinite(lat) || !isFinite(lon)) return "";
-      const lbl = state.lang === "en" ? "📍 Open in Google Maps ↗" : "📍 Google Maps 導航 ↗";
-      return `<div style="margin-top:7px;"><a class="rest-src" href="https://www.google.com/maps/search/?api=1&query=${lat.toFixed(5)},${lon.toFixed(5)}" target="_blank" rel="noopener">${lbl}</a></div>`;
+    function gmapsLinkHtml(lngLat, placeName) {
+      const r = getResort();
+      const rawResort = (r && (r.nameEn || r.nameZh)) || '';
+      const rName = rawResort.replace(/\s*\([^)]*\)/g, '').replace(/\s*[·–—].*$/, '').replace(/^ABLE\s+/i, '').replace(/\s+United$/i, '').trim();
+      const clean = (placeName || '').replace(/（[^）]*）|\([^)]*\)/g, '').replace(/\s*Ticket\s*&\s*(Info|Guest Services)/i, '').trim();
+      let q = '';
+      if (clean) {
+        const firstTok = (rName.split(/\s+/)[0] || '').toLowerCase();
+        q = (firstTok && clean.toLowerCase().includes(firstTok)) ? clean : `${clean} ${rName}`.trim();
+      } else {
+        const lon = Array.isArray(lngLat) ? lngLat[0] : (lngLat && lngLat.lng);
+        const lat = Array.isArray(lngLat) ? lngLat[1] : (lngLat && lngLat.lat);
+        if (!isFinite(lat) || !isFinite(lon)) return '';
+        q = `${lat.toFixed(5)},${lon.toFixed(5)}`;
+      }
+      const lbl = state.lang === 'en' ? '📍 Open in Google Maps ↗' : '📍 Google Maps 導航 ↗';
+      return `<div style="margin-top:7px;"><a class="rest-src" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${lbl}</a></div>`;
     }
 
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z30`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z31`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -52,7 +63,7 @@
       const meta = [loc, hrs, seats].filter(Boolean).join(' · ');
       const must = isEn ? (props.mustEatEn || '') : (props.mustEatZh || '');
       setSteepPin(null); setTapHighlight(null);
-      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${meta ? `<div class="ml-pop-sub" style="margin-top:4px;">${meta}</div>` : ''}${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;font-weight:600;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}${gmapsLinkHtml(lngLat)}`);
+      openMapPopup(lngLat, `<div class="mic-head"><div class="mic-title"><span>${icon} ${props.name}</span>${props.zone ? `<span class="rest-zone">${props.zone}</span>` : ''}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${meta ? `<div class="ml-pop-sub" style="margin-top:4px;">${meta}</div>` : ''}${must ? `<div class="ml-pop-sub" style="margin-top:5px;color:#e2e8f0;font-weight:600;">${isEn ? 'Must-Eat: ' : '必食：'}${must}</div>` : ''}${gmapsLinkHtml(lngLat, props.name)}`);
     }
 
     function scrollToMapCard() {
