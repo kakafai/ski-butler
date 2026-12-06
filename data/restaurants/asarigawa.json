@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.03655,
+          43.14415
+        ]
+      },
+      "properties": {
+        "name": "Center House 食堂 (センターハウス)",
+        "zone": "Center Base",
+        "locationZh": "朝里川滑雪場 Center House 2F（Yellow / Red 纜車口）",
+        "locationEn": "Center House 2F (Yellow & Red Lift Base)",
+        "hours": "10:00–16:00（夜場至 19:30）",
+        "hoursEn": "10:00–16:00 (Night ski until 19:30)",
+        "seats": 260,
+        "mustEatZh": "小樽醬油拉麵 · 濃厚札幌味噌拉麵 · 炸豬排咖喱 · 北海道炸雞丼",
+        "mustEatEn": "Otaru Shoyu Ramen · Rich Miso Ramen · Katsu Curry · Hokkaido Zangi Don",
+        "commentZh": "雪場主基地餐廳，落地窗直望 Yellow 初級道，小樽拉麵同豬排咖喱份量足價錢親民，夜場時段照常營業。",
+        "commentEn": "Main base lodge overlooking the Yellow slope with hearty Otaru ramen and katsu curry; stays open for night skiing.",
+        "sourceUrl": "https://asari-ski.com/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.03595,
+          43.14368
+        ]
+      },
+      "properties": {
+        "name": "Rest House ガル (Rest House Gal)",
+        "zone": "Red Base",
+        "locationZh": "Red Lift 山麓旁（滑完 Red A/B 及 Blue 直達）",
+        "locationEn": "Beside Red Lift Base (Ski-in from Red A/B & Blue)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 140,
+        "mustEatZh": "自家製咖喱飯 · 狐狸烏冬 · 熱朱古力 · 北海道軟雪糕",
+        "mustEatEn": "House Curry Rice · Kitsune Udon · Hot Chocolate · Hokkaido Soft Serve",
+        "commentZh": "位置最就腳嘅山腳休息屋，由 Purple/Blue 3km 長滑落到底直接除板入去飲杯熱朱古力或食碗烏冬暖身。",
+        "commentEn": "Convenient ski-in rest house right at the Red Lift base — ideal quick refuel after lapping the 3km summit-to-base run.",
+        "sourceUrl": "https://asari-ski.com/",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.0382,
+          43.1462
+        ]
+      },
+      "properties": {
+        "name": "朝里クラッセホテル (Asari Classe Hotel)",
+        "zone": "Asarigawa Onsen",
+        "locationZh": "朝里川溫泉區（停車場下方步行約 3 分鐘）",
+        "locationEn": "Asarigawa Onsen (3 min walk below base lot)",
+        "hours": "11:30–14:30 / 溫泉 11:00–20:00",
+        "hoursEn": "11:30–14:30 / Onsen 11:00–20:00",
+        "seats": 100,
+        "mustEatZh": "日歸露天森林溫泉 · 小樽海鮮丼 · 北海道和牛漢堡扒",
+        "mustEatEn": "Day-use Forest Rotenburo Onsen · Otaru Kaisendon · Hokkaido Wagyu Hamburg",
+        "commentZh": "朝里川最出名嘅溫泉酒店，滑雪兼浸雪見露天風呂一舉兩得，餐廳主打小樽地道海產同北海道時令料理。",
+        "commentEn": "Premier onsen resort right below the slopes — famous for snowy open-air hot springs and Otaru seafood bowls.",
+        "sourceUrl": "https://www.classe-hotel.com/",
+        "category": "restaurant"
+      }
+    }
+  ]
+}

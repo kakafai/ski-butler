@@ -1,5 +1,5 @@
     const RESORTS = [
-      // --- HOKKAIDO (12: Ikon first, then Rusutsu, Teine, Kokusai, Moiwa, then by size) ---
+      // --- HOKKAIDO (14: Ikon first, then Rusutsu, Teine, Kokusai, Moiwa, then by size) ---
       { id: 'niseko', tags: ['hokkaido'], ikon: true, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '二世古 Niseko United', nameEn: 'Niseko United', baseZh: '俱知安', baseEn: 'Kutchan', commuteZh: '俱知安站至 Hirafu 約 15 分鐘，暴風雪日留意山頂 Gate 與 Ace 吊椅風控', commuteEn: '~15 min from Kutchan; watch upper gates & wind holds on storm days', lat: 42.8620, lon: 140.6870, baseLat: 42.9010, baseLon: 140.7580, summitElev: 1200, baseElev: 260, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-niseko-hirafu/livecam/' },
       { id: 'furano', tags: ['hokkaido'], ikon: true, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '富良野 Furano', nameEn: 'Furano', baseZh: '富良野', baseEn: 'Furano', commuteZh: '市區去雪場約 10 分鐘；內陸乾粉低溫，清晨路面極易結黑冰', commuteEn: '~10 min from town; cold inland snow, watch morning black ice', lat: 43.3320, lon: 142.3570, baseLat: 43.3420, baseLon: 142.3830, summitElev: 1074, baseElev: 235, townElev: 180, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-furano/livecam/' },
       { id: 'rusutsu', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '留壽都 Rusutsu', nameEn: 'Rusutsu', baseZh: '留壽都', baseEn: 'Rusutsu', commuteZh: '新千歲機場約 90 分鐘（經中山峠易有暴風雪與吹雪）', commuteEn: '~90 min from CTS via Nakayama Pass; watch blowing snow', lat: 42.7520, lon: 140.9030, baseLat: 42.7500, baseLon: 140.8970, summitElev: 994, baseElev: 400, townElev: 390, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-rusutsu/livecam/' },
@@ -8,8 +8,10 @@
       { id: 'moiwa', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '二世古 Moiwa', nameEn: 'Niseko Moiwa', baseZh: '昆布溫泉', baseEn: 'Konbu Onsen', commuteZh: '緊鄰 Annupuri，人流少過 Niseko United 好多，粉雪日首選秘境', commuteEn: 'Next to Annupuri; far fewer crowds on deep powder days', lat: 42.8520, lon: 140.6310, baseLat: 42.8450, baseLon: 140.6500, summitElev: 800, baseElev: 350, townElev: 300, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-niseko-moiwa/livecam/' },
       { id: 'tomamu', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '星野 Tomamu', nameEn: 'Tomamu', baseZh: '占冠', baseEn: 'Shimukappu', commuteZh: '道東自動車道直達；內陸極寒可達 -20°C 以下，務必做足面部保暖', commuteEn: 'Direct via Doto Expy; extreme inland cold (below -20°C common)', lat: 43.0630, lon: 142.6280, baseLat: 43.0590, baseLon: 142.6250, summitElev: 1239, baseElev: 540, townElev: 530, tz: 'Asia/Tokyo', camUrl: 'https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/' },
       { id: 'kamui', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '神居 Kamui', nameEn: 'Kamui Ski Links', baseZh: '旭川', baseEn: 'Asahikawa', commuteZh: '旭川市區自駕約 30 分鐘；道北乾粉極輕、人少性價比高', commuteEn: '~30 min from Asahikawa; ultra-dry powder & uncrowded slopes', lat: 43.7030, lon: 142.2050, baseLat: 43.7700, baseLon: 142.3650, summitElev: 751, baseElev: 150, townElev: 120, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-kamui-ski-links/livecam/' },
+      { id: 'asahidake', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '大雪山旭岳 Asahidake', nameEn: 'Daisetsuzan Asahidake', baseZh: '東川・旭川', baseEn: 'Higashikawa / Asahikawa', commuteZh: '旭川機場約 50 分鐘、旭川市區約 75 分鐘；北海道最高 1,600m 纜車極寒乾粉天堂，白茫天易停纜車', commuteEn: '~50 min from Asahikawa Airport; Hokkaido highest 1,600m powder tram, watch storm wind holds', lat: 43.6580, lon: 142.8120, baseLat: 43.6531, baseLon: 142.7989, summitElev: 1600, baseElev: 1100, townElev: 1100, tz: 'Asia/Tokyo', camUrl: 'https://asahidake.hokkaido.jp/en/' },
       { id: 'kiroro', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '喜樂樂 Kiroro', nameEn: 'Kiroro', baseZh: '赤井川', baseEn: 'Akaigawa', commuteZh: '小樽自駕上山約 40 分鐘；豪雪地帶，留意山路積雪與山頂纜車', commuteEn: '~40 min from Otaru; heavy snowfall zone, snow tires essential', lat: 43.0690, lon: 140.9850, baseLat: 43.1900, baseLon: 140.9940, summitElev: 1180, baseElev: 570, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-kiroro/livecam/' },
       { id: 'sahoro', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '佐幌 Sahoro', nameEn: 'Sahoro', baseZh: '新得', baseEn: 'Shintoku', commuteZh: '十勝晴天率高，從 Tomamu 過去約 35 分鐘，經狩勝峠留意積雪', commuteEn: 'High sunshine rate in Tokachi; ~35 min from Tomamu via Karikachi Pass', lat: 43.1680, lon: 142.7900, baseLat: 43.1570, baseLon: 142.8010, summitElev: 1030, baseElev: 420, townElev: 380, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-sahoro/livecam/' },
+      { id: 'asarigawa', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '朝里川溫泉 Asarigawa', nameEn: 'Asarigawa Onsen', baseZh: '小樽', baseEn: 'Otaru', commuteZh: '小樽市區僅 15 分鐘、札幌約 40 分鐘；3km 山頂望日本海長滑加溫泉街最寫意', commuteEn: 'Only 15 min from Otaru / 40 min Sapporo; 3km Sea of Japan panorama & onsen village', lat: 43.1380, lon: 141.0260, baseLat: 43.1442, baseLon: 141.0364, summitElev: 680, baseElev: 190, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://asari-ski.com/' },
       { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '札幌盤溪 Bankei', nameEn: 'Sapporo Bankei', baseZh: '札幌', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0286, lon: 141.2785, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.bankei.co.jp/home-english/ski-en/' },
       { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '小樽天狗山 Tenguyama', nameEn: 'Otaru Tenguyama', baseZh: '小樽', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-otaru-tenguyama/livecam/' },
 
@@ -125,6 +127,8 @@
       tomamu: 'https://www.snowtomamu.jp/winter/ski/ski-slope/condition/',
       sahoro: 'https://sahoro-resort.com/winter/ski/course-info?lang=en',
       kamui: 'https://www.kamui-skilinks.com/en/today/',
+      asahidake: 'https://asahidake.hokkaido.jp/en/',
+      asarigawa: 'https://asari-ski.com/',
       teine: 'https://sapporo-teine.com/snow/lang/en/trailstatus/',
       kokusai: 'https://www.sapporo-kokusai.jp/en/slopes/',
       bankei: 'https://www.bankei.co.jp/home-english/ski-en/',
@@ -176,6 +180,8 @@
       moiwa: { url: 'https://niseko-moiwa.jp/wp-content/themes/moiwa/images/slopemap.pdf', capZh: 'Niseko Moiwa 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Niseko Moiwa Trail Map PDF' },
       tomamu: { url: 'https://www.snowtomamu.jp/assets/ski/pdf/areamap/map2526-en.pdf', capZh: '星野 Tomamu 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Hoshino Tomamu Trail Map PDF' },
       kamui: { url: 'https://kamuiresort.com/wp-content/uploads/2023/12/Kamui_Trail.pdf', capZh: '神居 Kamui 官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Kamui Ski Links Trail Map PDF' },
+      asahidake: { img: './data/maps/asahidake.jpg', url: 'https://www.asahidake-vc-2291.jp/wp-content/uploads/2024/12/asahidake_skicoursemap_english.pdf', capZh: '大雪山旭岳官方雪道圖（點擊放大原圖）', capEn: 'Daisetsuzan Asahidake Official Trail Map' },
+      asarigawa: { img: './data/maps/asarigawa.jpg', url: 'https://asari-ski.com/slopes/', capZh: '朝里川溫泉官方雪道圖（點擊放大原圖）', capEn: 'Asarigawa Onsen Official Trail Map' },
       kiroro: { img: 'https://www.kiroro.co.jp/wp-content/webp-express/webp-images/uploads/2026/10/map_260730_en-002.jpg.webp', capZh: '喜樂樂 Kiroro 官方雪道圖（點擊放大原圖）', capEn: 'Kiroro Official Trail Map' },
       sahoro: { img: 'https://se.snow-forecast.com/pistemaps/SahoroResort_pistemap.jpg', capZh: '佐幌 Sahoro 官方雪道圖（點擊放大原圖）', capEn: 'Sahoro Official Trail Map' },
       bankei: { img: './data/maps/bankei.jpg', capZh: '札幌盤溪 Bankei 官方雪道圖（點擊放大原圖）', capEn: 'Sapporo Bankei Official Trail Map' },
@@ -218,6 +224,8 @@
     };
 
     const OFFICIAL_MAP_BEARINGS = {
+      asahidake: 68,
+      asarigawa: 235,
       jigatake: 298,
       kashimayari: 265,
       goryu: 258,
@@ -245,6 +253,15 @@
     };
 
     const RESORT_SECTORS = {
+      asahidake: [
+        { coords: [142.82464, 43.66192], zh: '姿見山頂 Sugatami', en: 'Sugatami Summit' },
+        { coords: [142.79888, 43.65306], zh: '山麓基地 Sanroku Base', en: 'Sanroku Base' }
+      ],
+      asarigawa: [
+        { coords: [141.01557, 43.13120], zh: '山頂 Purple Summit', en: 'Purple Summit' },
+        { coords: [141.02862, 43.14093], zh: '中段 Green / Red', en: 'Green / Red Mid' },
+        { coords: [141.03640, 43.14419], zh: '朝里川基地 Center Base', en: 'Center Base' }
+      ],
       goryu: [
         { zh: '五龍 Alps-daira', en: 'Goryu Alps-daira', coords: [137.8145, 36.6635] },
         { zh: '五龍 Toomi 基地', en: 'Goryu Toomi', coords: [137.8325, 36.6635] },
@@ -604,6 +621,16 @@
       bankei: [
         { coords: [141.28033, 43.03076], kind: 'info', nameZh: 'Bankei Center Lodge Ticket & Info', nameEn: 'Bankei Center Lodge Ticket & Info', noteZh: '盤溪中心大樓售票與夜滑票務處。', noteEn: 'Center Lodge ticket & night-ski info desk.' },
         { coords: [141.2814, 43.0298], nameZh: '盤溪滑雪場停車場', nameEn: 'Sapporo Bankei Parking', noteZh: '札幌市中心僅 20 分鐘，山腳大型停車場。', noteEn: 'Large base parking 20 min from central Sapporo.' }
+      ],
+      asahidake: [
+        { coords: [142.79888, 43.65306], kind: 'info', nameZh: '旭岳纜車山麓站 Ticket & Info', nameEn: 'Asahidake Ropeway Base Ticket & Info', noteZh: '大雪山旭岳 101 人大型纜車山麓站售票處、雪具租借與登山屆提交處。', noteEn: 'Asahidake Ropeway Sanroku Station ticket office, rentals & backcountry registration.' },
+        { coords: [142.79907, 43.65184], nameZh: '旭岳山麓站正門停車場（¥500/日）', nameEn: 'Asahidake Ropeway Main Parking (¥500)', noteZh: '緊鄰纜車山麓站入口，上落裝備最方便。', noteEn: 'Main car park right outside the Ropeway base station.' },
+        { coords: [142.79822, 43.65280], nameZh: '旭岳山麓西側停車場', nameEn: 'Asahidake West Base Parking', noteZh: '纜車站西側大型泊車區，旺季粉雪日建議早到。', noteEn: 'West base parking lot beside the Ropeway station.' }
+      ],
+      asarigawa: [
+        { coords: [141.03640, 43.14419], kind: 'info', nameZh: '朝里川 Center House Ticket & Info', nameEn: 'Asarigawa Center House Ticket & Info', noteZh: '滑雪場主中心售票處、租具及夜場票務，正對 Yellow / Red 纜車口。', noteEn: 'Main Center House ticket office, rentals & night-ski desk by Yellow & Red Lifts.' },
+        { coords: [141.03789, 43.14475], nameZh: '朝里川 Center House 免費大停車場（北）', nameEn: 'Asarigawa Center House Free Parking (North)', noteZh: 'Center House 正門超大免費停車場（平日免費），距小樽市區僅 15 分鐘。', noteEn: 'Large free car park outside Center House, just 15 min from Otaru.' },
+        { coords: [141.03762, 43.14342], nameZh: '朝里川 Red Lift 旁停車場（南）', nameEn: 'Asarigawa Red Lift Parking (South)', noteZh: '靠近 Red Lift 及 Rest House ガル，滑中高級線泊呢邊最近。', noteEn: 'South parking lot closest to Red Lift & Rest House Gal.' }
       ],
       tenguyama: [
         { coords: [140.9754, 43.1781], kind: 'info', nameZh: '天狗山纜車站 Ticket & Info', nameEn: 'Tenguyama Ropeway Ticket & Info', noteZh: '小樽天狗山纜車山麓站售票與資訊處。', noteEn: 'Otaru Tenguyama Ropeway valley station ticket & info desk.' },

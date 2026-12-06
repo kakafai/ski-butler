@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.79892,
+          43.65304
+        ]
+      },
+      "properties": {
+        "name": "姿見食堂 (旭岳山麓駅 2F)",
+        "zone": "Ropeway Base",
+        "locationZh": "大雪山旭岳纜車山麓駅 2F（海拔 1,100m）",
+        "locationEn": "Asahidake Ropeway Sanroku Station 2F (1,100m)",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 120,
+        "mustEatZh": "旭川醬油拉麵 · 蝦夷鹿肉咖喱 · 北海道味噌拉麵 · 炸雞定食",
+        "mustEatEn": "Asahikawa Shoyu Ramen · Ezo Venison Curry · Hokkaido Miso Ramen · Zangi Set",
+        "commentZh": "旭岳纜車山麓站內唯一大型食堂，滑完 3.3km 返山麓直接除板食碗熱辣辣旭川拉麵或鹿肉咖喱最暖胃，出門即上返下班 101 人大纜車。",
+        "commentEn": "Main ski-in cafeteria inside the Ropeway base station. Famous for piping-hot Asahikawa shoyu ramen and Hokkaido venison curry between laps.",
+        "sourceUrl": "https://asahidake.hokkaido.jp/ja/",
+        "category": "restaurant"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.82464,
+          43.66192
+        ]
+      },
+      "properties": {
+        "name": "姿見駅咖啡小賣部 (Sugatami Station Cafe)",
+        "zone": "Sugatami Summit",
+        "locationZh": "纜車山頂姿見駅內（海拔 1,600m）",
+        "locationEn": "Inside Sugatami Summit Station (1,600m)",
+        "hours": "09:00–15:40",
+        "hoursEn": "09:00–15:40",
+        "seats": 35,
+        "mustEatZh": "旭岳雪水手沖咖啡 · 熱朱古力 · 玉米濃湯 · 溫泉饅頭",
+        "mustEatEn": "Asahidake Snowmelt Coffee · Hot Chocolate · Corn Soup · Onsen Manju",
+        "commentZh": "海拔 1,600m 山頂保暖中繼站，零下 15°C 暴雪天避風飲熱湯最救命，窗外直望冒煙火山口同樹冰群。",
+        "commentEn": "High-alpine warming refuge inside the 1,600m top station — essential hot drinks and soup break on -15°C storm days.",
+        "sourceUrl": "https://asahidake.hokkaido.jp/ja/",
+        "category": "cafe"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.7945,
+          43.6484
+        ]
+      },
+      "properties": {
+        "name": "La Vista 大雪山 (ラビスタ大雪山)",
+        "zone": "Asahidake Onsen",
+        "locationZh": "旭岳溫泉街（山麓站步行約 5 分鐘）",
+        "locationEn": "Asahidake Onsen Village (5 min walk from Base)",
+        "hours": "11:30–14:30 / 17:30–20:30",
+        "hoursEn": "11:30–14:30 / 17:30–20:30",
+        "seats": 80,
+        "mustEatZh": "北海道山岳湯咖喱 · 露天硫磺溫泉 · 歐洲山屋風格熱飲",
+        "mustEatEn": "Hokkaido Soup Curry · Open-air Sulfur Onsen · Alpine Lounge Drinks",
+        "commentZh": "旭岳人氣最高歐風山岳溫泉旅館，收雪後浸正宗源泉掛流溫泉再飲杯啤酒或食北海道料理，係粉雪行程完美句號。",
+        "commentEn": "Iconic alpine lodge in Asahidake Onsen village — unwind in natural sulfur hot springs and hearty Hokkaido dining after powder laps.",
+        "sourceUrl": "https://dormy-hotels.com/resort/hotels/la_daisetsuzan/",
+        "category": "restaurant"
+      }
+    }
+  ]
+}
