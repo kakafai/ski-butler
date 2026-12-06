@@ -1,10 +1,13 @@
-// Self-contained Plan A teaser glass-lock for Resort (3D map + cards) & Lifts tabs.
-// Shows a blurred teaser preview ("比人知小小又睇唔哂"); unlocks permanently via localStorage after 1 passcode entry.
+// Self-contained Plan A maps-only teaser blur-lock (3D Map + Lift Mini-Map).
+// All text cards (routes, restaurants, live lift list, links) stay 100% open & readable.
+// Clicking any map or "Locate on Map" button prompts passcode once, remembered forever via localStorage.
 // To revert completely: remove <script src="./js/lock.js"> from index.html.
 (function () {
   const STORAGE_KEY = 'sb_unlock_v1';
   // SHA-256 of passcode (default test PIN: "2026")
   const PASS_HASH = '158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab';
+
+  let pendingAction = null;
 
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -33,52 +36,32 @@
     st.id = 'sbLockStyle';
     st.textContent = `
       .sb-map-lock-host { position: relative; }
-      body.sb-locked #pisteMap { filter: blur(1.6px) saturate(0.95); pointer-events: none; user-select: none; }
+      body.sb-locked #pisteMap { filter: blur(1.8px) saturate(0.95); pointer-events: none; user-select: none; }
       body.sb-locked .piste-toolbar { opacity: 0.5; pointer-events: none; }
       body.sb-locked #officialMapWrap { filter: blur(4px); pointer-events: none; }
+      body.sb-locked #liftMiniMapWrap { filter: blur(2.2px) saturate(0.95); pointer-events: none; user-select: none; }
       .sb-teaser-veil {
         display: none; position: absolute; inset: 0; z-index: 25;
-        align-items: center; justify-content: center; padding: 16px;
+        align-items: center; justify-content: center; padding: 14px;
         border-radius: 14px;
         background: radial-gradient(circle at 50% 45%, rgba(10, 16, 20, 0.14) 0%, rgba(8, 12, 16, 0.72) 100%);
         backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
       }
-      body.sb-locked .sb-teaser-veil { display: flex; }
+      body.sb-locked .sb-teaser-veil.active { display: flex; }
       .sb-teaser-card {
-        max-width: 268px; width: 100%; padding: 16px 16px 14px; text-align: center;
+        max-width: 264px; width: 100%; padding: 14px 15px 13px; text-align: center;
         border-radius: 16px; background: rgba(13, 19, 24, 0.88);
         border: 1px solid rgba(94, 234, 212, 0.36);
         box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
       }
-      .sb-teaser-title { font-size: 14.5px; font-weight: 700; color: #f8fafc; margin-bottom: 5px; }
-      .sb-teaser-sub { font-size: 11.8px; color: #cbd5e1; line-height: 1.4; margin-bottom: 11px; }
+      .sb-teaser-title { font-size: 14px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+      .sb-teaser-sub { font-size: 11.5px; color: #cbd5e1; line-height: 1.4; margin-bottom: 10px; }
       .sb-teaser-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-        padding: 8px 16px; border-radius: 999px; border: none; cursor: pointer;
-        background: #2dd4bf; color: #042f2e; font-size: 12.8px; font-weight: 700;
+        padding: 7px 15px; border-radius: 999px; border: none; cursor: pointer;
+        background: #2dd4bf; color: #042f2e; font-size: 12.5px; font-weight: 700;
         box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
       }
-      /* Lifts teaser: match 3D map centered frosted-glass blur over lift map & list */
-      body.sb-locked #liftStatusCard { position: relative; max-height: 360px; min-height: 240px; overflow: hidden; }
-      body.sb-locked #liftMiniMapWrap, body.sb-locked #liftStatusBody, body.sb-locked #liftFilterRow {
-        filter: blur(1.8px) saturate(0.95); pointer-events: none; user-select: none;
-      }
-      .sb-lifts-veil {
-        display: none; position: absolute; inset: 48px 0 0 0; z-index: 25;
-        align-items: center; justify-content: center; padding: 16px;
-        border-radius: 0 0 16px 16px;
-        background: radial-gradient(circle at 50% 45%, rgba(10, 16, 20, 0.16) 0%, rgba(8, 12, 16, 0.76) 100%);
-        backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
-      }
-      body.sb-locked .sb-lifts-veil { display: flex; }
-      body.sb-locked #liftLinksCard { opacity: 0.45; filter: blur(2px); pointer-events: none; }
-      /* Locked sub-cards in Resort tab show count badge but lock expansion */
-      body.sb-locked #routesCard .collapse-arrow::after,
-      body.sb-locked #restaurantCard .collapse-arrow::after,
-      body.sb-locked #resortLinksCard .collapse-arrow::after { content: ' 🔒'; font-size: 11px; }
-      body.sb-locked #routesCard .card-body-collapse,
-      body.sb-locked #restaurantCard .card-body-collapse,
-      body.sb-locked #resortLinksCard .card-body-collapse { display: none !important; }
       /* Modal */
       #sbLockModal {
         position: fixed; inset: 0; z-index: 9999; display: none;
@@ -123,6 +106,14 @@
     document.head.appendChild(st);
   }
 
+  function syncLiftMapVeilVis() {
+    const lm = document.getElementById('liftMiniMapWrap');
+    const lv = document.getElementById('sbLiftsVeil');
+    if (!lm || !lv) return;
+    const shown = lm.style.display !== 'none' && lm.innerHTML.trim().length > 0;
+    lv.classList.toggle('active', shown);
+  }
+
   function ensureOverlays() {
     // 1. Wrap #pisteMap in a relative host with teaser veil
     const mapEl = document.getElementById('pisteMap');
@@ -133,7 +124,7 @@
       host.appendChild(mapEl);
       const veil = document.createElement('div');
       veil.id = 'sbMapVeil';
-      veil.className = 'sb-teaser-veil';
+      veil.className = 'sb-teaser-veil active';
       veil.innerHTML = `
         <div class="sb-teaser-card">
           <div class="sb-teaser-title" id="sbMapVeilTitle"></div>
@@ -141,16 +132,20 @@
           <button type="button" class="sb-teaser-btn" id="sbMapVeilBtn"></button>
         </div>
       `;
-      veil.addEventListener('click', openModal);
+      veil.addEventListener('click', () => openModal(null));
       host.appendChild(veil);
     }
 
-    // 2. Add bottom fade veil to #liftStatusCard
-    const liftCard = document.getElementById('liftStatusCard');
-    if (liftCard && !document.getElementById('sbLiftsVeil')) {
+    // 2. Wrap ONLY #liftMiniMapWrap (leaving lift list & links 100% open & readable)
+    const liftMapEl = document.getElementById('liftMiniMapWrap');
+    if (liftMapEl && !document.getElementById('sbLiftsVeil')) {
+      const host = document.createElement('div');
+      host.className = 'sb-map-lock-host';
+      liftMapEl.parentNode.insertBefore(host, liftMapEl);
+      host.appendChild(liftMapEl);
       const veil = document.createElement('div');
       veil.id = 'sbLiftsVeil';
-      veil.className = 'sb-lifts-veil';
+      veil.className = 'sb-teaser-veil';
       veil.innerHTML = `
         <div class="sb-teaser-card">
           <div class="sb-teaser-title" id="sbLiftsVeilTitle"></div>
@@ -158,8 +153,10 @@
           <button type="button" class="sb-teaser-btn" id="sbLiftsVeilBtn"></button>
         </div>
       `;
-      veil.addEventListener('click', openModal);
-      liftCard.appendChild(veil);
+      veil.addEventListener('click', () => openModal(null));
+      host.appendChild(veil);
+      new MutationObserver(syncLiftMapVeilVis).observe(liftMapEl, { attributes: true, childList: true });
+      syncLiftMapVeilVis();
     }
   }
 
@@ -195,10 +192,11 @@
     document.getElementById('sbLockCancel').addEventListener('click', closeModal);
   }
 
-  function openModal() {
+  function openModal(afterUnlockFn) {
     ensureModal();
+    pendingAction = typeof afterUnlockFn === 'function' ? afterUnlockFn : null;
     const isEn = typeof state !== 'undefined' && state.lang === 'en';
-    document.getElementById('sbLockTitle').textContent = isEn ? '🔒 Unlock Full Resort & Lifts' : '🔒 解鎖完整雪場與纜車功能';
+    document.getElementById('sbLockTitle').textContent = isEn ? '🔒 Unlock Interactive Ski Maps' : '🔒 解鎖互動雪道與纜車地圖';
     document.getElementById('sbLockSub').textContent = isEn
       ? 'Enter passcode once to unlock permanently on this device.'
       : '輸入密碼一次，本機以後自動記住唔使再入';
@@ -214,6 +212,7 @@
   function closeModal() {
     const m = document.getElementById('sbLockModal');
     if (m) m.classList.remove('open');
+    pendingAction = null;
   }
 
   async function tryUnlock(silentFail) {
@@ -222,8 +221,10 @@
     if (!val) return;
     const h = await sha256Hex(val);
     if (h === PASS_HASH) {
+      const cb = pendingAction;
       setUnlocked(true);
       closeModal();
+      if (cb) setTimeout(cb, 80);
       return;
     }
     if (!silentFail) {
@@ -247,18 +248,19 @@
     if (mt) {
       mt.textContent = isEn ? '🔒 Interactive 3D Map Preview' : '🔒 3D 雪道互動圖（預覽）';
       document.getElementById('sbMapVeilSub').textContent = isEn
-        ? 'Unlock to pan, zoom, inspect pistes, BC gates & dining'
-        : '解鎖後可自由旋轉縮放、睇雪道坡度、BC Gate 及餐廳詳情';
+        ? 'Unlock to pan, zoom, inspect pistes, BC gates & dining pins'
+        : '解鎖後可自由旋轉縮放、睇雪道坡度、BC Gate 及地圖定位';
       document.getElementById('sbMapVeilBtn').textContent = isEn ? '🔓 Enter Passcode' : '🔓 輸入密碼解鎖';
     }
     const lt = document.getElementById('sbLiftsVeilTitle');
     if (lt) {
-      lt.textContent = isEn ? '🔒 Live Lifts & Map Preview' : '🔒 即時纜車與路線圖（預覽）';
+      lt.textContent = isEn ? '🔒 Interactive Lift Map Preview' : '🔒 纜車互動路線圖（預覽）';
       document.getElementById('sbLiftsVeilSub').textContent = isEn
-        ? 'Unlock to inspect all live lifts, operating hours & map focus'
-        : '解鎖後可睇全場即時纜車狀態、營業時間及點擊定位';
+        ? 'Unlock to highlight lifts on map & jump to 3D terrain'
+        : '解鎖後可點擊高亮纜車位置及跳轉 3D 地形圖';
       document.getElementById('sbLiftsVeilBtn').textContent = isEn ? '🔓 Enter Passcode' : '🔓 輸入密碼解鎖';
     }
+    syncLiftMapVeilVis();
 
     // Subtle re-lock button at bottom of Resort & Lifts panels for testing
     ['panel-resort', 'panel-lifts'].forEach(pid => {
@@ -276,7 +278,7 @@
           wrap.appendChild(btn);
           panel.appendChild(wrap);
         }
-        wrap.querySelector('.sb-relock-btn').textContent = isEn ? '🔒 Lock Preview Again' : '🔒 重新上鎖預覽';
+        wrap.querySelector('.sb-relock-btn').textContent = isEn ? '🔒 Lock Map Preview Again' : '🔒 重新上鎖地圖預覽';
       } else if (wrap) {
         wrap.remove();
       }
@@ -296,20 +298,27 @@
     } catch {}
   }
 
+  function wrapMapAction(fnName) {
+    const orig = window[fnName];
+    if (typeof orig !== 'function' || orig._sbWrapped) return;
+    const wrapped = function () {
+      const args = arguments;
+      if (!isUnlocked()) {
+        openModal(() => orig.apply(this, args));
+        return;
+      }
+      return orig.apply(this, args);
+    };
+    wrapped._sbWrapped = true;
+    window[fnName] = wrapped;
+  }
+
   function initLock() {
     injectStyles();
     ensureOverlays();
-    // Intercept expanding locked Resort cards (routes / restaurants / links)
-    if (typeof window.toggleCardCollapse === 'function' && !window._origToggleCardCollapseForLock) {
-      window._origToggleCardCollapseForLock = window.toggleCardCollapse;
-      window.toggleCardCollapse = function (id) {
-        if (!isUnlocked() && (id === 'routesCard' || id === 'restaurantCard' || id === 'resortLinksCard')) {
-          openModal();
-          return;
-        }
-        return window._origToggleCardCollapseForLock.apply(this, arguments);
-      };
-    }
+    // Keep all text cards open; naturally prompt unlock only when user clicks "Locate on Map"
+    ['focusRouteOnMap', 'focusRestaurant', 'jumpToLift3D'].forEach(wrapMapAction);
+
     if (typeof window.applyStaticLabels === 'function' && !window._origApplyStaticLabelsForLock) {
       window._origApplyStaticLabelsForLock = window.applyStaticLabels;
       window.applyStaticLabels = function () {
