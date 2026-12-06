@@ -52,11 +52,11 @@
 
     // Hokkaido (12) placed BEFORE Ikon Japan (8)
     const FILTERS = [
-      { id: 'all', zh: '全部 (39)', en: 'All (39)' },
+      { id: 'all', zh: '全部 (38)', en: 'All (38)' },
       { id: 'hokkaido', zh: '北海道 (12)', en: 'Hokkaido (12)' },
       { id: 'ikon-jp', zh: 'Ikon 日本本州 (9)', en: 'Ikon Honshu (9)' },
       { id: 'nz', zh: '紐西蘭 (5)', en: 'New Zealand (5)' },
-      { id: 'ikon-eu', zh: 'Ikon 歐洲 (9)', en: 'Ikon Europe (9)' },
+      { id: 'ikon-eu', zh: 'Ikon 歐洲 (8)', en: 'Ikon Europe (8)' },
       { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
       { id: 'ikon-kr', zh: 'Ikon 韓國 (1)', en: 'Ikon KR (1)' }
     ];
