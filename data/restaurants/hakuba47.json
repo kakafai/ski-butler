@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.82788,
+          36.68471
+        ]
+      },
+      "properties": {
+        "name": "Pizza House Luis (ピザハウス ルイス)",
+        "zone": "Hakuba47 Base",
+        "category": "restaurant",
+        "locationZh": "Hakuba47 Line-8 吊廂站主樓",
+        "locationEn": "Hakuba47 Gondola Line-8 Base Building",
+        "hours": "10:30–15:30",
+        "hoursEn": "10:30–15:30",
+        "seats": 90,
+        "mustEatZh": "窯烤四重芝士 Margherita Pizza · 意大利煙燻火腿薄餅 · 意粉",
+        "mustEatEn": "Stone-Oven Margherita · Prosciutto Pizza · Pasta",
+        "commentZh": "白馬數一數二嘅雪場口碑薄餅屋！石窯現烤脆底 Pizza 芝士極濃，午飯時段好快滿座，建議 11:30 前去。",
+        "commentEn": "Famous stone-oven pizzeria at Hakuba47 base — arguably the best on-mountain pizza in the entire valley.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.82916,
+          36.68459
+        ]
+      },
+      "properties": {
+        "name": "Restaurant Alice & Beer Bar",
+        "zone": "Hakuba47 Base · Bar",
+        "category": "bar",
+        "locationZh": "Hakuba47 山腳中心主餐廳樓",
+        "locationEn": "Hakuba47 Base Center Restaurant",
+        "hours": "09:00–16:00",
+        "hoursEn": "09:00–16:00",
+        "seats": 400,
+        "mustEatZh": "信州豬扒丼 · 辣味擔擔麵 · 長野本地生啤",
+        "mustEatEn": "Shinshu Pork Bowl · Spicy Tantanmen · Local Nagano Draft Beer",
+        "commentZh": "Hakuba47 主餐廳兼啤酒吧，滑完 Route 1–8 落嚟飲杯本地精釀生啤配熱辣辣拉麵好爽。",
+        "commentEn": "Main base cafeteria and après beer bar right beside Line-8 bottom.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.81662,
+          36.67637
+        ]
+      },
+      "properties": {
+        "name": "Cafe47 / Restaurant Carol",
+        "zone": "Hakuba47 Mid-Mountain",
+        "category": "cafe",
+        "locationZh": "Line-8 吊廂山頂站大樓（半山 Park 區）",
+        "locationEn": "Top of Gondola Line-8 Building (Mid-Mountain)",
+        "hours": "09:30–15:30",
+        "hoursEn": "09:30–15:30",
+        "seats": 180,
+        "mustEatZh": "現磨濃縮咖啡 · 熱湯配法包 · 芝士牛肉漢堡",
+        "mustEatEn": "Fresh Espresso · Hot Soup & Baguette · Cheeseburger",
+        "commentZh": "就喺 47PARKS 同 Line-A/B/C 交匯點，唔使滑到底就飲到熱啡兼睇人飛跳台。",
+        "commentEn": "Mid-mountain café and lodge overlooking 47PARKS and the Gondola upper terminal.",
+        "sourceUrl": "https://www.hakuba47.co.jp/winter/en/restaurant/"
+      }
+    }
+  ]
+}

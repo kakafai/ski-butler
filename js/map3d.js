@@ -698,8 +698,8 @@
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
-        const restId = sharedMapId(r.id);
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z21`);
+        const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z24`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -774,7 +774,15 @@
         hasMapHighlight = true;
         syncClearBtn();
         showRestaurantPopup(feat.properties, coords);
-        pisteMapInstance.easeTo({ center: coords, zoom: 15.2, duration: 550 });
+        const bearing = calcUphillBearing(r, pisteGeoCache[r.id]);
+        pisteMapInstance.easeTo({
+          center: coords,
+          zoom: 14.5,
+          pitch: pisteMode === '3d' ? 22 : 0,
+          bearing,
+          padding: { top: 56, bottom: 16, left: 16, right: 16 },
+          duration: 550
+        });
       }
     }
 
@@ -864,7 +872,7 @@
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
       try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z20`);
+        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z24`);
         if (res.ok) {
           const data = await res.json();
           routeGeoCache[r.id] = data;

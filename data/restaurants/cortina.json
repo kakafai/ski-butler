@@ -31,49 +31,24 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          137.87677,
-          36.76436
+          137.88785,
+          36.77575
         ]
       },
       "properties": {
-        "name": "白馬アルプスホテル · Restaurant & Café",
-        "zone": "Norikura Base",
-        "category": "restaurant",
-        "locationZh": "白馬乗鞍山腳 Alps Hotel 主樓（Alps #3/#4 旁）",
-        "locationEn": "Hakuba Alps Hotel Main Building (Norikura Base)",
-        "hours": "10:00–15:30",
-        "hoursEn": "10:00–15:30",
-        "seats": 320,
-        "mustEatZh": "信州豚角煮丼 · 自家製咖喱飯 · 乗鞍天然溫泉",
-        "mustEatEn": "Braised Shinshu Pork Bowl · House Curry · Natural Onsen",
-        "commentZh": "白馬乗鞍山腳主酒店食堂，滑完 Alps #11／若栗中央直滑門口，人流比 Cortina 少得多。",
-        "commentEn": "Ski-in/ski-out base hotel dining right at the bottom of Norikura's main Alps lifts.",
-        "sourceUrl": "https://www.hakunori.com/"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          137.87509,
-          36.76765
-        ]
-      },
-      "properties": {
-        "name": "Alps Mid-Mountain Hut (スノードロップ)",
-        "zone": "Norikura Mid-Mountain · Café",
+        "name": "Tea Lounge Lyrical (ティーラウンジ りりかる)",
         "category": "cafe",
-        "locationZh": "乗鞍若栗半山雪屋（Alps #4/#5 側）",
-        "locationEn": "Norikura Mid-Mountain Alpine Hut",
-        "hours": "10:00–15:00",
-        "hoursEn": "10:00–15:00",
-        "seats": 60,
-        "mustEatZh": "熱可可 · 咖喱烏冬 · 烤香腸熱狗",
-        "mustEatEn": "Hot Cocoa · Curry Udon · Grilled Sausage",
-        "commentZh": "喺若栗坡中段嘅暖氣木屋，往來乗鞍同 Cortina 途中停低暖手嘆杯熱飲好方便。",
-        "commentEn": "Cozy mid-mountain wooden hut between Norikura's Wakaguri slopes and the Cortina link.",
-        "sourceUrl": "https://www.hakunori.com/"
+        "zone": "Cortina Base · Café",
+        "locationZh": "Hotel Green Plaza Hakuba 1F 大堂落地玻璃咖啡廳",
+        "locationEn": "Hotel Green Plaza Hakuba 1F Slope-View Lounge",
+        "hours": "09:00–17:00",
+        "hoursEn": "09:00–17:00",
+        "seats": 80,
+        "mustEatZh": "信州蘋果批、手沖咖啡、熱朱古力、紅豆湯",
+        "mustEatEn": "Shinshu Apple Pie, Pour-over Coffee, Hot Chocolate",
+        "commentZh": "正對 Cortina 池の田主斜面落地大玻璃，滑完粉雪歎杯熱飲睇人落山極寫意。",
+        "commentEn": "Floor-to-ceiling slope-view café inside Hotel Green Plaza right at Ikenota base.",
+        "sourceUrl": "https://www.hgp.co.jp/cortina/ski/"
       }
     }
   ]

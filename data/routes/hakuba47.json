@@ -950,6 +950,73 @@
       ],
       "returnZh": "由上／下樹林區閘口滑入北向森林粉雪，底段切出 Route 7 或 Route 8 返回 Line-8 吊廂底",
       "returnEn": "Drop into north-facing tree zone and exit cleanly onto Route 7 / Route 8 back to Line-8 base"
+    },
+    {
+      "id": "h47-open-tree",
+      "category": "gate",
+      "badgeZh": "🌲 免登記開放樹林區",
+      "badgeEn": "🌲 Open Tree Zone",
+      "level": "black",
+      "levelZh": "高級 · Open Tree Zone · 免登記",
+      "levelEn": "Advanced · Open Tree Zone · No Reg",
+      "nameZh": "Line C / Route 8 Open Tree Zone（免登記樹林區）",
+      "nameEn": "Line C / Route 8 Open Tree Zone",
+      "liftZh": "Quad Lift Line C 或 Gondola Line-8 直達",
+      "liftEn": "Access from Quad Lift Line C or Gondola Line-8",
+      "highlightZh": "Hakuba47 官方 Open Tree Zone（毋須預先登記換背心），分佈於 Line C 與 Route 6／8 兩側，粉雪日可極速循環刷樹林。",
+      "highlightEn": "Official unregistered Open Tree Zones flanking Line C and Routes 6–8 — fast powder laps without bib registration.",
+      "returnZh": "滑出即接 Route 7／Line D 返回 Gondola Line-8 山腳。",
+      "returnEn": "Exits smoothly onto Route 7 & Chair Lift Line D back to Gondola Base.",
+      "focusCoords": [
+        137.8224,
+        36.6774
+      ],
+      "zonePoly": [
+        [
+          137.8194,
+          36.6746
+        ],
+        [
+          137.8232,
+          36.6744
+        ],
+        [
+          137.8256,
+          36.6788
+        ],
+        [
+          137.8224,
+          36.6806
+        ],
+        [
+          137.819,
+          36.6776
+        ],
+        [
+          137.8194,
+          36.6746
+        ]
+      ],
+      "returnPath": [
+        [
+          137.8204,
+          36.6752
+        ],
+        [
+          137.8224,
+          36.6768
+        ],
+        [
+          137.8238,
+          36.679
+        ],
+        [
+          137.8258,
+          36.6812
+        ]
+      ],
+      "returnLabelZh": "滑出接 Route 7 返 Line-8",
+      "returnLabelEn": "Exit onto Route 7 to Line-8"
     }
   ],
   "gates": {
@@ -1056,6 +1123,70 @@
               36.67384
             ]
           ]
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            137.8204,
+            36.6752
+          ]
+        },
+        "properties": {
+          "id": "h47-open-tree",
+          "code": "OT",
+          "nameZh": "Line C / Route 8 Open Tree Zone（免登記樹林區）",
+          "nameEn": "Line C / Route 8 Open Tree Zone",
+          "noteZh": "Hakuba47 官方免登記開放樹林區（唔使換背心），緊鄰 Line C 與 Route 6／8。",
+          "noteEn": "Official unregistered Open Tree Zone beside Line C & Routes 6–8 (no bib required).",
+          "zonePoly": [
+            [
+              137.8194,
+              36.6746
+            ],
+            [
+              137.8232,
+              36.6744
+            ],
+            [
+              137.8256,
+              36.6788
+            ],
+            [
+              137.8224,
+              36.6806
+            ],
+            [
+              137.819,
+              36.6776
+            ],
+            [
+              137.8194,
+              36.6746
+            ]
+          ],
+          "returnPath": [
+            [
+              137.8204,
+              36.6752
+            ],
+            [
+              137.8224,
+              36.6768
+            ],
+            [
+              137.8238,
+              36.679
+            ],
+            [
+              137.8258,
+              36.6812
+            ]
+          ],
+          "returnLabelZh": "滑出接 Route 7 返 Line-8",
+          "returnLabelEn": "Exit onto Route 7 to Line-8"
         }
       }
     ]

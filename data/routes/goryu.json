@@ -466,6 +466,73 @@
       ],
       "returnZh": "由 Alps-daira 山脊閘口滑入粉雪坡，下段切返 Panorama／Toomi 壓雪道返五龍吊廂底",
       "returnEn": "Drop off Alps-daira ridge powder zone, rejoining Panorama / Toomi piste back to Escal Plaza"
+    },
+    {
+      "id": "goryu-toomi-tree",
+      "category": "gate",
+      "badgeZh": "🌲 免登記開放樹林區",
+      "badgeEn": "🌲 Open Tree Zone",
+      "level": "black",
+      "levelZh": "高級 · Open Tree Zone · 免登記",
+      "levelEn": "Advanced · Open Tree Zone · No Reg",
+      "nameZh": "Toomi Open Tree Zone（とおみ開放樹林區）",
+      "nameEn": "Toomi Open Tree Zone",
+      "liftZh": "Toomi Sky 4 高速四人吊椅頂站左側進入",
+      "liftEn": "Enter left of Toomi Sky 4 Quad top station",
+      "highlightZh": "五龍官方開放樹林區（無須登記），位於 Toomi Sky 4 吊椅南側，大雪日唔使上山頂都可以刷乾淨林間粉雪。",
+      "highlightEn": "Official unregistered Open Tree Zone beside Toomi Sky 4 lift — great storm-day tree powder when upper lifts are on wind hold.",
+      "returnZh": "滑出即接 Toomi 主斜面返 Escal Plaza 或再搭 Toomi Sky 4。",
+      "returnEn": "Exits directly back onto Toomi Slope to Escal Plaza & Sky 4 lift.",
+      "focusCoords": [
+        137.8298,
+        36.6622
+      ],
+      "zonePoly": [
+        [
+          137.826,
+          36.6626
+        ],
+        [
+          137.8278,
+          36.6612
+        ],
+        [
+          137.8322,
+          36.6614
+        ],
+        [
+          137.8338,
+          36.6626
+        ],
+        [
+          137.83,
+          36.6632
+        ],
+        [
+          137.826,
+          36.6626
+        ]
+      ],
+      "returnPath": [
+        [
+          137.8266,
+          36.6622
+        ],
+        [
+          137.8292,
+          36.6619
+        ],
+        [
+          137.832,
+          36.6623
+        ],
+        [
+          137.8345,
+          36.6628
+        ]
+      ],
+      "returnLabelZh": "滑出接 Toomi 斜面返 Sky 4",
+      "returnLabelEn": "Exit onto Toomi Slope to Sky 4"
     }
   ],
   "gates": {
@@ -572,6 +639,70 @@
               36.66237
             ]
           ]
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            137.8266,
+            36.6622
+          ]
+        },
+        "properties": {
+          "id": "goryu-toomi-tree",
+          "code": "OT",
+          "nameZh": "Toomi Open Tree Zone（とおみ開放樹林區）",
+          "nameEn": "Toomi Open Tree Zone",
+          "noteZh": "五龍官方免登記 Open Tree Zone（位於 Toomi Sky 4 南側），雪況視當日巡邏開放為準。",
+          "noteEn": "Official unregistered Open Tree Zone beside Toomi Sky 4 (subject to patrol snow conditions).",
+          "zonePoly": [
+            [
+              137.826,
+              36.6626
+            ],
+            [
+              137.8278,
+              36.6612
+            ],
+            [
+              137.8322,
+              36.6614
+            ],
+            [
+              137.8338,
+              36.6626
+            ],
+            [
+              137.83,
+              36.6632
+            ],
+            [
+              137.826,
+              36.6626
+            ]
+          ],
+          "returnPath": [
+            [
+              137.8266,
+              36.6622
+            ],
+            [
+              137.8292,
+              36.6619
+            ],
+            [
+              137.832,
+              36.6623
+            ],
+            [
+              137.8345,
+              36.6628
+            ]
+          ],
+          "returnLabelZh": "滑出接 Toomi 斜面返 Sky 4",
+          "returnLabelEn": "Exit onto Toomi Slope to Sky 4"
         }
       }
     ]
