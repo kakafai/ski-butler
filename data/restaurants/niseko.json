@@ -3,7 +3,13 @@
   "features": [
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.68008, 42.86782] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.68008,
+          42.86782
+        ]
+      },
       "properties": {
         "name": "NEST813",
         "category": "restaurant",
@@ -22,7 +28,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.68170, 42.87156] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6817,
+          42.87156
+        ]
+      },
       "properties": {
         "name": "King Bell Hut",
         "category": "restaurant",
@@ -41,7 +53,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69335, 42.86260] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.69335,
+          42.8626
+        ]
+      },
       "properties": {
         "name": "Rest House Ace Hill",
         "category": "restaurant",
@@ -60,7 +78,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69777, 42.86145] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.69777,
+          42.86145
+        ]
+      },
       "properties": {
         "name": "POWDERHOOD Taproom",
         "category": "bar",
@@ -79,7 +103,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69860, 42.86110] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6986,
+          42.8611
+        ]
+      },
       "properties": {
         "name": "Mountain Kiosk Coffee",
         "category": "cafe",
@@ -98,7 +128,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.70153, 42.86453] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.70153,
+          42.86453
+        ]
+      },
       "properties": {
         "name": "sanshoku",
         "category": "cafe-bar",
@@ -117,7 +153,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69940, 42.89154] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6994,
+          42.89154
+        ]
+      },
       "properties": {
         "name": "HANAZONO EDGE",
         "category": "restaurant",
@@ -136,7 +178,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69912, 42.89189] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.69912,
+          42.89189
+        ]
+      },
       "properties": {
         "name": "Café Hanazono 308 by SPROUT",
         "category": "cafe",
@@ -155,7 +203,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.69890, 42.89120] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6989,
+          42.8912
+        ]
+      },
       "properties": {
         "name": "Hana1 Café",
         "category": "cafe",
@@ -174,7 +228,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.68420, 42.84695] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6842,
+          42.84695
+        ]
+      },
       "properties": {
         "name": "The Lookout Cafe",
         "category": "restaurant",
@@ -193,7 +253,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.68386, 42.84657] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.68386,
+          42.84657
+        ]
+      },
       "properties": {
         "name": "Ezo Pub",
         "category": "bar",
@@ -212,7 +278,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.67540, 42.84660] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6754,
+          42.8466
+        ]
+      },
       "properties": {
         "name": "Chuya",
         "category": "cafe",
@@ -231,7 +303,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.64796, 42.84759] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.64796,
+          42.84759
+        ]
+      },
       "properties": {
         "name": "Nook Annupuri",
         "category": "restaurant",
@@ -250,7 +328,13 @@
     },
     {
       "type": "Feature",
-      "geometry": { "type": "Point", "coordinates": [140.65310, 42.85650] },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6531,
+          42.8565
+        ]
+      },
       "properties": {
         "name": "Paradise Hutte [Bears Café]",
         "category": "cafe",

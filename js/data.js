@@ -542,8 +542,8 @@
         { coords: [140.6480, 42.8478], nameZh: '安努普利 Annupuri 免費停車場', nameEn: 'Annupuri Free Parking', noteZh: '安努普利纜車站免費大停車場，泊完即上山。', noteEn: 'Free base car park right at Annupuri Gondola.' }
       ],
       furano: [
-        { coords: [142.3604, 43.3442], kind: 'info', nameZh: '北の峰 Kitanomine Ticket & Info', nameEn: 'Kitanomine Terminal Ticket & Info', noteZh: '北之峰吊車站主票務與資訊處，近市區民宿區。', noteEn: 'Kitanomine Gondola terminal ticket & info desk.' },
-        { coords: [142.3537, 43.3258], kind: 'info', nameZh: '富良野區 Furano Ropeway Ticket & Info', nameEn: 'Furano Ropeway Ticket & Info', noteZh: '富良野 101 人大纜車站售票處（新富良野王子大酒店旁）。', noteEn: 'Furano Ropeway base ticket & info desk beside New Furano Prince Hotel.' },
+        { coords: [142.36009, 43.34397], kind: 'info', nameZh: '北の峰 Kitanomine Ticket & Info', nameEn: 'Kitanomine Terminal Ticket & Info', noteZh: '北之峰吊車站主票務與資訊處，近市區民宿區。', noteEn: 'Kitanomine Gondola terminal ticket & info desk.' },
+        { coords: [142.35382, 43.32608], kind: 'info', nameZh: '富良野區 Furano Ropeway Ticket & Info', nameEn: 'Furano Ropeway Ticket & Info', noteZh: '富良野 101 人大纜車站售票處（新富良野王子大酒店旁）。', noteEn: 'Furano Ropeway base ticket & info desk beside New Furano Prince Hotel.' },
         { coords: [142.3598, 43.3436], nameZh: '北の峰免費停車場', nameEn: 'Kitanomine Free Parking', noteZh: '北之峰吊車站前免費大型停車場。', noteEn: 'Large free car park right outside Kitanomine Gondola.' },
         { coords: [142.3530, 43.3252], nameZh: '富良野纜車站免費停車場', nameEn: 'Furano Ropeway Free Parking', noteZh: '富良野大纜車站底免費停車場。', noteEn: 'Free car park at Furano Ropeway base.' }
       ],
@@ -552,15 +552,15 @@
         { coords: [140.8991, 42.7490], nameZh: '留壽都日歸大停車場', nameEn: 'Rusutsu Day Parking', noteZh: '西山／東山纜車站對面大型停車場。', noteEn: 'Large day car park right across from West & East Gondolas.' }
       ],
       teine: [
-        { coords: [141.2114, 43.0954], kind: 'info', nameZh: 'Highland Ski Center Ticket & Info', nameEn: 'Highland Ski Center Ticket & Info', noteZh: '手稻高地區 Highland Center 票務與資訊處，鄰近 Eight Gondola。', noteEn: 'Sapporo Teine Highland Ski Center ticket & info desk.' },
+        { coords: [141.21114, 43.09503], kind: 'info', nameZh: 'Highland Ski Center Ticket & Info', nameEn: 'Highland Ski Center Ticket & Info', noteZh: '手稻高地區 Highland Center 票務與資訊處，鄰近 Eight Gondola。', noteEn: 'Sapporo Teine Highland Ski Center ticket & info desk.' },
         { coords: [141.2108, 43.0948], nameZh: '手稻 Highland 免費停車場', nameEn: 'Teine Highland Free Parking', noteZh: '高地區山腳免費大停車場，自駕直上山頂區。', noteEn: 'Free base car park right outside Highland Ski Center.' }
       ],
       kokusai: [
-        { coords: [141.0825, 43.0719], kind: 'info', nameZh: '札幌國際 Ski Center Ticket & Info', nameEn: 'Sapporo Kokusai Ticket & Info', noteZh: '主滑雪中心售票與資訊處，直達 Sky Cabin 8 吊廂。', noteEn: 'Main Ski Center ticket & info desk beside Sky Cabin 8 Gondola.' },
+        { coords: [141.08247, 43.07157], kind: 'info', nameZh: '札幌國際 Ski Center Ticket & Info', nameEn: 'Sapporo Kokusai Ticket & Info', noteZh: '主滑雪中心售票與資訊處，直達 Sky Cabin 8 吊廂。', noteEn: 'Main Ski Center ticket & info desk beside Sky Cabin 8 Gondola.' },
         { coords: [141.0818, 43.0713], nameZh: '札幌國際免費大停車場', nameEn: 'Sapporo Kokusai Free Parking', noteZh: '可停 2,000+ 輛車嘅免費大停車場。', noteEn: 'Huge free base parking lot right outside the Ski Center.' }
       ],
       moiwa: [
-        { coords: [140.6312, 42.8491], kind: 'info', nameZh: 'Niseko Moiwa Ticket & Info', nameEn: 'Niseko Moiwa Ticket & Info', noteZh: '藻岩山腳 Lodge 售票與資訊處，緊鄰 Quad Lift。', noteEn: 'Moiwa Base Lodge ticket & info desk beside Quad Lift.' },
+        { coords: [140.63078, 42.84883], kind: 'info', nameZh: 'Niseko Moiwa Ticket & Info', nameEn: 'Niseko Moiwa Ticket & Info', noteZh: '藻岩山腳 Lodge 售票與資訊處，緊鄰 Quad Lift。', noteEn: 'Moiwa Base Lodge ticket & info desk beside Quad Lift.' },
         { coords: [140.6305, 42.8485], nameZh: 'Moiwa 免費停車場', nameEn: 'Niseko Moiwa Free Parking', noteZh: '纜車站正門免費停車場，泊車極方便。', noteEn: 'Convenient free parking right beside the base lodge.' }
       ],
       tomamu: [
@@ -568,7 +568,7 @@
         { coords: [142.6229, 43.0647], nameZh: 'Tomamu Resort Center 免費停車場', nameEn: 'Tomamu Resort Center Parking', noteZh: 'Resort Center 與雲海吊車站旁免費停車場。', noteEn: 'Free parking beside Resort Center & Unkai Gondola.' }
       ],
       kamui: [
-        { coords: [142.1876, 43.7049], kind: 'info', nameZh: 'Kamui Center House Ticket & Info', nameEn: 'Kamui Center House Ticket & Info', noteZh: '神居滑雪場山腳中心大樓售票與資訊處，直上 Kamui Gondola。', noteEn: 'Base Center House ticket & info desk right at Kamui Gondola bottom.' },
+        { coords: [142.18674, 43.70384], kind: 'info', nameZh: 'Kamui Center House Ticket & Info', nameEn: 'Kamui Center House Ticket & Info', noteZh: '神居滑雪場山腳中心大樓售票與資訊處，直上 Kamui Gondola。', noteEn: 'Base Center House ticket & info desk right at Kamui Gondola bottom.' },
         { coords: [142.1869, 43.7043], nameZh: '神居免費大停車場', nameEn: 'Kamui Ski Links Free Parking', noteZh: '旭川市區約 30 分鐘，山腳 Center House 前超大免費停車場。', noteEn: 'Large free base parking 30 min from Asahikawa right outside Center House.' }
       ],
       kiroro: [
@@ -576,11 +576,11 @@
         { coords: [140.9902, 43.0672], nameZh: 'Kiroro 免費大停車場', nameEn: 'Kiroro Base Free Parking', noteZh: 'Mountain Center 正門免費大型停車場。', noteEn: 'Large free base car park outside Mountain Center.' }
       ],
       sahoro: [
-        { coords: [142.8080, 43.1745], kind: 'info', nameZh: 'Sahoro Gondola Station Ticket & Info', nameEn: 'Sahoro Gondola Station Ticket & Info', noteZh: '佐幌纜車站售票與資訊處，緊鄰 Club Med。', noteEn: 'Sahoro Gondola base ticket & info office.' },
+        { coords: [142.80799, 43.17472], kind: 'info', nameZh: 'Sahoro Gondola Station Ticket & Info', nameEn: 'Sahoro Gondola Station Ticket & Info', noteZh: '佐幌纜車站售票與資訊處，緊鄰 Club Med。', noteEn: 'Sahoro Gondola base ticket & info office.' },
         { coords: [142.8072, 43.1739], nameZh: 'Sahoro 免費停車場', nameEn: 'Sahoro Free Parking', noteZh: '纜車站山腳免費停車場。', noteEn: 'Free base car park beside Sahoro Gondola.' }
       ],
       bankei: [
-        { coords: [141.2822, 43.0304], kind: 'info', nameZh: 'Bankei Center Lodge Ticket & Info', nameEn: 'Bankei Center Lodge Ticket & Info', noteZh: '盤溪中心大樓售票與夜滑票務處。', noteEn: 'Center Lodge ticket & night-ski info desk.' },
+        { coords: [141.28033, 43.03076], kind: 'info', nameZh: 'Bankei Center Lodge Ticket & Info', nameEn: 'Bankei Center Lodge Ticket & Info', noteZh: '盤溪中心大樓售票與夜滑票務處。', noteEn: 'Center Lodge ticket & night-ski info desk.' },
         { coords: [141.2814, 43.0298], nameZh: '盤溪滑雪場停車場', nameEn: 'Sapporo Bankei Parking', noteZh: '札幌市中心僅 20 分鐘，山腳大型停車場。', noteEn: 'Large base parking 20 min from central Sapporo.' }
       ],
       tenguyama: [
@@ -606,7 +606,7 @@
         { coords: [138.1797, 36.9905], nameZh: 'Lotte Arai 免費停車場', nameEn: 'Lotte Arai Free Parking', noteZh: '新井吊車站山腳免費停車場。', noteEn: 'Free base parking right beside Arai Gondola.' }
       ],
       suginohara: [
-        { coords: [138.1573, 36.8559], kind: 'info', nameZh: '妙高杉ノ原 Ticket & Info', nameEn: 'Myoko Suginohara Ticket & Info', noteZh: '杉ノ原吊車站底售票與 Ikon Pass 服務處。', noteEn: 'Suginohara Gondola base ticket & Ikon Pass desk.' },
+        { coords: [138.15707, 36.85575], kind: 'info', nameZh: '妙高杉ノ原 Ticket & Info', nameEn: 'Myoko Suginohara Ticket & Info', noteZh: '杉ノ原吊車站底售票與 Ikon Pass 服務處。', noteEn: 'Suginohara Gondola base ticket & Ikon Pass desk.' },
         { coords: [138.1565, 36.8553], nameZh: '杉ノ原免費大停車場', nameEn: 'Suginohara Free Parking', noteZh: '杉ノ原吊車站前大型免費停車場。', noteEn: 'Large free car park right outside Suginohara Gondola.' }
       ],
       madarao: [
@@ -618,12 +618,12 @@
         { coords: [138.9625, 36.8369], nameZh: '谷川岳 Base Plaza 室內停車場', nameEn: 'Mt.T Base Plaza Parking', noteZh: '山腳土合口與纜車站直連嘅大型室內多層停車場。', noteEn: 'Valley multi-storey covered parking connected directly to the ropeway base.' }
       ],
       shiga: [
-        { coords: [138.4923, 36.7204], kind: 'info', nameZh: '志賀高原山之驛 Ticket & Info', nameEn: 'Shiga Kogen Yamanoeki Ticket & Info', noteZh: '志賀高原 Pulse Gondola 樞紐票務與 Ikon Pass 換領處。', noteEn: 'Shiga Kogen Yamanoeki hub ticket & Ikon Pass desk.' },
+        { coords: [138.49233, 36.7198], kind: 'info', nameZh: '志賀高原山之驛 Ticket & Info', nameEn: 'Shiga Kogen Yamanoeki Ticket & Info', noteZh: '志賀高原 Pulse Gondola 樞紐票務與 Ikon Pass 換領處。', noteEn: 'Shiga Kogen Yamanoeki hub ticket & Ikon Pass desk.' },
         { coords: [138.5230, 36.7510], kind: 'info', nameZh: '燒額山 Yakebitaiyama Ticket & Info', nameEn: 'Yakebitaiyama Ticket & Info', noteZh: '燒額山第 1 吊車站票務處（志賀高原王子酒店旁）。', noteEn: 'Yakebitaiyama Gondola #1 ticket & info desk.' },
         { coords: [138.4915, 36.7198], nameZh: '山之驛免費大停車場', nameEn: 'Yamanoeki Free Parking', noteZh: '志賀高原中央樞紐大型免費停車場，搭 Pulse Gondola 直上雪區。', noteEn: 'Large free hub parking right at Pulse Gondola.' }
       ],
       yokoteyama: [
-        { coords: [138.4997, 36.6835], kind: 'info', nameZh: '橫手山陽坂 Base Ticket & Info', nameEn: 'Yokoteyama Yozaka Ticket & Info', noteZh: '橫手山第 1 吊椅底站（陽坂）售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base (Yozaka) ticket & summit weather info desk.' },
+        { coords: [138.49971, 36.68273], kind: 'info', nameZh: '橫手山陽坂 Base Ticket & Info', nameEn: 'Yokoteyama Yozaka Ticket & Info', noteZh: '橫手山第 1 吊椅底站（陽坂）售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base (Yozaka) ticket & summit weather info desk.' },
         { coords: [138.4990, 36.6839], nameZh: '橫手山陽坂免費停車場', nameEn: 'Yokoteyama Yozaka Free Parking', noteZh: '國道 292 旁橫手山山腳免費停車場。', noteEn: 'Free roadside car park at Yokoteyama Lift #1 base.' }
       ],
       jigatake: [

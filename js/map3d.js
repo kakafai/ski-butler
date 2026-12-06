@@ -786,7 +786,7 @@
             const snapped = list.map(cp => {
               let coords = cp.coords;
               if (cp.kind !== 'info') {
-                let bestC = null, bestD = 180;
+                let bestC = null, bestD = 320;
                 for (let cIdx = 0; cIdx < centroids.length; cIdx++) {
                   const d = Math.hypot((centroids[cIdx][0] - coords[0]) * 111320 * cosL, (centroids[cIdx][1] - coords[1]) * 111320);
                   if (d < bestD) { bestD = d; bestC = centroids[cIdx]; }
@@ -819,7 +819,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z24`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z30`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
