@@ -698,19 +698,71 @@
       return carparkPolyLoading;
     }
 
+    window._activeCarparkFeatures = [];
+    window._activeRestFeatures = [];
+
+    function _findClearCoord(orig, occupied, minSepM, rLat) {
+      const mLon = 111320 * Math.cos((rLat || 40) * Math.PI / 180);
+      const mLat = 111320;
+      const isClear = cand => occupied.every(o => Math.hypot((cand[0] - o[0]) * mLon, (cand[1] - o[1]) * mLat) >= minSepM);
+      if (isClear(orig)) return orig;
+      const angles = [0.785, -0.785, 2.356, -2.356, 0, 1.571, 3.142, -1.571];
+      for (const rad of [46, 68, 92]) {
+        for (const a of angles) {
+          const cand = [orig[0] + Math.cos(a) * rad / mLon, orig[1] + Math.sin(a) * rad / mLat];
+          if (isClear(cand)) return cand;
+        }
+      }
+      return orig;
+    }
+
+    function _syncDeconflictedPois() {
+      if (!pisteMapInstance || !pisteMapReady) return;
+      const r = getResort();
+      const bundle = pisteGeoCache[r.id];
+      const occupied = [];
+      if (bundle && bundle.stations && bundle.stations.features) {
+        bundle.stations.features.forEach(sf => {
+          if (sf.geometry && sf.geometry.coordinates) occupied.push(sf.geometry.coordinates);
+        });
+      }
+      const cpFeats = (window._activeCarparkFeatures || []).map(cf => {
+        const orig = cf._origCoords || cf.geometry.coordinates;
+        cf._origCoords = orig;
+        const kind = (cf.properties && cf.properties.kind) || 'parking';
+        // Keep carparks (P) & summit ridge peaks at exact coords; only nudge crowded Ticket/Info (i) away from stations
+        const placed = (kind === 'info') ? _findClearCoord(orig, occupied, 44, r.lat) : orig;
+        occupied.push(placed);
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: placed }, properties: cf.properties };
+      });
+      if (pisteMapInstance.getSource('ski-carparks')) {
+        pisteMapInstance.getSource('ski-carparks').setData({ type: 'FeatureCollection', features: cpFeats });
+      }
+      const restFeats = (window._activeRestFeatures || []).map(rf => {
+        const orig = rf._origCoords || rf.geometry.coordinates;
+        rf._origCoords = orig;
+        const placed = _findClearCoord(orig, occupied, 46, r.lat);
+        rf._displayCoords = placed;
+        occupied.push(placed);
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: placed }, properties: rf.properties };
+      });
+      if (pisteMapInstance.getSource('ski-restaurants')) {
+        pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: restFeats });
+      }
+    }
+
     function updateResortCarparks(r) {
       if (!pisteMapInstance || !pisteMapReady || !pisteMapInstance.getSource('ski-carparks')) return;
       let list = (r && NZ_CARPARKS[r.id]) || [];
       if (r && (r.id === 'goryu' || r.id === 'hakuba47')) list = [...(NZ_CARPARKS.goryu || []), ...(NZ_CARPARKS.hakuba47 || [])];
       else if (r && (r.id === 'cortina' || r.id === 'norikura')) list = [...(NZ_CARPARKS.cortina || []), ...(NZ_CARPARKS.norikura || [])];
-      pisteMapInstance.getSource('ski-carparks').setData({
-        type: 'FeatureCollection',
-        features: list.map(cp => ({
-          type: 'Feature',
-          geometry: { type: 'Point', coordinates: cp.coords },
-          properties: { kind: cp.kind || 'parking', nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
-        }))
-      });
+      window._activeCarparkFeatures = list.map(cp => ({
+        type: 'Feature',
+        _origCoords: cp.coords,
+        geometry: { type: 'Point', coordinates: cp.coords },
+        properties: { kind: cp.kind || 'parking', nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
+      }));
+      _syncDeconflictedPois();
       if (pisteMapInstance.getSource('ski-carpark-pads')) {
         const applyPads = polyMap => {
           if (!pisteMapInstance || !pisteMapReady || getResort().id !== (r && r.id)) return;
@@ -727,7 +779,7 @@
               for (let k = 0; k < n; k++) { sx += rg[k][0]; sy += rg[k][1]; }
               return [sx / n, sy / n];
             });
-            const snapped = list.map(cp => {
+            window._activeCarparkFeatures = list.map(cp => {
               let coords = cp.coords;
               if (cp.kind !== 'info' && cp.kind !== 'peak') {
                 let bestC = null, bestD = 320;
@@ -739,11 +791,12 @@
               }
               return {
                 type: 'Feature',
+                _origCoords: coords,
                 geometry: { type: 'Point', coordinates: coords },
                 properties: { kind: cp.kind || 'parking', nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
               };
             });
-            pisteMapInstance.getSource('ski-carparks').setData({ type: 'FeatureCollection', features: snapped });
+            _syncDeconflictedPois();
           } else {
             const hw = 0.00052 / cosL, hh = 0.00024;
             pads = list.filter(cp => cp.kind !== 'info' && cp.kind !== 'peak').map(cp => {

@@ -22,7 +22,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z38`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z39`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;
@@ -91,7 +91,7 @@
       const fc = restaurantGeoCache[r.id];
       if (!fc || !fc.features || !fc.features[idx]) return;
       const feat = fc.features[idx];
-      const coords = feat.geometry.coordinates;
+      const coords = feat._displayCoords || feat.geometry.coordinates;
       if (pisteMode === 'official') setPisteMode('3d');
       scrollToMapCard();
       if (pisteMapInstance && pisteMapReady) {
@@ -99,7 +99,7 @@
         setFocusPin(coords);
         hasMapHighlight = true;
         syncClearBtn();
-        showRestaurantPopup(feat.properties, coords);
+        showRestaurantPopup(feat.properties, feat.geometry.coordinates);
         const bearing = calcUphillBearing(r, pisteGeoCache[r.id]);
         pisteMapInstance.easeTo({
           center: coords,
@@ -123,7 +123,9 @@
         card.style.display = 'none';
         if (legItem) legItem.style.display = 'none';
         if (filterRow) filterRow.style.display = 'none';
-        if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
+        window._activeRestFeatures = [];
+        if (typeof _syncDeconflictedPois === 'function') _syncDeconflictedPois();
+        else if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
           pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: [] });
         }
         return;
@@ -173,8 +175,10 @@
           </div>
         </div>`;
       }).join('');
-      if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
-        pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: indexed.map(x => x.f) });
+      window._activeRestFeatures = indexed.map(x => x.f);
+      if (typeof _syncDeconflictedPois === 'function') _syncDeconflictedPois();
+      else if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-restaurants')) {
+        pisteMapInstance.getSource('ski-restaurants').setData({ type: 'FeatureCollection', features: window._activeRestFeatures });
       }
     }
 
