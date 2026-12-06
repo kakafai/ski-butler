@@ -3958,6 +3958,343 @@
           ]
         }
       ]
+    },
+    "jigatake": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/",
+      "areas": [
+        {
+          "area": "Jigatake Snow Resort",
+          "lifts": [
+            {
+              "name": "#1 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "#2 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "#3 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "#4 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Toroika",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "goryu": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_goryu_en/",
+      "areas": [
+        {
+          "area": "Alps-daira & Toomi",
+          "lifts": [
+            {
+              "name": "Goryu Express",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Alps #1 Chair Lift",
+              "status": "open",
+              "hours": "8:45–15:30"
+            },
+            {
+              "name": "Alps #3 Chair Lift",
+              "status": "open",
+              "hours": "8:30–15:50"
+            },
+            {
+              "name": "Alps #2・#4 Chair Lift",
+              "status": "closed",
+              "hours": "8:30–15:40"
+            },
+            {
+              "name": "Toomi Sky Four Lift",
+              "status": "closed",
+              "hours": "8:15–16:30"
+            },
+            {
+              "name": "Toomi #1 Chair Lift",
+              "status": "open",
+              "hours": "8:30–16:00"
+            },
+            {
+              "name": "Tomi #2 Chair Lift",
+              "status": "closed",
+              "hours": "8:15–16:20"
+            }
+          ]
+        },
+        {
+          "area": "Iimori",
+          "lifts": [
+            {
+              "name": "Milky Four Chair Lift",
+              "status": "closed",
+              "hours": "8:00–16:30"
+            },
+            {
+              "name": "Iimori #1 High-Speed Chair Lift",
+              "status": "closed",
+              "hours": "8:15–16:30"
+            },
+            {
+              "name": "Iimori #6 Chair Lift",
+              "status": "closed",
+              "hours": "8:15–16:30"
+            },
+            {
+              "name": "LAND ROVER Cosmo Four Lift",
+              "status": "closed",
+              "hours": "8:00–16:30"
+            }
+          ]
+        }
+      ],
+      "snowSummitCm": 75
+    },
+    "hakuba47": {
+      "source": "https://hakuba47.co.jp/en/mountain-report/",
+      "areas": [
+        {
+          "area": "Hakuba47",
+          "lifts": [
+            {
+              "name": "Gondola Line-8",
+              "status": "open",
+              "hours": "8:00–15:40"
+            },
+            {
+              "name": "Pair Line-A・B",
+              "status": "open",
+              "hours": "8:00–15:35"
+            },
+            {
+              "name": "Quad Lift Line-C",
+              "status": "open",
+              "hours": "8:10–15:35"
+            },
+            {
+              "name": "Pair Lift LineD",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Pair Lift LineE (High-speed)",
+              "status": "open",
+              "hours": "8:30–15:40"
+            }
+          ]
+        }
+      ]
+    },
+    "iwatake": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/",
+      "areas": [
+        {
+          "area": "Hakuba Iwatake",
+          "lifts": [
+            {
+              "name": "View2",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "3sen North",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "4sen East",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "5sen South",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Sawa",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Gondla Lift “Noah”",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Paradise Triple",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kamo 1",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Chuou Kousoku",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Rai Pair",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
+    },
+    "tsugaike": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/",
+      "areas": [
+        {
+          "area": "Tsugaike Mountain Resort",
+          "lifts": [
+            {
+              "name": "Tsugaike Ropeway",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "EVE Gondola",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "EVE Gondola（Sta.Shirakaba-Sta.Tsuga-no-mori）",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tsuga #2 Pair",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tsuga #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Han-no-ki High Speed Pair",
+              "status": "open",
+              "hours": "--:--"
+            },
+            {
+              "name": "T3",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Han-no-ki #1 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Shirakaba Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Maruyama #1 Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Karamatsu High Speed Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Champion Quad",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tsugaike #1 Pair",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Tsugaike Central Triple",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kane-no-naru-oka Skyliner Ⅱ",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kane-no-naru-oka Skyliner Ⅲ",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Kane-no-naru-oka Romance",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ],
+      "snowSummitCm": 75
+    },
+    "cortina": {
+      "source": "https://www.hakubavalley.com/en/weather_en/detail_cortina_en/",
+      "areas": [
+        {
+          "area": "Hakuba Cortina",
+          "lifts": [
+            {
+              "name": "Cortina #1 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cortina #2 Quad Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cortina #3 Quad Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cortina #4 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cortina #5 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            },
+            {
+              "name": "Cortina #6 Pair Lift",
+              "status": "closed",
+              "hours": "--:--"
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -38,6 +38,12 @@ JP_SOURCES = {
     "mtt": "https://tanigawadake-joch.com/en/mt-t/conditions/",
     "zao": "https://zaomountainresort.com/ropeway-lift-information/",
     "appi": "https://www.appi.co.jp/snow-mountain-resort/info/",
+    "jigatake": "https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/",
+    "goryu": "https://www.hakubavalley.com/en/weather_en/detail_goryu_en/",
+    "hakuba47": "https://hakuba47.co.jp/en/mountain-report/",
+    "iwatake": "https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/",
+    "tsugaike": "https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/",
+    "cortina": "https://www.hakubavalley.com/en/weather_en/detail_cortina_en/",
     "yunding": "https://www.secretgardenresorts.com/",
     "beidahu": "https://www.beidahu.com/about/6.html",
     "songhua": "https://www.princehotels.co.jp/syoukako/ski.html",
@@ -1380,6 +1386,119 @@ def fetch_jp_snow_depths():
     return depths
 
 
+def _parse_hakubavalley_detail(rid, area_label):
+    url = JP_SOURCES[rid]
+    raw = fetch_html(url)
+    lifts = []
+    snow_cm = None
+    in_lift_table = False
+    for row_html in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", raw, flags=re.I):
+        cols = [strip_tags(c) for c in re.findall(r"<t[dh][^>]*>([\s\S]*?)</t[dh]>", row_html, flags=re.I)]
+        if not cols:
+            continue
+        first_low = cols[0].lower()
+        if "snow depth" in first_low:
+            in_lift_table = False
+            continue
+        if len(cols) >= 4 and cols[3].isdigit() and not in_lift_table:
+            val = int(cols[3])
+            if val > 0 and (snow_cm is None or val > snow_cm):
+                snow_cm = val
+            continue
+        if first_low == "lift name":
+            in_lift_table = True
+            continue
+        if in_lift_table:
+            if first_low in ("lessons", "languages", "minimum age", "website", "phone", "meeting point", "email", "note", "level"):
+                in_lift_table = False
+                continue
+            name = cols[0].strip()
+            if not name or "（sunrise" in name.lower() or "（night" in name.lower():
+                continue
+            st_text = " ".join(cols[1:])
+            st = "open" if "open" in st_text.lower() and "closed" not in st_text.lower() else infer_status(st_text)
+            lifts.append({"name": name, "status": st, "hours": extract_hours(st_text)})
+    res = {"source": url, "areas": [{"area": area_label, "lifts": lifts}] if lifts else []}
+    if snow_cm is not None:
+        res["snowSummitCm"] = snow_cm
+    return res
+
+
+def parse_jigatake():
+    return _parse_hakubavalley_detail("jigatake", "Jigatake Snow Resort")
+
+
+def parse_iwatake():
+    return _parse_hakubavalley_detail("iwatake", "Hakuba Iwatake")
+
+
+def parse_tsugaike():
+    return _parse_hakubavalley_detail("tsugaike", "Tsugaike Mountain Resort")
+
+
+def parse_cortina():
+    return _parse_hakubavalley_detail("cortina", "Hakuba Cortina")
+
+
+def parse_goryu():
+    url = JP_SOURCES["goryu"]
+    areas = []
+    snow_cm = None
+    try:
+        hv = _parse_hakubavalley_detail("goryu", "Goryu")
+        snow_cm = hv.get("snowSummitCm")
+    except Exception:
+        hv = {"areas": []}
+    try:
+        alps_toomi = [
+            l for l in fetch_yukiyama_lifts(230)
+            if "sunrise ski" not in l["name"].lower() and "night ski" not in l["name"].lower()
+        ]
+        if alps_toomi:
+            areas.append({"area": "Alps-daira & Toomi", "lifts": alps_toomi})
+    except Exception:
+        pass
+    try:
+        iimori = fetch_yukiyama_lifts(198)
+        if iimori:
+            areas.append({"area": "Iimori", "lifts": iimori})
+    except Exception:
+        pass
+    if not areas:
+        areas = hv.get("areas", [])
+    res = {"source": url, "areas": areas}
+    if snow_cm is not None:
+        res["snowSummitCm"] = snow_cm
+    return res
+
+
+def parse_hakuba47():
+    url = JP_SOURCES["hakuba47"]
+    lifts = []
+    snow_cm = None
+    try:
+        lifts = fetch_yukiyama_lifts(252)
+    except Exception:
+        pass
+    try:
+        hv = _parse_hakubavalley_detail("hakuba47", "Hakuba47") if "hakuba47" in JP_SOURCES else {}
+        snow_cm = hv.get("snowSummitCm")
+    except Exception:
+        pass
+    if snow_cm is None:
+        try:
+            raw_hv = fetch_html("https://www.hakubavalley.com/en/weather_en/detail_hakuba47_en/")
+            m = re.search(r"Top\([^)]+\)</td>[\s\S]*?<td[^>]*>\s*(-?\d+)\s*</td>[\s\S]*?<td[^>]*>\s*(\d+)\s*</td>", raw_hv, flags=re.I)
+            if m and int(m.group(2)) > 0:
+                snow_cm = int(m.group(2))
+        except Exception:
+            pass
+    res = {"source": url, "areas": [{"area": "Hakuba47", "lifts": lifts}] if lifts else []}
+    if snow_cm is not None:
+        res["snowSummitCm"] = snow_cm
+    return res
+
+
 def main():
     prev_resorts = {}
     try:
@@ -1409,6 +1528,12 @@ def main():
         ("arai", parse_arai),
         ("suginohara", parse_suginohara),
         ("madarao", parse_madarao),
+        ("jigatake", parse_jigatake),
+        ("goryu", parse_goryu),
+        ("hakuba47", parse_hakuba47),
+        ("iwatake", parse_iwatake),
+        ("tsugaike", parse_tsugaike),
+        ("cortina", parse_cortina),
         ("yunding", parse_yunding),
         ("beidahu", parse_beidahu),
         ("songhua", parse_songhua),

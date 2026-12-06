@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.8874,
+          36.7764
+        ]
+      },
+      "properties": {
+        "name": "Tea Lounge Lyrical & Restaurant Alps (Hotel Green Plaza)",
+        "zone": "Cortina Base",
+        "category": "restaurant",
+        "locationZh": "白馬格林廣場酒店（紅頂歐風城堡大廳）",
+        "locationEn": "Hotel Green Plaza Hakuba Base (2nd & 3rd Lift Bottom)",
+        "hours": "10:00–16:00",
+        "hoursEn": "10:00–16:00",
+        "seats": 450,
+        "mustEatZh": "信州味噌海鮮拉麵 · 日式漢堡扒飯 · 滑完即浸奥白馬溫泉",
+        "mustEatEn": "Shinshu Seafood Ramen · Hamburg Steak Rice · Oku-Hakuba Onsen",
+        "commentZh": "Cortina 標誌性紅頂都鐸城堡酒店！所有雪道最後都會集結返酒店門口，粉雪日食碗熱拉麵兼泡「美人の湯」溫泉一流。",
+        "commentEn": "Iconic red-roofed Tudor castle at Cortina's single bowl base — all runs funnel right to its restaurants and hot springs.",
+        "sourceUrl": "https://www.hgp.co.jp/cortina/ski/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.88499,
+          36.77044
+        ]
+      },
+      "properties": {
+        "name": "Warabidaira Base Rest House",
+        "zone": "Warabidaira (Lift #6)",
+        "category": "cafe",
+        "locationZh": "Cortina 第 6 吊椅旁 わらび平山腳",
+        "locationEn": "Base of Cortina #6 Pair Lift (Warabidaira)",
+        "hours": "10:00–15:00",
+        "hoursEn": "10:00–15:00",
+        "seats": 80,
+        "mustEatZh": "暖胃豚汁湯 · 咖喱烏冬 · 熱咖啡",
+        "mustEatEn": "Tonjiru Pork Soup · Curry Udon · Hot Coffee",
+        "commentZh": "連結乘鞍與 Cortina 嘅第 6 吊椅山腳補給小屋，人少靜謐。",
+        "commentEn": "Quiet base shelter at Warabidaira #6 linking toward Norikura.",
+        "sourceUrl": "https://www.hgp.co.jp/cortina/ski/"
+      }
+    }
+  ]
+}

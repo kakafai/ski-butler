@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.83831,
+          36.72962
+        ]
+      },
+      "properties": {
+        "name": "HAKUBA MOUNTAIN HARBOR · THE CITY BAKERY",
+        "zone": "Iwatake Summit (1,289m)",
+        "category": "cafe",
+        "locationZh": "岩岳山頂展望台（Noah 吊廂上站步行 2 分鐘）",
+        "locationEn": "Iwatake Summit Cliffside Terrace (1,289m)",
+        "hours": "09:00–15:30",
+        "hoursEn": "09:00–15:30",
+        "seats": 80,
+        "mustEatZh": "NYC 名店 The City Bakery 鹹味牛角包三文治 · 熱朱古力棉花糖 · 絕景露台打卡",
+        "mustEatEn": "The City Bakery Pretzel Croissant · Hot Chocolate · Alpine Cliff Deck",
+        "commentZh": "白馬最紅打卡地標！1,289m 懸空木露台正面對住白馬三山，紐約 The City Bakery 招牌牛角包必試，就算唔滑雪都專登搭吊廂上嚟。",
+        "commentEn": "Hakuba's iconic cliffside terrace featuring NYC's The City Bakery and jaw-dropping views of the Hakuba Sanzan peaks.",
+        "sourceUrl": "https://iwatake-mountain-resort.com/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.83787,
+          36.72143
+        ]
+      },
+      "properties": {
+        "name": "CHAVATY Hakuba",
+        "zone": "5 Sen South · Summit Ridge",
+        "category": "cafe",
+        "locationZh": "岩岳南坡 5 線南吊椅站旁",
+        "locationEn": "Beside 5 Sen South Lift (Summit Ridge)",
+        "hours": "09:30–15:30",
+        "hoursEn": "09:30–15:30",
+        "seats": 40,
+        "mustEatZh": "表參道人氣焙茶／紅茶拿鐵 · 招牌手工鬆餅 Scone · 白馬限定果醬",
+        "mustEatEn": "Roasted Tea Latte · Signature Warm Scones · Hakuba Berry Jam",
+        "commentZh": "東京表參道紅茶拿鐵名店嘅白馬雪山分店，滑落 View 道／5 線南飲杯熱茶拿鐵配脆鬆餅極寫意。",
+        "commentEn": "Tokyo tea-latte house CHAVATY's alpine outpost serving warm scones and spiced tea lattes.",
+        "sourceUrl": "https://iwatake-mountain-resort.com/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.83998,
+          36.72901
+        ]
+      },
+      "properties": {
+        "name": "Skyark Deck Café / Hakuba Deli",
+        "zone": "Iwatake Summit Hub",
+        "category": "restaurant",
+        "locationZh": "Noah 吊廂山頂主屋 Skyark",
+        "locationEn": "Noah Gondola Top · Skyark Building",
+        "hours": "10:00–15:30",
+        "hoursEn": "10:00–15:30",
+        "seats": 350,
+        "mustEatZh": "信州豚肉配烤蔬菜碗 · 本地蕎麥麵 · 暖爐休息區",
+        "mustEatEn": "Hakuba Deli Pork & Roast Veg Bowl · Shinshu Soba",
+        "commentZh": "岩岳山頂主食中心，多款健康 Delicatessen 熱飯碗配白馬本地蔬菜，比傳統雪場食堂精緻好多。",
+        "commentEn": "Upgraded summit dining hall at Skyark featuring seasonal Hakuba Deli bowls and big alpine windows.",
+        "sourceUrl": "https://iwatake-mountain-resort.com/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          137.85722,
+          36.71511
+        ]
+      },
+      "properties": {
+        "name": "Hakuba Brew Pub",
+        "zone": "Iwatake Base · Bar",
+        "category": "bar",
+        "locationZh": "岩岳山腳 Noah 吊車站旁",
+        "locationEn": "Iwatake Base beside Noah Gondola",
+        "hours": "11:00–17:00",
+        "hoursEn": "11:00–17:00",
+        "seats": 65,
+        "mustEatZh": "Hakuba Pale Ale 自家釀生啤 · 炸魚薯條 · 美式漢堡",
+        "mustEatEn": "Hakuba Pale Ale · Fish & Chips · Craft Burgers",
+        "commentZh": "白馬本地手工啤酒廠直營餐吧！滑完岩岳落到山腳即飲一杯新鮮桶裝 Pale Ale 當 Après-Ski。",
+        "commentEn": "Local craft microbrewery pub right at the foot of Iwatake for fresh Hakuba Pale Ale after riding.",
+        "sourceUrl": "https://iwatake-mountain-resort.com/"
+      }
+    }
+  ]
+}

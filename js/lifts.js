@@ -21,6 +21,7 @@
       let t = (s || '').replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
       if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(t) && typeof jaToEnLabel === 'function') t = jaToEnLabel(t);
       return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss')
+        .replace(/Ⅱ/g, ' 2 ').replace(/Ⅲ/g, ' 3 ')
         .replace(/羊蹄|yotei/g, 'west')
         .replace(/サホロ/g, 'sahoro ')
         .replace(/ペアリフト|ペア/g, ' pair ')
@@ -31,7 +32,11 @@
         .replace(/\bking holiday pair #?1\b/g, 'king holiday pair')
         .replace(/\bmarchen\s*#?1\b/g, 'marchen')
         .replace(/\btenjintoge\b/g, 'tenjin touge')
+        .replace(/\bskyliner\b/g, 'sky liner')
+        .replace(/\btomi\b/g, 'toomi')
+        .replace(/\bsky\s*four\b/g, 'sky 4')
         .replace(/\bline\s+([ab])\b/g, ' $1 ')
+        .replace(/\bline\s*([a-e])\b/g, ' line $1 ')
         .replace(/\btp\b/g, 'tapis ')
         .replace(/\bsunkid\b/g, 'sun kid ')
         .replace(/\bs\./g, 'santa ')
@@ -59,7 +64,7 @@
     const _liftWords = s => {
       const p = _liftPreNorm(s);
       const w = p
-        .replace(/\b(gondola|ropeway|cable|chairlift|chair|double|pair|quad|quattro|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|no|line|tappeto|tapis|carpet|forderband|foerderband|tlc)\b/g, ' ')
+        .replace(/\b(gondola|ropeway|cable|chairlift|chair|double|pair|quad|quattro|triple|single|sixpack|hooded|romance|lift|express|swift|high-speed|high|speed|person|number|no|line|tappeto|tapis|carpet|forderband|foerderband|tlc)\b/g, ' ')
         .replace(/(クワッドリフト|クワッド|リフト|超高速|高速)/g, ' ')
         .split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);
       return w.length ? w : p.replace(/\b(lift|chairlift|chair)\b/g, ' ').split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/).filter(Boolean);

@@ -13,16 +13,24 @@
       { id: 'bankei', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '札幌盤溪 Bankei', nameEn: 'Sapporo Bankei', baseZh: '札幌', baseEn: 'Sapporo', commuteZh: '札幌市區僅 20 分鐘即達，開到夜晚 22:00 最適合補滑夜場', commuteEn: 'Only 20 min from Sapporo; night skiing open late', lat: 43.0286, lon: 141.2785, baseLat: 43.0620, baseLon: 141.3540, summitElev: 482, baseElev: 214, townElev: 30, tz: 'Asia/Tokyo', camUrl: 'https://www.bankei.co.jp/home-english/ski-en/' },
       { id: 'tenguyama', tags: ['hokkaido'], ikon: false, country: 'JP', regionZh: '北海道', regionEn: 'Hokkaido', nameZh: '小樽天狗山 Tenguyama', nameEn: 'Otaru Tenguyama', baseZh: '小樽', baseEn: 'Otaru', commuteZh: '小樽站搭巴士約 17 分鐘，可順路睇夜景兼滑海景陡坡', commuteEn: '~17 min bus from Otaru Stn; harbour views & steep pitches', lat: 43.1800, lon: 140.9740, baseLat: 43.1900, baseLon: 140.9940, summitElev: 532, baseElev: 150, townElev: 20, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-otaru-tenguyama/livecam/' },
 
-      // --- IKON JAPAN (HONSHU / TOHOKU — NORTH TO SOUTH) ---
-      { id: 'appi', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '岩手縣', regionEn: 'Iwate', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '八幡平', baseEn: 'Hachimantai', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 39.9845, lon: 140.9639, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-appi-kogen/livecam/' },
-      { id: 'zao', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '山形縣', regionEn: 'Yamagata', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形', baseEn: 'Yamagata', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1600, lon: 140.4060, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-zao-onsen/livecam/' },
-      { id: 'nekoma', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '福島縣', regionEn: 'Fukushima', nameZh: '貓魔 Nekoma', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-nekoma/livecam/' },
-      { id: 'arai', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '妙高', baseEn: 'Myoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9884, lon: 138.1602, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-lotte-arai/livecam/' },
-      { id: 'suginohara', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8642, lon: 138.1350, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-suginohara/livecam/' },
-      { id: 'madarao', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山', baseEn: 'Iiyama', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-madarao/livecam/' },
-      { id: 'mtt', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '群馬縣', regionEn: 'Gunma', nameZh: '天神平 Mt.T', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-tenjindaira/livecam/' },
-      { id: 'shiga', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（中央・燒額・奧志賀）', nameEn: 'Shiga Kogen (Central & North)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '國道 292 號上山約 35–45 分鐘（中央＋燒額＋奧志賀 15 場相連），冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min, 15 interconnected Central & North areas), snow tires/chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2125, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yakebitaiyama/livecam/' },
-      { id: 'yokoteyama', tags: ['ikon-jp'], ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（橫手山・熊の湯）', nameEn: 'Shiga Kogen (Yokoteyama & Kumanoyu)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '日本最高 2,307m 雪場（橫手山・渋峠・熊の湯 3 場）；中央區有免費接駁巴直達', commuteEn: 'Japan highest 2,307m ski area (Yokoteyama, Shibutoge & Kumanoyu); free shuttle from Central', lat: 36.6765, lon: 138.5110, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1690, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yokoteyama/livecam/' },
+      // --- HONSHU (15: Tohoku 3, Niigata 2, Nagano & Gunma 4, Hakuba Valley 6) ---
+      { id: 'appi', tags: ['honshu'], subRegion: 'tohoku', ikon: true, country: 'JP', regionZh: '岩手縣', regionEn: 'Iwate', nameZh: '安比高原 APPI', nameEn: 'APPI Resort', baseZh: '八幡平', baseEn: 'Hachimantai', commuteZh: '盛岡站過去約 50 分鐘；長距離壓雪道極適合練刻滑走刃', commuteEn: '~50 min from Morioka; long groomed runs ideal for carving', lat: 39.9845, lon: 140.9639, baseLat: 40.0040, baseLon: 140.9700, summitElev: 1304, baseElev: 620, townElev: 550, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-appi-kogen/livecam/' },
+      { id: 'zao', tags: ['honshu'], subRegion: 'tohoku', ikon: true, country: 'JP', regionZh: '山形縣', regionEn: 'Yamagata', nameZh: '藏王溫泉 Zao', nameEn: 'Zao Onsen', baseZh: '山形', baseEn: 'Yamagata', commuteZh: '山形站巴士上山約 40 分鐘；樹冰山頂常有強風與極低能見度', commuteEn: '~40 min bus from Yamagata; summit snow-monsters often windy & whiteout', lat: 38.1600, lon: 140.4060, baseLat: 38.1680, baseLon: 140.3970, summitElev: 1661, baseElev: 780, townElev: 880, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-zao-onsen/livecam/' },
+      { id: 'nekoma', tags: ['honshu'], subRegion: 'tohoku', ikon: true, country: 'JP', regionZh: '福島縣', regionEn: 'Fukushima', nameZh: '貓魔 Nekoma', nameEn: 'Nekoma Mountain', baseZh: '裏磐梯', baseEn: 'Urabandai', commuteZh: '裏磐梯酒店過去約 15–20 分鐘；南北連結吊椅視風速開放', commuteEn: '15–20 min from Urabandai; North-South link depends on wind', lat: 37.6040, lon: 140.0360, baseLat: 37.6510, baseLon: 140.0880, summitElev: 1338, baseElev: 720, townElev: 800, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-nekoma/livecam/' },
+      { id: 'arai', tags: ['honshu'], subRegion: 'niigata', ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '樂天新井 Lotte Arai', nameEn: 'Arai Mountain', baseZh: '妙高', baseEn: 'Myoko', commuteZh: '接駁車約 30 分鐘；新潟暴雪日留意大雪延誤與 Freeride 區開放時間', commuteEn: '30-min shuttle; watch heavy Niigata snow & freeride zone openings', lat: 36.9884, lon: 138.1602, baseLat: 37.0810, baseLon: 138.2480, summitElev: 1280, baseElev: 329, townElev: 100, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-lotte-arai/livecam/' },
+      { id: 'suginohara', tags: ['honshu'], subRegion: 'niigata', ikon: true, country: 'JP', regionZh: '新潟縣', regionEn: 'Niigata', nameZh: '妙高杉之原 Suginohara', nameEn: 'Myoko Suginohara', baseZh: '妙高高原', baseEn: 'Myoko Kogen', commuteZh: '妙高高原站上去約 10–15 分鐘，擁有 8.5km 超長巡航雪道', commuteEn: '~10–15 min from Myoko Kogen; famous 8.5km long groomer', lat: 36.8642, lon: 138.1350, baseLat: 36.8720, baseLon: 138.1990, summitElev: 1855, baseElev: 731, townElev: 650, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-suginohara/livecam/' },
+      { id: 'madarao', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '斑尾高原 Madarao', nameEn: 'Madarao', baseZh: '飯山', baseEn: 'Iiyama', commuteZh: '飯山站巴士上山約 30 分鐘，樹林粉雪（Madapow）必帶增光鏡片', commuteEn: '~30 min bus from Iiyama; tree-run terrain, bring low-light lens', lat: 36.8484, lon: 138.2770, baseLat: 36.8530, baseLon: 138.3030, summitElev: 1350, baseElev: 910, townElev: 950, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-madarao/livecam/' },
+      { id: 'mtt', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '群馬縣', regionEn: 'Gunma', nameZh: '天神平 Mt.T', nameEn: 'Mt.T (Tanigawadake)', baseZh: '水上', baseEn: 'Minakami', commuteZh: '水上溫泉自駕約 20 分鐘；高山氣象變化快，纜車易受大風影響', commuteEn: '~20 min from Minakami; alpine weather shifts fast, watch ropeway wind', lat: 36.8350, lon: 138.9490, baseLat: 36.8170, baseLon: 138.9690, summitElev: 1502, baseElev: 746, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-tenjindaira/livecam/' },
+      { id: 'shiga', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（中央・燒額・奧志賀）', nameEn: 'Shiga Kogen (Central & North)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '國道 292 號上山約 35–45 分鐘（中央＋燒額＋奧志賀 15 場相連），冬季必須雪胎或防滑鏈', commuteEn: 'Route 292 climb (~35–45 min, 15 interconnected Central & North areas), snow tires/chains mandatory', lat: 36.7436, lon: 138.5105, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2125, baseElev: 1340, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yakebitaiyama/livecam/' },
+      { id: 'yokoteyama', tags: ['honshu'], subRegion: 'nagano', ikon: true, country: 'JP', regionZh: '長野縣', regionEn: 'Nagano', nameZh: '志賀高原（橫手山・熊の湯）', nameEn: 'Shiga Kogen (Yokoteyama & Kumanoyu)', baseZh: '山之內', baseEn: 'Yamanouchi', commuteZh: '日本最高 2,307m 雪場（橫手山・渋峠・熊の湯 3 場）；中央區有免費接駁巴直達', commuteEn: 'Japan highest 2,307m ski area (Yokoteyama, Shibutoge & Kumanoyu); free shuttle from Central', lat: 36.6765, lon: 138.5110, baseLat: 36.7370, baseLon: 138.4140, summitElev: 2307, baseElev: 1690, townElev: 600, tz: 'Asia/Tokyo', camUrl: 'https://snolio.ski/en/resorts/jp-yokoteyama/livecam/' },
+
+      // --- HAKUBA VALLEY (6) ---
+      { id: 'jigatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 大町', regionEn: 'Hakuba · Omachi', nameZh: '爺岳滑雪場 Jigatake', nameEn: 'Jigatake Snow Resort', baseZh: '大町', baseEn: 'Omachi', commuteZh: 'JR 信濃大町站接駁約 15 分鐘；70% 超寬初級道＋Toroika 魔毯，新手同家庭首選', commuteEn: '~15 min from Shinano-Omachi; 70% wide beginner slopes & uncrowded vibe', lat: 36.5605, lon: 137.7980, baseLat: 36.5030, baseLon: 137.8570, summitElev: 1215, baseElev: 920, townElev: 720, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/' },
+      { id: 'goryu', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 白馬村', regionEn: 'Hakuba Village', nameZh: '白馬五龍 Hakuba Goryu', nameEn: 'ABLE Hakuba Goryu', baseZh: '神城 / 五龍', baseEn: 'Kamishiro / Goryu', commuteZh: '白馬站雪巴約 15 分鐘；Toomi 設夜場兼 24h Escal Plaza 大廳，山頂與 Hakuba47 互通', commuteEn: '~15 min HV shuttle; Alps-daira summit links with Hakuba47 + Toomi night skiing', lat: 36.6635, lon: 137.8260, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1676, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_goryu_en/' },
+      { id: 'hakuba47', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 白馬村', regionEn: 'Hakuba Village', nameZh: 'Hakuba47 冬季公園', nameEn: 'Hakuba47 Winter Sports Park', baseZh: '神城 / 47', baseEn: 'Kamishiro / 47', commuteZh: '白馬站雪巴約 15 分鐘；全白馬最強 Park＋登記制北向樹林粉雪區，山頂直連五龍', commuteEn: '~15 min HV shuttle; top terrain park & registered north-facing tree zone linked to Goryu', lat: 36.6750, lon: 137.8215, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1614, baseElev: 820, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://hakuba47.co.jp/en/mountain-report/' },
+      { id: 'iwatake', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 白馬村', regionEn: 'Hakuba Village', nameZh: '白馬岩岳 Iwatake', nameEn: 'Hakuba Iwatake Snow Field', baseZh: '北城 / 岩岳', baseEn: 'Hokujo / Iwatake', commuteZh: '八方巴士總站約 10 分鐘；1,289m Mountain Harbor 絕景露台＋City Bakery，人流較少', commuteEn: '~10 min from Happo; Mountain Harbor cliff deck & 360° Northern Alps panorama', lat: 36.7260, lon: 137.8440, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1289, baseElev: 750, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://iwatake.panomax.com/' },
+      { id: 'tsugaike', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '栂池高原 Tsugaike', nameEn: 'Tsugaike Mountain Resort', baseZh: '小谷 / 栂池', baseEn: 'Otari / Tsugaike', commuteZh: '白馬站巴士約 20 分鐘；1.2km 超闊初心者大斜坡＋官方 TSUGAPOW DBD 樹林粉雪區', commuteEn: '~20 min shuttle from Hakuba; 1.2km ultra-wide beginner slope + TSUGAPOW DBD glades', lat: 36.7575, lon: 137.8505, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1704, baseElev: 800, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/' },
+      { id: 'cortina', tags: ['honshu'], subRegion: 'hakuba', ikon: false, country: 'JP', regionZh: '白馬谷 · 小谷村', regionEn: 'Hakuba · Otari', nameZh: '白馬 Cortina', nameEn: 'Hakuba Cortina', baseZh: '小谷 / Cortina', baseEn: 'Otari / Cortina', commuteZh: '南小谷站接駁約 20 分鐘；白馬最北端降雪量最高，傳奇深粉樹林全部匯聚酒店正門', commuteEn: '~20 min from Minami-Otari; deepest snowfall & legendary tree runs funneling back to hotel base', lat: 36.7805, lon: 137.8800, baseLat: 36.6980, baseLon: 137.8615, summitElev: 1402, baseElev: 872, townElev: 700, tz: 'Asia/Tokyo', camUrl: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/' },
 
       // --- IKON CHINA ---
       { id: 'yunding', tags: ['ikon-cn'], ikon: true, country: 'CN', regionZh: '河北省', regionEn: 'Hebei', nameZh: '崇禮雲頂 Yunding', nameEn: 'Yunding Snow Park', baseZh: '崇禮', baseEn: 'Chongli', commuteZh: '高鐵太子城站過去約 15 分鐘；乾冷大風天留意山頂纜車風速', commuteEn: '~15 min from Taizicheng HSR; dry cold & wind holds at summit', lat: 40.9600, lon: 115.4250, baseLat: 40.9740, baseLon: 115.2800, summitElev: 2100, baseElev: 1700, townElev: 1250, tz: 'Asia/Shanghai', camUrl: 'https://www.secretgardenresorts.com/' },
@@ -50,15 +58,21 @@
       { id: 'aosta', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇮🇹 意大利', regionEn: '🇮🇹 Italy', nameZh: '奧斯塔 Courmayeur', nameEn: "Courmayeur · Valle d'Aosta", baseZh: 'Courmayeur 鎮', baseEn: 'Courmayeur', commuteZh: '都靈／日內瓦約 90 分鐘（經白朗峰隧道即達）；Ikon Valle d\'Aosta 涵蓋 Courmayeur、Cervinia、Pila、La Thuile、Monterosa 五大場', commuteEn: '~90 min from Turin/Geneva via Mont Blanc Tunnel; Ikon Valle d\'Aosta covers Courmayeur, Cervinia, Pila, La Thuile & Monterosa', lat: 45.7940, lon: 6.9380, baseLat: 45.7926, baseLon: 6.9638, summitElev: 3462, baseElev: 1205, townElev: 1224, tz: 'Europe/Rome', camUrl: 'https://www.courmayeur-montblanc.com/en/meteo-cam/' }
     ];
 
-    // Hokkaido (12) placed BEFORE Ikon Japan (8)
     const FILTERS = [
-      { id: 'all', zh: '全部 (38)', en: 'All (38)' },
+      { id: 'all', zh: '全部 (44)', en: 'All (44)' },
       { id: 'hokkaido', zh: '北海道 (12)', en: 'Hokkaido (12)' },
-      { id: 'ikon-jp', zh: 'Ikon 日本本州 (9)', en: 'Ikon Honshu (9)' },
+      { id: 'honshu', zh: '日本本州 (15)', en: 'Honshu (15)' },
       { id: 'nz', zh: '紐西蘭 (5)', en: 'New Zealand (5)' },
       { id: 'ikon-eu', zh: 'Ikon 歐洲 (8)', en: 'Ikon Europe (8)' },
       { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
       { id: 'ikon-kr', zh: 'Ikon 韓國 (1)', en: 'Ikon KR (1)' }
+    ];
+
+    const HONSHU_SUBGROUPS = [
+      { id: 'hakuba', zh: '白馬谷 · Hakuba Valley', en: 'Hakuba Valley' },
+      { id: 'nagano', zh: '長野・群馬', en: 'Nagano & Gunma' },
+      { id: 'niigata', zh: '新潟・妙高', en: 'Niigata & Myoko' },
+      { id: 'tohoku', zh: '東北地區', en: 'Tohoku' }
     ];
 
     const I18N = {
@@ -71,7 +85,7 @@
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
         resortSpecsTitle: '雪場資料與今日雪質', resortLinksTitle: '即時 Live Cam 與雪場資源', liftLinksTitle: '官方即時纜車與開道核對', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
-        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '39 個雪場',
+        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '44 個雪場',
         zAll: '全球全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '其他精選雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
@@ -89,7 +103,7 @@
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', resortLinksTitle: 'Live Cams & Resort Info', liftLinksTitle: 'Official Live Lift & Run Status', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
-        mapCardTitle: 'Global Resort Map', mapCountBadge: '39 Resorts',
+        mapCardTitle: 'Global Resort Map', mapCountBadge: '44 Resorts',
         zAll: 'Global', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Resorts', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
@@ -122,6 +136,12 @@
       mtt: 'https://tanigawadake-joch.com/mt-t/conditions/',
       zao: 'https://zaomountainresort.com/ropeway-lift-information/',
       appi: 'https://www.appi.co.jp/snow-mountain-resort/info/',
+      jigatake: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/',
+      goryu: 'https://www.hakubavalley.com/en/weather_en/detail_goryu_en/',
+      hakuba47: 'https://hakuba47.co.jp/en/mountain-report/',
+      iwatake: 'https://www.hakubavalley.com/en/weather_en/detail_iwatake_en/',
+      tsugaike: 'https://www.hakubavalley.com/en/weather_en/detail_tsugaike_en/',
+      cortina: 'https://www.hakubavalley.com/en/weather_en/detail_cortina_en/',
       yunding: 'https://www.secretgardenresorts.com/xdkfqk/?lang=en',
       beidahu: 'https://en.beidahu.com/',
       songhua: 'https://www.princehotels.co.jp/syoukako/ski.html',
@@ -163,6 +183,12 @@
       mtt: { img: './data/maps/mtt.jpg', capZh: '天神平 Mt.T 官方雪道圖（點擊放大原圖）', capEn: 'Mt.T Official Trail Map' },
       shiga: { img: 'https://shigakogen.info/wp-content/uploads/2024/06/shiga-kogen-trail-map-full-scaled.jpg', capZh: '志賀高原官方全山雪道圖（點擊放大原圖）', capEn: 'Shiga Kogen Official Trail Map' },
       yokoteyama: { img: './data/maps/yokoteyama.jpg', capZh: '橫手山・渋峠 ＋ 熊の湯 官方雪道圖（點擊放大原圖）', capEn: 'Yokoteyama, Shibutoge & Kumanoyu Official Trail Maps' },
+      jigatake: { url: 'https://www.hakubavalley.com/en/weather_en/detail_jiigatake_en/', capZh: '爺岳官方雪道與即時雪況頁（點擊開啟）', capEn: 'Jigatake Official Trail Map & Status' },
+      goryu: { url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: '白馬五龍・Hakuba47 聯通雪道圖 PDF（點擊開啟／放大）', capEn: 'Goryu & Hakuba47 Trail Map PDF' },
+      hakuba47: { url: 'https://japanskiexperience.com/wp-content/uploads/2026/04/hakuba-47-goryu-trail-map-2526.pdf', capZh: 'Hakuba47・五龍聯通雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba47 & Goryu Trail Map PDF' },
+      iwatake: { url: 'https://www.hakubavalley.com/cms/wp-content/uploads/2026/01/25-26_IWATAKE_EN.pdf', capZh: '白馬岩岳官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Hakuba Iwatake Trail Map PDF' },
+      tsugaike: { img: 'https://www.hakubavalley.com/cms/wp-content/themes/hv_themes/common/detail_en/227/map_227.png', capZh: '栂池高原官方雪道圖（點擊放大原圖）', capEn: 'Tsugaike Mountain Resort Official Trail Map' },
+      cortina: { url: 'https://www.hgp.co.jp/cortina/ski/', capZh: '白馬 Cortina 官方雪道與粉雪區圖（點擊開啟）', capEn: 'Hakuba Cortina Official Trail Map' },
       yunding: { img: 'https://piste-maps.co.uk/pistemaps/China/Genting-Snow-Park-Piste-Map.jpg', capZh: '崇禮雲頂官方雪道圖（點擊放大原圖）', capEn: 'Yunding Snow Park Trail Map' },
       beidahu: { url: 'https://www.beidahu.com/about/6.html', capZh: '吉林北大湖官方雪道圖（點擊開啟官網）', capEn: 'Beidahu Official Trail Map' },
       songhua: { url: 'https://d18slle4wlf9ku.cloudfront.net/seibuprince.com-1509694152/cms/pressroom/2024_1.pdf', capZh: '吉林松花湖官方雪道圖 PDF（點擊開啟／放大）', capEn: 'Lake Songhua Trail Map PDF' },
@@ -512,8 +538,8 @@
         { coords: [142.6229, 43.0647], nameZh: 'Tomamu Resort Center 免費停車場', nameEn: 'Tomamu Resort Center Parking', noteZh: 'Resort Center 與雲海吊車站旁免費停車場。', noteEn: 'Free parking beside Resort Center & Unkai Gondola.' }
       ],
       kamui: [
-        { coords: [142.2126, 43.6956], kind: 'info', nameZh: 'Kamui Center House Ticket & Info', nameEn: 'Kamui Center House Ticket & Info', noteZh: '神居滑雪場中心大樓售票與資訊處，直上 Kamui Gondola。', noteEn: 'Center House ticket & info desk right at Kamui Gondola.' },
-        { coords: [142.2118, 43.6950], nameZh: '神居免費大停車場', nameEn: 'Kamui Ski Links Free Parking', noteZh: '旭川市區約 30 分鐘，山腳超大免費停車場。', noteEn: 'Large free base parking 30 min from Asahikawa.' }
+        { coords: [142.1876, 43.7049], kind: 'info', nameZh: 'Kamui Center House Ticket & Info', nameEn: 'Kamui Center House Ticket & Info', noteZh: '神居滑雪場山腳中心大樓售票與資訊處，直上 Kamui Gondola。', noteEn: 'Base Center House ticket & info desk right at Kamui Gondola bottom.' },
+        { coords: [142.1869, 43.7043], nameZh: '神居免費大停車場', nameEn: 'Kamui Ski Links Free Parking', noteZh: '旭川市區約 30 分鐘，山腳 Center House 前超大免費停車場。', noteEn: 'Large free base parking 30 min from Asahikawa right outside Center House.' }
       ],
       kiroro: [
         { coords: [140.9910, 43.0678], kind: 'info', nameZh: 'Mountain Center Ticket & Info', nameEn: 'Mountain Center Ticket & Info', noteZh: 'Kiroro Mountain Center 售票與資訊處，緊鄰 Kiroro Gondola。', noteEn: 'Mountain Center ticket & info desk at Kiroro Gondola base.' },
@@ -540,8 +566,10 @@
         { coords: [140.3976, 38.1705], nameZh: '藏王溫泉主停車場', nameEn: 'Zao Onsen Base Parking', noteZh: '藏王山麓站及溫泉街旁大型停車場。', noteEn: 'Main parking lot beside Zao Ropeway base.' }
       ],
       nekoma: [
-        { coords: [140.0379, 37.6267], kind: 'info', nameZh: 'Nekoma Resort Center Ticket & Info', nameEn: 'Nekoma Resort Center Ticket & Info', noteZh: '星野 Nekoma Mountain 南側主中心票務與 Ikon Pass 換票處。', noteEn: 'Nekoma Mountain South Resort Center ticket & Ikon Pass desk.' },
-        { coords: [140.0370, 37.6261], nameZh: 'Nekoma 南區大停車場', nameEn: 'Nekoma South Base Parking', noteZh: 'Resort Center 前免費大停車場。', noteEn: 'Large base car park right outside South Resort Center.' }
+        { coords: [140.0340, 37.5870], kind: 'info', nameZh: 'Nekoma 南區 Resort Center Ticket & Info', nameEn: 'Nekoma South Resort Center Ticket & Info', noteZh: '星野 Nekoma Mountain 南側（原 Alts）主中心票務與 Ikon Pass 換票處。', noteEn: 'Nekoma Mountain South Resort Center ticket & Ikon Pass desk.' },
+        { coords: [140.0376, 37.6264], kind: 'info', nameZh: 'Nekoma 北區（裏磐梯）Ticket & Info', nameEn: 'Nekoma North (Urabandai) Ticket & Info', noteZh: '貓魔北區裏磐梯中心票務與資訊處，鄰近 Forest Cat 吊椅。', noteEn: 'Nekoma North Urabandai base ticket & info center.' },
+        { coords: [140.0333, 37.5864], nameZh: 'Nekoma 南區大停車場', nameEn: 'Nekoma South Base Parking', noteZh: '南區 Resort Center 前免費大停車場。', noteEn: 'Large base car park right outside South Resort Center.' },
+        { coords: [140.0369, 37.6258], nameZh: 'Nekoma 北區免費停車場', nameEn: 'Nekoma North Base Parking', noteZh: '裏磐梯北區入口免費停車場，高海拔粉雪區最快入口。', noteEn: 'North-side Urabandai base car park.' }
       ],
       arai: [
         { coords: [138.1805, 36.9911], kind: 'info', nameZh: 'Lotte Arai Village Station Ticket & Info', nameEn: 'Lotte Arai Ticket & Info', noteZh: '新井吊車站售票、Ikon Pass 換領及粉雪區開放公告處。', noteEn: 'Arai Gondola ticket, Ikon Pass & freeride zone info center.' },
@@ -556,8 +584,8 @@
         { coords: [138.2892, 36.8524], nameZh: '斑尾高原免費停車場', nameEn: 'Madarao Base Free Parking', noteZh: '斑尾主基地免費大停車場。', noteEn: 'Free base parking lot at Madarao Mountain.' }
       ],
       mtt: [
-        { coords: [138.9500, 36.8185], kind: 'info', nameZh: '谷川岳 Base Plaza Ticket & Info', nameEn: 'Mt.T Base Plaza Ticket & Info', noteZh: '谷川岳土合口 Base Plaza 售票與 Ikon Pass 換領處。', noteEn: 'Tanigawadake Base Plaza ticket & Ikon Pass office.' },
-        { coords: [138.9492, 36.8179], nameZh: '谷川岳 Base Plaza 室內停車場', nameEn: 'Mt.T Base Plaza Parking', noteZh: '與纜車站直連嘅大型室內多層停車場。', noteEn: 'Multi-storey covered parking connected directly to the ropeway.' }
+        { coords: [138.9619, 36.8364], kind: 'info', nameZh: '谷川岳 Base Plaza Ticket & Info', nameEn: 'Mt.T Base Plaza Ticket & Info', noteZh: '谷川岳山腳土合口 Base Plaza 售票與 Ikon Pass 換領處，直乘 Ropeway 上天神平。', noteEn: 'Tanigawadake valley Base Plaza ticket & Ikon Pass office at Ropeway bottom.' },
+        { coords: [138.9625, 36.8369], nameZh: '谷川岳 Base Plaza 室內停車場', nameEn: 'Mt.T Base Plaza Parking', noteZh: '山腳土合口與纜車站直連嘅大型室內多層停車場。', noteEn: 'Valley multi-storey covered parking connected directly to the ropeway base.' }
       ],
       shiga: [
         { coords: [138.4923, 36.7204], kind: 'info', nameZh: '志賀高原山之驛 Ticket & Info', nameEn: 'Shiga Kogen Yamanoeki Ticket & Info', noteZh: '志賀高原 Pulse Gondola 樞紐票務與 Ikon Pass 換領處。', noteEn: 'Shiga Kogen Yamanoeki hub ticket & Ikon Pass desk.' },
@@ -565,12 +593,37 @@
         { coords: [138.4915, 36.7198], nameZh: '山之驛免費大停車場', nameEn: 'Yamanoeki Free Parking', noteZh: '志賀高原中央樞紐大型免費停車場，搭 Pulse Gondola 直上雪區。', noteEn: 'Large free hub parking right at Pulse Gondola.' }
       ],
       yokoteyama: [
-        { coords: [138.5142, 36.6782], kind: 'info', nameZh: '橫手山・渋峠 Ticket & Info', nameEn: 'Yokoteyama & Shibutoge Ticket & Info', noteZh: '橫手山第 1 吊椅底站售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base ticket & summit weather info desk.' },
-        { coords: [138.5135, 36.6776], nameZh: '橫手山陽坂免費停車場', nameEn: 'Yokoteyama Yozaka Free Parking', noteZh: '國道 292 旁橫手山山腳免費停車場。', noteEn: 'Free roadside car park at Yokoteyama base.' }
+        { coords: [138.4997, 36.6835], kind: 'info', nameZh: '橫手山陽坂 Base Ticket & Info', nameEn: 'Yokoteyama Yozaka Ticket & Info', noteZh: '橫手山第 1 吊椅底站（陽坂）售票與資訊處，可查詢 2,307m 山頂風速。', noteEn: 'Yokoteyama Lift #1 base (Yozaka) ticket & summit weather info desk.' },
+        { coords: [138.4990, 36.6839], nameZh: '橫手山陽坂免費停車場', nameEn: 'Yokoteyama Yozaka Free Parking', noteZh: '國道 292 旁橫手山山腳免費停車場。', noteEn: 'Free roadside car park at Yokoteyama Lift #1 base.' }
+      ],
+      jigatake: [
+        { coords: [137.8027, 36.5590], kind: 'info', nameZh: '爺岳 Echo Center Ticket & Info', nameEn: 'Jigatake Base Ticket & Info', noteZh: '爺岳山麓中心大樓售票、雪具租賃與接駁資訊處。', noteEn: 'Jigatake Echo Base ticket, rental & shuttle desk.' },
+        { coords: [137.8034, 36.5578], nameZh: '爺岳 P1 免費大停車場', nameEn: 'Jigatake P1 Free Parking', noteZh: '山腳纜車站旁免費大型停車場，落車行幾步即上板。', noteEn: 'Free base parking right beside Lift #1.' }
+      ],
+      goryu: [
+        { coords: [137.8364, 36.6633], kind: 'info', nameZh: 'Escal Plaza 五龍主票務與資訊處', nameEn: 'Escal Plaza Ticket & Info', noteZh: 'Toomi 山腳 Escal Plaza 票務（可辦理 Goryu+47 聯票及 Epic Pass 換領）、更衣室及溫泉中心。', noteEn: 'Main Escal Plaza ticket desk (Goryu/47 pass & Epic exchange) beside Telecabine.' },
+        { coords: [137.8389, 36.6686], kind: 'info', nameZh: '飯森 Iimori Ticket & Info', nameEn: 'Iimori Base Ticket & Info', noteZh: 'Iimori 飯森區山腳票務與資訊處。', noteEn: 'Iimori sector base ticket & info desk.' },
+        { coords: [137.8371, 36.6636], nameZh: '五龍 Escal Plaza 免費停車場', nameEn: 'Goryu Escal Plaza Parking', noteZh: 'Toomi 山腳大型免費停車場。', noteEn: 'Main free parking lot right outside Escal Plaza.' }
+      ],
+      hakuba47: [
+        { coords: [137.8280, 36.6847], kind: 'info', nameZh: 'Hakuba47 Ticket & Tree-Zone 登記處', nameEn: 'Hakuba47 Ticket & Tree-Zone Desk', noteZh: 'Line-8 吊廂底站售票處及官方樹林粉雪區（Tree Riding Zone）免費登記換背心櫃檯。', noteEn: 'Gondola Line-8 base ticket desk and mandatory free Tree Riding Zone bib registration.' },
+        { coords: [137.8300, 36.6848], nameZh: 'Hakuba47 #1 免費停車場', nameEn: 'Hakuba47 #1 Free Parking', noteZh: 'Line-8 吊廂正門大型免費停車場，早到可泊最前排。', noteEn: 'Main free car park directly beside Gondola Line-8.' }
+      ],
+      iwatake: [
+        { coords: [137.8586, 36.7171], kind: 'info', nameZh: '岩岳 Noah 吊車站 Ticket & Info', nameEn: 'Iwatake Noah Ticket & Info', noteZh: '岩岳山腳 Noah Gondola 售票與觀光乘車券櫃檯。', noteEn: 'Base ticket office right beside Noah Gondola.' },
+        { coords: [137.8618, 36.7180], nameZh: '白馬岩岳免費大停車場', nameEn: 'Hakuba Iwatake Free Parking', noteZh: 'Noah 吊車站前寬闊免費停車場。', noteEn: 'Large free car park outside Noah Gondola.' }
+      ],
+      tsugaike: [
+        { coords: [137.8708, 36.7496], kind: 'info', nameZh: '栂池 Eve 吊車站 Ticket & Info', nameEn: 'Tsugaike Eve Gondola Ticket & Info', noteZh: '山麓總站票務與 TSUGAPOW DBD 安全講習登記點（領取臂章）。', noteEn: 'Eve Gondola base ticket office & TSUGAPOW DBD safety briefing desk.' },
+        { coords: [137.8713, 36.7487], nameZh: '栂池中央大停車場', nameEn: 'Tsugaike Central Parking', noteZh: '緊鄰 Eve 吊廂總站與 Tsuga Base 大廳。', noteEn: 'Central parking right beside Eve Gondola & Tsuga Base.' }
+      ],
+      cortina: [
+        { coords: [137.8874, 36.7764], kind: 'info', nameZh: 'Cortina Hotel Green Plaza Ticket & Info', nameEn: 'Cortina Base Ticket & Info', noteZh: 'Hotel Green Plaza 正門售票處（提供 Cortina+乘鞍聯票）。', noteEn: 'Main ticket & info desk inside Hotel Green Plaza base.' },
+        { coords: [137.8889, 36.7746], nameZh: 'Cortina 日歸大停車場', nameEn: 'Hakuba Cortina Day Parking', noteZh: '酒店前大型日歸停車場，粉雪日建議 08:00 前到。', noteEn: 'Main day car park below Hotel Green Plaza; arrive early on storm days.' }
       ],
       yunding: [
-        { coords: [115.4072, 40.9511], kind: 'info', nameZh: '雲頂雪具大廳 Ticket & Info', nameEn: 'Yunding Ski Hall Ticket & Info', noteZh: '雲頂大酒店雪具大廳售票、Ikon Pass 換領及客服中心，直通 1 索／6 索。', noteEn: 'Main Ski Hall ticket, Ikon Pass & guest center beside Lifts 1 & 6.' },
-        { coords: [115.4063, 40.9504], nameZh: '雲頂樂園停車場', nameEn: 'Yunding Resort Parking', noteZh: '雪具大廳正門大型停車場（鄰近高鐵太子城接駁站）。', noteEn: 'Main car park outside Yunding Ski Hall.' }
+        { coords: [115.4278, 40.9469], kind: 'info', nameZh: '雲頂雪具大廳 Ticket & Info', nameEn: 'Yunding Ski Hall Ticket & Info', noteZh: '山腳雲頂滑雪大廳售票、Ikon Pass 換領及客服中心，直通 1 索／3 索。', noteEn: 'Base Ski Hall ticket, Ikon Pass & guest center beside Lifts 1 & 3.' },
+        { coords: [115.4285, 40.9463], nameZh: '雲頂樂園停車場', nameEn: 'Yunding Resort Parking', noteZh: '山腳雪具大廳正門大型停車場（鄰近高鐵太子城接駁站）。', noteEn: 'Main base car park outside Yunding Ski Hall.' }
       ],
       beidahu: [
         { coords: [126.6022, 43.4238], kind: 'info', nameZh: '北大湖滑雪綜合服務中心 Ticket & Info', nameEn: 'Beidahu Service Center Ticket & Info', noteZh: '北大湖主服務大廳售票、雪具租賃及索道資訊處。', noteEn: 'Main Ski Service Center ticket, rentals & lift info desk.' },
@@ -629,7 +682,7 @@
         { coords: [6.6145, 45.8620], nameZh: 'Jaillet 吊車站停車場', nameEn: 'Jaillet Gondola Parking', noteZh: '鎮北 Jaillet 吊車站旁大型停車場，方便滑 Jaillet 與 Combloux。', noteEn: 'Base parking beside Jaillet gondola for Portes du Mont-Blanc.' },
         { coords: [6.6480, 45.8225], nameZh: 'Côte 2000 免費停車場（300 位）', nameEn: 'Côte 2000 Free Parking (300 spaces)', noteZh: '官方標示 300 個免費車位，直上 Côte 2000 連通 Rochebrune，避開鎮中心。', noteEn: '300 free parking spaces right at Côte 2000 base linking into Rochebrune.' },
         { coords: [6.7065, 45.8875], nameZh: 'Saint-Gervais L\'Alpin 停車場', nameEn: 'Saint-Gervais L\'Alpin Parking', noteZh: 'Saint-Gervais 鎮主吊車站停車場，直上 Bettex 與 Mont d\'Arbois。', noteEn: 'Main gondola base car park in Saint-Gervais linking up to Bettex & Mont d\'Arbois.' },
-        { coords: [6.5220, 45.8630], nameZh: 'La Giettaz Plan 停車場', nameEn: 'La Giettaz Plan Parking', noteZh: '西面 La Giettaz 吊椅山腳停車場，進入 Portes du Mont-Blanc 人流最少。', noteEn: 'Quieter west-side parking at La Giettaz base for Portes du Mont-Blanc.' }
+        { coords: [6.5265, 45.8789], nameZh: 'La Giettaz Plan 停車場', nameEn: 'La Giettaz Plan Parking', noteZh: '西面 Plan de la Giettaz 吊椅山腳停車場，進入 Portes du Mont-Blanc 人流最少。', noteEn: 'Quieter west-side parking at Plan de la Giettaz base for Portes du Mont-Blanc.' }
       ],
       ischgl: [
         { coords: [10.2882, 47.0103], kind: 'info', nameZh: 'Silvrettabahn Ticket & Info (A1)', nameEn: 'Silvrettabahn Ticket & Info (A1)', noteZh: 'Ischgl 西入口 Silvrettabahn 主纜車站票務與資訊處，可辦理 Ikon Pass 查詢及領取雪道圖。', noteEn: 'Main Silvrettabahn A1 gondola ticket & info office at Ischgl west entrance.' },

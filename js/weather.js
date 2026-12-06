@@ -1,7 +1,8 @@
+    const _savedFilter = localStorage.getItem('sb_filter') === 'ikon-jp' ? 'honshu' : localStorage.getItem('sb_filter');
     let state = {
       lang: localStorage.getItem('sb_lang') || 'zh',
       unit: 'metric',
-      filter: FILTERS.some(f => f.id === localStorage.getItem('sb_filter')) ? localStorage.getItem('sb_filter') : 'hokkaido',
+      filter: FILTERS.some(f => f.id === _savedFilter) ? _savedFilter : 'hokkaido',
       resortId: RESORTS.some(r => r.id === localStorage.getItem('sb_resort')) ? localStorage.getItem('sb_resort') : 'niseko',
       rider: localStorage.getItem('sb_rider') || 'men',
       data: null,
@@ -236,12 +237,7 @@
       if (!grid) return;
       const q = resortSearchQuery;
       const matchesQuery = r => !q || [r.nameZh, r.nameEn, r.regionZh, r.regionEn, r.baseZh, r.baseEn].some(s => (s || '').toLowerCase().includes(q));
-      const groups = state.filter === 'all'
-        ? FILTERS.filter(f => f.id !== 'all')
-        : FILTERS.filter(f => f.id === state.filter);
-      const html = groups.map(grp => {
-        let list = RESORTS.filter(r => r.tags.includes(grp.id) && matchesQuery(r));
-        if (grp.id === 'ikon-jp') list.sort((a, b) => b.lat - a.lat);
+      const renderGroupBlock = (title, list) => {
         if (!list.length) return '';
         const cards = list.map(r => `
           <button class="rs-card ${r.id === state.resortId ? 'active' : ''}" onclick="selectResort('${r.id}');closeResortPicker();">
@@ -251,9 +247,25 @@
             </div>
             <div class="rs-card-sub">${isEn ? `${r.regionEn} · ${r.baseEn}` : `${r.regionZh} · ${r.baseZh}`}</div>
           </button>`).join('');
-        const gTitle = isEn ? grp.en.replace(/\s*\(\d+\)$/, '') : grp.zh.replace(/\s*\(\d+\)$/, '');
-        return `<div class="rs-group"><div class="rs-group-hdr"><span>${gTitle}</span><span class="rs-group-cnt">${list.length} ${isEn ? 'resorts' : '個雪場'}</span></div><div class="rs-grid">${cards}</div></div>`;
-      }).join('');
+        return `<div class="rs-group"><div class="rs-group-hdr"><span>${title}</span><span class="rs-group-cnt">${list.length} ${isEn ? 'resorts' : '個雪場'}</span></div><div class="rs-grid">${cards}</div></div>`;
+      };
+      let html = '';
+      if (state.filter === 'honshu' && typeof HONSHU_SUBGROUPS !== 'undefined') {
+        html = HONSHU_SUBGROUPS.map(sg => {
+          const list = RESORTS.filter(r => r.tags.includes('honshu') && r.subRegion === sg.id && matchesQuery(r));
+          return renderGroupBlock(isEn ? sg.en : sg.zh, list);
+        }).join('');
+      } else {
+        const groups = state.filter === 'all'
+          ? FILTERS.filter(f => f.id !== 'all')
+          : FILTERS.filter(f => f.id === state.filter);
+        html = groups.map(grp => {
+          let list = RESORTS.filter(r => r.tags.includes(grp.id) && matchesQuery(r));
+          if (grp.id === 'honshu') list.sort((a, b) => b.lat - a.lat);
+          const gTitle = isEn ? grp.en.replace(/\s*\(\d+\)$/, '') : grp.zh.replace(/\s*\(\d+\)$/, '');
+          return renderGroupBlock(gTitle, list);
+        }).join('');
+      }
       grid.innerHTML = html || `<p class="note-text" style="text-align:center;padding:18px 0;">${isEn ? 'No matching resorts found' : '找不到符合條件的雪場'}</p>`;
     }
 
