@@ -1337,6 +1337,7 @@
 
     function startDemoGps() {
       stopUserGps(true);
+      closeMapPopup();
       const r = getResort(), bundle = pisteGeoCache[r.id];
       if (!pisteMapInstance || !pisteMapReady || !bundle) return;
       if (pisteMode === 'official') setPisteMode('3d');
@@ -1348,7 +1349,7 @@
         if (nm && pts && pts.length >= 6 && (!bestPts || pts.length > bestPts.length)) bestPts = pts;
       }
       if (!bestPts) bestPts = [[r.lon, r.lat], [r.lon + 0.003, r.lat + 0.002]];
-      // Sample ~32 smooth frames along the chosen piste
+      // Sample smooth frames along the chosen piste
       const frames = [];
       for (let i = 0; i < bestPts.length - 1; i++) {
         const a = bestPts[i], b = bestPts[i + 1];
@@ -1364,7 +1365,13 @@
         _setUserLocPoint(pt);
         _renderGpsCard(pt, 6, simAlt, true);
         if (idx === 0) {
-          pisteMapInstance.easeTo({ center: pt, zoom: 14.4, pitch: pisteMode === '3d' ? 52 : 0, duration: 750 });
+          pisteMapInstance.easeTo({
+            center: pt,
+            zoom: 13.9,
+            pitch: pisteMode === '3d' ? 46 : 0,
+            padding: pisteMode === '3d' ? { top: 120, bottom: 24, left: 24, right: 24 } : { top: 24, bottom: 24, left: 24, right: 24 },
+            duration: 700
+          });
         }
         idx = (idx + 1) % frames.length;
       };
@@ -1400,7 +1407,13 @@
         _renderGpsCard(coords, pos.coords.accuracy, pos.coords.altitude, false);
         if (!userGpsCentered) {
           userGpsCentered = true;
-          pisteMapInstance.easeTo({ center: coords, zoom: 14.5, pitch: pisteMode === '3d' ? 50 : 0, duration: 750 });
+          pisteMapInstance.easeTo({
+            center: coords,
+            zoom: 14.0,
+            pitch: pisteMode === '3d' ? 46 : 0,
+            padding: pisteMode === '3d' ? { top: 120, bottom: 24, left: 24, right: 24 } : { top: 24, bottom: 24, left: 24, right: 24 },
+            duration: 700
+          });
         }
       }, () => {
         stopUserGps(true);
