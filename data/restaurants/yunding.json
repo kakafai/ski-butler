@@ -54,6 +54,30 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          115.428,
+          40.9465
+        ]
+      },
+      "properties": {
+        "name": "Burberry Café 雲頂限時咖啡館",
+        "category": "cafe",
+        "zone": "雲頂大酒店 · 網紅打卡",
+        "locationZh": "雲頂大酒店 1F 廣場（1 索山腳旁）",
+        "locationEn": "Genting Grand Hotel 1F Plaza (by Lift 1 Base)",
+        "hours": "09:00–18:00",
+        "hoursEn": "09:00–18:00",
+        "seats": 40,
+        "mustEatZh": "Burberry 格紋拉花熱拿鐵 · 熱朱古力 · 英式牛油鬆餅 (Scone) · 焦糖曲奇",
+        "mustEatEn": "Burberry Check Latte · Hot Chocolate · British Scones · Caramel Cookies",
+        "commentZh": "崇禮雲頂必打卡人氣奢華雪季快閃咖啡館！標誌性英倫格紋＋Burberry 時鐘藝術裝置，滑完 1 索落嚟飲杯格紋拉花咖啡影相一流。",
+        "commentEn": "Chongli's most famous luxury pop-up ski café right at Genting Grand Hotel—iconic check latte art and winter boutique."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           115.4283,
           40.9474
         ]

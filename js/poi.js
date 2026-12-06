@@ -22,7 +22,7 @@
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
       try {
         const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z35`);
+        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z36`);
         if (res.ok) {
           const fc = await res.json();
           restaurantGeoCache[r.id] = fc;

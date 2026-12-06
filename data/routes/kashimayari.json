@@ -35,8 +35,8 @@
       "level": "red",
       "levelZh": "初中級 · 1,550m → 830m · 全長 5km",
       "levelEn": "Easy–Int · 5km Lake Descent",
-      "nameZh": "湖景 5km 招牌長滑 · 一本ブナダウンヒル → レイクビュー → 中綱",
-      "nameEn": "5km Lake View Run · Ippon-Buna → Lakeview → Nakatsuna",
+      "nameZh": "湖景 5km 招牌長滑 · 一本ブナダウンヒル → 鹿島槍林道",
+      "nameEn": "5km Lake View Run · Ippon-Buna → Kashimayari Rindo",
       "liftZh": "第 1 クワッド → 第 5 ペア → 一氣直落第 6 山腳",
       "liftEn": "Lift #1 Quad → #5 Pair → down to #6 Base",
       "highlightZh": "鹿島槍最經典湖景長道！由高海拔一路望住仁科三湖（中綱湖・木崎湖）滑足 5 公里落山腳，視野極之治癒。",
@@ -45,8 +45,6 @@
       "returnEn": "Ride #6 Quad straight back up to Central Plaza.",
       "pisteMatch": [
         "一本ブナダウンヒルコース",
-        "レイクビュー",
-        "レイクダウン",
         "鹿島槍林道コース"
       ],
       "focusCoords": [

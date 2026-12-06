@@ -9,8 +9,8 @@
       "level": "green",
       "levelZh": "初至中級 · 全長約 4km",
       "levelEn": "Beginner–Int · ~4km",
-      "nameZh": "霧凇林海全景道 · 凌雲大道 → 林海雪原 → D5 昆侖大道",
-      "nameEn": "Rime Forest Scenic · Lingyun → Forest → D5 Kunlun",
+      "nameZh": "霧凇林海全景道 · 林海雪原 → D5 昆侖大道",
+      "nameEn": "Rime Forest Scenic · Forest → D5 Kunlun",
       "liftZh": "大 G 索／G 索直上 1,408m 山頂",
       "liftEn": "Big G Gondola to 1,408m Summit",
       "highlightZh": "北大湖最著名霧凇觀景巡航線！沿途穿越結滿冰晶嘅白樺樹林，坡度平緩舒服，新手同單板都可一口氣滑落山。",
@@ -18,7 +18,6 @@
       "returnZh": "直落大 G 索及主服務中心。",
       "returnEn": "Finishes at Big G Gondola & Base Lodge.",
       "pisteMatch": [
-        "凌雲大道",
         "林海雪原",
         "D5 昆仑大道"
       ],
@@ -35,8 +34,8 @@
       "level": "red",
       "levelZh": "中級 · 高速走刃首選",
       "levelEn": "Intermediate · Prime Carving",
-      "nameZh": "招牌高速刻滑線 · D13 閃電道 → 追光道",
-      "nameEn": "Lightning Carve · D13 Lightning → Chasing Light",
+      "nameZh": "招牌高速刻滑線 · D13 閃電道 → 老閃電道",
+      "nameEn": "Lightning Carve · D13 Lightning → Old Lightning",
       "liftZh": "大 G 索／E 索",
       "liftEn": "Big G / E Cable",
       "highlightZh": "北大湖人氣最高中級走刃道，雪面乾爽細膩、坡度節奏明快，係刷刻滑大彎嘅必滑線。",
@@ -45,8 +44,7 @@
       "returnEn": "Finishes at Main Base.",
       "pisteMatch": [
         "D13 閃電道",
-        "老閃電道",
-        "追光道"
+        "老閃電道"
       ],
       "focusCoords": [
         126.615,

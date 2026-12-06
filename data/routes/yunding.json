@@ -4,28 +4,52 @@
     {
       "id": "yunding-sunflower-cruise",
       "category": "scenic",
-      "badgeZh": "🏔 山頂全景長滑",
-      "badgeEn": "🏔 Summit Scenic Cruise",
+      "badgeZh": "🏔 山頂全景直落主基地",
+      "badgeEn": "🏔 Summit-to-Base Scenic",
       "level": "red",
-      "levelZh": "中級 · 金花閣山頂直落主基地",
+      "levelZh": "中級 · 金花閣山頂 → 雲頂大酒店",
       "levelEn": "Intermediate · Summit to Base",
-      "nameZh": "金花閣山頂全景線 · 1C 花錨 → 1B 玉竹 → 3A 錦帶花",
-      "nameEn": "Jinhua Summit Cruise · 1C Halina → 1B → 3A",
-      "liftZh": "1 索高速吊廂直上 2,100m 山頂",
+      "nameZh": "金花閣山頂全景線 · 1C 花錨 → 2A 剪秋羅",
+      "nameEn": "Jinhua Summit Cruise · 1C Halina → 2A Sun Chaser",
+      "liftZh": "1 索高速吊廂直上 2,100m 金花閣山頂",
       "liftEn": "Lift 1 Gondola to 2,100m Summit",
-      "highlightZh": "雲頂最經典長距離暖身線！雪道超闊兼壓雪平整，沿途遠眺崇禮群山與冬奧賽場。",
-      "highlightEn": "Genting's classic wide-open groomer descent from the 2,100m summit past Olympic venues.",
+      "highlightZh": "雲頂最經典頭尾無縫長距離暖身線！由 2,100m 金花閣出發沿 1C 花錨順接 2A 剪秋羅，一氣呵成直落雲頂大酒店同 Burberry Café。",
+      "highlightEn": "Genting's classic continuous summit-to-base groomer from 2,100m Jinhua Pavilion straight to Genting Grand Hotel.",
       "returnZh": "直達 1 索／雲頂大酒店山腳。",
       "returnEn": "Finishes right at Lift 1 & Genting Grand Hotel.",
       "pisteMatch": [
         "1C 花錨",
-        "1B 玉竹",
-        "3A 錦帶花",
-        "1E 蒲公英"
+        "2A 剪秋羅"
       ],
       "focusCoords": [
-        115.4175,
-        40.9495
+        115.4189,
+        40.9476
+      ]
+    },
+    {
+      "id": "yunding-olympic-park",
+      "category": "scenic",
+      "badgeZh": "🏅 冬奧北坡 3 段連滑",
+      "badgeEn": "🏅 Olympic North 3-Stage",
+      "level": "red",
+      "levelZh": "初中級 · 6 索山頂 → 5A → 3A 直落酒店",
+      "levelEn": "Easy–Int · Summit → 5A → 3A Base",
+      "nameZh": "冬奧北坡連貫長滑 · 6A 芍藥花 → 5A 雪絨花 → 3A 錦帶花",
+      "nameEn": "Olympic North Run · 6A Saxophone → 5A Edelweiss → 3A Weigela",
+      "liftZh": "1 索／6 索山頂出發，途經冬奧賽區直落 3 索山腳",
+      "liftEn": "Lift 1 / Lift 6 Summit down to Lift 3 Base",
+      "highlightZh": "三段頭尾無縫接駁嘅北坡長線！先滑開揚 6A 芍藥花，再轉入平緩舒適嘅 5A 雪絨花同 3A 錦帶花返大廳，新手進階都啱。",
+      "highlightEn": "Seamless 3-stage north-face descent linking 6A Saxophone into gentle 5A Edelweiss and 3A Weigela right to the base.",
+      "returnZh": "直落 3 索／雲頂大酒店。",
+      "returnEn": "Finishes at Lift 3 & Genting Grand Hotel.",
+      "pisteMatch": [
+        "6A 芍藥花",
+        "5A 雪絨花",
+        "3A 錦帶花"
+      ],
+      "focusCoords": [
+        115.419,
+        40.955
       ]
     },
     {
@@ -34,51 +58,22 @@
       "badgeZh": "⚡ 22 索進階刻滑",
       "badgeEn": "⚡ Lift 22 Carve Line",
       "level": "black",
-      "levelZh": "中高級 · 坡度流暢爽滑",
-      "levelEn": "Advanced · Fast Carving",
-      "nameZh": "22 索高速刻滑線 · 22A 迪桑特挑戰道 → 22B 野薔薇",
-      "nameEn": "Lift 22 Express · 22A Descente → 22B Field Rose",
+      "levelZh": "中高級 · 一氣到底高速爽滑",
+      "levelEn": "Advanced · Non-Stop Carving",
+      "nameZh": "22 索高速刻滑線 · 22A 藍刺頭/迪桑特挑戰道",
+      "nameEn": "Lift 22 Express · 22A Descente Challenge",
       "liftZh": "22 索高速吊椅",
       "liftEn": "Lift 22 High-Speed Chair",
-      "highlightZh": "人流比 1 索少、雪質硬朗抓刃感極佳，適合練習高速大彎刻滑。",
-      "highlightEn": "Quieter than Lift 1 with firm, grippy corduroy built for fast carving turns.",
-      "returnZh": "直落 22 索下站。",
+      "highlightZh": "人流比 1 索少、雪質硬朗抓刃感極佳，一條到底直落 22 索下站，適合練習高速大彎刻滑。",
+      "highlightEn": "Quieter than Lift 1 with firm, grippy corduroy from top to bottom of Lift 22.",
+      "returnZh": "直落 22 索下站與雪灘餐廳。",
       "returnEn": "Returns directly to Lift 22 base.",
       "pisteMatch": [
-        "22A 藍刺頭",
-        "22B 野薔薇",
-        "22G 布勒道"
+        "22A 藍刺頭"
       ],
       "focusCoords": [
         115.423,
         40.94
-      ]
-    },
-    {
-      "id": "yunding-olympic-park",
-      "category": "scenic",
-      "badgeZh": "🏅 冬奧地形區",
-      "badgeEn": "🏅 Olympic Terrain",
-      "level": "red",
-      "levelZh": "中級 · 6 索／8 索向陽區",
-      "levelEn": "Intermediate · Lift 6 & 8 Sunny Zone",
-      "nameZh": "冬奧賽道與向陽寬道 · 6C 紫丁香 → 8C 向日葵",
-      "nameEn": "Olympic Sunny Runs · 6C Lilac → 8C Sunflower",
-      "liftZh": "6 索／8 索吊椅",
-      "liftEn": "Lift 6 / Lift 8",
-      "highlightZh": "鄰近北京冬奧坡面障礙與追逐賽道，視野極開揚，適合中級玩家連續刷趟。",
-      "highlightEn": "Sunny upper-mountain laps right next to the Olympic Slopestyle & Cross courses.",
-      "returnZh": "經 5A 雪絨花返主區。",
-      "returnEn": "Connect back via 5A Edelweiss.",
-      "pisteMatch": [
-        "6C 紫丁香",
-        "8C 向日葵",
-        "5A 雪絨花",
-        "6F 野玫瑰"
-      ],
-      "focusCoords": [
-        115.414,
-        40.955
       ]
     }
   ]
