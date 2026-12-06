@@ -427,13 +427,49 @@
       const isNorthOffSeason = r.country !== 'NZ' && r.id !== 'zermatt' && (curMonth >= 6 && curMonth <= 10);
       const isOffSeason = isNzOffSeason || isNorthOffSeason;
 
+      const liftEntry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
+      const isNoLiveApi = !!(liftEntry && (liftEntry.noLiveApi || r.id === 'yunding' || r.id === 'songhua'));
+      const allLifts = (liftEntry && liftEntry.areas || []).flatMap(a => a.lifts || []);
+      const rawOpenLifts = allLifts.filter(l => l.status === 'open' || l.status === 'standby').length;
+      const hasHoursToday = allLifts.some(l => /\d{1,2}:\d{2}\s*[–\-~]\s*\d{1,2}:\d{2}/.test(l.hours || ''));
+      const isAllLiftsClosed = !isNoLiveApi && allLifts.length > 0 && rawOpenLifts === 0 && !hasHoursToday;
+      const isLimitedOpen = !isNoLiveApi && allLifts.length >= 4 && rawOpenLifts > 0 && (rawOpenLifts / allLifts.length) <= 0.2;
+
+      const offSnow = liftEntry && liftEntry.snowSummitCm;
+      const hasOffSnow = typeof offSnow === 'number' && offSnow > 0;
+      const summitSnowCm = hasOffSnow ? offSnow : (sCur.snow_depth != null ? Math.round(sCur.snow_depth * 100) : null);
+      const baseSnowCm = bCur.snow_depth != null ? Math.round(bCur.snow_depth * 100) : null;
+      const hasNoSnow = (summitSnowCm != null && summitSnowCm < 10) && (baseSnowCm == null || baseSnowCm < 5) && todaySnow < 5;
+      const hasThinSnow = !hasNoSnow && ((summitSnowCm != null && summitSnowCm < 35) || (baseSnowCm != null && baseSnowCm === 0 && sCur.temperature_2m >= 3));
+
       let level = 'go', hZh = '狀態一流，直接出發衝雪道！', hEn = 'Green Light — Prime Riding';
       if (isOffSeason) {
-        level = 'caution';
+        level = 'hold';
         hZh = isNzOffSeason ? '非雪季休館中（紐西蘭雪季：6–10 月）' : '非雪季休館中（北半球雪季：11–5 月）';
         hEn = isNzOffSeason ? 'Off-Season · Closed (NZ Season: Jun–Oct)' : 'Off-Season · Closed (Winter: Nov–May)';
+      } else if (isAllLiftsClosed || hasNoSnow) {
+        level = 'hold';
+        if (isAllLiftsClosed && hasNoSnow) {
+          hZh = '雪場未開放且積雪不足，暫不建議出發';
+          hEn = 'Closed & Insufficient Snow — Do Not Go';
+        } else if (isAllLiftsClosed) {
+          hZh = '今日纜車全線停運／未開季，暫不建議出發';
+          hEn = 'All Lifts Closed / Pre-Season — Hold';
+        } else {
+          hZh = `積雪嚴重不足（山頂 ${summitSnowCm ?? 0} cm），暫不建議出發`;
+          hEn = `Insufficient Snowpack (${summitSnowCm ?? 0} cm) — Hold`;
+        }
       } else if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
         level = 'hold'; hZh = '山頂強風／嚴寒，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
+      } else if (isLimitedOpen || hasThinSnow) {
+        level = 'caution';
+        if (isLimitedOpen) {
+          hZh = `局部開放（僅 ${rawOpenLifts}/${allLifts.length} 條纜車），出發前先核對雪道`;
+          hEn = `Partial Opening (${rawOpenLifts}/${allLifts.length} Lifts) — Check Runs`;
+        } else {
+          hZh = `積雪偏薄（山頂 ${summitSnowCm ?? '--'} cm），留意融雪與碎石`;
+          hEn = `Thin Snowpack (${summitSnowCm ?? '--'} cm Summit) — Use Caution`;
+        }
       } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
         hZh = todaySnow >= 10 ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
@@ -444,6 +480,9 @@
       document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
+      const liftBulletZh = !isNoLiveApi && allLifts.length ? `實時纜車：<strong>${rawOpenLifts} / ${allLifts.length} 條運行</strong> · 山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
+      const liftBulletEn = !isNoLiveApi && allLifts.length ? `Live lifts: <strong>${rawOpenLifts} / ${allLifts.length} open</strong> · Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
+
       const bullets = isOffSeason ? (isEn ? [
         `Winter ski lifts & runs are currently closed for the ${isNzOffSeason ? 'Southern' : 'Northern'} Hemisphere summer.`,
         `Current alpine weather: Summit <strong>${fmtTemp(sCur.temperature_2m)}</strong> · Base <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
@@ -452,6 +491,14 @@
         `現正處於${isNzOffSeason ? '南半球' : '北半球'}夏季非雪季，冬季滑雪道及吊椅暫停營業`,
         `實時山地氣溫：山頂 <strong>${fmtTemp(sCur.temperature_2m)}</strong>（體感 ${fmtTemp(sCur.apparent_temperature)}）· 山下 <strong>${fmtTemp(bCur.temperature_2m)}</strong>`,
         `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>（如需查詢夏季觀光／單車請睇官網）`
+      ]) : (isAllLiftsClosed || hasNoSnow || isLimitedOpen || hasThinSnow) ? (isEn ? [
+        liftBulletEn || `Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>`,
+        `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} · Base ${fmtTemp(bCur.temperature_2m)}`,
+        `Summit gusts <strong>${fmtWind(maxGust)}</strong> · Visibility <strong>${fmtVis(visM)}</strong>`
+      ] : [
+        liftBulletZh || `山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳積雪 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>`,
+        `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（山下 ${fmtTemp(bCur.temperature_2m)}）`,
+        `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>`
       ]) : (isEn ? [
         `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
         `Summit gusts up to <strong>${fmtWind(maxGust)}</strong> — ${maxGust >= 45 ? 'possible upper lift wind holds' : 'low lift-hold risk'}`,
@@ -466,14 +513,19 @@
       const mTag = state.data.modelTag || 'Best Match';
       document.getElementById('verdictFooter').textContent = `${t.basis} (${mTag}) · ${t.updatedAt} ${timeStr}${offline ? ' (Offline)' : ''}`;
 
-      const hasAlert = maxGust >= 45 || todaySnow >= 12 || sCur.apparent_temperature <= -20 || offline;
+      const hasCondAlert = !isOffSeason && (isAllLiftsClosed || hasNoSnow || isLimitedOpen || hasThinSnow);
+      const hasAlert = maxGust >= 45 || todaySnow >= 12 || sCur.apparent_temperature <= -20 || offline || hasCondAlert;
       document.getElementById('alertCard').className = `alert-card ${hasAlert ? '' : 'ok'}`;
       if (offline) {
         document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline Preview Mode' : '⚠ 離線預覽模式';
         document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Update when online.' : '目前無法連線至 Open-Meteo，以下為示範資料；連線後按「更新」即可取得即時雪況。';
       } else if (hasAlert) {
-        document.getElementById('alertTitle').textContent = isEn ? '⚠ Mountain Weather Advisory' : '⚠ 山地氣象提醒';
+        document.getElementById('alertTitle').textContent = isEn ? '⚠ Resort & Weather Advisory' : '⚠ 雪況與氣象提醒';
         const rs = [];
+        if (isAllLiftsClosed) rs.push(isEn ? `All ${allLifts.length} lifts currently closed / pre-season` : `全場 ${allLifts.length} 條纜車暫停／未開季`);
+        else if (isLimitedOpen) rs.push(isEn ? `Only ${rawOpenLifts}/${allLifts.length} lifts open` : `僅局部開放 ${rawOpenLifts}/${allLifts.length} 條纜車`);
+        if (hasNoSnow) rs.push(isEn ? `No skiable snowpack (${summitSnowCm ?? 0} cm summit)` : `積雪嚴重不足（山頂 ${summitSnowCm ?? 0} cm）`);
+        else if (hasThinSnow) rs.push(isEn ? `Thin snow (${summitSnowCm ?? '--'} cm summit, ${baseSnowCm ?? 0} cm base)` : `初季／回暖雪薄（山頂 ${summitSnowCm ?? '--'} cm · 山腳 ${baseSnowCm ?? 0} cm）`);
         if (todaySnow >= 12) rs.push(isEn ? `Heavy snow (${fmtSnow(todaySnow)})` : `今日強降雪 (${fmtSnow(todaySnow)})，雪道積雪深兼能見度較低，滑行小心控制速度`);
         if (maxGust >= 45) rs.push(isEn ? `Strong gusts (${fmtWind(maxGust)})` : `山頂陣風達 ${fmtWind(maxGust)}，留意纜車運作公告`);
         if (sCur.apparent_temperature <= -20) rs.push(isEn ? `Severe wind chill (${fmtTemp(sCur.apparent_temperature)})` : `山頂體感低至 ${fmtTemp(sCur.apparent_temperature)}，注意防凍傷`);
@@ -549,11 +601,9 @@
 
       document.getElementById('resortElevBadge').textContent = `${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}`;
       const surf = todaySnow >= 10 ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
-      const offSnow = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id] && liftDataCache.resorts[r.id].snowSummitCm;
-      const hasOffSnow = typeof offSnow === 'number' && offSnow > 0;
-      const sDepth = hasOffSnow ? `${offSnow} cm` : (sCur.snow_depth != null ? `${Math.round(sCur.snow_depth * 100)} cm` : '--');
+      const sDepth = summitSnowCm != null ? `${summitSnowCm} cm` : '--';
       const sDepthLabel = hasOffSnow ? (isEn ? 'Official Summit Depth' : '實測山頂積雪') : (isEn ? 'Est. Summit Depth' : '推算山頂積雪');
-      const bDepth = bCur.snow_depth != null ? `${Math.round(bCur.snow_depth * 100)} cm` : '--';
+      const bDepth = baseSnowCm != null ? `${baseSnowCm} cm` : '--';
       document.getElementById('resortSpecsGrid').innerHTML = `
         <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
         <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>
@@ -626,42 +676,78 @@
     (function initResortModalSwipe() {
       const modal = document.getElementById('resortModal');
       if (!modal) return;
-      let startX = 0, startY = 0, startTime = 0, tracking = false;
+      let startX = 0, startY = 0, startTime = 0, tracking = false, lockedHoriz = false;
+      const getGrid = () => document.getElementById('resortModalGrid');
+      const resetDrag = smooth => {
+        const g = getGrid();
+        if (!g) return;
+        g.style.transition = smooth ? 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease' : '';
+        g.style.transform = '';
+        g.style.opacity = '';
+        if (smooth) setTimeout(() => { if (!tracking && g) g.style.transition = ''; }, 210);
+      };
       modal.addEventListener('touchstart', e => {
         if (!modal.classList.contains('open') || e.touches.length !== 1) { tracking = false; return; }
         if (e.target.closest('#filterRow, input, textarea')) { tracking = false; return; }
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
         startTime = Date.now();
-        tracking = true;
+        tracking = true; lockedHoriz = false;
       }, { passive: true });
       modal.addEventListener('touchmove', e => {
-        if (tracking && e.touches.length > 1) tracking = false;
+        if (!tracking) return;
+        if (e.touches.length > 1) { tracking = false; resetDrag(true); return; }
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (!lockedHoriz) {
+          if (Math.abs(dy) > 16 && Math.abs(dy) >= Math.abs(dx)) { tracking = false; return; }
+          if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.4) lockedHoriz = true;
+        }
+        if (lockedHoriz) {
+          const g = getGrid();
+          if (g) {
+            const shift = Math.max(-22, Math.min(22, dx * 0.16));
+            g.style.transition = 'none';
+            g.style.transform = `translateX(${shift.toFixed(1)}px)`;
+            g.style.opacity = String((1 - Math.min(0.22, Math.abs(dx) * 0.0022)).toFixed(2));
+          }
+        }
       }, { passive: true });
-      modal.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+      modal.addEventListener('touchcancel', () => { tracking = false; lockedHoriz = false; resetDrag(true); }, { passive: true });
       modal.addEventListener('touchend', e => {
         if (!tracking) return;
         tracking = false;
+        const wasHoriz = lockedHoriz;
+        lockedHoriz = false;
         const t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
+        if (!t) { resetDrag(true); return; }
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
         const dt = Date.now() - startTime;
-        if (dt < 700 && Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-          const curIdx = FILTERS.findIndex(f => f.id === state.filter);
-          if (curIdx === -1) return;
-          const dir = dx < 0 ? 1 : -1;
-          const nextIdx = curIdx + dir;
-          if (nextIdx >= 0 && nextIdx < FILTERS.length) {
-            setFilter(FILTERS[nextIdx].id, dir);
-          }
+        const curIdx = FILTERS.findIndex(f => f.id === state.filter);
+        const dir = dx < 0 ? 1 : -1;
+        const nextIdx = curIdx + dir;
+        if (dt < 700 && Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35 && curIdx !== -1 && nextIdx >= 0 && nextIdx < FILTERS.length) {
+          resetDrag(false);
+          setFilter(FILTERS[nextIdx].id, dir);
+        } else if (wasHoriz) {
+          resetDrag(true);
         }
       }, { passive: true });
     })();
 
     (function initTabSwipe() {
       const MAIN_TABS = ['overview', 'weather', 'resort', 'lifts', 'map'];
-      let startX = 0, startY = 0, startTime = 0, tracking = false;
+      let startX = 0, startY = 0, startTime = 0, tracking = false, lockedHoriz = false, activePanel = null;
+      const resetDrag = smooth => {
+        if (!activePanel) return;
+        const p = activePanel;
+        p.style.transition = smooth ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease' : '';
+        p.style.transform = '';
+        p.style.opacity = '';
+        if (smooth) setTimeout(() => { p.style.transition = ''; }, 230);
+        activePanel = null;
+      };
       window.addEventListener('touchstart', e => {
         const modal = document.getElementById('resortModal');
         if (modal && modal.classList.contains('open')) { tracking = false; return; }
@@ -674,33 +760,54 @@
         startX = t.clientX;
         startY = t.clientY;
         startTime = Date.now();
-        tracking = true;
+        tracking = true; lockedHoriz = false;
+        activePanel = document.querySelector('.panel.active');
       }, { passive: true });
       window.addEventListener('touchmove', e => {
-        if (tracking && e.touches.length > 1) tracking = false;
+        if (!tracking) return;
+        if (e.touches.length > 1) { tracking = false; resetDrag(true); return; }
+        const dx = e.touches[0].clientX - startX;
+        const dy = e.touches[0].clientY - startY;
+        if (!lockedHoriz) {
+          if (Math.abs(dy) > 16 && Math.abs(dy) >= Math.abs(dx)) { tracking = false; activePanel = null; return; }
+          if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.5) lockedHoriz = true;
+        }
+        if (lockedHoriz && activePanel) {
+          const shift = Math.max(-22, Math.min(22, dx * 0.14));
+          activePanel.style.transition = 'none';
+          activePanel.style.transform = `translateX(${shift.toFixed(1)}px)`;
+          activePanel.style.opacity = String((1 - Math.min(0.22, Math.abs(dx) * 0.002)).toFixed(2));
+        }
       }, { passive: true });
-      window.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+      window.addEventListener('touchcancel', () => { tracking = false; lockedHoriz = false; resetDrag(true); }, { passive: true });
       window.addEventListener('touchend', e => {
         if (!tracking) return;
         tracking = false;
+        const wasHoriz = lockedHoriz;
+        lockedHoriz = false;
         const modal = document.getElementById('resortModal');
-        if (modal && modal.classList.contains('open')) return;
+        if (modal && modal.classList.contains('open')) { resetDrag(true); return; }
         const t = e.changedTouches && e.changedTouches[0];
-        if (!t) return;
+        if (!t) { resetDrag(true); return; }
         const dx = t.clientX - startX;
         const dy = t.clientY - startY;
         const dt = Date.now() - startTime;
-        if (dt < 600 && Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
-          const activeBtn = document.querySelector('.tab-btn.active');
-          const curTab = activeBtn ? activeBtn.dataset.tab : 'overview';
-          const curIdx = MAIN_TABS.indexOf(curTab);
-          if (curIdx === -1) return;
-          const dir = dx < 0 ? 1 : -1;
-          const nextIdx = curIdx + dir;
-          if (nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
-            switchTab(MAIN_TABS[nextIdx], dir);
-            if (window.scrollY > 100) window.scrollTo({ top: 0, behavior: 'smooth' });
+        const activeBtn = document.querySelector('.tab-btn.active');
+        const curTab = activeBtn ? activeBtn.dataset.tab : 'overview';
+        const curIdx = MAIN_TABS.indexOf(curTab);
+        const dir = dx < 0 ? 1 : -1;
+        const nextIdx = curIdx + dir;
+        if (dt < 650 && Math.abs(dx) >= 62 && Math.abs(dx) > Math.abs(dy) * 1.6 && curIdx !== -1 && nextIdx >= 0 && nextIdx < MAIN_TABS.length) {
+          resetDrag(false);
+          const nextTab = MAIN_TABS[nextIdx];
+          switchTab(nextTab, dir);
+          if ((nextTab === 'resort' || nextTab === 'map') && window.scrollY > 180) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
+        } else if (wasHoriz) {
+          resetDrag(true);
+        } else {
+          activePanel = null;
         }
       }, { passive: true });
     })();

@@ -1048,11 +1048,13 @@
         const lv = isEn ? rt.levelEn : rt.levelZh;
         const lift = isEn ? rt.liftEn : rt.liftZh;
         const hi = isEn ? rt.highlightEn : rt.highlightZh;
-        const ret = isEn ? rt.returnEn : rt.returnZh;
+        const rawRet = isEn ? rt.returnEn : rt.returnZh;
+        const ret = rawRet ? rawRet.replace(/^↩\s*(?:建議路線|Suggested line)\s*[:：]\s*/i, '') : '';
+        const retLbl = rt.category === 'gate' ? (isEn ? 'Exit Line: ' : '出谷路線：') : (isEn ? 'Next Lift: ' : '落山接駁：');
         let kmTotal = 0;
         hiFeats.forEach(f => { kmTotal += calcLineKm(f.geometry && f.geometry.coordinates); });
         const kmPill = kmTotal >= 0.15 ? `<span style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:rgba(94,234,212,0.16);color:#5eead4;">${kmTotal.toFixed(1)} km</span>` : '';
-        openMapPopup(rt.focusCoords || [r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>${nm}</span>${kmPill}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${lv ? `<div class="ml-pop-sub" style="margin-top:4px;">${lv}</div>` : ''}${lift ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;"><strong style="color:#5eead4;">${isEn ? 'Lift: ' : '搭車：'}</strong>${lift}</div>` : ''}${hi ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;line-height:1.45;">${hi}</div>` : ''}${ret ? `<div class="ml-pop-sub" style="margin-top:4px;color:#93c5fd;"><strong style="color:#38bdf8;">${isEn ? 'Loop: ' : '回程：'}</strong>${ret}</div>` : ''}`);
+        openMapPopup(rt.focusCoords || [r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>${nm}</span>${kmPill}</div><button class="mic-close" onclick="clearRouteHighlight()">✕</button></div>${lv ? `<div class="ml-pop-sub" style="margin-top:4px;">${lv}</div>` : ''}${lift ? `<div class="ml-pop-sub" style="margin-top:5px;color:#cbd5e1;"><strong style="color:#5eead4;">${isEn ? 'Lift: ' : '搭車：'}</strong>${lift}</div>` : ''}${hi ? `<div class="ml-pop-sub" style="margin-top:4px;color:#e2e8f0;line-height:1.45;">${hi}</div>` : ''}${ret ? `<div class="ml-pop-sub" style="margin-top:4px;color:#93c5fd;"><strong style="color:#38bdf8;">${retLbl}</strong>${ret}</div>` : ''}`);
       }
     }
 
@@ -1139,7 +1141,10 @@
         const btnLabel = isActive
           ? (isEn ? '✕ Clear Highlight' : '✕ 清除標示')
           : (isGate ? (isEn ? '📍 Locate Gate on Map' : '📍 喺地圖定位入口') : (isEn ? '📍 Show on 3D Map' : '📍 喺 3D 地圖標示'));
-        return `<div class="route-card ${isGate ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isGate ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isGate ? (isEn ? 'Overview:' : '簡介：') : (isEn ? 'Highlight:' : '亮點：')}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div>${(isEn ? rt.returnEn : rt.returnZh) ? `<div class="route-step"><strong>${isEn ? 'Loop:' : '回程：'}</strong>${isEn ? rt.returnEn : rt.returnZh}</div>` : ''}<div class="route-actions"><button class="route-btn ${isActive ? 'active' : ''}" onclick="focusRouteOnMap(${idx})">${btnLabel}</button></div></div>`;
+        const rawRet = isEn ? rt.returnEn : rt.returnZh;
+        const ret = rawRet ? rawRet.replace(/^↩\s*(?:建議路線|Suggested line)\s*[:：]\s*/i, '') : '';
+        const retLbl = isGate ? (isEn ? 'Exit Line:' : '出谷路線：') : (isEn ? 'Next Lift:' : '落山接駁：');
+        return `<div class="route-card ${isGate ? 'offpiste' : ''}"><div class="route-head"><div class="route-name">${isEn ? rt.nameEn : rt.nameZh}</div><span class="route-badge ${isGate ? 'offpiste' : ''}">${isEn ? rt.badgeEn : rt.badgeZh}</span></div><div class="route-meta">${isEn ? rt.levelEn : rt.levelZh}</div><div class="route-step"><strong>${isEn ? 'Lift:' : '搭車：'}</strong>${isEn ? rt.liftEn : rt.liftZh}</div><div class="route-step"><strong>${isGate ? (isEn ? 'Overview:' : '簡介：') : (isEn ? 'Highlight:' : '亮點：')}</strong>${isEn ? rt.highlightEn : rt.highlightZh}</div>${ret ? `<div class="route-step"><strong>${retLbl}</strong>${ret}</div>` : ''}<div class="route-actions"><button class="route-btn ${isActive ? 'active' : ''}" onclick="focusRouteOnMap(${idx})">${btnLabel}</button></div></div>`;
       }).join('');
       if (pisteMapInstance && pisteMapReady && pisteMapInstance.getSource('ski-gates')) {
         pisteMapInstance.getSource('ski-gates').setData((isJp && data.gates) ? data.gates : { type: 'FeatureCollection', features: [] });

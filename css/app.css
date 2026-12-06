@@ -17,10 +17,11 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html { background: var(--bg); }
     body {
       margin: 0; font-family: var(--font); background: var(--bg); color: var(--text);
       min-height: 100vh; display: flex; justify-content: center;
-      padding: env(safe-area-inset-top, 12px) 12px calc(env(safe-area-inset-bottom, 20px) + 24px);
+      padding: calc(env(safe-area-inset-top, 8px) + 10px) 12px calc(env(safe-area-inset-bottom, 20px) + 24px);
       -webkit-overflow-scrolling: touch;
     }
 
@@ -117,10 +118,10 @@
     .rs-search:focus { border-color: rgba(94, 234, 212, 0.55); }
     .resort-sheet .filter-row { flex: 0 0 auto; margin-bottom: 10px; padding-bottom: 2px; }
     .rs-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-right: 2px; margin-top: 2px; }
-    @keyframes rsSlideFromRight { from { opacity: 0.55; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
-    @keyframes rsSlideFromLeft { from { opacity: 0.55; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
-    .rs-body.swipe-next { animation: rsSlideFromRight 0.16s ease-out; }
-    .rs-body.swipe-prev { animation: rsSlideFromLeft 0.16s ease-out; }
+    @keyframes rsSlideFromRight { from { opacity: 0.72; transform: translateX(7px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes rsSlideFromLeft { from { opacity: 0.72; transform: translateX(-7px); } to { opacity: 1; transform: translateX(0); } }
+    .rs-body.swipe-next { animation: rsSlideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rs-body.swipe-prev { animation: rsSlideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .rs-group { margin-bottom: 12px; }
     .rs-group:last-child { margin-bottom: 2px; }
     .rs-group-hdr {
@@ -163,8 +164,8 @@
 
     .panel { display: none; animation: fadeIn 0.2s ease; }
     .panel.active { display: block; }
-    .panel.active.swipe-next { animation: rsSlideFromRight 0.18s ease-out; }
-    .panel.active.swipe-prev { animation: rsSlideFromLeft 0.18s ease-out; }
+    .panel.active.swipe-next { animation: rsSlideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .panel.active.swipe-prev { animation: rsSlideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     .verdict-card { border-radius: 20px; padding: 18px 16px; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.12); }
