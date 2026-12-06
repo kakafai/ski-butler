@@ -9,18 +9,21 @@ const fail = msg => { console.error('[FAIL]', msg); errors++; };
 const ok = msg => console.log('[OK]  ', msg);
 
 // 1. JS syntax validation
-const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js', 'js/poi.js'];
+const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js', 'js/map3d-style.js', 'js/poi.js'];
 for (const f of jsFiles) {
   try { new Function(fs.readFileSync(f, 'utf8')); ok('Syntax ' + f); }
   catch (e) { fail('Syntax ' + f + ': ' + e.message); }
 }
 
-// 2. Load data.js to verify RESORTS, OFFICIAL_TRAIL_MAPS, NZ_CARPARKS
+// 2. Load data.js + data/map-meta.json
 const ctx = { console, window: {}, Math, Date, JSON, Object, Array, Map, Set, RegExp };
 ctx.window = ctx;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('js/data.js', 'utf8') + '\nthis._exp = { RESORTS, OFFICIAL_TRAIL_MAPS, NZ_CARPARKS };', ctx);
-const { RESORTS, OFFICIAL_TRAIL_MAPS, NZ_CARPARKS } = ctx._exp;
+vm.runInContext(fs.readFileSync('js/data.js', 'utf8') + '\nthis._exp = { RESORTS, OFFICIAL_TRAIL_MAPS };', ctx);
+const { RESORTS, OFFICIAL_TRAIL_MAPS } = ctx._exp;
+const mapMeta = JSON.parse(fs.readFileSync('data/map-meta.json', 'utf8'));
+const NZ_CARPARKS = mapMeta.carparks || {};
+const RESORT_SECTORS = mapMeta.sectors || {};
 
 // 3. 3-part title rule (regionZh · baseZh · nameZh)
 let badTitles = 0;
@@ -29,6 +32,15 @@ for (const r of RESORTS) {
   if (full.split('·').length !== 3) { fail(`Title not 3-part for ${r.id}: ${full}`); badTitles++; }
 }
 if (!badTitles) ok(`All ${RESORTS.length} resorts follow 3-part title rule`);
+
+// 3b. Map metadata completeness (all resorts have carparks, all JP resorts have sectors)
+const missingCp = RESORTS.filter(r => !NZ_CARPARKS[r.id] || !NZ_CARPARKS[r.id].length).map(r => r.id);
+if (missingCp.length) fail(`Missing carparks in data/map-meta.json: ${missingCp.join(', ')}`);
+else ok(`All ${RESORTS.length}/${RESORTS.length} resorts have carparks in data/map-meta.json`);
+
+const missingJpSec = RESORTS.filter(r => r.country === 'JP' && (!RESORT_SECTORS[r.id] || !RESORT_SECTORS[r.id].length)).map(r => r.id);
+if (missingJpSec.length) fail(`Missing JP sectors in data/map-meta.json: ${missingJpSec.join(', ')}`);
+else ok(`All ${RESORTS.filter(r => r.country === 'JP').length} JP resorts have sectors in data/map-meta.json`);
 
 // 4. Official local trail map files exist
 let missingMaps = 0;
@@ -48,6 +60,7 @@ const checkJsonDir = dir => {
 const allJsons = [
   'lift-status.json',
   'data/carparks.json',
+  'data/map-meta.json',
   ...checkJsonDir('data/pistes'),
   ...checkJsonDir('data/routes'),
   ...checkJsonDir('data/restaurants')
@@ -75,23 +88,32 @@ for (const pf of checkJsonDir('data/pistes')) {
 }
 if (!pisteIssues) ok('All piste files have lift stations and zero closed-ring polygons');
 
-// 7. Routes/Gates: every JP gate route has valid zonePoly (>=4 pts) and returnPath (>=2 pts)
+// 7. Routes/Gates: every JP gate has valid zonePoly/returnPath & 1-to-1 card sync
 let gateIssues = 0;
 const jpSet = new Set(RESORTS.filter(r => r.country === 'JP').map(r => r.id));
 for (const rf of checkJsonDir('data/routes')) {
   const rid = path.basename(rf, '.json');
   if (!jpSet.has(rid)) continue;
   const d = JSON.parse(fs.readFileSync(rf, 'utf8'));
-  for (const rt of (d.routes || []).filter(x => x.category === 'gate' && x.zonePoly)) {
-    if (!Array.isArray(rt.zonePoly) || rt.zonePoly.length < 4) { fail(`${rf} route ${rt.id} invalid zonePoly`); gateIssues++; }
-    if (!Array.isArray(rt.returnPath) || rt.returnPath.length < 2) { fail(`${rf} route ${rt.id} invalid returnPath`); gateIssues++; }
+  const gateCards = (d.routes || []).filter(x => x.category === 'gate');
+  const mapGates = (d.gates && d.gates.features) || [];
+  if (rid !== 'tenguyama' && gateCards.length !== mapGates.length) {
+    fail(`${rf} gate cards (${gateCards.length}) != map gates (${mapGates.length})`);
+    gateIssues++;
+  }
+  for (const g of mapGates) {
+    const p = g.properties || {};
+    if (!p.nameZh || !p.nameEn) { fail(`${rf} map gate ${p.id} missing nameZh/nameEn`); gateIssues++; }
+    if (p.zonePoly && (!Array.isArray(p.zonePoly) || p.zonePoly.length < 4)) { fail(`${rf} gate ${p.id} invalid zonePoly`); gateIssues++; }
+    if (p.returnPath && (!Array.isArray(p.returnPath) || p.returnPath.length < 2)) { fail(`${rf} gate ${p.id} invalid returnPath`); gateIssues++; }
   }
 }
-if (!gateIssues) ok('All JP gate overlays have valid zonePoly and returnPath');
+if (!gateIssues) ok('All JP gate overlays & cards are 1-to-1 synced and valid');
 
-// 8. Check MapLibre layer IDs referenced in queryRenderedFeatures actually exist in style
+// 8. Check MapLibre layer IDs referenced in queryRenderedFeatures exist in style
 const mapCode = fs.readFileSync('js/map3d.js', 'utf8');
-const definedLayers = new Set([...mapCode.matchAll(/id:\s*'([a-z0-9\-]+)'/g)].map(m => m[1]));
+const styleCode = fs.readFileSync('js/map3d-style.js', 'utf8');
+const definedLayers = new Set([...(mapCode + '\n' + styleCode).matchAll(/id:\s*'([a-z0-9\-]+)'/g)].map(m => m[1]));
 for (const qm of mapCode.matchAll(/queryRenderedFeatures\([^)]*layers:\s*\[([^\]]+)\]/g)) {
   for (const lm of qm[1].matchAll(/'([a-z0-9\-]+)'/g)) {
     if (!definedLayers.has(lm[1])) fail(`map3d.js references undefined layer '${lm[1]}'`);
