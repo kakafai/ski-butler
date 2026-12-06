@@ -621,36 +621,42 @@
         const f = raw[i];
         if (!f || !f.geometry || (f.properties && f.properties.hide_3d === true)) continue;
         const g = f.geometry;
-        const ring = g.type === 'Polygon' ? (g.coordinates && g.coordinates[0]) : g.type === 'MultiPolygon' ? (g.coordinates && g.coordinates[0] && g.coordinates[0][0]) : null;
-        if (!ring || ring.length < 3) continue;
-        let sx = 0, sy = 0;
-        const n = ring.length - 1 || 1;
-        for (let k = 0; k < n; k++) { sx += ring[k][0]; sy += ring[k][1]; }
-        const cx = sx / n, cy = sy / n;
-        if (cx < minLon || cx > maxLon || cy < minLat || cy > maxLat) continue;
-        if (!bRings.some(rg => ptInRing(cx, cy, rg))) continue;
-        if (tightAnchors.length) {
-          let bestD2 = Infinity;
-          for (let a = 0; a < tightAnchors.length; a++) {
-            const dx = (cx - tightAnchors[a][0]) * cosL, dy = cy - tightAnchors[a][1];
-            const d2 = dx * dx + dy * dy;
-            if (d2 < bestD2) bestD2 = d2;
+        const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        const rHeight = (f.properties && f.properties.render_height) || 8;
+        const rMinHeight = (f.properties && f.properties.render_min_height) || 0;
+        for (let pIdx = 0; pIdx < polys.length; pIdx++) {
+          const polyCoords = polys[pIdx];
+          const ring = polyCoords && polyCoords[0];
+          if (!ring || ring.length < 3) continue;
+          let sx = 0, sy = 0;
+          const n = ring.length - 1 || 1;
+          for (let k = 0; k < n; k++) { sx += ring[k][0]; sy += ring[k][1]; }
+          const cx = sx / n, cy = sy / n;
+          if (cx < minLon || cx > maxLon || cy < minLat || cy > maxLat) continue;
+          if (!bRings.some(rg => ptInRing(cx, cy, rg))) continue;
+          if (tightAnchors.length) {
+            let bestD2 = Infinity;
+            for (let a = 0; a < tightAnchors.length; a++) {
+              const dx = (cx - tightAnchors[a][0]) * cosL, dy = cy - tightAnchors[a][1];
+              const d2 = dx * dx + dy * dy;
+              if (d2 < bestD2) bestD2 = d2;
+            }
+            if (bestD2 > lodgeD2) continue;
+            const area = ringAreaM2(ring);
+            if (bestD2 > directD2 && area < 450) continue; // drop small detached residential houses
           }
-          if (bestD2 > lodgeD2) continue;
-          const area = ringAreaM2(ring);
-          if (bestD2 > directD2 && area < 450) continue; // drop small detached residential houses
+          const key = cx.toFixed(5) + ',' + cy.toFixed(5);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          kept.push({
+            type: 'Feature',
+            geometry: { type: 'Polygon', coordinates: polyCoords },
+            properties: {
+              render_height: rHeight,
+              render_min_height: rMinHeight
+            }
+          });
         }
-        const key = cx.toFixed(5) + ',' + cy.toFixed(5);
-        if (seen.has(key)) continue;
-        seen.add(key);
-        kept.push({
-          type: 'Feature',
-          geometry: g,
-          properties: {
-            render_height: (f.properties && f.properties.render_height) || 8,
-            render_min_height: (f.properties && f.properties.render_min_height) || 0
-          }
-        });
       }
       src.setData({ type: 'FeatureCollection', features: kept });
     }
@@ -762,11 +768,34 @@
           let realRings = (r && polyMap && polyMap[r.id]) || [];
           if (r && (r.id === 'goryu' || r.id === 'hakuba47')) realRings = [...((polyMap && polyMap.goryu) || []), ...((polyMap && polyMap.hakuba47) || [])];
           else if (r && (r.id === 'cortina' || r.id === 'norikura')) realRings = [...((polyMap && polyMap.cortina) || []), ...((polyMap && polyMap.norikura) || [])];
+          const cosL = Math.cos(((r && r.lat) || -44.8) * Math.PI / 180);
           let pads;
           if (realRings.length) {
             pads = realRings.map(ring => ({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: {} }));
+            const centroids = realRings.map(rg => {
+              const n = Math.max(1, rg.length - 1);
+              let sx = 0, sy = 0;
+              for (let k = 0; k < n; k++) { sx += rg[k][0]; sy += rg[k][1]; }
+              return [sx / n, sy / n];
+            });
+            const snapped = list.map(cp => {
+              let coords = cp.coords;
+              if (cp.kind !== 'info') {
+                let bestC = null, bestD = 180;
+                for (let cIdx = 0; cIdx < centroids.length; cIdx++) {
+                  const d = Math.hypot((centroids[cIdx][0] - coords[0]) * 111320 * cosL, (centroids[cIdx][1] - coords[1]) * 111320);
+                  if (d < bestD) { bestD = d; bestC = centroids[cIdx]; }
+                }
+                if (bestC) coords = bestC;
+              }
+              return {
+                type: 'Feature',
+                geometry: { type: 'Point', coordinates: coords },
+                properties: { kind: cp.kind || 'parking', nameZh: cp.nameZh, nameEn: cp.nameEn, noteZh: cp.noteZh, noteEn: cp.noteEn }
+              };
+            });
+            pisteMapInstance.getSource('ski-carparks').setData({ type: 'FeatureCollection', features: snapped });
           } else {
-            const cosL = Math.cos(((r && r.lat) || -44.8) * Math.PI / 180);
             const hw = 0.00052 / cosL, hh = 0.00024;
             pads = list.filter(cp => cp.kind !== 'info').map(cp => {
               const [cx, cy] = cp.coords;
