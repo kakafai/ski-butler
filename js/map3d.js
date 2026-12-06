@@ -131,12 +131,10 @@
       const r = getResort();
       const bearing = calcUphillBearing(r, bundle);
       const pitch = pisteMode === '3d' ? 44 : 0;
-      if (r.id === 'yokoteyama') { pisteMapInstance.fitBounds([[138.488, 36.663], [138.537, 36.688]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'shiga') { pisteMapInstance.fitBounds([[138.481, 36.711], [138.537, 36.782]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.810, 36.658], [137.840, 36.670]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.812, 36.668], [137.830, 36.686]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.870, 36.773], [137.889, 36.787]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.857, 36.761], [137.883, 36.777]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      pisteMapInstance.setMaxBounds(null);
+      pisteMapInstance.setMinZoom(r.country === 'EU' ? 10.2 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 11.0 : 11.4));
+      pisteMapInstance.setMaxZoom(16.2);
+
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
         if (!fc || !fc.features) return;
@@ -146,8 +144,8 @@
           const pts = f.geometry.type === 'Point' ? [coords] : coords;
           pts.forEach(pt => {
             if (!Array.isArray(pt) || pt.length < 2) return;
-            const maxDLon = r.country === 'EU' ? 0.30 : 0.08;
-            const maxDLat = r.country === 'EU' ? 0.25 : 0.06;
+            const maxDLon = r.country === 'EU' ? 0.30 : 0.09;
+            const maxDLat = r.country === 'EU' ? 0.25 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 0.13 : 0.07);
             if (Math.abs(pt[0] - r.lon) > maxDLon || Math.abs(pt[1] - r.lat) > maxDLat) return;
             if (pt[0] < minLon) minLon = pt[0];
             if (pt[0] > maxLon) maxLon = pt[0];
@@ -160,6 +158,19 @@
         collect(bundle.pistes);
         collect(bundle.lifts);
       }
+      if (isFinite(minLon) && (maxLon - minLon > 0.002 || maxLat - minLat > 0.002)) {
+        const padLon = r.country === 'EU' ? 0.09 : 0.035;
+        const padLat = r.country === 'EU' ? 0.07 : 0.028;
+        pisteMapInstance.setMaxBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]]);
+      }
+
+      if (r.id === 'yokoteyama') { pisteMapInstance.fitBounds([[138.488, 36.663], [138.537, 36.688]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'shiga') { pisteMapInstance.fitBounds([[138.481, 36.711], [138.537, 36.782]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.810, 36.658], [137.840, 36.670]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.812, 36.668], [137.830, 36.686]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.870, 36.773], [137.889, 36.787]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.857, 36.761], [137.883, 36.777]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
+
       if (isFinite(minLon) && (maxLon - minLon > 0.002 || maxLat - minLat > 0.002)) {
         pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
           padding: { top: 44, bottom: 40, left: 38, right: 38 },
@@ -465,6 +476,7 @@
         : { type: 'Polygon', coordinates: [hullRings[0]] };
       const outerWorld = [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]];
       const maskPoly = { type: 'Polygon', coordinates: [outerWorld, ...hullRings.map(rg => rg.slice().reverse())] };
+      return { areaPoly, maskPoly, hullRing, buildingHull, trees: { type: 'FeatureCollection', features: [] } };
 
       const ptInHull = (lon, lat) => hullRings.some(rg => {
         let inside = false;
@@ -1220,6 +1232,8 @@
           container: 'pisteMap',
           center: [r.lon, r.lat],
           zoom: 13.1,
+          minZoom: 10.2,
+          maxZoom: 16.2,
           pitch: pisteMode === '3d' ? 54 : 0,
           bearing: pisteMode === '3d' ? -15 : 0,
           maxPitch: 62,
