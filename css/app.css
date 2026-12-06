@@ -96,9 +96,9 @@
       padding: max(14px, env(safe-area-inset-top)) 10px 14px;
     }
     .resort-modal.open { display: flex; animation: fadeIn 0.16s ease; }
-    @media (min-width: 600px) { .resort-modal { align-items: center; } }
+    @media (min-width: 600px) { .resort-modal { align-items: flex-start; padding-top: 48px; } }
     .resort-sheet {
-      width: 100%; max-width: 500px; height: 80vh; max-height: 80vh; display: flex; flex-direction: column;
+      width: 100%; max-width: 500px; height: auto; max-height: 82vh; display: flex; flex-direction: column;
       background: #131917; border: 1px solid rgba(94, 234, 212, 0.26);
       border-radius: 22px; padding: 15px 14px 14px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
     }
@@ -116,7 +116,11 @@
     }
     .rs-search:focus { border-color: rgba(94, 234, 212, 0.55); }
     .resort-sheet .filter-row { flex: 0 0 auto; margin-bottom: 10px; padding-bottom: 2px; }
-    .rs-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 2px; margin-top: 2px; }
+    .rs-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-right: 2px; margin-top: 2px; }
+    @keyframes rsSlideFromRight { from { opacity: 0.55; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes rsSlideFromLeft { from { opacity: 0.55; transform: translateX(-18px); } to { opacity: 1; transform: translateX(0); } }
+    .rs-body.swipe-next { animation: rsSlideFromRight 0.16s ease-out; }
+    .rs-body.swipe-prev { animation: rsSlideFromLeft 0.16s ease-out; }
     .rs-group { margin-bottom: 12px; }
     .rs-group:last-child { margin-bottom: 2px; }
     .rs-group-hdr {

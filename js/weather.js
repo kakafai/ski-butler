@@ -179,7 +179,7 @@
       resortSearchQuery = '';
       const inp = document.getElementById('resortSearchInput');
       if (inp) inp.value = '';
-      renderFilters();
+      renderFilters(true);
       renderResortChips();
       const grid = document.getElementById('resortModalGrid');
       if (grid) grid.scrollTop = 0;
@@ -194,20 +194,35 @@
       renderResortChips();
     }
 
-    function renderFilters() {
+    function renderFilters(scrollActive = false) {
       const el = document.getElementById('filterRow');
       if (!el) return;
+      const prevScroll = el.scrollLeft;
       el.innerHTML = FILTERS.map(f => `
         <button class="filter-btn ${f.id === state.filter ? 'active' : ''}" onclick="setFilter('${f.id}')">
           ${state.lang === 'zh' ? f.zh : f.en}
         </button>`).join('');
+      el.scrollLeft = prevScroll;
+      if (scrollActive) {
+        const activeBtn = el.querySelector('.filter-btn.active');
+        if (activeBtn && activeBtn.scrollIntoView) {
+          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }
     }
 
-    function setFilter(f) {
+    function setFilter(f, swipeDir = 0) {
       state.filter = f; localStorage.setItem('sb_filter', f);
-      renderFilters(); renderResortChips();
+      renderFilters(true); renderResortChips();
       const grid = document.getElementById('resortModalGrid');
-      if (grid) grid.scrollTop = 0;
+      if (grid) {
+        grid.scrollTop = 0;
+        grid.classList.remove('swipe-next', 'swipe-prev');
+        if (swipeDir) {
+          void grid.offsetWidth;
+          grid.classList.add(swipeDir > 0 ? 'swipe-next' : 'swipe-prev');
+        }
+      }
     }
 
     function renderResortChips() {
@@ -599,6 +614,42 @@
       }, { passive: true });
     })();
 
+
+    (function initResortModalSwipe() {
+      const modal = document.getElementById('resortModal');
+      if (!modal) return;
+      let startX = 0, startY = 0, startTime = 0, tracking = false;
+      modal.addEventListener('touchstart', e => {
+        if (!modal.classList.contains('open') || e.touches.length !== 1) { tracking = false; return; }
+        if (e.target.closest('#filterRow, input, textarea')) { tracking = false; return; }
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+        tracking = true;
+      }, { passive: true });
+      modal.addEventListener('touchmove', e => {
+        if (tracking && e.touches.length > 1) tracking = false;
+      }, { passive: true });
+      modal.addEventListener('touchcancel', () => { tracking = false; }, { passive: true });
+      modal.addEventListener('touchend', e => {
+        if (!tracking) return;
+        tracking = false;
+        const t = e.changedTouches && e.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        const dt = Date.now() - startTime;
+        if (dt < 700 && Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          const curIdx = FILTERS.findIndex(f => f.id === state.filter);
+          if (curIdx === -1) return;
+          const dir = dx < 0 ? 1 : -1;
+          const nextIdx = curIdx + dir;
+          if (nextIdx >= 0 && nextIdx < FILTERS.length) {
+            setFilter(FILTERS[nextIdx].id, dir);
+          }
+        }
+      }, { passive: true });
+    })();
 
     window.addEventListener('DOMContentLoaded', () => {
 applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants(); loadResortRoutes();
