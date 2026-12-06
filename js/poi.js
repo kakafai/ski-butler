@@ -347,22 +347,88 @@
           }
           return nm.includes(kl);
         };
-        bundle.pistes.features.forEach(f => {
+        const matchedIdx = new Set();
+        bundle.pistes.features.forEach((f, idx) => {
           const nm = (f.properties.name || '').toLowerCase().trim();
-          if (rt.pisteMatch.some(k => matchTerm(nm, k))) hiFeats.push(f);
+          if (rt.pisteMatch.some(k => matchTerm(nm, k))) matchedIdx.add(idx);
         });
-        // Auto-bridge unnamed connector segments whose endpoints touch matched runs
-        const ptKey = pt => `${pt[0].toFixed(4)},${pt[1].toFixed(4)}`;
-        const endPts = new Set();
-        hiFeats.forEach(f => {
-          const c = f.geometry.coordinates;
-          if (c && c.length >= 2) { endPts.add(ptKey(c[0])); endPts.add(ptKey(c[c.length - 1])); }
-        });
-        bundle.pistes.features.forEach(f => {
-          if (f.properties.name || hiFeats.includes(f)) return;
-          const c = f.geometry.coordinates;
-          if (c && c.length >= 2 && endPts.has(ptKey(c[0])) && endPts.has(ptKey(c[c.length - 1]))) hiFeats.push(f);
-        });
+        // Shortest-path bridge across connecting pistes (both named & unnamed) so scenic routes stay continuous
+        const allFeats = bundle.pistes.features;
+        if (matchedIdx.size > 1 && allFeats.length <= 1200) {
+          if (!bundle._pisteAdj) {
+            const n = allFeats.length;
+            const ptsArr = allFeats.map(f => f.geometry.type === 'MultiLineString' ? f.geometry.coordinates.flat() : (f.geometry.coordinates || []));
+            const bboxes = ptsArr.map(pts => {
+              let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+              for (const p of pts) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+              return [x0, y0, x1, y1];
+            });
+            const hav = (a, b) => {
+              const dLat = (b[1] - a[1]) * 0.0174533, dLon = (b[0] - a[0]) * 0.0174533;
+              const s = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * 0.0174533) * Math.cos(b[1] * 0.0174533) * Math.sin(dLon / 2) ** 2;
+              return 12742000 * Math.asin(Math.sqrt(s));
+            };
+            const lens = ptsArr.map(pts => { let s = 0; for (let i = 1; i < pts.length; i++) s += hav(pts[i - 1], pts[i]); return s; });
+            const adj = Array.from({ length: n }, () => []);
+            for (let i = 0; i < n; i++) {
+              const b1 = bboxes[i], p1 = ptsArr[i];
+              for (let j = i + 1; j < n; j++) {
+                const b2 = bboxes[j];
+                if (Math.max(0, b1[0] - b2[2], b2[0] - b1[2]) * 85000 > 200 || Math.max(0, b1[1] - b2[3], b2[1] - b1[3]) * 111000 > 200) continue;
+                let best = Infinity; const p2 = ptsArr[j];
+                for (let a = 0; a < p1.length; a++) {
+                  for (let b = 0; b < p2.length; b++) {
+                    const d = hav(p1[a], p2[b]);
+                    if (d < best) { best = d; if (best < 15) break; }
+                  }
+                  if (best < 15) break;
+                }
+                if (best <= 140) { adj[i].push([j, lens[j] + best * 2]); adj[j].push([i, lens[i] + best * 2]); }
+              }
+            }
+            bundle._pisteAdj = adj;
+          }
+          const adj = bundle._pisteAdj, n = allFeats.length;
+          const getComps = () => {
+            const vis = new Set(), comps = [];
+            for (const idx of matchedIdx) {
+              if (vis.has(idx)) continue;
+              const c = [], q = [idx]; vis.add(idx);
+              while (q.length) {
+                const u = q.shift(); c.push(u);
+                for (const [v] of adj[u]) if (matchedIdx.has(v) && !vis.has(v)) { vis.add(v); q.push(v); }
+              }
+              comps.push(c);
+            }
+            return comps;
+          };
+          let comps = getComps(), guard = 0;
+          while (comps.length > 1 && guard++ < 10) {
+            let bestPath = null, bestCost = Infinity;
+            for (let a = 0; a < comps.length; a++) {
+              const targets = new Set();
+              for (let b = 0; b < comps.length; b++) if (b !== a) comps[b].forEach(x => targets.add(x));
+              const dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), used = new Uint8Array(n);
+              for (const s of comps[a]) dist[s] = 0;
+              for (let it = 0; it < n; it++) {
+                let u = -1, bd = Infinity;
+                for (let i = 0; i < n; i++) if (!used[i] && dist[i] < bd) { bd = dist[i]; u = i; }
+                if (u === -1 || bd >= bestCost || bd > 6000) break;
+                used[u] = 1;
+                if (targets.has(u)) {
+                  const p = []; let cur = u;
+                  while (cur !== -1) { p.push(cur); cur = prev[cur]; }
+                  bestPath = p; bestCost = bd; break;
+                }
+                for (const [v, w] of adj[u]) { const nd = bd + w; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; } }
+              }
+            }
+            if (!bestPath) break;
+            bestPath.forEach(idx => matchedIdx.add(idx));
+            comps = getComps();
+          }
+        }
+        matchedIdx.forEach(idx => hiFeats.push(allFeats[idx]));
       }
       if (pisteMapInstance.getSource('ski-route-highlight')) {
         pisteMapInstance.getSource('ski-route-highlight').setData({ type: 'FeatureCollection', features: hiFeats });
