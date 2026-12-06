@@ -1396,11 +1396,10 @@
         const coords = [pos.coords.longitude, pos.coords.latitude];
         const distKm = _gpsHavM(coords, [r.lon, r.lat]) / 1000;
         if (distKm > 30) {
-          // Far from resort (e.g. testing from Hong Kong): keep resort camera & offer 1-tap Demo
+          // Far from resort: keep resort camera cleanly
           if (userGpsWatchId !== null) { navigator.geolocation.clearWatch(userGpsWatchId); userGpsWatchId = null; }
           _syncGpsBtn('off');
-          const demoBtn = `<button class="mic-steep-btn" style="margin-top:8px;background:rgba(45,212,191,0.18);border-color:rgba(94,234,212,0.5);color:#5eead4;" onclick="startDemoGps()">🎿 ${isEn ? 'Simulate On-Mountain GPS Here' : '模擬定位喺本雪場試玩'}</button>`;
-          openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'GPS Active (Off-Resort)' : '已取得即時 GPS（未在雪場內）'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? `You are ~${Math.round(distKm).toLocaleString()} km from ${r.nameEn}. Resort view kept so the map doesn't fly away. Once on the mountain, your live blue dot appears automatically!` : `你目前距離「${r.nameZh}」約 ${Math.round(distKm).toLocaleString()} km，已保留雪場視角唔會飛走。到達雪場後會自動顯示即時藍點！`}</div>${demoBtn}`);
+          openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'GPS Active (Off-Resort)' : '已取得即時 GPS（未在雪場內）'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? `You are ~${Math.round(distKm).toLocaleString()} km from ${r.nameEn}. Resort view kept; your live blue dot appears automatically once on the mountain.` : `你目前距離「${r.nameZh}」約 ${Math.round(distKm).toLocaleString()} km，已保留雪場視角。到達雪場後會自動顯示即時藍點！`}</div>`);
           return;
         }
         _setUserLocPoint(coords);
@@ -1417,8 +1416,7 @@
         }
       }, () => {
         stopUserGps(true);
-        const demoBtn = `<button class="mic-steep-btn" style="margin-top:8px;background:rgba(45,212,191,0.18);border-color:rgba(94,234,212,0.5);color:#5eead4;" onclick="startDemoGps()">🎿 ${isEn ? 'Simulate On-Mountain GPS Here' : '模擬定位喺本雪場試玩'}</button>`;
-        openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'Location Unavailable' : '暫未能取得定位權限'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? 'Allow Location in browser settings to track live on the mountain, or test with Demo Mode below:' : '請喺手機設定允許位置權限，或者即刻用模擬定位試玩現場效果：'}</div>${demoBtn}`);
+        openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'Location Unavailable' : '暫未能取得定位權限'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? 'Allow Location in browser settings to track live on the mountain.' : '請喺手機或瀏覽器設定允許位置權限，即可於雪場現場顯示即時藍點。'}</div>`);
       }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 });
     }
 
