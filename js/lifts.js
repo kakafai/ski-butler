@@ -149,18 +149,31 @@
       return bestLift ? effectiveLiftStatus(bestLift, r) : 'unknown';
     }
 
+    let liftFeedError = false;
+    let liftFeedInFlight = false;
+
     async function loadLiftStatus() {
+      if (liftFeedInFlight) return;
+      liftFeedInFlight = true;
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
       try {
-        const res = await fetch('./lift-status.json?t=' + Date.now());
-        if (res.ok) {
-          liftDataCache = await res.json();
-          const r = getResort();
-          if (!pisteGeoCache[r.id] && !pisteGeoInFlight[r.id] && typeof ensureLiftVectorsAndRender === 'function') ensureLiftVectorsAndRender();
-          renderLiftStatus();
-          if (state.data) renderAll();
-          if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]);
-        }
-      } catch {}
+        const res = await fetch('./lift-status.json?t=' + Date.now(), ctrl ? { signal: ctrl.signal } : undefined);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        liftDataCache = await res.json();
+        liftFeedError = false;
+        const r = getResort();
+        if (!pisteGeoCache[r.id] && !pisteGeoInFlight[r.id] && typeof ensureLiftVectorsAndRender === 'function') ensureLiftVectorsAndRender();
+        renderLiftStatus();
+        if (state.data) renderAll();
+        if (pisteGeoCache[r.id]) applyPisteGeoData(pisteGeoCache[r.id]);
+      } catch {
+        liftFeedError = true;
+        renderLiftStatus();
+      } finally {
+        if (timer) clearTimeout(timer);
+        liftFeedInFlight = false;
+      }
     }
 
     let liftFilter = 'all';
@@ -437,10 +450,23 @@
       if (!body || !badge) return;
       const entry = liftDataCache && liftDataCache.resorts && liftDataCache.resorts[r.id];
       const jpUrl = (entry && entry.source) || JP_LIFT_URLS[r.id];
+      const buildFeedErrBanner = hasCache => {
+        if (!liftFeedError) return '';
+        const msg = hasCache
+          ? (isEn ? 'Offline or timed out — showing last cached lift status.' : '未能連線更新即時纜車，現顯示上次快取資料。')
+          : (isEn ? 'Unable to load live lift status (offline or timed out).' : '暫時未能載入即時纜車資料（離線或連線逾時）。');
+        return `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11.5px;line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span>⚠️ ${msg}</span><button type="button" onclick="loadLiftStatus()" style="flex:0 0 auto;padding:4px 9px;border-radius:8px;border:1px solid rgba(251,191,36,0.45);background:rgba(245,158,11,0.18);color:#fde047;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;">↻ ${isEn ? 'Retry' : '重試'}</button></div>`;
+      };
 
       if (!entry || !entry.areas || !entry.areas.length) {
         if (filterRow) filterRow.style.display = 'none';
         if (miniWrap) miniWrap.style.display = 'none';
+        if (!liftDataCache && liftFeedError) {
+          badge.textContent = isEn ? 'Offline' : '連線異常';
+          const linkCard = jpUrl ? `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方即時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '前往官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>` : '';
+          body.innerHTML = buildFeedErrBanner(false) + linkCard;
+          return;
+        }
         if (jpUrl) {
           badge.textContent = isEn ? 'Official Live' : '官方即時';
           body.innerHTML = `<a class="ext-link" href="${jpUrl}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? `${r.nameEn} Official Lift Status` : `${r.nameZh} 官方即時纜車狀態`}</div><div class="ext-link-sub">${isEn ? 'Open official resort lift & trail page' : '此雪場暫未開季或需於官網頁面即時檢視'}</div></div><span class="ext-arrow">↗</span></a>`;
@@ -612,10 +638,11 @@
         ? (isEn ? `${totalCnt} Lifts · No Live API` : `${totalCnt} 條索道 · 暫無即時 API`)
         : `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
       const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
+      const feedErrBanner = buildFeedErrBanner(true);
       const noApiBanner = isNoLiveApi
         ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#7dd3fc;font-size:11.5px;line-height:1.4;">ℹ️ ${isEn ? 'This resort does not publish a public live lift-status API. Showing full lift directory below — check official mini-program / on-site board for live status.' : '此雪場暫未提供公開即時索道開放資料，以下為完整索道清單；當日實際開放狀態請以官方小程式或現場公告為準。'}</div>`
         : '';
-      const resortStaleBanner = (!isNoLiveApi && entry.stale)
+      const resortStaleBanner = (!isNoLiveApi && !liftFeedError && entry.stale)
         ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11.5px;line-height:1.4;">⚠️ ${isEn ? 'Official lift page temporarily unreachable — showing last saved status.' : '此雪場官網暫時未能更新，現顯示上次資料，建議以官網為準。'}${jpUrl ? ` <a href="${jpUrl}" target="_blank" rel="noopener" style="color:#fde047;text-decoration:underline;white-space:nowrap;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : ''}</div>`
         : '';
       let staleHtml = '';
@@ -635,7 +662,7 @@
             const tzName = gp('timeZoneName').replace(/^GMT\+9$/, r.tz === 'Asia/Seoul' ? 'KST' : 'JST').replace(/^GMT\+8$/, 'CST').replace(/^GMT\+1$/, 'CET').replace(/^GMT\+2$/, 'CEST').replace(/^GMT\+13$/, 'NZDT').replace(/^GMT\+12$/, 'NZST');
             updatedLocalStr = `${gp('year')}-${gp('month')}-${gp('day')} ${gp('hour')}:${gp('minute')} ${tzName}`.trim();
           } catch {}
-          if (!isNoLiveApi && !entry.stale) {
+          if (!isNoLiveApi && !entry.stale && !liftFeedError) {
             const ageMin = Math.floor((Date.now() - tsMs) / 60000);
             if (ageMin > 210) {
               const ageTxt = ageMin >= 60 ? `${Math.floor(ageMin / 60)}h ${ageMin % 60}m` : `${ageMin}m`;
@@ -644,6 +671,6 @@
           }
         }
       }
-      body.innerHTML = noApiBanner + resortStaleBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts match this filter.' : '此分類下暫無纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
+      body.innerHTML = feedErrBanner + noApiBanner + resortStaleBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts match this filter.' : '此分類下暫無纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
     }
 
