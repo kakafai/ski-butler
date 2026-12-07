@@ -5,6 +5,7 @@ import json
 import re
 import ssl
 import subprocess
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -33,8 +34,8 @@ JP_SOURCES = {
     "bankei": "https://www.bankei.co.jp/home-english/ski-en/",
     "moiwa": "https://niseko-moiwa.jp/",
     "tenguyama": "https://tenguyama.ckk.chuo-bus.co.jp/en/",
-    "shiga": "https://www.shigakogen.gr.jp/english/lift_information/",
-    "yokoteyama": "https://www.shigakogen-ski.or.jp/lift/index-en.php",
+    "shiga": "https://www.shigakogen-ski.or.jp/lift/index.php",
+    "yokoteyama": "https://www.shigakogen-ski.or.jp/lift/index.php",
     "arai": "https://www.lottehotel.com/arai-resort/en/snow/slopes-guide",
     "suginohara": "https://www.princehotels.co.jp/ski/myoko/winter/coursemap/",
     "madarao": "https://www.madarao.jp/ski",
@@ -257,9 +258,13 @@ def extract_hours(text):
     if not text:
         return "--:--"
     t = text.translate(str.maketrans("０１２３４５６７８９：～〜—", "0123456789:---"))
-    m = re.search(r"\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?\s*[–\-~]\s*\d{1,2}:\d{2}\s*(?:a\.m\.|p\.m\.|am|pm)?", t, flags=re.I)
+    m = re.search(r"(\d{1,2}):(\d{2})\s*(a\.m\.|p\.m\.|am|pm)?\s*[–\-~]\s*(\d{1,2}):(\d{2})\s*(a\.m\.|p\.m\.|am|pm)?", t, flags=re.I)
     if not m:
         return "--:--"
+    sh, sm, s_ap, eh, em, e_ap = int(m.group(1)), int(m.group(2)), m.group(3), int(m.group(4)), int(m.group(5)), m.group(6)
+    if not s_ap and not e_ap:
+        if (sh == 0 and sm == 0 and eh == 0 and em == 0) or (eh * 60 + em <= sh * 60 + sm):
+            return "--:--"
     res = re.sub(r"\s*[–\-~]\s*", "–", m.group(0).strip())
     return re.sub(r"\s+", " ", res)
 
@@ -699,56 +704,108 @@ def parse_nekoma():
     ]}
 
 
-def parse_shiga():
-    url = JP_SOURCES["shiga"]
-    raw = fetch_html(url)
-    # Scan area headings + table rows in document order so status never bleeds across lifts
-    areas = []
-    cur_area = None
-    cur_lifts = []
-    for blk in re.findall(r"<(?:h[1-6]|tr)\b[^>]*>[\s\S]*?</(?:h[1-6]|tr)>", raw, flags=re.I):
-        txt = strip_tags(blk)
-        if not txt:
-            continue
-        if txt.endswith("SKI AREA") or txt.endswith("SKI AREA."):
-            if cur_area and cur_lifts:
-                areas.append({"area": cur_area, "lifts": cur_lifts})
-            area_title = txt.rstrip(".").title()
-            if any(k in area_title.lower() for k in ["kumanoyu", "yokoteyama", "shibutoge"]):
-                cur_area = None
-            else:
-                cur_area = area_title
-            cur_lifts = []
-            continue
-        if cur_area and ("Lift" in txt or "Gondola" in txt) and ("Opening Hours" in txt or any(k in txt for k in ["Closed", "Open", "Operating", "Not Operating", "Coming Soon", "Weather Pending"])):
-            if any(k in txt.lower() for k in ["course", "gelende", "connection", "beginner", "intermediate", "advanced"]):
+_SHIGA_LOCK = threading.Lock()
+_SHIGA_CACHE = None
+
+
+def _shiga_norm_key(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def _fetch_shiga_all():
+    global _SHIGA_CACHE
+    with _SHIGA_LOCK:
+        if _SHIGA_CACHE is not None:
+            return _SHIGA_CACHE
+        url_or = "https://www.shigakogen-ski.or.jp/lift/index.php"
+        raw_or = fetch_html(url_or)
+        hrs_by_name = {}
+        hrs_by_no = {}
+        try:
+            raw_gr = fetch_html("https://www.shigakogen.gr.jp/english/lift_information/")
+            for blk in re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", raw_gr, flags=re.I):
+                txt = strip_tags(blk)
+                if "Opening Hours" not in txt:
+                    continue
+                hrs = extract_hours(txt)
+                if hrs == "--:--":
+                    continue
+                no_m = re.match(r"^(\d+[A-Z]?)\b", txt)
+                if no_m:
+                    hrs_by_no[no_m.group(1)] = hrs
+                nm_part = re.sub(r"^\d+(?:-[a-z]+|[A-Z])?\s*(?:Opening Soon|Open Soon|Coming Soon|Weather Pending|Partially Open|Not Operating|Operating|Closed|Open)\s*", "", txt, flags=re.I)
+                nm_part = re.sub(r"^ing\s+Soon\s+", "", nm_part, flags=re.I)
+                nm_part = re.split(r"(?:Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", nm_part)[0].strip()
+                nk = _shiga_norm_key(nm_part)
+                if nk:
+                    hrs_by_name[nk] = hrs
+        except Exception as e:
+            print(f"⚠️ shiga auxiliary hours fetch failed: {e}")
+
+        central_lifts, yakebi_lifts, okushiga_lifts = [], [], []
+        yoko_lifts, kuma_lifts = [], []
+        for blk in re.split(r"(?=<h3\b)", raw_or):
+            hm = re.search(r"<h3[^>]*>([\s\S]*?)</h3>", blk, flags=re.I)
+            if not hm:
                 continue
-            st = infer_status(txt.replace("Opening Hours", ""))
-            hrs = extract_hours(txt)
-            clean_name = re.sub(r"^\d+(?:-[a-z]+|[A-Z])?\s*(?:Opening Soon|Open Soon|Coming Soon|Weather Pending|Partially Open|Not Operating|Operating|Closed|Open)\s*", "", txt, flags=re.I)
-            clean_name = re.sub(r"^ing\s+Soon\s+", "", clean_name, flags=re.I)
-            clean_name = re.split(r"(Quad Lift|Triple Lift|Pair Lift|Gondola Lift|／|\[Opening)", clean_name)[0].strip()
-            if clean_name and len(clean_name) > 2 and not any(x["name"] == clean_name for x in cur_lifts):
-                cur_lifts.append({"name": clean_name, "status": st, "hours": hrs})
-    if cur_area and cur_lifts:
-        areas.append({"area": cur_area, "lifts": cur_lifts})
-    central_lifts, yakebi_lifts, okushiga_lifts = [], [], []
-    for a in areas:
-        low = a["area"].lower()
-        if "yakebitaiyama" in low:
-            yakebi_lifts.extend(a["lifts"])
-        elif "okushiga" in low:
-            okushiga_lifts.extend(a["lifts"])
-        else:
-            central_lifts.extend(a["lifts"])
-    grouped = []
-    if central_lifts:
-        grouped.append({"area": "中央區 Central Area", "lifts": central_lifts})
-    if yakebi_lifts:
-        grouped.append({"area": "燒額山 Yakebitaiyama", "lifts": yakebi_lifts})
-    if okushiga_lifts:
-        grouped.append({"area": "奧志賀高原 Okushiga Kogen", "lifts": okushiga_lifts})
-    return {"source": url, "areas": grouped}
+            ht = strip_tags(hm.group(1))
+            ht_low = ht.lower()
+            if "ski area" not in ht_low:
+                continue
+            for p in blk.split('<div class="live-list">')[1:]:
+                no_m = re.search(r'<span class="live-no">([^<]+)</span>', p)
+                no = no_m.group(1).strip() if no_m else ""
+                nm_m = re.search(r'<p class="live-list-a"[\s\S]*?<span>([^<]+)</span>\s*</p>', p, flags=re.I)
+                if not nm_m:
+                    nm_m = re.search(r"</span>\s*([^<]+)", p)
+                if not nm_m:
+                    continue
+                nm = html.unescape(nm_m.group(1)).strip().replace("Sibutoge", "Shibutoge")
+                st_m = re.search(r'<div class="live-list-b">([\s\S]*?)</div>', p, flags=re.I)
+                raw_b = st_m.group(1) if st_m else ""
+                st_txt = strip_tags(raw_b)
+                st_low = st_txt.lower()
+                if "open" in st_low or "運行中" in st_txt or "〇" in st_txt or "&#x3007;" in raw_b.lower():
+                    st = "open"
+                elif "standby" in st_low or "準備中" in st_txt or "suspend" in st_low or "slow" in st_low or "△" in st_txt or "&#x25b3;" in raw_b.lower():
+                    st = "standby"
+                else:
+                    st = "closed"
+                nk = _shiga_norm_key(nm)
+                hrs = hrs_by_name.get(nk)
+                if not hrs and no and no not in ("11", "12"):
+                    hrs = hrs_by_no.get(no)
+                item = {"name": nm, "status": st, "hours": hrs or "--:--"}
+                if "yokoteyama" in ht_low or "shibutoge" in ht_low:
+                    yoko_lifts.append(item)
+                elif "kumanoyu" in ht_low:
+                    kuma_lifts.append(item)
+                elif "yakebitaiyama" in ht_low:
+                    yakebi_lifts.append(item)
+                elif "okushiga" in ht_low:
+                    okushiga_lifts.append(item)
+                else:
+                    central_lifts.append(item)
+
+        shiga_areas = []
+        if central_lifts:
+            shiga_areas.append({"area": "中央區 Central Area", "lifts": central_lifts})
+        if yakebi_lifts:
+            shiga_areas.append({"area": "燒額山 Yakebitaiyama", "lifts": yakebi_lifts})
+        if okushiga_lifts:
+            shiga_areas.append({"area": "奧志賀高原 Okushiga Kogen", "lifts": okushiga_lifts})
+        yoko_areas = []
+        if yoko_lifts:
+            yoko_areas.append({"area": "橫手山・渋峠 Yokoteyama & Shibutoge", "lifts": yoko_lifts})
+        if kuma_lifts:
+            yoko_areas.append({"area": "熊の湯 Kumanoyu", "lifts": kuma_lifts})
+        _SHIGA_CACHE = (shiga_areas, yoko_areas)
+        return _SHIGA_CACHE
+
+
+def parse_shiga():
+    shiga_areas, _ = _fetch_shiga_all()
+    return {"source": JP_SOURCES["shiga"], "areas": copy.deepcopy(shiga_areas)}
 
 
 def parse_with_fallback(rid, area_title, known_lifts):
@@ -802,27 +859,88 @@ def parse_suginohara():
                 return res
     except Exception:
         pass
-    try:
-        sj_lifts = parse_snowjapan_now("myoko-now", known)
-        if sj_lifts:
-            return {"source": JP_SOURCES["suginohara"], "areas": [{"area": "Myoko Suginohara", "lifts": sj_lifts}]}
-    except Exception:
-        pass
     return {"source": JP_SOURCES["suginohara"], "areas": [{"area": "Myoko Suginohara", "lifts": [{"name": k[0], "status": "closed", "hours": "--:--"} for k in known]}]}
 
 
 def parse_madarao():
-    return parse_with_fallback("madarao", "Madarao Mountain", [
-        "Super Quad", "Lift #1", "Lift #2", "Lift #3", "Lift #5",
-        "Lift #11", "Lift #12", "Lift #13", "Lift #15",
-    ])
+    url = JP_SOURCES["madarao"]
+    jp_map = [
+        ("スーパークワッドリフト", "Super Quad"),
+        ("第1リフト", "Lift #1"),
+        ("第2クワッドリフト", "Lift #2"),
+        ("第3リフト", "Lift #3"),
+        ("第5リフト", "Lift #5"),
+        ("第11リフト", "Lift #11"),
+        ("第12リフト", "Lift #12"),
+        ("第13リフト", "Lift #13"),
+        ("第15リフト", "Lift #15"),
+    ]
+    key_to_en = {jp: en for jp, en in jp_map}
+    try:
+        raw = fetch_html(url)
+        found = {}
+        for row_html in re.findall(r"<tr\b[^>]*>([\s\S]*?)</tr>", raw, flags=re.I):
+            th_m = re.search(r"<th\b[^>]*>([\s\S]*?)</th>", row_html, flags=re.I)
+            td_m = re.search(r"<td\b[^>]*>([\s\S]*?)</td>", row_html, flags=re.I)
+            if not th_m or not td_m:
+                continue
+            jp_name = strip_tags(th_m.group(1))
+            en_name = key_to_en.get(jp_name)
+            if not en_name:
+                continue
+            td_txt = strip_tags(td_m.group(1))
+            st = infer_status(td_txt)
+            hrs = extract_hours(td_txt)
+            found[en_name] = {"name": en_name, "status": st, "hours": hrs}
+        if found:
+            lifts = [found.get(en, {"name": en, "status": "closed", "hours": "--:--"}) for _, en in jp_map]
+            return {"source": url, "areas": [{"area": "Madarao Mountain", "lifts": lifts}]}
+    except Exception:
+        pass
+    return {"source": url, "areas": [{"area": "Madarao Mountain", "lifts": [{"name": en, "status": "closed", "hours": "--:--"} for _, en in jp_map]}]}
 
 
 def parse_appi():
-    return parse_with_fallback("appi", "APPI Resort", [
-        "Appi Gondola", "Central Quad", "Central Lift #2", "Central Lift #3",
-        "Sailer Quad", "Vista Quad",
-    ])
+    url = JP_SOURCES["appi"]
+    jp_map = {
+        "安比ゴンドラ": "Appi Gondola",
+        "セントラルクワッド": "Central Quad",
+        "セントラル第2リフト": "Central Lift #2",
+        "セントラル第3リフト": "Central Lift #3",
+        "セントラル第5リフト": "Central Lift #5",
+        "ザイラークワッド": "Sailer Quad",
+        "ビスタクワッド": "Vista Quad",
+        "ザイラー第2リフト": "Sailer Lift #2",
+    }
+    fallback_names = ["Appi Gondola", "Central Quad", "Central Lift #2", "Central Lift #3", "Sailer Quad", "Vista Quad"]
+    try:
+        raw = re.sub(r"<!--[\s\S]*?-->", "", fetch_html(url))
+        ul_m = re.search(r'<ul class="lift-list">([\s\S]*?)</ul>', raw, flags=re.I)
+        if ul_m:
+            lifts = []
+            for li_html in re.findall(r"<li\b[^>]*>([\s\S]*?)</li>", ul_m.group(1), flags=re.I):
+                divs = re.findall(r"<div\b[^>]*>([\s\S]*?)</div>", li_html, flags=re.I)
+                if len(divs) < 2:
+                    continue
+                jp_name = strip_tags(divs[0])
+                en_name = jp_map.get(jp_name)
+                if not en_name:
+                    continue
+                st_raw = divs[1]
+                st_txt = strip_tags(st_raw)
+                st_low = st_raw.lower()
+                if 'class="operating"' in st_low or "●" in st_txt or "運行中" in st_txt:
+                    st = "open"
+                elif 'class="standby"' in st_low or "△" in st_txt or "運行予定" in st_txt:
+                    st = "standby"
+                else:
+                    st = "closed"
+                lifts.append({"name": en_name, "status": st, "hours": "--:--"})
+            if lifts:
+                return {"source": url, "areas": [{"area": "APPI Resort", "lifts": lifts}]}
+    except Exception:
+        pass
+    return {"source": url, "areas": [{"area": "APPI Resort", "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in fallback_names]}]}
 
 
 def parse_arai():
@@ -839,34 +957,70 @@ def parse_arai():
 
 def parse_zao():
     url = JP_SOURCES["zao"]
-    known = [
-        ("Zao Ropeway Sanroku", ["山麓線", "sanroku"]),
-        ("Zao Ropeway Sancho", ["山頂線", "sancho"]),
-        ("Zao Chuo Ropeway", ["中央ロープウェイ", "chuo"]),
-        ("Zao Sky Cable", ["スカイケーブル", "sky cable"]),
-        ("Onsen #2 Quad", ["温泉第2", "onsen"]),
-        ("Onsen #4 Quad", ["温泉第4"]),
-        ("Kurohime #1 Quad", ["黒姫第1", "kurohime"]),
-        ("Kurohime #2 Quad", ["黒姫第2"]),
-        ("Omori Quattro", ["大森", "omori"]),
-        ("Paradise #3 Pair", ["パラダイス", "paradise"]),
-        ("Diamond #1 Pair", ["ダイヤモンド第1", "diamond"]),
-        ("Diamond #2 Pair", ["ダイヤモンド第2"]),
-    ]
+    num_map = {
+        "1": "Zao Ropeway Sanroku",
+        "2": "Zao Ropeway Sancho",
+        "3": "Zao Chuo Ropeway",
+        "4": "Zao Sky Cable",
+        "5": "Onsen #1 Pair",
+        "6": "Onsen #2 Quad",
+        "7": "Onsen #3 Parallel",
+        "8": "Tatsuyama Pair",
+        "12": "Chuo #2 Pair",
+        "14": "Chuo #1 Pair",
+        "16": "Katakai Triple",
+        "17": "Paradise Pair",
+        "20": "Shobunuma #2 Pair",
+        "22": "Utopia #2 Pair",
+        "23": "Yokokura Pair",
+        "27": "Astoria #2 Pair",
+        "28": "Astoria #3 Pair",
+        "29": "Sunrise Pair",
+        "30": "Nakamori #2 Pair",
+        "31": "Nakamori #1 Triple",
+        "32": "Kokutai Pair",
+        "33": "Mikaeri Pair",
+        "35": "Diamond #2 Pair",
+        "37": "Onsen #4 Quad",
+        "38": "Omori Quattro",
+        "39": "Kurohime #1 Quattro",
+    }
     try:
         raw = fetch_html(url)
-        lifts = []
-        for en, keys in known:
-            st = "closed"
-            for m in re.finditer(r'<span[^>]*class="([^"]*)"[^>]*>[\s\S]{0,80}', raw, flags=re.I):
-                blk = m.group(0)
-                if any(k.lower() in blk.lower() for k in keys):
-                    st = "open" if "active" in m.group(1).lower() else "closed"
-                    break
-            lifts.append({"name": en, "status": st, "hours": "--:--"})
-        return {"source": url, "areas": [{"area": "Zao Onsen", "lifts": lifts}]}
+        m = re.search(r"ropewayData\s*=\s*(\[[\s\S]*?\]);", raw)
+        if m:
+            items = json.loads(m.group(1))
+            ropeways, chairs = [], []
+            for it in items:
+                no = str(it.get("ropeway_number") or "").strip()
+                nm = num_map.get(no) or (it.get("name") or "").strip()
+                if not nm:
+                    continue
+                st_raw = (it.get("status") or "").strip()
+                if any(k in st_raw for k in ("平常運転", "運行中", "営業中")):
+                    st = "open"
+                elif any(k in st_raw for k in ("見合わせ", "減速", "準備", "待機", "一部")):
+                    st = "standby"
+                else:
+                    st = "closed"
+                ot = (it.get("open_time") or "").strip()[:5]
+                ct = (it.get("close_time") or "").strip()[:5]
+                hrs = extract_hours(f"{ot}-{ct}") if (ot and ct) else "--:--"
+                entry = {"name": nm, "status": st, "hours": hrs}
+                if no in ("1", "2", "3", "4"):
+                    ropeways.append(entry)
+                else:
+                    chairs.append(entry)
+            areas = []
+            if ropeways:
+                areas.append({"area": "纜車 Ropeways & Cable", "lifts": ropeways})
+            if chairs:
+                areas.append({"area": "吊椅 Chairlifts", "lifts": chairs})
+            if areas:
+                return {"source": url, "areas": areas}
     except Exception:
-        return parse_with_fallback("zao", "Zao Onsen", [k[0] for k in known])
+        pass
+    return {"source": url, "areas": [{"area": "Zao Onsen", "lifts": [{"name": nm, "status": "closed", "hours": "--:--"} for nm in list(num_map.values())[:12]]}]}
 
 
 def parse_yunding():
@@ -973,45 +1127,8 @@ def parse_yongpyong():
 
 
 def parse_yokoteyama():
-    url = "https://www.shigakogen-ski.or.jp/lift/index-en.php"
-    area_specs = [
-        ("YOKOTEYAMA SKI AREA", "橫手山・渋峠 Yokoteyama & Shibutoge"),
-        ("SHIBUTOGE SKI AREA", "橫手山・渋峠 Yokoteyama & Shibutoge"),
-        ("KUMANOYU SKI AREA", "熊の湯 Kumanoyu"),
-    ]
-    try:
-        raw = fetch_html(url)
-        areas = []
-        for marker, label in area_specs:
-            m = re.search(marker + r"([\s\S]{0,12000}?)(?=<h3|$)", raw)
-            if not m:
-                continue
-            lifts = []
-            for p in m.group(1).split('<div class="live-list">')[1:]:
-                nm_m = re.search(r"</span>\s*([^<]+)", p)
-                st_m = re.search(r'<div class="live-list-b">([\s\S]*?)</div>', p)
-                if not nm_m:
-                    continue
-                nm = nm_m.group(1).strip().replace("Sibutoge", "Shibutoge")
-                st_txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", st_m.group(1)).strip()).lower() if st_m else ""
-                if "open" in st_txt or "&#x3007;" in st_txt or "〇" in st_txt:
-                    st = "open"
-                elif "standby" in st_txt or "suspend" in st_txt or "slow" in st_txt or "△" in st_txt:
-                    st = "standby"
-                else:
-                    st = "closed"
-                lifts.append({"name": nm, "status": st, "hours": "08:30-16:00" if st == "open" else "--:--"})
-            if lifts:
-                existing = next((a for a in areas if a["area"] == label), None)
-                if existing:
-                    existing["lifts"].extend(lifts)
-                else:
-                    areas.append({"area": label, "lifts": lifts})
-        if areas:
-            return {"source": url, "areas": areas}
-    except Exception:
-        pass
-    return {"source": url, "areas": []}
+    _, yoko_areas = _fetch_shiga_all()
+    return {"source": JP_SOURCES["yokoteyama"], "areas": copy.deepcopy(yoko_areas)}
 
 
 def parse_zermatt():

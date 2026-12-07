@@ -100,7 +100,12 @@ for (const [rid, info] of Object.entries(liftResorts)) {
       const hrs = String(l.hours || '').trim();
       if (!nm) { fail(`lift-status.json ${rid} contains empty lift name`); liftStructIssues++; }
       if (!VALID_LIFT_STATUSES.has(l.status)) { fail(`lift-status.json ${rid} lift '${nm}' has invalid status '${l.status}'`); liftStructIssues++; }
-      if (hrs && hrs !== '--:--' && !LIFT_HOURS_RE.test(hrs)) { fail(`lift-status.json ${rid} lift '${nm}' has bad hours '${hrs}'`); liftStructIssues++; }
+      if (hrs && hrs !== '--:--') {
+        const hm = hrs.match(/^(\d{1,2}):(\d{2})\s*[-–~]\s*(\d{1,2}):(\d{2})$/);
+        const sM = hm ? (+hm[1] * 60 + +hm[2]) : 0;
+        const eM = hm ? (+hm[3] * 60 + +hm[4]) : 0;
+        if (!hm || eM <= sM) { fail(`lift-status.json ${rid} lift '${nm}' has bad hours '${hrs}'`); liftStructIssues++; }
+      }
     }
   }
 }
