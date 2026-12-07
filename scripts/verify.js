@@ -120,6 +120,21 @@ for (const pf of checkJsonDir('data/pistes')) {
   const lifts = (d.lifts && d.lifts.features) || [];
   const stations = (d.stations && d.stations.features) || [];
   if (lifts.length > 0 && stations.length === 0) { fail(`${pf} has ${lifts.length} lifts but 0 stations`); pisteIssues++; }
+  if (lifts.length > 0 && stations.length > 0) {
+    const liftPts = new Set();
+    for (const lf of lifts) {
+      const lcs = (lf.geometry && lf.geometry.coordinates) || [];
+      if (lcs.length >= 2) {
+        liftPts.add(`${lcs[0][0].toFixed(4)},${lcs[0][1].toFixed(4)}`);
+        liftPts.add(`${lcs[lcs.length - 1][0].toFixed(4)},${lcs[lcs.length - 1][1].toFixed(4)}`);
+      }
+    }
+    const orphanSt = stations.filter(st => {
+      const sc = st.geometry && st.geometry.coordinates;
+      return !sc || sc.length < 2 || !liftPts.has(`${sc[0].toFixed(4)},${sc[1].toFixed(4)}`);
+    });
+    if (orphanSt.length) { fail(`${pf} has ${orphanSt.length} orphan station(s) not on any lift endpoint`); pisteIssues++; }
+  }
   for (const f of (d.pistes && d.pistes.features) || []) {
     const cs = f.geometry && f.geometry.coordinates;
     if (cs && cs.length >= 4 && Math.abs(cs[0][0] - cs[cs.length - 1][0]) < 1e-6 && Math.abs(cs[0][1] - cs[cs.length - 1][1]) < 1e-6) {
@@ -128,7 +143,7 @@ for (const pf of checkJsonDir('data/pistes')) {
     }
   }
 }
-if (!pisteIssues) ok('All piste files have lift stations and zero closed-ring polygons');
+if (!pisteIssues) ok('All piste files have lift stations, zero orphans, and zero closed-ring polygons');
 
 // 7. Routes/Gates: every JP gate has valid zonePoly/returnPath & 1-to-1 card sync
 let gateIssues = 0;

@@ -126,15 +126,13 @@
       return ((Math.atan2(y, x) * 180 / Math.PI) + 360) % 360;
     }
 
-    function fitResortBounds(bundle, animate = true) {
-      if (!pisteMapInstance || !pisteMapReady) return;
-      const r = getResort();
-      const bearing = calcUphillBearing(r, bundle);
-      const pitch = pisteMode === '3d' ? 44 : 0;
-      pisteMapInstance.setMaxBounds(null);
-      pisteMapInstance.setMinZoom(r.country === 'EU' ? 10.2 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 11.0 : 11.4));
-      pisteMapInstance.setMaxZoom(16.2);
-
+    function getResortBoundsRect(r, bundle) {
+      if (r.id === 'yokoteyama') return [[138.488, 36.663], [138.537, 36.688]];
+      if (r.id === 'shiga') return [[138.481, 36.711], [138.537, 36.782]];
+      if (r.id === 'goryu') return [[137.810, 36.658], [137.840, 36.670]];
+      if (r.id === 'hakuba47') return [[137.812, 36.668], [137.830, 36.686]];
+      if (r.id === 'cortina') return [[137.870, 36.773], [137.889, 36.787]];
+      if (r.id === 'norikura') return [[137.857, 36.761], [137.883, 36.777]];
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const collect = fc => {
         if (!fc || !fc.features) return;
@@ -159,24 +157,32 @@
         collect(bundle.lifts);
       }
       if (isFinite(minLon) && (maxLon - minLon > 0.002 || maxLat - minLat > 0.002)) {
+        return [[minLon, minLat], [maxLon, maxLat]];
+      }
+      return null;
+    }
+
+    function fitResortBounds(bundle, animate = true) {
+      if (!pisteMapInstance || !pisteMapReady) return;
+      const r = getResort();
+      const bearing = calcUphillBearing(r, bundle);
+      const pitch = pisteMode === '3d' ? 44 : 0;
+      pisteMapInstance.setMaxBounds(null);
+      pisteMapInstance.setMinZoom(r.country === 'EU' ? 10.2 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 11.0 : 11.4));
+      pisteMapInstance.setMaxZoom(16.2);
+
+      const rect = getResortBoundsRect(r, bundle);
+      if (rect) {
+        const [[minLon, minLat], [maxLon, maxLat]] = rect;
         const padLon = r.country === 'EU' ? 0.09 : 0.035;
         const padLat = r.country === 'EU' ? 0.07 : 0.028;
         pisteMapInstance.setMaxBounds([[minLon - padLon, minLat - padLat], [maxLon + padLon, maxLat + padLat]]);
-      }
-
-      if (r.id === 'yokoteyama') { pisteMapInstance.fitBounds([[138.488, 36.663], [138.537, 36.688]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'shiga') { pisteMapInstance.fitBounds([[138.481, 36.711], [138.537, 36.782]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'goryu') { pisteMapInstance.fitBounds([[137.810, 36.658], [137.840, 36.670]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'hakuba47') { pisteMapInstance.fitBounds([[137.812, 36.668], [137.830, 36.686]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'cortina') { pisteMapInstance.fitBounds([[137.870, 36.773], [137.889, 36.787]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-      if (r.id === 'norikura') { pisteMapInstance.fitBounds([[137.857, 36.761], [137.883, 36.777]], { padding: 36, pitch, bearing, duration: animate ? 650 : 0 }); return; }
-
-      if (isFinite(minLon) && (maxLon - minLon > 0.002 || maxLat - minLat > 0.002)) {
-        pisteMapInstance.fitBounds([[minLon, minLat], [maxLon, maxLat]], {
-          padding: { top: 44, bottom: 40, left: 38, right: 38 },
+        const isPreset = ['yokoteyama', 'shiga', 'goryu', 'hakuba47', 'cortina', 'norikura'].includes(r.id);
+        pisteMapInstance.fitBounds(rect, {
+          padding: isPreset ? 36 : { top: 44, bottom: 40, left: 38, right: 38 },
           pitch,
           bearing,
-          maxZoom: 14.3,
+          maxZoom: isPreset ? 16 : 14.3,
           duration: animate ? 550 : 0
         });
       } else {
@@ -231,7 +237,7 @@
       const vecId = sharedMapId(r.id);
       const p = (async () => {
         try {
-          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z31`);
+          const staticRes = await fetch(`./data/pistes/${vecId}.json?v=20261205z32`);
           if (staticRes.ok) {
             const bundle = await staticRes.json();
             if (bundle && bundle.pistes && bundle.lifts) {
@@ -481,6 +487,7 @@
 
     let currentResortHull = null;
     let bldSyncTimer = null;
+    let lastBuildingSig = '';
     function ptInRing(lon, lat, ring) {
       let inside = false;
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -492,6 +499,7 @@
     }
     function syncResortBuildings() {
       if (!pisteMapInstance || !pisteMapReady || !currentResortHull) return;
+      if (pisteMapInstance.getZoom() < 12.8) return;
       const src = pisteMapInstance.getSource('ski-buildings');
       if (!src) return;
       const bRings = Array.isArray(currentResortHull[0]) && Array.isArray(currentResortHull[0][0]) ? currentResortHull : [currentResortHull];
@@ -592,6 +600,9 @@
           });
         }
       }
+      const sig = `${r.id}:${kept.length}:${kept.slice(0, 6).map(f => { const p = f.geometry.coordinates[0][0]; return p[0].toFixed(4) + ',' + p[1].toFixed(4); }).join('|')}`;
+      if (sig === lastBuildingSig) return;
+      lastBuildingSig = sig;
       src.setData({ type: 'FeatureCollection', features: kept });
     }
     function scheduleBuildingSync(delayMs = 100) {
@@ -656,10 +667,11 @@
       if (pisteMapInstance.getSource('ski-resort-mask')) {
         pisteMapInstance.getSource('ski-resort-mask').setData(maskPoly ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: maskPoly, properties: {} }] } : { type: 'FeatureCollection', features: [] });
       }
+      lastBuildingSig = '';
       if (pisteMapInstance.getSource('ski-buildings')) {
         pisteMapInstance.getSource('ski-buildings').setData({ type: 'FeatureCollection', features: [] });
       }
-      scheduleBuildingSync(80);
+      if (pisteMapInstance.getZoom() >= 12.8) scheduleBuildingSync(120);
       updateResortCarparks(r);
 
       const isEn = state.lang === 'en';
@@ -832,19 +844,23 @@
 
     function initPisteMap() {
       syncOfficialMapBtn();
-      if (typeof maplibregl === 'undefined' || typeof buildPisteMapStyle === 'undefined') {
+      const r = getResort();
+      if (typeof maplibregl === 'undefined' || typeof buildPisteMapStyle === 'undefined' || (!pisteMapInstance && !pisteGeoCache[r.id] && !initPisteMap._vecTried)) {
         Promise.all([
           typeof maplibregl === 'undefined'
             ? loadVendorLib('maplibre', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
             : Promise.resolve(),
           typeof buildPisteMapStyle === 'undefined'
-            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m83')
+            ? loadVendorLib('map3d-style', null, './js/map3d-style.js?v=20261205m97')
             : Promise.resolve(),
-          ensureMapMeta()
+          ensureMapMeta(),
+          (!pisteMapInstance && !pisteGeoCache[r.id])
+            ? fetchResortSkiVectors(r).finally(() => { initPisteMap._vecTried = r.id; })
+            : Promise.resolve()
         ]).then(() => initPisteMap()).catch(() => {});
         return;
       }
-      const r = getResort();
+      initPisteMap._vecTried = null;
       if (!pisteMapInstance) {
         const demSource = {
           type: 'raster-dem',
@@ -853,20 +869,31 @@
           encoding: 'terrarium',
           maxzoom: 12
         };
-        pisteMapInstance = new maplibregl.Map({
+        const preBundle = pisteGeoCache[r.id] || null;
+        const initRect = getResortBoundsRect(r, preBundle);
+        const isPreset = ['yokoteyama', 'shiga', 'goryu', 'hakuba47', 'cortina', 'norikura'].includes(r.id);
+        const mapOpts = {
           container: 'pisteMap',
           center: [r.lon, r.lat],
-          zoom: 13.1,
-          minZoom: 10.2,
+          zoom: r.country === 'EU' ? 11.4 : 12.8,
+          minZoom: r.country === 'EU' ? 10.2 : ((r.id === 'shiga' || r.id === 'yokoteyama') ? 11.0 : 11.4),
           maxZoom: 16.2,
-          pitch: pisteMode === '3d' ? 54 : 0,
-          bearing: pisteMode === '3d' ? -15 : 0,
+          pitch: pisteMode === '3d' ? 44 : 0,
+          bearing: pisteMode === '3d' ? calcUphillBearing(r, preBundle) : 0,
           maxPitch: 62,
           fadeDuration: 120,
-          maxTileCacheSize: 36,
+          maxTileCacheSize: 96,
           attributionControl: false,
           style: buildPisteMapStyle(demSource)
-        });
+        };
+        if (initRect) {
+          mapOpts.bounds = initRect;
+          mapOpts.fitBoundsOptions = {
+            padding: isPreset ? 36 : { top: 44, bottom: 40, left: 38, right: 38 },
+            maxZoom: isPreset ? 16 : 14.3
+          };
+        }
+        pisteMapInstance = new maplibregl.Map(mapOpts);
 
         pisteMapInstance.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
@@ -874,9 +901,9 @@
           registerPisteMapIcons(pisteMapInstance);
           pisteMapReady = true;
           pisteMapInstance.on('sourcedata', e => {
-            if (e.sourceId === 'openfreemap' && e.isSourceLoaded) scheduleBuildingSync(120);
+            if (e.sourceId === 'openfreemap' && e.isSourceLoaded && pisteMapInstance.getZoom() >= 12.8) scheduleBuildingSync(280);
           });
-          pisteMapInstance.on('moveend', () => scheduleBuildingSync(80));
+          pisteMapInstance.on('moveend', () => scheduleBuildingSync(140));
           pisteMapInstance.on('click', 'carpark-pins', e => {
             const f = e.features && e.features[0];
             if (!f) return;
@@ -1184,17 +1211,14 @@
       syncOfficialMapBtn();
       if (!pisteMapInstance || !pisteMapReady) return;
       const r = getResort(), isEn = state.lang === 'en';
-      document.getElementById('pisteBadge').textContent = isEn ? 'Loading…' : '載入雪道中…';
-      pisteMapInstance.jumpTo({
-        center: [r.lon, r.lat],
-        zoom: 13.1,
-        pitch: pisteMode === '3d' ? 54 : 0,
-        bearing: pisteMode === '3d' ? -15 : 0
-      });
+      if (!pisteGeoCache[r.id]) {
+        document.getElementById('pisteBadge').textContent = isEn ? 'Loading…' : '載入雪道中…';
+      }
       const [bundle] = await Promise.all([fetchResortSkiVectors(r), ensureMapMeta(), loadResortRestaurants(), loadResortRoutes()]);
+      if (getResort().id !== r.id || !pisteMapInstance || !pisteMapReady) return;
       if (bundle) {
         applyPisteGeoData(bundle);
-        fitResortBounds(bundle, true);
+        fitResortBounds(bundle, false);
       } else {
         document.getElementById('pisteBadge').textContent = isEn ? '3D Terrain' : '3D 地形';
       }

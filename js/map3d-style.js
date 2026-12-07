@@ -54,10 +54,11 @@ function buildPisteMapStyle(demSource) {
                 type: 'fill',
                 source: 'openfreemap',
                 'source-layer': 'landcover',
+                minzoom: 12.0,
                 filter: ['==', ['get', 'class'], 'wood'],
                 paint: {
                   'fill-color': '#1b4d3e',
-                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.28, 13.5, 0.42]
+                  'fill-opacity': ['interpolate', ['linear'], ['zoom'], 12.0, 0.24, 14.0, 0.42]
                 }
               },
               {
@@ -87,53 +88,6 @@ function buildPisteMapStyle(demSource) {
                   'line-width': 2.0,
                   'line-dasharray': [3.5, 2.0],
                   'line-opacity': 0.65
-                }
-              },
-              {
-                id: 'building-probe',
-                type: 'fill',
-                source: 'openfreemap',
-                'source-layer': 'building',
-                minzoom: 12.5,
-                paint: {
-                  'fill-color': 'rgba(0,0,0,0)',
-                  'fill-outline-color': 'rgba(0,0,0,0)',
-                  'fill-antialias': false,
-                  'fill-opacity': 0
-                }
-              },
-              {
-                id: 'building-footprint',
-                type: 'fill',
-                source: 'ski-buildings',
-                minzoom: 12.5,
-                paint: {
-                  'fill-color': '#8fa4ba',
-                  'fill-opacity': 0.58
-                }
-              },
-              {
-                id: 'building-outline',
-                type: 'line',
-                source: 'ski-buildings',
-                minzoom: 12.5,
-                paint: {
-                  'line-color': '#475569',
-                  'line-width': 1.0,
-                  'line-opacity': 0.8
-                }
-              },
-              {
-                id: 'building-3d',
-                type: 'fill-extrusion',
-                source: 'ski-buildings',
-                minzoom: 12.5,
-                paint: {
-                  'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#8fa4ba'],
-                  'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
-                  'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
-                  'fill-extrusion-opacity': 0.92,
-                  'fill-extrusion-vertical-gradient': true
                 }
               },
               {
@@ -228,23 +182,6 @@ function buildPisteMapStyle(demSource) {
                 }
               },
               {
-                id: 'piste-arrows',
-                type: 'symbol',
-                source: 'ski-pistes',
-                minzoom: 12.2,
-                filter: ['all', ['==', ['get', 'showArrow'], 1], ['!=', ['get', 'level'], 'orange']],
-                layout: {
-                  'symbol-placement': 'line',
-                  'symbol-spacing': 95,
-                  'icon-image': ['match', ['get', 'level'], 'green', 'piste-arrow-green', 'red', 'piste-arrow-red', 'piste-arrow-black'],
-                  'icon-size': ['interpolate', ['linear'], ['zoom'], 12.2, 0.48, 15.5, 0.78],
-                  'icon-keep-upright': false,
-                  'icon-rotation-alignment': 'map',
-                  'icon-pitch-alignment': 'map',
-                  'icon-allow-overlap': true
-                }
-              },
-              {
                 id: 'piste-hit',
                 type: 'line',
                 source: 'ski-pistes',
@@ -304,25 +241,6 @@ function buildPisteMapStyle(demSource) {
                 }
               },
               {
-                id: 'gate-return-arrows',
-                type: 'symbol',
-                source: 'ski-gate-return',
-                layout: {
-                  'symbol-placement': 'line',
-                  'symbol-spacing': 52,
-                  'text-field': '▶',
-                  'text-size': 12.5,
-                  'text-font': ['Open Sans Semibold'],
-                  'text-keep-upright': false,
-                  'text-allow-overlap': true
-                },
-                paint: {
-                  'text-color': '#ffffff',
-                  'text-halo-color': '#0369a1',
-                  'text-halo-width': 2.0
-                }
-              },
-              {
                 id: 'lift-casing',
                 type: 'line',
                 source: 'ski-lifts',
@@ -366,6 +284,128 @@ function buildPisteMapStyle(demSource) {
                 }
               },
               {
+                id: 'lift-hit',
+                type: 'line',
+                source: 'ski-lifts',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: {
+                  'line-color': '#000000',
+                  'line-width': 18,
+                  'line-opacity': 0.0
+                }
+              },
+              {
+                id: 'shuttle-road-casing',
+                type: 'line',
+                source: 'ski-shuttles',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: { 'line-color': '#1e293b', 'line-width': 5.0, 'line-opacity': 0.85 }
+              },
+              {
+                id: 'shuttle-road-line',
+                type: 'line',
+                source: 'ski-shuttles',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: { 'line-color': '#facc15', 'line-width': 2.4, 'line-dasharray': [2.5, 2.0], 'line-opacity': 0.95 }
+              },
+              {
+                id: 'border-line-casing',
+                type: 'line',
+                source: 'ski-borders',
+                layout: { 'line-cap': 'round', 'line-join': 'round' },
+                paint: { 'line-color': '#ffffff', 'line-width': 4.6, 'line-opacity': 0.88 }
+              },
+              {
+                id: 'border-line',
+                type: 'line',
+                source: 'ski-borders',
+                layout: { 'line-cap': 'butt', 'line-join': 'round' },
+                paint: { 'line-color': '#c026d3', 'line-width': 2.4, 'line-dasharray': [4.0, 2.0, 1.0, 2.0], 'line-opacity': 0.96 }
+              },
+              {
+                id: 'building-probe',
+                type: 'fill',
+                source: 'openfreemap',
+                'source-layer': 'building',
+                minzoom: 12.8,
+                paint: {
+                  'fill-color': 'rgba(0,0,0,0)',
+                  'fill-outline-color': 'rgba(0,0,0,0)',
+                  'fill-antialias': false,
+                  'fill-opacity': 0
+                }
+              },
+              {
+                id: 'building-footprint',
+                type: 'fill',
+                source: 'ski-buildings',
+                minzoom: 12.8,
+                paint: {
+                  'fill-color': '#8fa4ba',
+                  'fill-opacity': 0.58
+                }
+              },
+              {
+                id: 'building-outline',
+                type: 'line',
+                source: 'ski-buildings',
+                minzoom: 12.8,
+                paint: {
+                  'line-color': '#475569',
+                  'line-width': 1.0,
+                  'line-opacity': 0.8
+                }
+              },
+              {
+                id: 'building-3d',
+                type: 'fill-extrusion',
+                source: 'ski-buildings',
+                minzoom: 12.8,
+                paint: {
+                  'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 8], 0, '#cbd5e1', 12, '#b6c7d9', 30, '#8fa4ba'],
+                  'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 8],
+                  'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+                  'fill-extrusion-opacity': 0.92,
+                  'fill-extrusion-vertical-gradient': true
+                }
+              },
+              {
+                id: 'piste-arrows',
+                type: 'symbol',
+                source: 'ski-pistes',
+                minzoom: 12.2,
+                filter: ['all', ['==', ['get', 'showArrow'], 1], ['!=', ['get', 'level'], 'orange']],
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 95,
+                  'icon-image': ['match', ['get', 'level'], 'green', 'piste-arrow-green', 'red', 'piste-arrow-red', 'piste-arrow-black'],
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 12.2, 0.48, 15.5, 0.78],
+                  'icon-keep-upright': false,
+                  'icon-rotation-alignment': 'map',
+                  'icon-pitch-alignment': 'map',
+                  'icon-allow-overlap': true
+                }
+              },
+              {
+                id: 'gate-return-arrows',
+                type: 'symbol',
+                source: 'ski-gate-return',
+                layout: {
+                  'symbol-placement': 'line',
+                  'symbol-spacing': 52,
+                  'text-field': '▶',
+                  'text-size': 12.5,
+                  'text-font': ['Open Sans Semibold'],
+                  'text-keep-upright': false,
+                  'text-allow-overlap': true
+                },
+                paint: {
+                  'text-color': '#ffffff',
+                  'text-halo-color': '#0369a1',
+                  'text-halo-width': 2.0
+                }
+              },
+              {
                 id: 'lift-arrows',
                 type: 'symbol',
                 source: 'ski-lifts',
@@ -380,17 +420,6 @@ function buildPisteMapStyle(demSource) {
                   'icon-rotation-alignment': 'map',
                   'icon-pitch-alignment': 'map',
                   'icon-allow-overlap': true
-                }
-              },
-              {
-                id: 'lift-hit',
-                type: 'line',
-                source: 'ski-lifts',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: {
-                  'line-color': '#000000',
-                  'line-width': 18,
-                  'line-opacity': 0.0
                 }
               },
               {
@@ -464,20 +493,6 @@ function buildPisteMapStyle(demSource) {
                 }
               },
               {
-                id: 'shuttle-road-casing',
-                type: 'line',
-                source: 'ski-shuttles',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: { 'line-color': '#1e293b', 'line-width': 5.0, 'line-opacity': 0.85 }
-              },
-              {
-                id: 'shuttle-road-line',
-                type: 'line',
-                source: 'ski-shuttles',
-                layout: { 'line-cap': 'butt', 'line-join': 'round' },
-                paint: { 'line-color': '#facc15', 'line-width': 2.4, 'line-dasharray': [2.5, 2.0], 'line-opacity': 0.95 }
-              },
-              {
                 id: 'shuttle-road-label',
                 type: 'symbol',
                 source: 'ski-shuttles',
@@ -491,20 +506,6 @@ function buildPisteMapStyle(demSource) {
                   'text-optional': true
                 },
                 paint: { 'text-color': '#fef08a', 'text-halo-color': '#0f172a', 'text-halo-width': 2.0 }
-              },
-              {
-                id: 'border-line-casing',
-                type: 'line',
-                source: 'ski-borders',
-                layout: { 'line-cap': 'round', 'line-join': 'round' },
-                paint: { 'line-color': '#ffffff', 'line-width': 4.6, 'line-opacity': 0.88 }
-              },
-              {
-                id: 'border-line',
-                type: 'line',
-                source: 'ski-borders',
-                layout: { 'line-cap': 'butt', 'line-join': 'round' },
-                paint: { 'line-color': '#c026d3', 'line-width': 2.4, 'line-dasharray': [4.0, 2.0, 1.0, 2.0], 'line-opacity': 0.96 }
               },
               {
                 id: 'border-label',
