@@ -158,7 +158,9 @@
       const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
       const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
       try {
-        const res = await fetch('./lift-status.json?t=' + Date.now(), ctrl ? { signal: ctrl.signal } : undefined);
+        const fetchOpts = { cache: 'no-cache' };
+        if (ctrl) fetchOpts.signal = ctrl.signal;
+        const res = await fetch('./lift-status.json', fetchOpts);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         liftDataCache = await res.json();
         liftFeedError = false;

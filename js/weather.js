@@ -294,8 +294,11 @@
       applyStaticLabels();
       renderResortChips();
       renderLiftStatus();
-      loadResortRestaurants();
-      loadResortRoutes();
+      const inResortTab = !goOverview && document.getElementById('panel-resort')?.classList.contains('active');
+      if (inResortTab) {
+        loadResortRestaurants();
+        loadResortRoutes();
+      }
       syncOfficialMapBtn();
       if (mapInstance) renderMapMarkers();
       if (pisteMapInstance) updatePisteMap();
@@ -321,6 +324,8 @@
           mapInstance.invalidateSize();
         }, 60);
       } else if (tab === 'resort') {
+        loadResortRestaurants();
+        loadResortRoutes();
         setTimeout(() => {
           initPisteMap();
           if (pisteMapInstance && pisteMapReady) pisteMapInstance.resize();
@@ -831,5 +836,5 @@
     })();
 
     window.addEventListener('DOMContentLoaded', () => {
-applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus(); loadResortRestaurants(); loadResortRoutes();
+applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
     });

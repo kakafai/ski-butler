@@ -1,5 +1,5 @@
 // Ski Butler Service Worker — offline support on mountain without stale-cache traps
-const SHELL_CACHE = 'sb-shell-v1';
+const SHELL_CACHE = 'sb-shell-v2';
 const DATA_CACHE = 'sb-data-v1';
 const API_CACHE = 'sb-api-v1';
 const VENDOR_CACHE = 'sb-vendor-v1';
@@ -160,7 +160,7 @@ self.addEventListener('fetch', event => {
 
   const key = normUrl(req.url);
   if (url.pathname.endsWith('/lift-status.json')) {
-    event.respondWith(networkFirstNormalized(req, SHELL_CACHE, key));
+    event.respondWith(networkFirstNormalized(new Request(key, { cache: 'no-cache' }), SHELL_CACHE, key));
     return;
   }
 

@@ -18,19 +18,25 @@
       return `<div><a class="mic-gmaps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">${lbl}</a></div>`;
     }
 
+    const restaurantGeoInFlight = {};
+
     async function fetchResortRestaurants(r) {
       if (r.id in restaurantGeoCache) return restaurantGeoCache[r.id];
-      try {
-        const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-        const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z39`);
-        if (res.ok) {
-          const fc = await res.json();
-          restaurantGeoCache[r.id] = fc;
-          return fc;
-        }
-      } catch {}
-      restaurantGeoCache[r.id] = null;
-      return null;
+      if (restaurantGeoInFlight[r.id]) return restaurantGeoInFlight[r.id];
+      restaurantGeoInFlight[r.id] = (async () => {
+        try {
+          const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
+          const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z39`);
+          if (res.ok) {
+            const fc = await res.json();
+            restaurantGeoCache[r.id] = fc;
+            return fc;
+          }
+        } catch {}
+        restaurantGeoCache[r.id] = null;
+        return null;
+      })().finally(() => { delete restaurantGeoInFlight[r.id]; });
+      return restaurantGeoInFlight[r.id];
     }
 
     let restFilter = 'all';
@@ -190,6 +196,7 @@
     }
 
     const routeGeoCache = {};
+    const routeGeoInFlight = {};
     let routeFilter = 'all';
     let activeRouteId = null;
     let hasMapHighlight = false;
@@ -208,16 +215,20 @@
 
     async function fetchResortRoutes(r) {
       if (r.id in routeGeoCache) return routeGeoCache[r.id];
-      try {
-        const res = await fetch(`./data/routes/${r.id}.json?v=20261205z24`);
-        if (res.ok) {
-          const data = await res.json();
-          routeGeoCache[r.id] = data;
-          return data;
-        }
-      } catch {}
-      routeGeoCache[r.id] = null;
-      return null;
+      if (routeGeoInFlight[r.id]) return routeGeoInFlight[r.id];
+      routeGeoInFlight[r.id] = (async () => {
+        try {
+          const res = await fetch(`./data/routes/${r.id}.json?v=20261205z24`);
+          if (res.ok) {
+            const data = await res.json();
+            routeGeoCache[r.id] = data;
+            return data;
+          }
+        } catch {}
+        routeGeoCache[r.id] = null;
+        return null;
+      })().finally(() => { delete routeGeoInFlight[r.id]; });
+      return routeGeoInFlight[r.id];
     }
 
     function setGateOverlay(zonePoly, returnPath, kind = 'gate') {
