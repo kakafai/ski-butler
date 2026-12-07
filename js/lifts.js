@@ -14,24 +14,32 @@
       return { startM, endM };
     }
 
-    function effectiveLiftStatus(l, r) {
-      if (!l || (l.status !== 'open' && l.status !== 'standby')) return l ? l.status : 'closed';
-      const parsed = parseLiftHours(l.hours);
-      if (!parsed) return l.status;
-      const nowM = resortLocalMinutes(r && r.tz);
-      if (nowM == null) return l.status;
-      if (nowM > parsed.endM + 5 || nowM < parsed.startM - 15) return 'closed';
-      return l.status;
+    function effectiveLiftStatus(l) {
+      return l && l.status ? l.status : 'closed';
     }
 
-    function closedReasonLabel(hoursStr, r, isEn) {
+    function liftPillMeta(st, hoursStr, r, isEn) {
+      if (st === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
+      if (st === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
       const parsed = parseLiftHours(hoursStr);
-      if (!parsed) return isEn ? 'Closed' : '停運';
-      const nowM = resortLocalMinutes(r && r.tz);
-      if (nowM == null) return isEn ? 'Closed' : '停運';
-      if (nowM > parsed.endM) return isEn ? 'Ended' : '已收工';
-      if (nowM < parsed.startM) return isEn ? 'Pre-Open' : '未開門';
-      return isEn ? 'Closed' : '停運';
+      const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
+      if (parsed && nowM != null) {
+        if (nowM < parsed.startM - 15) {
+          return {
+            cls: `${st} offhours`,
+            text: st === 'open' ? (isEn ? 'Pre-Open' : '預定開') : (isEn ? 'Pre-Standby' : '預定待機')
+          };
+        }
+        if (nowM > parsed.endM + 5) {
+          const nightOver = parsed.endM >= 20 * 60 || nowM > 21 * 60 + 30;
+          return {
+            cls: `${st} offhours`,
+            text: nightOver ? (isEn ? 'Ended' : '已收工') : (isEn ? 'Past Hrs' : '過日場')
+          };
+        }
+      }
+      if (st === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
+      return { cls: 'open', text: isEn ? 'Open' : '運行中' };
     }
 
     const _liftPreNorm = s => {
@@ -623,10 +631,9 @@
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
         const isCol = !!collapsedLiftAreas[areaName];
         const rows = areaItems.map(it => {
-          const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : closedReasonLabel(it.hours, r, isEn);
-          const pillCls = it.st === 'unknown' ? 'closed' : it.st;
+          const pill = liftPillMeta(it.st, it.hours, r, isEn);
           const isSel = selectedLiftKey === it.key;
-          return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pillCls}">${stText}</span></div>`;
+          return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pill.cls}">${pill.text}</span></div>`;
         }).join('');
         const safeArea = areaName.replace(/'/g, "\\'");
         const safeAttr = areaName.replace(/"/g, '&quot;');
