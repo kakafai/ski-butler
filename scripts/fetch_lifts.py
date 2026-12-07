@@ -444,7 +444,7 @@ def parse_furano():
                         st = "standby"
                     else:
                         st = "closed"
-                    hrs = extract_hours(str(obj.get("operating_hours") or val_txt))
+                    hrs = extract_hours(str(obj.get("operating_hours") or val_txt)) if st in ("open", "standby") else "--:--"
                     matched = {"name": nm, "status": st, "hours": hrs}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})

@@ -14,31 +14,40 @@
       return { startM, endM };
     }
 
-    function effectiveLiftStatus(l) {
-      return l && l.status ? l.status : 'closed';
+    function effectiveLiftStatus(l, r) {
+      const st = l && l.status ? l.status : 'closed';
+      if (st !== 'open' && st !== 'standby') return st;
+      const parsed = parseLiftHours(l.hours);
+      const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
+      if (parsed && nowM != null) {
+        if (nowM < parsed.startM - 15) return 'closed';
+        if (nowM > parsed.endM + 5 && (parsed.endM >= 20 * 60 || nowM > 21 * 60 + 30)) return 'closed';
+      }
+      return st;
     }
 
-    function liftPillMeta(st, hoursStr, r, isEn) {
-      if (st === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
-      if (st === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
+    function liftPillMeta(st, hoursStr, r, isEn, rawSt) {
+      const baseSt = rawSt || st;
+      if (baseSt === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
+      if (baseSt === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
       const parsed = parseLiftHours(hoursStr);
       const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
       if (parsed && nowM != null) {
         if (nowM < parsed.startM - 15) {
           return {
-            cls: `${st} offhours`,
-            text: st === 'open' ? (isEn ? 'Pre-Open' : '預定開') : (isEn ? 'Pre-Standby' : '預定待機')
+            cls: `${baseSt} offhours`,
+            text: baseSt === 'open' ? (isEn ? 'Pre-Open' : '預定開') : (isEn ? 'Pre-Standby' : '預定待機')
           };
         }
         if (nowM > parsed.endM + 5) {
           const nightOver = parsed.endM >= 20 * 60 || nowM > 21 * 60 + 30;
           return {
-            cls: `${st} offhours`,
+            cls: nightOver ? 'closed' : `${baseSt} offhours`,
             text: nightOver ? (isEn ? 'Ended' : '已收工') : (isEn ? 'Past Hrs' : '過日場')
           };
         }
       }
-      if (st === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
+      if (baseSt === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
       return { cls: 'open', text: isEn ? 'Open' : '運行中' };
     }
 
@@ -518,6 +527,7 @@
             rawName: l.name,
             displayName: fmtLiftName(l.name),
             st,
+            rawSt: l.status || 'closed',
             hours: (l.hours && l.hours !== '--:--') ? l.hours : '',
             isGond,
             isCarpet,
@@ -631,7 +641,7 @@
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
         const isCol = !!collapsedLiftAreas[areaName];
         const rows = areaItems.map(it => {
-          const pill = liftPillMeta(it.st, it.hours, r, isEn);
+          const pill = liftPillMeta(it.st, it.hours, r, isEn, it.rawSt);
           const isSel = selectedLiftKey === it.key;
           return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pill.cls}">${pill.text}</span></div>`;
         }).join('');
