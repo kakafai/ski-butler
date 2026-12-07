@@ -1514,11 +1514,34 @@ def parse_hakuba47():
     return res
 
 
+HEARTBEAT_MINUTES = 180
+
+
+def should_write_lift_status(ordered_resorts, prev_resorts, prev_updated_at, now_jst, heartbeat_minutes=HEARTBEAT_MINUTES):
+    data_changed = ordered_resorts != prev_resorts
+    elapsed_min = None
+    if prev_updated_at:
+        try:
+            prev_dt = datetime.strptime(prev_updated_at.strip(), "%Y-%m-%d %H:%M JST").replace(tzinfo=JST)
+            elapsed_min = (now_jst - prev_dt).total_seconds() / 60.0
+        except Exception:
+            elapsed_min = None
+    heartbeat_due = (elapsed_min is None) or (elapsed_min >= heartbeat_minutes)
+    if data_changed:
+        return True, "data changed", elapsed_min
+    if heartbeat_due:
+        return True, "3h heartbeat", elapsed_min
+    return False, "unchanged", elapsed_min
+
+
 def main():
     prev_resorts = {}
+    prev_updated_at = ""
     try:
         with open("lift-status.json", "r", encoding="utf-8") as pf:
-            prev_resorts = json.load(pf).get("resorts", {})
+            prev_payload = json.load(pf)
+            prev_resorts = prev_payload.get("resorts", {})
+            prev_updated_at = prev_payload.get("updatedAt", "")
     except Exception:
         pass
 
@@ -1598,17 +1621,29 @@ def main():
                 l["name"] = normalize_lift_name(l.get("name", ""))
 
     jp_depths = fetch_jp_snow_depths()
-    for rid, cm in jp_depths.items():
-        if rid in resorts:
-            resorts[rid]["snowSummitCm"] = cm
+    if jp_depths:
+        for rid, cm in jp_depths.items():
+            if rid in resorts:
+                resorts[rid]["snowSummitCm"] = cm
+    else:
+        for rid, info in resorts.items():
+            if "snowSummitCm" not in info and "snowSummitCm" in prev_resorts.get(rid, {}):
+                info["snowSummitCm"] = prev_resorts[rid]["snowSummitCm"]
+
+    ordered_resorts = {k: resorts[k] for k in sorted(resorts.keys())}
+    now_jst = datetime.now(JST)
+    should_write, reason, elapsed_min = should_write_lift_status(ordered_resorts, prev_resorts, prev_updated_at, now_jst)
+    if not should_write:
+        print(f"⏭️ No lift/snow changes since {prev_updated_at} ({elapsed_min:.0f}m ago < {HEARTBEAT_MINUTES}m heartbeat); skipping lift-status.json update.")
+        return
 
     payload = {
-        "updatedAt": datetime.now(JST).strftime("%Y-%m-%d %H:%M JST"),
-        "resorts": resorts,
+        "updatedAt": now_jst.strftime("%Y-%m-%d %H:%M JST"),
+        "resorts": ordered_resorts,
     }
     with open("lift-status.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
-    print(f"Saved lift-status.json ({len(resorts)} JP resorts) at {payload['updatedAt']}")
+    print(f"Saved lift-status.json ({len(ordered_resorts)} resorts, reason={reason}) at {payload['updatedAt']}")
 
 
 if __name__ == "__main__":

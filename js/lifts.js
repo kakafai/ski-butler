@@ -617,7 +617,7 @@
           } catch {}
           if (!isNoLiveApi) {
             const ageMin = Math.floor((Date.now() - tsMs) / 60000);
-            if (ageMin > 45) {
+            if (ageMin > 210) {
               const ageTxt = ageMin >= 60 ? `${Math.floor(ageMin / 60)}h ${ageMin % 60}m` : `${ageMin}m`;
               staleHtml = `<div style="margin-top:6px;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11px;line-height:1.35;">⚠️ ${isEn ? `Lift feed is ${ageTxt} old — tap Official link above to verify.` : `纜車資料已逾 ${ageTxt} 未更新，建議點擊「官網核對」作準。`}</div>`;
             }
