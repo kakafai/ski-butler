@@ -25,8 +25,7 @@
       if (restaurantGeoInFlight[r.id]) return restaurantGeoInFlight[r.id];
       restaurantGeoInFlight[r.id] = (async () => {
         try {
-          const restId = r.id === 'yokoteyama' ? 'shiga' : r.id;
-          const res = await fetch(`./data/restaurants/${restId}.json?v=20261205z39`);
+          const res = await fetch(`./data/restaurants/${r.id}.json?v=20261205z39`);
           if (res.ok) {
             const fc = await res.json();
             restaurantGeoCache[r.id] = fc;

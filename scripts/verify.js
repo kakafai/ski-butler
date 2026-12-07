@@ -147,6 +147,94 @@ for (const rf of checkJsonDir('data/routes')) {
 }
 if (!gateIssues) ok('All JP gate overlays & cards are 1-to-1 synced and valid');
 
+// 7b. Restaurants & Routes completeness & schema check for all resorts
+const isValidCoord = c =>
+  Array.isArray(c) && c.length >= 2 &&
+  Number.isFinite(c[0]) && c[0] >= -180 && c[0] <= 180 &&
+  Number.isFinite(c[1]) && c[1] >= -90 && c[1] <= 90;
+
+let poiStructIssues = 0;
+let totalRestPts = 0;
+let totalRouteCards = 0;
+
+for (const r of RESORTS) {
+  const restPath = path.join('data/restaurants', `${r.id}.json`);
+  if (!fs.existsSync(restPath)) {
+    fail(`Missing restaurant file for ${r.id}: ${restPath}`);
+    poiStructIssues++;
+  } else {
+    const rd = JSON.parse(fs.readFileSync(restPath, 'utf8'));
+    if (rd.type !== 'FeatureCollection' || !Array.isArray(rd.features) || !rd.features.length) {
+      fail(`${restPath} must be a non-empty GeoJSON FeatureCollection`);
+      poiStructIssues++;
+    } else {
+      for (const f of rd.features) {
+        totalRestPts++;
+        const name = String((f.properties && f.properties.name) || '').trim();
+        const geom = f.geometry || {};
+        if (!name || geom.type !== 'Point' || !isValidCoord(geom.coordinates)) {
+          fail(`${restPath} invalid restaurant feature (${name || 'unnamed'})`);
+          poiStructIssues++;
+        }
+      }
+    }
+  }
+
+  // Routes: custom { resortId, routes[], gates? } schema (not top-level GeoJSON)
+  const routePath = path.join('data/routes', `${r.id}.json`);
+  if (!fs.existsSync(routePath)) {
+    fail(`Missing routes file for ${r.id}: ${routePath}`);
+    poiStructIssues++;
+  } else {
+    const td = JSON.parse(fs.readFileSync(routePath, 'utf8'));
+    if (!Array.isArray(td.routes) || !td.routes.length) {
+      fail(`${routePath} must contain a non-empty routes[] array`);
+      poiStructIssues++;
+    } else {
+      for (const rt of td.routes) {
+        totalRouteCards++;
+        if (!rt.id || !rt.nameZh || !rt.nameEn) {
+          fail(`${routePath} route ${rt.id || '(no id)'} missing id/nameZh/nameEn`);
+          poiStructIssues++;
+        }
+        if (!isValidCoord(rt.focusCoords)) {
+          fail(`${routePath} route ${rt.id || '(no id)'} invalid focusCoords`);
+          poiStructIssues++;
+        }
+        if (rt.path !== undefined && (!Array.isArray(rt.path) || rt.path.length < 2 || !rt.path.every(isValidCoord))) {
+          fail(`${routePath} route ${rt.id} has invalid path coordinates`);
+          poiStructIssues++;
+        }
+      }
+    }
+    if (td.gates !== undefined) {
+      if (td.gates.type !== 'FeatureCollection' || !Array.isArray(td.gates.features)) {
+        fail(`${routePath} gates must be a GeoJSON FeatureCollection`);
+        poiStructIssues++;
+      } else {
+        for (const g of td.gates.features) {
+          const p = g.properties || {};
+          if (!g.geometry || g.geometry.type !== 'Point' || !isValidCoord(g.geometry.coordinates)) {
+            fail(`${routePath} gate ${p.id || '(no id)'} invalid Point coordinates`);
+            poiStructIssues++;
+          }
+          if (p.zonePoly && (!Array.isArray(p.zonePoly) || p.zonePoly.length < 4 || !p.zonePoly.every(isValidCoord))) {
+            fail(`${routePath} gate ${p.id} invalid zonePoly`);
+            poiStructIssues++;
+          }
+          if (p.returnPath && (!Array.isArray(p.returnPath) || p.returnPath.length < 2 || !p.returnPath.every(isValidCoord))) {
+            fail(`${routePath} gate ${p.id} invalid returnPath`);
+            poiStructIssues++;
+          }
+        }
+      }
+    }
+  }
+}
+if (!poiStructIssues) {
+  ok(`All ${RESORTS.length} resorts have valid restaurants (${totalRestPts} POIs) & routes (${totalRouteCards} cards)`);
+}
+
 // 8. Check MapLibre layer IDs referenced in queryRenderedFeatures exist in style
 const mapCode = fs.readFileSync('js/map3d.js', 'utf8');
 const styleCode = fs.readFileSync('js/map3d-style.js', 'utf8');
