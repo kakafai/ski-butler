@@ -9,7 +9,7 @@ const fail = msg => { console.error('[FAIL]', msg); errors++; };
 const ok = msg => console.log('[OK]  ', msg);
 
 // 1. JS syntax validation
-const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js', 'js/map3d-style.js', 'js/poi.js', 'js/lock.js'];
+const jsFiles = ['js/data.js', 'js/weather.js', 'js/lifts.js', 'js/map3d.js', 'js/map3d-style.js', 'js/poi.js', 'js/lock.js', 'sw.js'];
 for (const f of jsFiles) {
   try { new Function(fs.readFileSync(f, 'utf8')); ok('Syntax ' + f); }
   catch (e) { fail('Syntax ' + f + ': ' + e.message); }
@@ -58,6 +58,7 @@ const checkJsonDir = dir => {
   return fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => path.join(dir, f));
 };
 const allJsons = [
+  'manifest.json',
   'lift-status.json',
   'data/carparks.json',
   'data/map-meta.json',

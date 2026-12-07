@@ -1,0 +1,173 @@
+// Ski Butler Service Worker — offline support on mountain without stale-cache traps
+const SHELL_CACHE = 'sb-shell-v1';
+const DATA_CACHE = 'sb-data-v1';
+const API_CACHE = 'sb-api-v1';
+const VENDOR_CACHE = 'sb-vendor-v1';
+const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, API_CACHE, VENDOR_CACHE]);
+
+const PRECACHE_PATHS = [
+  './index.html',
+  './manifest.json',
+  './icon.png',
+  './icon-192.png',
+  './favicon.svg',
+  './css/app.css',
+  './js/data.js',
+  './js/weather.js',
+  './js/lifts.js',
+  './js/map3d.js',
+  './js/map3d-style.js',
+  './js/poi.js',
+  './js/lock.js'
+];
+
+const EXCLUDED_HOSTS = [
+  'elevation-tiles-prod',
+  'tiles.openfreemap.org',
+  'demotiles.maplibre.org',
+  'tile.openstreetmap.org',
+  'arcgisonline.com',
+  'overpass-api.de',
+  'snolio.ski'
+];
+
+function normUrl(urlStr) {
+  const u = new URL(urlStr, self.registration.scope);
+  return u.origin + u.pathname;
+}
+
+async function trimCache(cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  while (keys.length > maxEntries) {
+    const oldest = keys.shift();
+    if (oldest) await cache.delete(oldest);
+  }
+}
+
+async function fetchWithTimeout(req, ms = 6000) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), ms);
+  try {
+    return await fetch(req, { signal: ctrl.signal });
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+self.addEventListener('install', event => {
+  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL_CACHE);
+    const scope = self.registration.scope;
+    await Promise.allSettled(PRECACHE_PATHS.map(async p => {
+      const target = new URL(p, scope).href;
+      const key = normUrl(target);
+      const res = await fetchWithTimeout(new Request(target, { cache: 'reload' }), 8000);
+      if (res && res.ok) await cache.put(key, res);
+    }));
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(
+      names.filter(n => n.startsWith('sb-') && !KEEP_CACHES.has(n)).map(n => caches.delete(n))
+    );
+    await self.clients.claim();
+  })());
+});
+
+async function networkFirstNormalized(req, cacheName, keyUrl, maxEntries = 0) {
+  const cache = await caches.open(cacheName);
+  try {
+    const res = await fetchWithTimeout(req, 6000);
+    if (res && res.ok) {
+      await cache.put(keyUrl, res.clone());
+      if (maxEntries > 0) trimCache(cacheName, maxEntries).catch(() => {});
+      return res;
+    }
+  } catch {}
+  const cached = await cache.match(keyUrl);
+  return cached || Response.error();
+}
+
+async function staleWhileRevalidateData(req, keyUrl) {
+  const cache = await caches.open(DATA_CACHE);
+  const cached = await cache.match(keyUrl);
+  const fetchPromise = fetchWithTimeout(req, 8000)
+    .then(async res => {
+      if (res && res.ok) {
+        await cache.put(keyUrl, res.clone());
+        trimCache(DATA_CACHE, 60).catch(() => {});
+      }
+      return res;
+    })
+    .catch(() => null);
+  if (cached) return cached;
+  const live = await fetchPromise;
+  return live || Response.error();
+}
+
+async function cacheFirstVendor(req) {
+  const cache = await caches.open(VENDOR_CACHE);
+  const cached = await cache.match(req.url);
+  if (cached) return cached;
+  try {
+    const res = await fetchWithTimeout(req, 8000);
+    if (res && (res.ok || res.type === 'opaque')) {
+      await cache.put(req.url, res.clone());
+    }
+    return res;
+  } catch {
+    return Response.error();
+  }
+}
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(req.url);
+  } catch {
+    return;
+  }
+
+  if (EXCLUDED_HOSTS.some(h => url.hostname.includes(h) || url.href.includes(h))) {
+    return;
+  }
+
+  if (url.hostname === 'api.open-meteo.com') {
+    event.respondWith(networkFirstNormalized(req, API_CACHE, req.url, 30));
+    return;
+  }
+
+  if (url.hostname === 'unpkg.com') {
+    event.respondWith(cacheFirstVendor(req));
+    return;
+  }
+
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    const indexKey = new URL('./index.html', self.registration.scope).href;
+    event.respondWith(networkFirstNormalized(req, SHELL_CACHE, indexKey));
+    return;
+  }
+
+  const key = normUrl(req.url);
+  if (url.pathname.endsWith('/lift-status.json')) {
+    event.respondWith(networkFirstNormalized(req, SHELL_CACHE, key));
+    return;
+  }
+
+  if (url.pathname.includes('/data/')) {
+    event.respondWith(staleWhileRevalidateData(req, key));
+    return;
+  }
+
+  event.respondWith(networkFirstNormalized(req, SHELL_CACHE, key));
+});
