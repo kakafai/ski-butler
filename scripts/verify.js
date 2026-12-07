@@ -72,6 +72,42 @@ for (const jf of allJsons) {
 }
 ok(`Parsed ${allJsons.length} JSON files cleanly`);
 
+// 5b. lift-status.json structural validation (resorts completeness, name/status/hours sanity; never fail on closed lifts)
+const liftData = JSON.parse(fs.readFileSync('lift-status.json', 'utf8'));
+if (!/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+JST$/.test(String(liftData.updatedAt || '').trim())) {
+  fail(`lift-status.json invalid updatedAt format: ${liftData.updatedAt}`);
+}
+const liftResorts = liftData.resorts || {};
+const missingLiftResorts = RESORTS.filter(r => !liftResorts[r.id]).map(r => r.id);
+if (missingLiftResorts.length) fail(`lift-status.json missing resorts: ${missingLiftResorts.join(', ')}`);
+
+const VALID_LIFT_STATUSES = new Set(['open', 'standby', 'closed', 'unknown']);
+const LIFT_HOURS_RE = /^\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2}$/;
+let liftStructIssues = 0;
+let totalLifts = 0;
+const staleResorts = [];
+for (const [rid, info] of Object.entries(liftResorts)) {
+  if (!Array.isArray(info.areas)) {
+    fail(`lift-status.json ${rid} areas is not an array`);
+    liftStructIssues++;
+    continue;
+  }
+  if (info.stale === true) staleResorts.push(rid);
+  for (const area of info.areas) {
+    for (const l of (area.lifts || [])) {
+      totalLifts++;
+      const nm = String(l.name || '').trim();
+      const hrs = String(l.hours || '').trim();
+      if (!nm) { fail(`lift-status.json ${rid} contains empty lift name`); liftStructIssues++; }
+      if (!VALID_LIFT_STATUSES.has(l.status)) { fail(`lift-status.json ${rid} lift '${nm}' has invalid status '${l.status}'`); liftStructIssues++; }
+      if (hrs && hrs !== '--:--' && !LIFT_HOURS_RE.test(hrs)) { fail(`lift-status.json ${rid} lift '${nm}' has bad hours '${hrs}'`); liftStructIssues++; }
+    }
+  }
+}
+if (!liftStructIssues && !missingLiftResorts.length) {
+  ok(`lift-status.json structure valid (${Object.keys(liftResorts).length} resorts, ${totalLifts} lifts${staleResorts.length ? `, ${staleResorts.length} stale` : ''})`);
+}
+
 // 6. Pistes: zero closed loops, stations present on all resorts with lifts
 let pisteIssues = 0;
 for (const pf of checkJsonDir('data/pistes')) {

@@ -598,6 +598,9 @@
       const noApiBanner = isNoLiveApi
         ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#7dd3fc;font-size:11.5px;line-height:1.4;">ℹ️ ${isEn ? 'This resort does not publish a public live lift-status API. Showing full lift directory below — check official mini-program / on-site board for live status.' : '此雪場暫未提供公開即時索道開放資料，以下為完整索道清單；當日實際開放狀態請以官方小程式或現場公告為準。'}</div>`
         : '';
+      const resortStaleBanner = (!isNoLiveApi && entry.stale)
+        ? `<div style="margin-bottom:8px;padding:7px 10px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#fbbf24;font-size:11.5px;line-height:1.4;">⚠️ ${isEn ? 'Official lift page temporarily unreachable — showing last saved status.' : '此雪場官網暫時未能更新，現顯示上次資料，建議以官網為準。'}${jpUrl ? ` <a href="${jpUrl}" target="_blank" rel="noopener" style="color:#fde047;text-decoration:underline;white-space:nowrap;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : ''}</div>`
+        : '';
       let staleHtml = '';
       let updatedLocalStr = liftDataCache.updatedAt || '';
       const um = String(liftDataCache.updatedAt || '').match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
@@ -615,7 +618,7 @@
             const tzName = gp('timeZoneName').replace(/^GMT\+9$/, r.tz === 'Asia/Seoul' ? 'KST' : 'JST').replace(/^GMT\+8$/, 'CST').replace(/^GMT\+1$/, 'CET').replace(/^GMT\+2$/, 'CEST').replace(/^GMT\+13$/, 'NZDT').replace(/^GMT\+12$/, 'NZST');
             updatedLocalStr = `${gp('year')}-${gp('month')}-${gp('day')} ${gp('hour')}:${gp('minute')} ${tzName}`.trim();
           } catch {}
-          if (!isNoLiveApi) {
+          if (!isNoLiveApi && !entry.stale) {
             const ageMin = Math.floor((Date.now() - tsMs) / 60000);
             if (ageMin > 210) {
               const ageTxt = ageMin >= 60 ? `${Math.floor(ageMin / 60)}h ${ageMin % 60}m` : `${ageMin}m`;
@@ -624,6 +627,6 @@
           }
         }
       }
-      body.innerHTML = noApiBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts match this filter.' : '此分類下暫無纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
+      body.innerHTML = noApiBanner + resortStaleBanner + (htmlAreas || `<p class="note-text">${isEn ? 'No lifts match this filter.' : '此分類下暫無纜車。'}</p>`) + `<p class="note-text" style="margin-top:8px;">${isEn ? 'Updated' : '更新時間'}：${updatedLocalStr}${srcLink}</p>${staleHtml}`;
     }
 

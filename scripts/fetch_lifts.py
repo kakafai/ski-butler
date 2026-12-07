@@ -1,9 +1,11 @@
+import copy
 import gzip
 import html
 import json
 import re
 import ssl
 import subprocess
+import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
@@ -69,28 +71,91 @@ JP_SOURCES = {
 }
 
 
-def fetch_bytes(url, lang=None, timeout=12):
+VALID_STATUSES = {"open", "standby", "closed", "unknown"}
+HOURS_RE = re.compile(r"^\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2}$")
+
+
+def validate_lift(lift):
+    """Return (ok: bool, reason: str)."""
+    if not isinstance(lift, dict):
+        return False, "not a dict"
+    name = (lift.get("name") or "").strip()
+    st = lift.get("status")
+    hrs = (lift.get("hours") or "").strip()
+    if not name:
+        return False, "empty name"
+    if st not in VALID_STATUSES:
+        return False, f"invalid status: {st}"
+    if hrs and hrs != "--:--" and not HOURS_RE.match(hrs):
+        return False, f"bad hours: {hrs}"
+    return True, ""
+
+
+def sanitize_areas(rid, areas):
+    """Validate/normalize parsed lift areas, returning (cleaned_areas, dropped_count)."""
+    cleaned = []
+    dropped = 0
+    for area in (areas or []):
+        if not isinstance(area, dict):
+            continue
+        valid_lifts = []
+        for lift in (area.get("lifts") or []):
+            ok, reason = validate_lift(lift)
+            if ok:
+                valid_lifts.append(lift)
+            elif reason.startswith("bad hours:"):
+                raw_hrs = str(lift.get("hours") or "")
+                m = re.search(r"\d{1,2}:\d{2}\s*[-–~]\s*\d{1,2}:\d{2}", raw_hrs)
+                fixed_hrs = m.group(0) if m else "--:--"
+                fixed = dict(lift)
+                fixed["hours"] = fixed_hrs
+                valid_lifts.append(fixed)
+                print(f"⚠️ {rid} normalized bad hours for '{lift.get('name')}': {raw_hrs!r} -> {fixed_hrs!r}")
+            else:
+                dropped += 1
+                print(f"⚠️ {rid} dropped invalid lift ({reason}): {lift!r}")
+        if valid_lifts:
+            cleaned.append({**area, "lifts": valid_lifts})
+    return cleaned, dropped
+
+
+def fetch_bytes(url, lang=None, timeout=12, retries=2, backoff=1):
     hdrs = dict(HEADERS)
     if lang == "ja":
         hdrs["Accept-Language"] = "ja-JP,ja;q=0.9,en;q=0.5"
     req = urllib.request.Request(url, headers=hdrs)
     raw = None
-    try:
-        raw = urllib.request.urlopen(req, timeout=timeout).read()
-    except Exception as e:
-        if isinstance(e, ssl.SSLError) or "ssl" in str(e).lower() or "certificate" in str(e).lower():
+    last_err = None
+    for attempt in range(retries):
+        cur_timeout = timeout if attempt == 0 else min(timeout, 8)
+        last_err = None
+        try:
+            raw = urllib.request.urlopen(req, timeout=cur_timeout).read()
+        except Exception as e:
+            last_err = e
+            if isinstance(e, ssl.SSLError) or "ssl" in str(e).lower() or "certificate" in str(e).lower():
+                print(f"⚠️ SSL verify failed for {url} ({e}), falling back to unverified SSL")
+                try:
+                    raw = urllib.request.urlopen(req, context=UNVERIFIED_SSL, timeout=cur_timeout).read()
+                except Exception as se:
+                    last_err = se
+        if raw is None:
             try:
-                raw = urllib.request.urlopen(req, context=UNVERIFIED_SSL, timeout=timeout).read()
-            except Exception:
-                pass
+                raw = subprocess.check_output([
+                    "curl", "-4", "-fkSSL", "--max-time", str(cur_timeout),
+                    "-A", hdrs["User-Agent"],
+                    "-H", f"Accept: {hdrs['Accept']}",
+                    "-H", f"Accept-Language: {hdrs['Accept-Language']}",
+                    url,
+                ])
+            except Exception as ce:
+                last_err = ce
+        if raw is not None:
+            break
+        if attempt + 1 < retries:
+            time.sleep(backoff * (attempt + 1))
     if raw is None:
-        raw = subprocess.check_output([
-            "curl", "-4", "-fkSSL", "--max-time", str(timeout),
-            "-A", hdrs["User-Agent"],
-            "-H", f"Accept: {hdrs['Accept']}",
-            "-H", f"Accept-Language: {hdrs['Accept-Language']}",
-            url,
-        ])
+        raise last_err or RuntimeError(f"Failed to fetch {url}")
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     return raw
@@ -1591,14 +1656,27 @@ def main():
     def _run_one(rid, fn):
         try:
             res = fn()
-            if not res.get("areas") and prev_resorts.get(rid, {}).get("areas"):
-                return rid, prev_resorts[rid], f"⚠️ {rid} returned empty, keeping previous areas"
-            total = sum(len(a["lifts"]) for a in res["areas"])
-            opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
-            return rid, res, f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas)"
+            cleaned, dropped = sanitize_areas(rid, res.get("areas"))
+            if cleaned:
+                res = dict(res)
+                res["areas"] = cleaned
+                res.pop("stale", None)
+                total = sum(len(a["lifts"]) for a in res["areas"])
+                opened = sum(1 for a in res["areas"] for l in a["lifts"] if l["status"] == "open")
+                suffix = f" (dropped {dropped})" if dropped > 0 else ""
+                return rid, res, f"✅ {rid}: {opened}/{total} open ({len(res['areas'])} areas){suffix}"
+            if prev_resorts.get(rid, {}).get("areas"):
+                fallback = copy.deepcopy(prev_resorts[rid])
+                fallback["stale"] = True
+                return rid, fallback, f"⚠️ {rid} returned empty/invalid, keeping previous areas (stale)"
+            return rid, {"source": JP_SOURCES[rid], "areas": [], "stale": True}, f"⚠️ {rid} returned empty (stale)"
         except Exception as e:
-            fallback = prev_resorts[rid] if prev_resorts.get(rid, {}).get("areas") else {"source": JP_SOURCES[rid], "areas": []}
-            return rid, fallback, f"⚠️ {rid} failed: {e}"
+            if prev_resorts.get(rid, {}).get("areas"):
+                fallback = copy.deepcopy(prev_resorts[rid])
+                fallback["stale"] = True
+            else:
+                fallback = {"source": JP_SOURCES[rid], "areas": [], "stale": True}
+            return rid, fallback, f"⚠️ {rid} failed: {e} (stale)"
 
     with ThreadPoolExecutor(max_workers=8) as ex:
         futs = {ex.submit(_run_one, rid, fn): rid for rid, fn in parsers}
@@ -1609,7 +1687,7 @@ def main():
 
     for rid, url in JP_SOURCES.items():
         if rid not in resorts:
-            resorts[rid] = prev_resorts.get(rid) or {"source": url, "areas": []}
+            resorts[rid] = copy.deepcopy(prev_resorts[rid]) if rid in prev_resorts else {"source": url, "areas": []}
         if not resorts[rid].get("areas"):
             fb = fallback_from_piste_json(rid)
             if fb:
