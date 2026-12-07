@@ -5,16 +5,33 @@
       } catch { return null; }
     }
 
-    function effectiveLiftStatus(l, r) {
-      if (!l || (l.status !== 'open' && l.status !== 'standby')) return l ? l.status : 'closed';
-      const m = (l.hours || '').match(/(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})/);
-      if (!m) return l.status;
-      const nowM = resortLocalMinutes(r && r.tz);
-      if (nowM == null) return l.status;
+    function parseLiftHours(hoursStr) {
+      const m = (hoursStr || '').match(/(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})/);
+      if (!m) return null;
       const startM = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
       const endM = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
-      if (nowM > endM + 5 || nowM < startM - 15) return 'closed';
+      if (endM <= startM) return null;
+      return { startM, endM };
+    }
+
+    function effectiveLiftStatus(l, r) {
+      if (!l || (l.status !== 'open' && l.status !== 'standby')) return l ? l.status : 'closed';
+      const parsed = parseLiftHours(l.hours);
+      if (!parsed) return l.status;
+      const nowM = resortLocalMinutes(r && r.tz);
+      if (nowM == null) return l.status;
+      if (nowM > parsed.endM + 5 || nowM < parsed.startM - 15) return 'closed';
       return l.status;
+    }
+
+    function closedReasonLabel(hoursStr, r, isEn) {
+      const parsed = parseLiftHours(hoursStr);
+      if (!parsed) return isEn ? 'Closed' : '停運';
+      const nowM = resortLocalMinutes(r && r.tz);
+      if (nowM == null) return isEn ? 'Closed' : '停運';
+      if (nowM > parsed.endM) return isEn ? 'Ended' : '已收工';
+      if (nowM < parsed.startM) return isEn ? 'Pre-Open' : '未開門';
+      return isEn ? 'Closed' : '停運';
     }
 
     const _liftPreNorm = s => {
@@ -578,7 +595,7 @@
         const areaOpen = areaItems.filter(it => it.st === 'open' || it.st === 'standby').length;
         const isCol = !!collapsedLiftAreas[areaName];
         const rows = areaItems.map(it => {
-          const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : (isEn ? 'Closed' : '停運');
+          const stText = it.st === 'open' ? (isEn ? 'Open' : '運行中') : it.st === 'standby' ? (isEn ? 'Standby' : '待機/慢行') : it.st === 'unknown' ? (isEn ? 'Check Site' : '現場為準') : closedReasonLabel(it.hours, r, isEn);
           const pillCls = it.st === 'unknown' ? 'closed' : it.st;
           const isSel = selectedLiftKey === it.key;
           return `<div class="lift-row ${isSel ? 'selected' : ''}" onclick="toggleSelectLift('${it.key}')"><span class="lift-name-wrap"><span>${it.icon}</span><span class="lift-name">${it.displayName}</span>${it.kmTxt ? `<span class="lift-len">${it.kmTxt}</span>` : ''}</span><span class="lift-hours">${it.hours}</span><span class="lift-pill ${pillCls}">${stText}</span></div>`;
