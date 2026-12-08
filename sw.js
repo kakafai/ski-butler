@@ -1,9 +1,10 @@
 // Ski Butler Service Worker — offline support on mountain without stale-cache traps
-const SHELL_CACHE = 'sb-shell-v2';
+const SHELL_CACHE = 'sb-shell-v3';
 const DATA_CACHE = 'sb-data-v1';
 const API_CACHE = 'sb-api-v1';
 const VENDOR_CACHE = 'sb-vendor-v1';
-const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, API_CACHE, VENDOR_CACHE]);
+const TILE_CACHE = 'sb-tiles-v1';
+const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, API_CACHE, VENDOR_CACHE, TILE_CACHE]);
 
 const PRECACHE_PATHS = [
   './index.html',
@@ -22,9 +23,6 @@ const PRECACHE_PATHS = [
 ];
 
 const EXCLUDED_HOSTS = [
-  'elevation-tiles-prod',
-  'tiles.openfreemap.org',
-  'demotiles.maplibre.org',
   'tile.openstreetmap.org',
   'arcgisonline.com',
   'overpass-api.de',
@@ -64,7 +62,7 @@ self.addEventListener('install', event => {
       const target = new URL(p, scope).href;
       const key = normUrl(target);
       const res = await fetchWithTimeout(new Request(target, { cache: 'reload' }), 8000);
-      if (res && res.ok) await cache.put(key, res);
+      if (res && res.status === 200) await cache.put(key, res);
     }));
   })());
 });
@@ -83,7 +81,7 @@ async function networkFirstNormalized(req, cacheName, keyUrl, maxEntries = 0) {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetchWithTimeout(req, 6000);
-    if (res && res.ok) {
+    if (res && res.status === 200) {
       await cache.put(keyUrl, res.clone());
       if (maxEntries > 0) trimCache(cacheName, maxEntries).catch(() => {});
       return res;
@@ -98,9 +96,9 @@ async function staleWhileRevalidateData(req, keyUrl) {
   const cached = await cache.match(keyUrl);
   const fetchPromise = fetchWithTimeout(req, 8000)
     .then(async res => {
-      if (res && res.ok) {
+      if (res && res.status === 200) {
         await cache.put(keyUrl, res.clone());
-        trimCache(DATA_CACHE, 60).catch(() => {});
+        trimCache(DATA_CACHE, 300).catch(() => {});
       }
       return res;
     })
@@ -116,13 +114,55 @@ async function cacheFirstVendor(req) {
   if (cached) return cached;
   try {
     const res = await fetchWithTimeout(req, 8000);
-    if (res && (res.ok || res.type === 'opaque')) {
+    if (res && (res.status === 200 || res.type === 'opaque')) {
       await cache.put(req.url, res.clone());
     }
     return res;
   } catch {
     return Response.error();
   }
+}
+
+async function isCacheableTileResponse(res) {
+  if (!res || res.status !== 200) return false;
+  const cl = res.headers.get('content-length');
+  if (cl === '0') return false;
+  try {
+    const buf = await res.clone().arrayBuffer();
+    return buf.byteLength > 0;
+  } catch {
+    return false;
+  }
+}
+
+async function cacheFirstTile(req, maxEntries = 2000) {
+  const cache = await caches.open(TILE_CACHE);
+  const cached = await cache.match(req.url);
+  if (cached && cached.status === 200) return cached;
+  try {
+    const res = await fetchWithTimeout(req, 10000);
+    if (await isCacheableTileResponse(res)) {
+      await cache.put(req.url, res.clone());
+      trimCache(TILE_CACHE, maxEntries).catch(() => {});
+    }
+    return res;
+  } catch {
+    return (cached && cached.status === 200) ? cached : Response.error();
+  }
+}
+
+async function networkFirstTileJson(req, maxEntries = 2000) {
+  const cache = await caches.open(TILE_CACHE);
+  try {
+    const res = await fetchWithTimeout(req, 5000);
+    if (await isCacheableTileResponse(res)) {
+      await cache.put(req.url, res.clone());
+      trimCache(TILE_CACHE, maxEntries).catch(() => {});
+      return res;
+    }
+  } catch {}
+  const cached = await cache.match(req.url);
+  return (cached && cached.status === 200) ? cached : Response.error();
 }
 
 self.addEventListener('fetch', event => {
@@ -137,6 +177,28 @@ self.addEventListener('fetch', event => {
   }
 
   if (EXCLUDED_HOSTS.some(h => url.hostname.includes(h) || url.href.includes(h))) {
+    return;
+  }
+
+  if (url.hostname === 'tiles.openfreemap.org') {
+    if (url.pathname === '/planet' || url.pathname === '/planet/') {
+      event.respondWith(networkFirstTileJson(req));
+      return;
+    }
+    if (url.pathname.endsWith('.pbf') || url.pathname.endsWith('.json')) {
+      event.respondWith(cacheFirstTile(req));
+      return;
+    }
+    return;
+  }
+
+  if (url.hostname === 's3.amazonaws.com' && url.pathname.startsWith('/elevation-tiles-prod/')) {
+    event.respondWith(cacheFirstTile(req));
+    return;
+  }
+
+  if (url.hostname === 'demotiles.maplibre.org' && url.pathname.startsWith('/font/')) {
+    event.respondWith(cacheFirstTile(req));
     return;
   }
 

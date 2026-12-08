@@ -349,9 +349,12 @@
       const rst = document.getElementById('pmResetBtn');
       if (rst) rst.textContent = state.lang === 'en' ? '↻ Reset' : '↻ 重置視角';
       syncClearBtn();
-      document.getElementById('statusLine').textContent = state.lang === 'zh'
-        ? `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`
-        : `${r.regionEn} · ${r.baseEn} · ${r.nameEn}`;
+      const offSuffix = !navigator.onLine
+        ? (isEn ? ' · Offline' : ' · 離線中')
+        : (state.data && state.data.offline ? (isEn ? ' · Cached' : ' · 用緊上次資料') : '');
+      document.getElementById('statusLine').textContent = (isEn
+        ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}`
+        : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`) + offSuffix;
     }
 
     async function manualRefresh() {
@@ -363,6 +366,43 @@
       }
     }
 
+    const WX_DB_NAME = 'sb-weather-db';
+    const WX_STORE = 'forecasts';
+    function openWeatherDb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') return reject(new Error('no idb'));
+        const req = indexedDB.open(WX_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(WX_STORE)) db.createObjectStore(WX_STORE, { keyPath: 'id' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveWeatherCache(resortId, payload) {
+      try {
+        const db = await openWeatherDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(WX_STORE, 'readwrite');
+          tx.objectStore(WX_STORE).put({ id: resortId, ...payload });
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
+    }
+    async function loadWeatherCache(resortId) {
+      try {
+        const db = await openWeatherDb();
+        return await new Promise(resolve => {
+          const tx = db.transaction(WX_STORE, 'readonly');
+          const g = tx.objectStore(WX_STORE).get(resortId);
+          g.onsuccess = () => resolve(g.result || null);
+          g.onerror = () => resolve(null);
+        });
+      } catch { return null; }
+    }
+
     async function fetchAllData() {
       const btn = document.getElementById('refreshBtn');
       btn.classList.add('loading'); applyStaticLabels();
@@ -372,6 +412,7 @@
       const jmaUrl = r.country === 'JP'
         ? `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&models=jma_seamless&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=11`
         : null;
+      let loadedAt = new Date();
       try {
         const [sRes, bRes, jmaRes] = await Promise.all([fetch(sUrl), fetch(bUrl), jmaUrl ? fetch(jmaUrl).catch(() => null) : Promise.resolve(null)]);
         if (!sRes.ok || !bRes.ok) throw new Error('API error');
@@ -403,11 +444,19 @@
             });
           }
         }
-        state.data = { summit, base, offline: false, modelTag };
+        state.data = { summit, base, offline: false, isRealCache: false, modelTag };
+        saveWeatherCache(r.id, { summit, base, modelTag, savedAt: Date.now() });
       } catch {
-        state.data = buildOfflineFallback(r);
+        const cached = await loadWeatherCache(r.id);
+        if (cached && cached.summit && cached.base) {
+          state.data = { summit: cached.summit, base: cached.base, offline: true, isRealCache: true, cachedAt: cached.savedAt, modelTag: cached.modelTag || 'Best Match' };
+          loadedAt = new Date(cached.savedAt || Date.now());
+        } else {
+          state.data = buildOfflineFallback(r);
+        }
       } finally {
-        state.lastUpdated = new Date();
+        state.lastUpdated = loadedAt;
+        applyStaticLabels();
         renderAll();
         btn.classList.remove('loading');
       }
@@ -540,8 +589,18 @@
       const hasAlert = maxGust >= 45 || todaySnow >= 12 || sCur.apparent_temperature <= -20 || offline || hasCondAlert;
       document.getElementById('alertCard').className = `alert-card ${hasAlert ? '' : 'ok'}`;
       if (offline) {
-        document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline Preview Mode' : '⚠ 離線預覽模式';
-        document.getElementById('alertBody').textContent = isEn ? 'Unable to reach Open-Meteo. Tap Update when online.' : '目前無法連線至 Open-Meteo，以下為示範資料；連線後按「更新」即可取得即時雪況。';
+        if (state.data.isRealCache) {
+          const tsLabel = state.lastUpdated.toLocaleString(isEn ? 'en-US' : 'zh-HK', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
+          document.getElementById('alertTitle').textContent = isEn ? '⚠ Offline · Showing Last Saved Forecast' : '⚠ 離線中，睇緊上次資料';
+          document.getElementById('alertBody').textContent = isEn
+            ? `Last updated ${tsLabel}. Normal to lose signal on the mountain — tap Update once back online.`
+            : `最後更新：${tsLabel}。山上冇訊號好正常，連線後撳「更新」即可攞最新雪況。`;
+        } else {
+          document.getElementById('alertTitle').textContent = isEn ? '⚠ Demo Data (Not Live Weather)' : '⚠ 示範資料（唔係實時雪況）';
+          document.getElementById('alertBody').textContent = isEn
+            ? 'This resort was not opened while online yet, so placeholder figures are shown. Connect briefly to load real forecasts.'
+            : '呢個雪場未喺有網時開過，暫時只顯示示範數字（唔好作真實雪況判斷）；連線後撳「更新」即可讀取實時資料。';
+        }
       } else if (hasAlert) {
         document.getElementById('alertTitle').textContent = isEn ? '⚠ Resort & Weather Advisory' : '⚠ 雪況與氣象提醒';
         const rs = [];
@@ -835,6 +894,13 @@
       }, { passive: true });
     })();
 
+    window.addEventListener('online', () => {
+      applyStaticLabels();
+      if (state.data && state.data.offline) manualRefresh();
+    });
+    window.addEventListener('offline', () => applyStaticLabels());
+
     window.addEventListener('DOMContentLoaded', () => {
-applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      applyStaticLabels(); renderFilters(); renderResortChips(); fetchAllData(); loadLiftStatus();
     });

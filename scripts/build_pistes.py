@@ -1,4 +1,4 @@
-import json, math, re, urllib.request
+import argparse, json, math, re, urllib.request
 from pathlib import Path
 
 OUT_DIR = Path("data/pistes")
@@ -54,11 +54,15 @@ def normalize_lift_name(name):
     s = s.replace("Escalater", "Escalator").replace("gondola", "Gondola").replace("Panaramo", "Panorama").replace("LIft", "Lift").replace("Life 22", "Lift 22").replace("뉴레드", "뉴레드, New Red").replace("Chou #1", "Chuo #1").replace("山麓線, 1 Zao Ropeway Sanchosen", "山麓線, 1 Zao Ropeway Sanrokusen")
     return re.sub(r"\s+", " ", s).strip()
 
+SHARED_PISTE_IDS = {"yokoteyama", "hakuba47", "norikura"}
+
 def load_resorts():
-    html = Path("index.html").read_text(encoding="utf-8")
+    data_js = Path("js/data.js").read_text(encoding="utf-8")
     resorts = []
-    for m in re.finditer(r"\{\s*id:\s*'([^']+)'[^}]*?country:\s*'([^']+)'[^}]*?lat:\s*([0-9.\-]+),\s*lon:\s*([0-9.\-]+)", html):
+    for m in re.finditer(r"\{\s*id:\s*'([^']+)'[^}]*?country:\s*'([^']+)'[^}]*?lat:\s*([0-9.\-]+),\s*lon:\s*([0-9.\-]+)", data_js):
         rid, lat, lon = m.group(1), float(m.group(3)), float(m.group(4))
+        if rid in SHARED_PISTE_IDS:
+            continue
         dlat, dlon = RESORT_RADIUS.get(rid, (0.048, 0.062))
         resorts.append({"id": rid, "min_lat": lat - dlat, "max_lat": lat + dlat, "min_lon": lon - dlon, "max_lon": lon + dlon, "pistes": [], "lifts": [], "stations": []})
     return resorts
@@ -173,57 +177,65 @@ def is_excluded(rid, props):
     sa_txt = json.dumps(props.get("skiAreas") or [], ensure_ascii=False).lower() + " " + (props.get("name") or "").lower()
     return any(k in sa_txt for k in ex)
 
-resorts = load_resorts()
-for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
-    lines = extract_lines(feat.get("geometry") or {}, allow_polygon=True)
-    if not lines: continue
-    props = feat.get("properties") or {}
-    if (props.get("status") or "operating").lower() != "operating": continue
-    if (props.get("status") or "operating").lower() != "operating": continue
-    if (props.get("status") or "operating").lower() != "operating": continue
-    uses = set(props.get("uses") or [])
-    if uses and not (uses & {"downhill", "backcountry"}): continue
-    raw_diff = (props.get("difficulty") or ("freeride" if "backcountry" in uses else "easy")).lower()
-    level = "red" if raw_diff == "intermediate" else "black" if raw_diff in {"advanced", "expert"} else "orange" if raw_diff in {"freeride", "extreme"} else "green"
-    rc_list = None
-    for r in resorts:
-        if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
-            if r["id"] == "suginohara" and not (props.get("name") or "").strip(): continue
-            if rc_list is None:
-                rc_list = [round_coords(seg) for seg in lines]
-            for rc in rc_list:
-                if len(rc) >= 2:
-                    r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true", help="Overwrite existing piste files")
+    args = parser.parse_args()
 
-for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").get("features", []):
-    lines = extract_lines(feat.get("geometry") or {}, allow_polygon=False)
-    if not lines: continue
-    props = feat.get("properties") or {}
-    if (props.get("status") or "operating").lower() != "operating": continue
-    if (props.get("status") or "operating").lower() != "operating": continue
-    if (props.get("status") or "operating").lower() != "operating": continue
-    ltype = (props.get("liftType") or "chair_lift").lower()
-    if ltype in {"magic_carpet", "rope_tow"}: continue
-    rc_list = None
-    for r in resorts:
-        if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
-            if rc_list is None:
-                rc_list = [round_coords(seg) for seg in lines]
-            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
-            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
-            if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
-            name = normalize_lift_name(props.get("name") or ltype)
-            kind = "gondola" if ltype in {"gondola", "cable_car", "mixed_lift", "funicular", "funitel"} else "chair"
-            for rc in rc_list:
-                if len(rc) >= 2:
-                    r["lifts"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": name, "kind": kind, "aerialway": ltype, "liveStatus": "unknown"}})
-                    r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
-                    r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+    all_resorts = load_resorts()
+    resorts = [r for r in all_resorts if args.force or not (OUT_DIR / f"{r['id']}.json").exists()]
+    if not resorts:
+        print(f"SKIP all {len(all_resorts)} resorts (existing data/pistes/*.json preserved; pass --force to rebuild)")
+        return
 
-for r in resorts:
-    if not r["pistes"] and not r["lifts"]:
-        print(f"⚠️ {r['id']}: 0 runs, 0 lifts")
-        continue
-    bundle = {"pistes": {"type": "FeatureCollection", "features": r["pistes"]}, "lifts": {"type": "FeatureCollection", "features": r["lifts"]}, "stations": {"type": "FeatureCollection", "features": r["stations"]}}
-    (OUT_DIR / f"{r['id']}.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"✅ {r['id']}: {len(r['pistes'])} runs, {len(r['lifts'])} lifts")
+    for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
+        lines = extract_lines(feat.get("geometry") or {}, allow_polygon=True)
+        if not lines: continue
+        props = feat.get("properties") or {}
+        if (props.get("status") or "operating").lower() != "operating": continue
+        uses = set(props.get("uses") or [])
+        if uses and not (uses & {"downhill", "backcountry"}): continue
+        raw_diff = (props.get("difficulty") or ("freeride" if "backcountry" in uses else "easy")).lower()
+        level = "red" if raw_diff == "intermediate" else "double_black" if raw_diff in {"expert", "extreme"} else "black" if raw_diff == "advanced" else "orange" if raw_diff == "freeride" else "green"
+        rc_list = None
+        for r in resorts:
+            if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
+                if r["id"] == "suginohara" and not (props.get("name") or "").strip(): continue
+                if rc_list is None:
+                    rc_list = [round_coords(seg) for seg in lines]
+                for rc in rc_list:
+                    if len(rc) >= 2:
+                        r["pistes"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": props.get("name") or "", "level": level, "rawDiff": raw_diff}})
+
+    for feat in download_json("https://tiles.openskimap.org/geojson/lifts.geojson").get("features", []):
+        lines = extract_lines(feat.get("geometry") or {}, allow_polygon=False)
+        if not lines: continue
+        props = feat.get("properties") or {}
+        if (props.get("status") or "operating").lower() != "operating": continue
+        ltype = (props.get("liftType") or "chair_lift").lower()
+        if ltype in {"magic_carpet", "rope_tow"}: continue
+        rc_list = None
+        for r in resorts:
+            if any_point_in_box(lines, r) and not is_excluded(r["id"], props):
+                if rc_list is None:
+                    rc_list = [round_coords(seg) for seg in lines]
+                if r["id"] in {"teine", "tomamu", "furano", "appi", "kokusai", "bankei"} and not (props.get("name") or "").strip(): continue
+                name = normalize_lift_name(props.get("name") or ltype)
+                kind = "gondola" if ltype in {"gondola", "cable_car", "mixed_lift", "funicular", "funitel"} else "chair"
+                for rc in rc_list:
+                    if len(rc) >= 2:
+                        r["lifts"].append({"type": "Feature", "geometry": {"type": "LineString", "coordinates": rc}, "properties": {"name": name, "kind": kind, "aerialway": ltype, "liveStatus": "unknown"}})
+                        r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[0]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+                        r["stations"].append({"type": "Feature", "geometry": {"type": "Point", "coordinates": rc[-1]}, "properties": {"name": name, "kind": kind, "liveStatus": "unknown"}})
+
+    for r in resorts:
+        if not r["pistes"] and not r["lifts"]:
+            print(f"⚠️ {r['id']}: 0 runs, 0 lifts")
+            continue
+        bundle = {"pistes": {"type": "FeatureCollection", "features": r["pistes"]}, "lifts": {"type": "FeatureCollection", "features": r["lifts"]}, "stations": {"type": "FeatureCollection", "features": r["stations"]}}
+        (OUT_DIR / f"{r['id']}.json").write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"✅ {r['id']}: {len(r['pistes'])} runs, {len(r['lifts'])} lifts")
+
+
+if __name__ == "__main__":
+    main()

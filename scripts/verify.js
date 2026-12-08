@@ -266,6 +266,23 @@ for (const qm of mapCode.matchAll(/queryRenderedFeatures\([^)]*layers:\s*\[([^\]
 }
 ok('All MapLibre queryRenderedFeatures layer IDs exist');
 
+// 9. Cache-version discipline & SW offline tile cache invariants
+const indexHtml = fs.readFileSync('index.html', 'utf8');
+const assetVers = [...indexHtml.matchAll(/(?:href|src)="\.\/(?:manifest\.json|css\/[^"]+|js\/[^"]+)\?(v=2026\d+m\d+)"/g)].map(m => m[1]);
+if (assetVers.length < 7) fail(`Expected >=7 versioned assets in index.html, found ${assetVers.length}`);
+else if (new Set(assetVers).size !== 1) fail(`Inconsistent ?v= tokens in index.html: ${[...new Set(assetVers)].join(', ')}`);
+if (/map3d-style\.js\?v=/.test(mapCode)) fail('js/map3d.js hardcodes a ?v= on map3d-style.js instead of syncing from script tag');
+const swCode = fs.readFileSync('sw.js', 'utf8');
+if (!/TILE_CACHE\s*=/.test(swCode) || !/KEEP_CACHES\s*=.*TILE_CACHE/.test(swCode)) {
+  fail('sw.js must define TILE_CACHE and include it in KEEP_CACHES');
+}
+const exMatch = swCode.match(/EXCLUDED_HOSTS\s*=\s*\[([\s\S]*?)\]/);
+const exBlock = exMatch ? exMatch[1] : '';
+if (/tiles\.openfreemap\.org|elevation-tiles-prod|demotiles\.maplibre\.org/.test(exBlock)) {
+  fail('sw.js EXCLUDED_HOSTS must not block OpenFreeMap, AWS DEM, or glyphs');
+}
+ok('SW tile cache & index.html cache-version tokens consistent');
+
 if (errors > 0) {
   console.error(`\nFAILED with ${errors} error(s). Fix before pushing!`);
   process.exit(1);
