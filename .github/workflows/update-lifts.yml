@@ -1,6 +1,7 @@
 name: Update Live Lift Status
 on:
   push:
+    branches: [main]
     paths: ["scripts/fetch_lifts.py", ".github/workflows/update-lifts.yml"]
   schedule:
     # Pre-opening & morning rush (07:00–09:59 JST / 22:00–00:59 UTC): staggered minutes to avoid :00/:30 runner congestion

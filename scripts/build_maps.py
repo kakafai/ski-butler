@@ -1,3 +1,4 @@
+import argparse
 import io
 import os
 import ssl
@@ -36,24 +37,41 @@ HEADERS = {
 }
 
 
+def _is_valid_asset(raw: bytes) -> bool:
+    return (
+        raw.startswith(b"%PDF")
+        or raw.startswith(b"\xff\xd8\xff")
+        or raw.startswith(b"\x89PNG")
+        or (raw[:4] == b"RIFF" and raw[8:12] == b"WEBP")
+    )
+
+
 def fetch_bytes(url: str) -> bytes:
     ctx = ssl.create_default_context()
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
+    hdrs = dict(HEADERS)
+    if "princehotels.co.jp" in url:
+        hdrs["Referer"] = "https://www.princehotels.co.jp/ski/"
     try:
-        req = urllib.request.Request(url, headers=HEADERS)
+        req = urllib.request.Request(url, headers=hdrs)
         with urllib.request.urlopen(req, timeout=45, context=ctx) as resp:
-            return resp.read()
+            raw = resp.read()
+        if _is_valid_asset(raw):
+            return raw
     except Exception:
-        res = subprocess.run(
-            ["curl", "-fsSLk", "--retry", "2", "--max-time", "60", "-A", UA, url],
-            capture_output=True,
-            check=True,
-        )
-        return res.stdout
+        pass
+    cmd = ["curl", "-fsSLk", "--retry", "2", "--max-time", "60", "-A", UA]
+    if "princehotels.co.jp" in url:
+        cmd += ["-e", "https://www.princehotels.co.jp/ski/"]
+    cmd.append(url)
+    res = subprocess.run(cmd, capture_output=True, check=True)
+    if not _is_valid_asset(res.stdout):
+        raise ValueError("unexpected non-image/PDF response (anti-bot or HTML page)")
+    return res.stdout
 
 
-def to_rgb_jpg(img: Image.Image, out_path: str, max_dim: int = 2400) -> None:
+def to_rgb_jpg(img: Image.Image, out_path: str, max_dim: int = 2000) -> None:
     if img.mode in ("RGBA", "LA", "P"):
         bg = Image.new("RGB", img.size, (255, 255, 255))
         if img.mode == "P":
@@ -66,7 +84,7 @@ def to_rgb_jpg(img: Image.Image, out_path: str, max_dim: int = 2400) -> None:
     if max(w, h) > max_dim:
         scale = max_dim / max(w, h)
         img = img.resize((int(w * scale), int(h * scale)), Image.Resampling.LANCZOS)
-    img.save(out_path, "JPEG", quality=88, optimize=True)
+    img.save(out_path, "JPEG", quality=82, optimize=True, progressive=True)
 
 
 def crop_nekoma_ad(img: Image.Image) -> Image.Image:
@@ -85,9 +103,15 @@ def crop_nekoma_ad(img: Image.Image) -> Image.Image:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--force", action="store_true", help="Overwrite existing map files")
+    args = parser.parse_args()
     os.makedirs(OUT_DIR, exist_ok=True)
     for rid, url in MAPS.items():
         out_path = os.path.join(OUT_DIR, f"{rid}.jpg")
+        if not args.force and os.path.exists(out_path) and os.path.getsize(out_path) > 10_000:
+            print(f"SKIP {rid} (exists: {out_path})")
+            continue
         try:
             raw = fetch_bytes(url)
             if raw[:4] == b"%PDF" or url.lower().endswith(".pdf"):

@@ -1,8 +1,15 @@
 name: Build Official Trail Maps
 on:
   push:
+    branches: [main]
     paths: ["scripts/build_maps.py", ".github/workflows/build-maps.yml"]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-download and overwrite existing maps"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -16,9 +23,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pymupdf pillow
-      - run: python3 scripts/build_maps.py
+      - run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/build_maps.py --force
+          else
+            python3 scripts/build_maps.py
+          fi
       - run: |
           git config user.name "ski-butler-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/maps
-          git diff --staged --quiet || (git commit -m "chore: pre-render official trail maps" && git pull --rebase --autostash && git push)
+          git diff --staged --quiet || (git commit -m "chore: pre-render official trail maps" && git pull --rebase --autostash origin main && git push origin HEAD:main)
