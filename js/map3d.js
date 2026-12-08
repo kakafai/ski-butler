@@ -842,15 +842,32 @@
       return _vendorPromises[key];
     }
 
-    function initPisteMap() {
+    function initPisteMap(retryCount = 0) {
       syncOfficialMapBtn();
       const r = getResort();
+      const errCard = document.getElementById('mapErrorCard');
       const styleVer = (() => {
         const s = document.querySelector('script[src*="js/map3d.js"]');
         const m = s && s.src && s.src.match(/\?(v=[^&]+)/);
         return m ? `?${m[1]}` : '';
       })();
       if (typeof maplibregl === 'undefined' || typeof buildPisteMapStyle === 'undefined' || (!pisteMapInstance && !pisteGeoCache[r.id] && !initPisteMap._vecTried)) {
+        const showErr = () => {
+          const isEn = state.lang === 'en';
+          const badge = document.getElementById('pisteBadge');
+          if (badge) badge.textContent = isEn ? 'Offline · 3D unavailable' : '離線未能載入 3D';
+          if (errCard) {
+            const hasOff = typeof OFFICIAL_TRAIL_MAPS !== 'undefined' && OFFICIAL_TRAIL_MAPS[r.id];
+            const hint = !navigator.onLine
+              ? (isEn
+                ? `No signal & 3D engine wasn't cached yet.${hasOff ? ' Switch to "Official Map" above or check the Routes / Lifts tabs.' : ' Connect briefly once to cache 3D assets.'}`
+                : `目前離線，手機未預先暫存 3D 引擎。${hasOff ? '可先切去上方「官方地圖」，或查閱路線／餐廳清單。' : '恢復連線後打開一次即可自動暫存。'}`)
+              : (isEn ? 'Failed to load 3D map engine. Tap retry to reload.' : '暫時未能載入 3D 地圖引擎，請按重試。');
+            errCard.style.display = 'block';
+            errCard.innerHTML = `<div class="mic-head"><div class="mic-title"><span>⚠️ ${isEn ? '3D Map Unavailable' : '3D 地圖暫時未能開啟'}</span></div><button class="mic-close" onclick="this.closest('.map-info-card').style.display='none'">✕</button></div><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;">${hint}</div><button class="map-zoom-btn" style="margin-top:8px;" onclick="initPisteMap()">↻ ${isEn ? 'Retry' : '重試'}</button>`;
+          }
+        };
+        if (retryCount >= 2) { showErr(); return; }
         Promise.all([
           typeof maplibregl === 'undefined'
             ? loadVendorLib('maplibre', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css', 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js')
@@ -862,25 +879,16 @@
           (!pisteMapInstance && !pisteGeoCache[r.id])
             ? fetchResortSkiVectors(r).finally(() => { initPisteMap._vecTried = r.id; })
             : Promise.resolve()
-        ]).then(() => initPisteMap()).catch(() => {
-          initPisteMap._vecTried = null;
-          const isEn = state.lang === 'en';
-          const badge = document.getElementById('pisteBadge');
-          if (badge) badge.textContent = isEn ? 'Offline · 3D unavailable' : '離線未能載入 3D';
-          const card = document.getElementById('mapInfoCard');
-          if (card) {
-            const hasOff = typeof OFFICIAL_TRAIL_MAPS !== 'undefined' && OFFICIAL_TRAIL_MAPS[r.id];
-            const hint = !navigator.onLine
-              ? (isEn
-                ? `No signal & 3D engine wasn't cached yet.${hasOff ? ' Switch to "Official Map" above or check the Routes / Lifts tabs.' : ' Connect briefly once to cache 3D assets.'}`
-                : `目前離線，手機未預先暫存 3D 引擎。${hasOff ? '可先切去上方「官方地圖」，或查閱路線／餐廳清單。' : '恢復連線後打開一次即可自動暫存。'}`)
-              : (isEn ? 'Failed to load 3D map engine. Tap retry to reload.' : '暫時未能載入 3D 地圖引擎，請按重試。');
-            card.style.display = 'block';
-            card.innerHTML = `<div class="mic-head"><div class="mic-title"><span>⚠️ ${isEn ? '3D Map Unavailable' : '3D 地圖暫時未能開啟'}</span></div><button class="mic-close" onclick="this.closest('.map-info-card').style.display='none'">✕</button></div><div style="font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;">${hint}</div><button class="map-zoom-btn" style="margin-top:8px;" onclick="initPisteMap()">↻ ${isEn ? 'Retry' : '重試'}</button>`;
+        ]).then(() => {
+          if (typeof maplibregl === 'undefined' || typeof buildPisteMapStyle === 'undefined') {
+            showErr();
+            return;
           }
-        });
+          initPisteMap(retryCount + 1);
+        }).catch(showErr);
         return;
       }
+      if (errCard) { errCard.style.display = 'none'; errCard.innerHTML = ''; }
       initPisteMap._vecTried = null;
       if (!pisteMapInstance) {
         const demSource = {

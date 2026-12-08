@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths: ["scripts/build_pistes.py", ".github/workflows/build-pistes.yml"]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Overwrite existing static piste files"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -14,7 +20,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python3 scripts/build_pistes.py
+      - run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/build_pistes.py --force
+          else
+            python3 scripts/build_pistes.py
+          fi
       - run: |
           git config user.name "ski-butler-bot"
           git config user.email "bot@users.noreply.github.com"

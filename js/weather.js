@@ -368,17 +368,35 @@
 
     const WX_DB_NAME = 'sb-weather-db';
     const WX_STORE = 'forecasts';
+    let _wxDbPromise = null;
     function openWeatherDb() {
-      return new Promise((resolve, reject) => {
-        if (typeof indexedDB === 'undefined') return reject(new Error('no idb'));
+      if (_wxDbPromise) return _wxDbPromise;
+      _wxDbPromise = new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          _wxDbPromise = null;
+          return reject(new Error('no idb'));
+        }
         const req = indexedDB.open(WX_DB_NAME, 1);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains(WX_STORE)) db.createObjectStore(WX_STORE, { keyPath: 'id' });
         };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onblocked = () => {
+          _wxDbPromise = null;
+          reject(new Error('idb blocked'));
+        };
+        req.onsuccess = () => {
+          const db = req.result;
+          db.onversionchange = () => { db.close(); _wxDbPromise = null; };
+          db.onclose = () => { _wxDbPromise = null; };
+          resolve(db);
+        };
+        req.onerror = () => {
+          _wxDbPromise = null;
+          reject(req.error);
+        };
       });
+      return _wxDbPromise;
     }
     async function saveWeatherCache(resortId, payload) {
       try {
@@ -389,7 +407,9 @@
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
-      } catch {}
+      } catch (err) {
+        if (err && err.name === 'QuotaExceededError') console.warn('Weather IDB quota exceeded');
+      }
     }
     async function loadWeatherCache(resortId) {
       try {
@@ -416,6 +436,8 @@
       try {
         const [sRes, bRes, jmaRes] = await Promise.all([fetch(sUrl), fetch(bUrl), jmaUrl ? fetch(jmaUrl).catch(() => null) : Promise.resolve(null)]);
         if (!sRes.ok || !bRes.ok) throw new Error('API error');
+        const fromSwCache = sRes.headers.get('X-SB-From-Cache') === '1' || bRes.headers.get('X-SB-From-Cache') === '1';
+        const swCachedAt = parseInt(sRes.headers.get('X-SB-Cached-At') || bRes.headers.get('X-SB-Cached-At') || '0', 10);
         const summit = await sRes.json();
         const base = await bRes.json();
         let modelTag = 'ECMWF / Best Match';
@@ -444,8 +466,15 @@
             });
           }
         }
-        state.data = { summit, base, offline: false, isRealCache: false, modelTag };
-        saveWeatherCache(r.id, { summit, base, modelTag, savedAt: Date.now() });
+        if (fromSwCache) {
+          const idbCached = await loadWeatherCache(r.id);
+          const ts = swCachedAt || (idbCached && idbCached.savedAt) || Date.now();
+          state.data = { summit, base, offline: true, isRealCache: true, cachedAt: ts, modelTag };
+          loadedAt = new Date(ts);
+        } else {
+          state.data = { summit, base, offline: false, isRealCache: false, modelTag };
+          saveWeatherCache(r.id, { summit, base, modelTag, savedAt: Date.now() });
+        }
       } catch {
         const cached = await loadWeatherCache(r.id);
         if (cached && cached.summit && cached.base) {

@@ -1,14 +1,16 @@
 // Ski Butler Service Worker — offline support on mountain without stale-cache traps
-const SHELL_CACHE = 'sb-shell-v3';
+const SHELL_CACHE = 'sb-shell-v4';
 const DATA_CACHE = 'sb-data-v1';
 const API_CACHE = 'sb-api-v1';
 const VENDOR_CACHE = 'sb-vendor-v1';
 const TILE_CACHE = 'sb-tiles-v1';
-const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, API_CACHE, VENDOR_CACHE, TILE_CACHE]);
+const TILE_JSON_CACHE = 'sb-tilejson-v1';
+const KEEP_CACHES = new Set([SHELL_CACHE, DATA_CACHE, API_CACHE, VENDOR_CACHE, TILE_CACHE, TILE_JSON_CACHE]);
 
 const PRECACHE_PATHS = [
   './index.html',
   './manifest.json',
+  './lift-status.json',
   './icon.png',
   './icon-192.png',
   './favicon.svg',
@@ -82,13 +84,21 @@ async function networkFirstNormalized(req, cacheName, keyUrl, maxEntries = 0) {
   try {
     const res = await fetchWithTimeout(req, 6000);
     if (res && res.status === 200) {
-      await cache.put(keyUrl, res.clone());
+      const h = new Headers(res.headers);
+      h.set('X-SB-Cached-At', String(Date.now()));
+      const body = await res.clone().arrayBuffer();
+      await cache.put(keyUrl, new Response(body, { status: res.status, statusText: res.statusText, headers: h }));
       if (maxEntries > 0) trimCache(cacheName, maxEntries).catch(() => {});
       return res;
     }
   } catch {}
   const cached = await cache.match(keyUrl);
-  return cached || Response.error();
+  if (cached) {
+    const h = new Headers(cached.headers);
+    h.set('X-SB-From-Cache', '1');
+    return new Response(await cached.clone().arrayBuffer(), { status: cached.status, statusText: cached.statusText, headers: h });
+  }
+  return Response.error();
 }
 
 async function staleWhileRevalidateData(req, keyUrl) {
@@ -138,26 +148,31 @@ async function isCacheableTileResponse(res) {
 async function cacheFirstTile(req, maxEntries = 2000) {
   const cache = await caches.open(TILE_CACHE);
   const cached = await cache.match(req.url);
-  if (cached && cached.status === 200) return cached;
+  if (cached && cached.status === 200) {
+    const lruClone = cached.clone();
+    cache.delete(req.url).then(() => cache.put(req.url, lruClone)).catch(() => {});
+    return cached;
+  }
   try {
     const res = await fetchWithTimeout(req, 10000);
     if (await isCacheableTileResponse(res)) {
       await cache.put(req.url, res.clone());
       trimCache(TILE_CACHE, maxEntries).catch(() => {});
+      return res;
     }
-    return res;
+    return (cached && cached.status === 200) ? cached : Response.error();
   } catch {
     return (cached && cached.status === 200) ? cached : Response.error();
   }
 }
 
-async function networkFirstTileJson(req, maxEntries = 2000) {
-  const cache = await caches.open(TILE_CACHE);
+async function networkFirstTileJson(req, maxEntries = 8) {
+  const cache = await caches.open(TILE_JSON_CACHE);
   try {
     const res = await fetchWithTimeout(req, 5000);
     if (await isCacheableTileResponse(res)) {
       await cache.put(req.url, res.clone());
-      trimCache(TILE_CACHE, maxEntries).catch(() => {});
+      trimCache(TILE_JSON_CACHE, maxEntries).catch(() => {});
       return res;
     }
   } catch {}
@@ -197,8 +212,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.hostname === 'demotiles.maplibre.org' && url.pathname.startsWith('/font/')) {
-    event.respondWith(cacheFirstTile(req));
+  if (url.hostname === 'demotiles.maplibre.org') {
+    if (url.pathname.startsWith('/font/')) {
+      event.respondWith(cacheFirstTile(req));
+    }
     return;
   }
 

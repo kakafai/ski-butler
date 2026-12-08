@@ -185,7 +185,7 @@ def main():
     all_resorts = load_resorts()
     resorts = [r for r in all_resorts if args.force or not (OUT_DIR / f"{r['id']}.json").exists()]
     if not resorts:
-        print(f"SKIP all {len(all_resorts)} resorts (existing data/pistes/*.json preserved; pass --force to rebuild)")
+        print(f"SKIP all {len(all_resorts)} standalone resorts ({len(SHARED_PISTE_IDS)} shared; pass --force to rebuild)")
         return
 
     for feat in download_json("https://tiles.openskimap.org/geojson/runs.geojson").get("features", []):
