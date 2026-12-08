@@ -63,14 +63,15 @@
       { id: 'aosta', tags: ['ikon-eu'], ikon: true, country: 'EU', regionZh: '🇮🇹 意大利', regionEn: '🇮🇹 Italy', nameZh: '奧斯塔 Courmayeur', nameEn: "Courmayeur · Valle d'Aosta", baseZh: 'Courmayeur 鎮', baseEn: 'Courmayeur', commuteZh: '都靈／日內瓦約 90 分鐘（經白朗峰隧道即達）；Ikon Valle d\'Aosta 涵蓋 Courmayeur、Cervinia、Pila、La Thuile、Monterosa 五大場', commuteEn: '~90 min from Turin/Geneva via Mont Blanc Tunnel; Ikon Valle d\'Aosta covers Courmayeur, Cervinia, Pila, La Thuile & Monterosa', lat: 45.7940, lon: 6.9380, baseLat: 45.7926, baseLon: 6.9638, summitElev: 3462, baseElev: 1205, townElev: 1224, tz: 'Europe/Rome', camUrl: 'https://www.courmayeur-montblanc.com/en/meteo-cam/' }
     ];
 
+    const _tagCnt = tag => RESORTS.filter(r => r.tags.includes(tag)).length;
     const FILTERS = [
-      { id: 'all', zh: '全部 (45)', en: 'All (45)' },
-      { id: 'hokkaido', zh: '北海道 (12)', en: 'Hokkaido (12)' },
-      { id: 'honshu', zh: '日本本州 (16)', en: 'Honshu (16)' },
-      { id: 'nz', zh: '紐西蘭 (5)', en: 'New Zealand (5)' },
-      { id: 'ikon-eu', zh: 'Ikon 歐洲 (8)', en: 'Ikon Europe (8)' },
-      { id: 'ikon-cn', zh: 'Ikon 中國 (3)', en: 'Ikon CN (3)' },
-      { id: 'ikon-kr', zh: 'Ikon 韓國 (1)', en: 'Ikon KR (1)' }
+      { id: 'all', zh: `全部 (${RESORTS.length})`, en: `All (${RESORTS.length})` },
+      { id: 'hokkaido', zh: `北海道 (${_tagCnt('hokkaido')})`, en: `Hokkaido (${_tagCnt('hokkaido')})` },
+      { id: 'honshu', zh: `日本本州 (${_tagCnt('honshu')})`, en: `Honshu (${_tagCnt('honshu')})` },
+      { id: 'nz', zh: `紐西蘭 (${_tagCnt('nz')})`, en: `New Zealand (${_tagCnt('nz')})` },
+      { id: 'ikon-eu', zh: `Ikon 歐洲 (${_tagCnt('ikon-eu')})`, en: `Ikon Europe (${_tagCnt('ikon-eu')})` },
+      { id: 'ikon-cn', zh: `Ikon 中國 (${_tagCnt('ikon-cn')})`, en: `Ikon CN (${_tagCnt('ikon-cn')})` },
+      { id: 'ikon-kr', zh: `Ikon 韓國 (${_tagCnt('ikon-kr')})`, en: `Ikon KR (${_tagCnt('ikon-kr')})` }
     ];
 
     const HONSHU_SUBGROUPS = [
@@ -90,7 +91,7 @@
         total16Prefix: '16日累計', trendDivider: '── 第 8–16 日中長期趨勢參考 ──',
         roadCardTitle: '上山路況與交通入口', routesCardTitle: '必滑風景路線 · Gate 入口',
         resortSpecsTitle: '雪場資料與今日雪質', resortLinksTitle: '即時 Live Cam 與雪場資源', liftLinksTitle: '官方即時纜車與開道核對', liftCardTitle: '即時纜車與吊椅狀態', restCardTitle: '雪場餐廳 · 咖啡 · 酒吧', restLegendText: '餐飲／咖啡／酒吧', pisteCardTitle: '3D 地形雪道與纜車圖', pisteBadge: '3D 山形', pisteNote: '純雪山 3D 地形＋單線雪道（已隱藏街道雜訊）；雪道及纜車線旁直接顯示名稱，雙指可縮放及旋轉山形。',
-        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: '45 個雪場',
+        mapCardTitle: '全球精選雪場分佈地圖', mapCountBadge: `${RESORTS.length} 個雪場`,
         zAll: '全球全覽', zHok: '北海道', zHon: '日本本州', zCnKr: '中韓', zNz: '紐西蘭', zEu: '歐洲', zCur: '定位目前',
         legIkon: 'Ikon Pass 雪場', legHok: '其他精選雪場', switchHere: '切換到此雪場',
         summit: '山頂', town: '山下市鎮', feelsLike: '體感', gusts: '陣風',
@@ -108,7 +109,7 @@
         total16Prefix: '16d Total', trendDivider: '── Days 8–16 Extended Trend ──',
         roadCardTitle: 'Mountain Road & Access', routesCardTitle: 'Scenic Runs · Gate Info',
         resortSpecsTitle: 'Resort Specs & Snow Quality', resortLinksTitle: 'Live Cams & Resort Info', liftLinksTitle: 'Official Live Lift & Run Status', liftCardTitle: 'Live Chairlift & Gondola Status', restCardTitle: 'Dining, Cafés & Bars', restLegendText: 'Dining / Café / Bar', pisteCardTitle: '3D Relief Piste & Lift Map', pisteBadge: '3D Relief', pisteNote: 'Clean 3D snow-mountain relief with inline run & lift names (no street clutter). Drag/pinch to tilt & tap any line.',
-        mapCardTitle: 'Global Resort Map', mapCountBadge: '45 Resorts',
+        mapCardTitle: 'Global Resort Map', mapCountBadge: `${RESORTS.length} Resorts`,
         zAll: 'Global', zHok: 'Hokkaido', zHon: 'Honshu', zCnKr: 'CN / KR', zNz: 'NZ', zEu: 'Europe', zCur: 'Current',
         legIkon: 'Ikon Pass Resort', legHok: 'Other Resorts', switchHere: 'Switch to Resort',
         summit: 'Summit', town: 'Base Town', feelsLike: 'Feels', gusts: 'Gusts',
