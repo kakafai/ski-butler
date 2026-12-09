@@ -14,38 +14,14 @@
       return { startM, endM };
     }
 
-    function effectiveLiftStatus(l, r) {
-      const st = l && l.status ? l.status : 'closed';
-      if (st !== 'open' && st !== 'standby') return st;
-      const parsed = parseLiftHours(l.hours);
-      const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
-      if (parsed && nowM != null) {
-        if (nowM < parsed.startM - 15 || nowM > parsed.endM + 5) return 'closed';
-      }
-      return st;
+    function effectiveLiftStatus(l) {
+      return l && l.status ? l.status : 'closed';
     }
 
-    function liftPillMeta(st, hoursStr, r, isEn, rawSt) {
-      const baseSt = rawSt || st;
-      if (baseSt === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
-      if (baseSt === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
-      const parsed = parseLiftHours(hoursStr);
-      const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
-      if (parsed && nowM != null) {
-        if (nowM < parsed.startM - 15) {
-          return {
-            cls: `${baseSt} offhours`,
-            text: baseSt === 'open' ? (isEn ? 'Pre-Open' : '預定開') : (isEn ? 'Pre-Standby' : '預定待機')
-          };
-        }
-        if (nowM > parsed.endM + 5) {
-          return {
-            cls: 'closed',
-            text: isEn ? 'Ended' : '已收工'
-          };
-        }
-      }
-      if (baseSt === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
+    function liftPillMeta(st, hoursStr, r, isEn) {
+      if (st === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
+      if (st === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
+      if (st === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
       return { cls: 'open', text: isEn ? 'Open' : '運行中' };
     }
 

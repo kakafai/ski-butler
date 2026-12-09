@@ -445,6 +445,17 @@ def parse_furano():
                     else:
                         st = "closed"
                     hrs = extract_hours(str(obj.get("operating_hours") or val_txt)) if st in ("open", "standby") else "--:--"
+                    # Replicate furapuri.com/ski/ frontend logic: status=0/2 shows CLOSE (Quiet hours) outside operating_hours JST
+                    if st in ("open", "standby") and hrs != "--:--":
+                        hm = re.search(r"(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})", hrs)
+                        if hm:
+                            now_jst = datetime.now(timezone(timedelta(hours=9)))
+                            now_m = now_jst.hour * 60 + now_jst.minute
+                            s_m = int(hm.group(1)) * 60 + int(hm.group(2))
+                            e_m = int(hm.group(3)) * 60 + int(hm.group(4))
+                            if now_m < s_m or now_m > e_m:
+                                st = "closed"
+                                hrs = "--:--"
                     matched = {"name": nm, "status": st, "hours": hrs}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
