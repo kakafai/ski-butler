@@ -20,8 +20,7 @@
       const parsed = parseLiftHours(l.hours);
       const nowM = parsed ? resortLocalMinutes(r && r.tz) : null;
       if (parsed && nowM != null) {
-        if (nowM < parsed.startM - 15) return 'closed';
-        if (nowM > parsed.endM + 5 && (parsed.endM >= 20 * 60 || nowM > 21 * 60 + 30)) return 'closed';
+        if (nowM < parsed.startM - 15 || nowM > parsed.endM + 5) return 'closed';
       }
       return st;
     }
@@ -40,10 +39,9 @@
           };
         }
         if (nowM > parsed.endM + 5) {
-          const nightOver = parsed.endM >= 20 * 60 || nowM > 21 * 60 + 30;
           return {
-            cls: nightOver ? 'closed' : `${baseSt} offhours`,
-            text: nightOver ? (isEn ? 'Ended' : '已收工') : (isEn ? 'Past Hrs' : '過日場')
+            cls: 'closed',
+            text: isEn ? 'Ended' : '已收工'
           };
         }
       }
