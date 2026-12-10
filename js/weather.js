@@ -594,11 +594,14 @@
       const isAllLiftsClosed = !isNoLiveApi && allLifts.length > 0 && rawOpenLifts === 0 && !hasHoursToday;
       const isLimitedOpen = !isNoLiveApi && allLifts.length >= 4 && rawOpenLifts > 0 && (rawOpenLifts / allLifts.length) <= 0.2;
 
+      const offSnowfall = liftEntry && liftEntry.snowfallCm;
+      const hasOffSnowfall = typeof offSnowfall === 'number' && offSnowfall >= 0;
+      const overnightSnow = hasOffSnowfall ? offSnowfall : lastNightSnow;
       const offSnow = liftEntry && liftEntry.snowSummitCm;
       const hasOffSnow = typeof offSnow === 'number' && offSnow > 0;
       const summitSnowCm = hasOffSnow ? offSnow : (sCur.snow_depth != null ? Math.round(sCur.snow_depth * 100) : null);
       const baseSnowCm = bCur.snow_depth != null ? Math.round(bCur.snow_depth * 100) : null;
-      const hasNoSnow = (summitSnowCm != null && summitSnowCm < 10) && (baseSnowCm == null || baseSnowCm < 5) && todaySnow < 5;
+      const hasNoSnow = (summitSnowCm != null && summitSnowCm < 10) && (baseSnowCm == null || baseSnowCm < 5) && todaySnow < 5 && (overnightSnow == null || overnightSnow < 5);
       const hasThinSnow = !hasNoSnow && ((summitSnowCm != null && summitSnowCm < 35) || (baseSnowCm != null && baseSnowCm === 0 && sCur.temperature_2m >= 3));
 
       let level = 'go', hZh = '狀態一流，直接出發衝雪道！', hEn = 'Green Light — Prime Riding';
@@ -629,18 +632,18 @@
           hZh = `積雪偏薄（山頂 ${summitSnowCm ?? '--'} cm），留意融雪與碎石`;
           hEn = `Thin Snowpack (${summitSnowCm ?? '--'} cm Summit) — Use Caution`;
         }
-      } else if (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8) || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
+      } else if (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8) || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
-        hZh = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
-        hEn = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
+        hZh = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
+        hEn = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
       }
 
       document.getElementById('verdictCard').className = `verdict-card ${level}`;
       document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
-      const lastNightPartZh = lastNightSnow != null ? `昨晚降雪 <strong>${fmtSnow(lastNightSnow)}</strong> · ` : '';
-      const lastNightPartEn = lastNightSnow != null ? `Overnight: <strong>${fmtSnow(lastNightSnow)}</strong> · ` : '';
+      const lastNightPartZh = overnightSnow != null ? `${hasOffSnowfall ? '官網新雪' : '昨晚降雪'} <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
+      const lastNightPartEn = overnightSnow != null ? `${hasOffSnowfall ? 'Official New Snow' : 'Overnight'}: <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
       const liftBulletZh = !isNoLiveApi && allLifts.length ? `實時纜車：<strong>${rawOpenLifts} / ${allLifts.length} 條運行</strong> · 山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
       const liftBulletEn = !isNoLiveApi && allLifts.length ? `Live lifts: <strong>${rawOpenLifts} / ${allLifts.length} open</strong> · Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
 
@@ -776,10 +779,10 @@
       document.getElementById('roadLinks').innerHTML = roadLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
 
       document.getElementById('resortElevBadge').textContent = `${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}`;
-      const surf = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
+      const surf = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
       const sDepth = summitSnowCm != null ? `${summitSnowCm} cm` : '--';
       const sDepthLabel = hasOffSnow ? (isEn ? 'Official Summit Depth' : '實測山頂積雪') : (isEn ? 'Est. Summit Depth' : '推算山頂積雪');
-      const sDepthSub = lastNightSnow != null ? `<div class="metric-sub">${isEn ? 'Last night (18–06h)' : '昨晚降雪 (18–06h)'}: ${fmtSnow(lastNightSnow)}</div>` : '';
+      const sDepthSub = overnightSnow != null ? `<div class="metric-sub">${hasOffSnowfall ? (isEn ? 'Official New Snow' : '官網實測新雪') : (isEn ? 'Est. Overnight (18–06h)' : '推算昨晚 (18–06h)')}: ${fmtSnow(overnightSnow)}</div>` : '';
       const bDepth = baseSnowCm != null ? `${baseSnowCm} cm` : '--';
       document.getElementById('resortSpecsGrid').innerHTML = `
         <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>

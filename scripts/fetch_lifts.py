@@ -460,7 +460,21 @@ def parse_furano():
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
         if lifts:
-            return {"source": "https://furapuri.com/ski/", "areas": [{"area": "Furano Ski Resort", "lifts": lifts}]}
+            out = {"source": "https://furapuri.com/ski/", "areas": [{"area": "Furano Ski Resort", "lifts": lifts}]}
+            weathers = data.get("weathers", []) if isinstance(data, dict) else []
+            top_w = next((w for w in weathers if isinstance(w, dict) and (w.get("name_en") == "Top" or w.get("name") == "山頂")), weathers[0] if weathers else None)
+            if isinstance(top_w, dict):
+                try:
+                    sb = int(float(str(top_w.get("snowbase", "")).strip()))
+                    if sb >= 0: out["snowSummitCm"] = sb
+                except Exception:
+                    pass
+                try:
+                    lsf = float(str(top_w.get("last_snowfall", "")).strip())
+                    if lsf >= 0: out["snowfallCm"] = round(lsf, 1)
+                except Exception:
+                    pass
+            return out
     except Exception:
         pass
     try:
@@ -550,6 +564,19 @@ def parse_teine():
 
 
 def parse_kokusai():
+    def _attach_snow(res):
+        try:
+            tw_raw = fetch_html("https://www.sapporo-kokusai.jp/tw/")
+            m_sf = re.search(r'<p[^>]*class="[^"]*realtime__text_count[^"]*"[^>]*>\s*([0-9]+(?:\.[0-9]+)?)\s*<span[^>]*>cm</span>[\s\S]{0,160}?降雪量', tw_raw, flags=re.I)
+            m_sd = re.search(r'<p[^>]*class="[^"]*realtime__text_count[^"]*"[^>]*>\s*([0-9]+(?:\.[0-9]+)?)\s*<span[^>]*>cm</span>[\s\S]{0,160}?積雪量', tw_raw, flags=re.I)
+            if m_sf:
+                res["snowfallCm"] = round(float(m_sf.group(1)), 1)
+            if m_sd:
+                res["snowSummitCm"] = int(float(m_sd.group(1)))
+        except Exception:
+            pass
+        return res
+
     en_lifts = ["SkyCabin8", "Marchen Quad Lift", "Echo Quad Lift", "Woody Pair Lift"]
     try:
         raw = fetch_html(JP_SOURCES["kokusai"])
@@ -562,7 +589,7 @@ def parse_kokusai():
                     lifts.append({"name": target, "status": infer_status(txt), "hours": extract_hours(txt)})
                     break
         if lifts:
-            return {"source": JP_SOURCES["kokusai"], "areas": [{"area": "Sapporo Kokusai", "lifts": lifts}]}
+            return _attach_snow({"source": JP_SOURCES["kokusai"], "areas": [{"area": "Sapporo Kokusai", "lifts": lifts}]})
     except Exception:
         pass
     ja_map = [
@@ -582,10 +609,10 @@ def parse_kokusai():
                     lifts.append({"name": en, "status": infer_status(txt), "hours": extract_hours(txt)})
                     break
         if lifts:
-            return {"source": JP_SOURCES["kokusai"], "areas": [{"area": "Sapporo Kokusai", "lifts": lifts}]}
+            return _attach_snow({"source": JP_SOURCES["kokusai"], "areas": [{"area": "Sapporo Kokusai", "lifts": lifts}]})
     except Exception:
         pass
-    return parse_with_fallback("kokusai", "Sapporo Kokusai", en_lifts)
+    return _attach_snow(parse_with_fallback("kokusai", "Sapporo Kokusai", en_lifts))
 
 
 def parse_sahoro():
@@ -1829,7 +1856,7 @@ def main():
     jp_depths = fetch_jp_snow_depths()
     if jp_depths:
         for rid, cm in jp_depths.items():
-            if rid in resorts:
+            if rid in resorts and "snowSummitCm" not in resorts[rid]:
                 resorts[rid]["snowSummitCm"] = cm
     else:
         for rid, info in resorts.items():
