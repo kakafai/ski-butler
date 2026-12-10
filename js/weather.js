@@ -621,8 +621,14 @@
           hZh = `積雪嚴重不足（山頂 ${summitSnowCm ?? 0} cm），暫不建議出發`;
           hEn = `Insufficient Snowpack (${summitSnowCm ?? 0} cm) — Hold`;
         }
-      } else if (maxGust >= 65 || sCur.apparent_temperature <= -28 || visM < 800) {
-        level = 'hold'; hZh = '山頂強風／嚴寒，建議延後或只滑山腰'; hEn = 'Hold / Lower Mountain Only';
+      } else if (maxGust >= 65) {
+        level = 'hold';
+        hZh = `山頂強風（${fmtWind(maxGust)}），建議延後或只滑山腰`;
+        hEn = `High Summit Gusts (${fmtWind(maxGust)}) — Lower Mountain Only`;
+      } else if (sCur.apparent_temperature <= -28) {
+        level = 'hold';
+        hZh = `山頂嚴寒（體感 ${fmtTemp(sCur.apparent_temperature)}），建議延後或做足極寒防護`;
+        hEn = `Extreme Wind Chill (${fmtTemp(sCur.apparent_temperature)}) — Hold`;
       } else if (isLimitedOpen || hasThinSnow) {
         level = 'caution';
         if (isLimitedOpen) {
@@ -632,6 +638,10 @@
           hZh = `積雪偏薄（山頂 ${summitSnowCm ?? '--'} cm），留意融雪與碎石`;
           hEn = `Thin Snowpack (${summitSnowCm ?? '--'} cm Summit) — Use Caution`;
         }
+      } else if (visM < 800) {
+        level = 'caution';
+        hZh = `山頂大霧／能見度低（${fmtVis(visM)}），建議滑樹林道或山腰`;
+        hEn = `Low Summit Visibility (${fmtVis(visM)}) — Stick to Trees / Lower Runs`;
       } else if (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8) || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
         hZh = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
