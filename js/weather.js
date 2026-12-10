@@ -642,8 +642,8 @@
       document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
-      const lastNightPartZh = overnightSnow != null ? `${hasOffSnowfall ? '官網新雪' : '昨晚降雪'} <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
-      const lastNightPartEn = overnightSnow != null ? `${hasOffSnowfall ? 'Official New Snow' : 'Overnight'}: <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
+      const lastNightPartZh = overnightSnow != null ? `昨晚降雪量 <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
+      const lastNightPartEn = overnightSnow != null ? `Overnight Snow: <strong>${fmtSnow(overnightSnow)}</strong> · ` : '';
       const liftBulletZh = !isNoLiveApi && allLifts.length ? `實時纜車：<strong>${rawOpenLifts} / ${allLifts.length} 條運行</strong> · 山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
       const liftBulletEn = !isNoLiveApi && allLifts.length ? `Live lifts: <strong>${rawOpenLifts} / ${allLifts.length} open</strong> · Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
 
@@ -782,7 +782,7 @@
       const surf = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
       const sDepth = summitSnowCm != null ? `${summitSnowCm} cm` : '--';
       const sDepthLabel = hasOffSnow ? (isEn ? 'Official Summit Depth' : '實測山頂積雪') : (isEn ? 'Est. Summit Depth' : '推算山頂積雪');
-      const sDepthSub = overnightSnow != null ? `<div class="metric-sub">${hasOffSnowfall ? (isEn ? 'Official New Snow' : '官網實測新雪') : (isEn ? 'Est. Overnight (18–06h)' : '推算昨晚 (18–06h)')}: ${fmtSnow(overnightSnow)}</div>` : '';
+      const sDepthSub = overnightSnow != null ? `<div class="metric-sub">${isEn ? 'Overnight Snow' : '昨晚降雪量'}: ${fmtSnow(overnightSnow)}</div>` : '';
       const bDepth = baseSnowCm != null ? `${baseSnowCm} cm` : '--';
       document.getElementById('resortSpecsGrid').innerHTML = `
         <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
