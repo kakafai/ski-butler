@@ -84,11 +84,65 @@
       </svg>`;
     }
 
+    function resortLocalIsoDate(tz, offsetDays = 0) {
+      try {
+        const ms = Date.now() + offsetDays * 86400000;
+        return new Intl.DateTimeFormat('en-CA', { timeZone: tz || 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms));
+      } catch {
+        return new Date(Date.now() + offsetDays * 86400000).toISOString().slice(0, 10);
+      }
+    }
+    function resortLocalIsoHour(tz) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz || 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false
+        }).formatToParts(new Date());
+        const gp = t => (parts.find(p => p.type === t) || {}).value || '00';
+        const hr = gp('hour') === '24' ? '00' : gp('hour');
+        return `${gp('year')}-${gp('month')}-${gp('day')}T${hr}:00`;
+      } catch {
+        return new Date().toISOString().slice(0, 13) + ':00';
+      }
+    }
+    function getTodayDailyIdx(summit, tz) {
+      const times = summit && summit.daily && summit.daily.time;
+      if (!Array.isArray(times) || !times.length) return 0;
+      const idx = times.indexOf(resortLocalIsoDate(tz, 0));
+      return idx >= 0 ? idx : 0;
+    }
+    function getNowHourlyIdx(summit, tz) {
+      const times = summit && summit.hourly && summit.hourly.time;
+      if (!Array.isArray(times) || !times.length) return 0;
+      const nowIso = resortLocalIsoHour(tz);
+      const idx = times.findIndex(t => t >= nowIso);
+      return idx >= 0 ? idx : 0;
+    }
+    function calcLastNightSnowCm(summit, tz) {
+      const times = summit && summit.hourly && summit.hourly.time;
+      const snow = summit && summit.hourly && summit.hourly.snowfall;
+      if (!Array.isArray(times) || !Array.isArray(snow)) return null;
+      const yest = resortLocalIsoDate(tz, -1);
+      const today = resortLocalIsoDate(tz, 0);
+      const startIso = `${yest}T18:00`;
+      const endIso = `${today}T06:00`;
+      let total = 0, hits = 0;
+      for (let i = 0; i < times.length; i++) {
+        const t = times[i];
+        if (t >= startIso && t < endIso) {
+          total += (snow[i] || 0);
+          hits++;
+        }
+      }
+      return hits >= 6 ? total : null;
+    }
+
     function renderGearRecommendations() {
       const isEn = state.lang === 'en';
+      const r = getResort();
       const { summit } = state.data;
       const sCur = summit.current;
-      const todaySnow = summit.daily.snowfall_sum[0] || 0;
+      const dIdx = getTodayDailyIdx(summit, r.tz);
+      const todaySnow = summit.daily.snowfall_sum[dIdx] || 0;
       const cloud = Math.round(sCur.cloud_cover || 0);
       const lowLight = (cloud >= 60 || todaySnow >= 2);
 
@@ -427,10 +481,11 @@
       const btn = document.getElementById('refreshBtn');
       btn.classList.add('loading'); applyStaticLabels();
       const r = getResort();
-      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall,snow_depth&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=16`;
+      const jpPast = r.country === 'JP' ? '&past_days=1' : '';
+      const sUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall,snow_depth&hourly=temperature_2m,snowfall,wind_gusts_10m,freezing_level_height,visibility,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}${jpPast}&forecast_days=16`;
       const bUrl = `https://api.open-meteo.com/v1/forecast?latitude=${r.baseLat}&longitude=${r.baseLon}&elevation=${r.townElev}&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,snowfall,snow_depth&timezone=${encodeURIComponent(r.tz)}&forecast_days=2`;
       const jmaUrl = r.country === 'JP'
-        ? `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&models=jma_seamless&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}&forecast_days=11`
+        ? `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&elevation=${r.summitElev}&models=jma_seamless&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall&hourly=temperature_2m,snowfall,wind_gusts_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_gusts_10m_max&timezone=${encodeURIComponent(r.tz)}${jpPast}&forecast_days=11`
         : null;
       let loadedAt = new Date();
       try {
@@ -518,10 +573,13 @@
       const t = I18N[state.lang], r = getResort(), isEn = state.lang === 'en';
       const { summit, base, offline } = state.data;
       const sCur = summit.current, bCur = base.current;
-      const todaySnow = summit.daily.snowfall_sum[0] || 0;
-      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[0] || 0);
-      const visM = summit.hourly.visibility ? summit.hourly.visibility[0] : 10000;
-      const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[0] || r.baseElev) - 300);
+      const dIdx = getTodayDailyIdx(summit, r.tz);
+      const hIdx = getNowHourlyIdx(summit, r.tz);
+      const lastNightSnow = r.country === 'JP' ? calcLastNightSnowCm(summit, r.tz) : null;
+      const todaySnow = summit.daily.snowfall_sum[dIdx] || 0;
+      const maxGust = Math.max(sCur.wind_gusts_10m || 0, summit.daily.wind_gusts_10m_max[dIdx] || 0);
+      const visM = summit.hourly.visibility ? summit.hourly.visibility[hIdx] : 10000;
+      const snowLineM = Math.max(0, (summit.hourly.freezing_level_height?.[hIdx] || r.baseElev) - 300);
 
       const curMonth = new Date().getMonth() + 1;
       const isNzOffSeason = r.country === 'NZ' && (curMonth <= 5 || curMonth >= 11);
@@ -571,16 +629,18 @@
           hZh = `積雪偏薄（山頂 ${summitSnowCm ?? '--'} cm），留意融雪與碎石`;
           hEn = `Thin Snowpack (${summitSnowCm ?? '--'} cm Summit) — Use Caution`;
         }
-      } else if (todaySnow >= 10 || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
+      } else if (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8) || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
         level = 'caution';
-        hZh = todaySnow >= 10 ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
-        hEn = todaySnow >= 10 ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
+        hZh = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
+        hEn = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
       }
 
       document.getElementById('verdictCard').className = `verdict-card ${level}`;
       document.getElementById('verdictRoute').innerHTML = `<span>${isEn ? `${r.regionEn} · ${r.baseEn} · ${r.nameEn}` : `${r.regionZh} · ${r.baseZh} · ${r.nameZh}`}</span>${r.ikon ? '<span class="ikon-pill">IKON</span>' : ''}`;
       document.getElementById('verdictHeadline').textContent = isEn ? hEn : hZh;
 
+      const lastNightPartZh = lastNightSnow != null ? `昨晚降雪 <strong>${fmtSnow(lastNightSnow)}</strong> · ` : '';
+      const lastNightPartEn = lastNightSnow != null ? `Overnight: <strong>${fmtSnow(lastNightSnow)}</strong> · ` : '';
       const liftBulletZh = !isNoLiveApi && allLifts.length ? `實時纜車：<strong>${rawOpenLifts} / ${allLifts.length} 條運行</strong> · 山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
       const liftBulletEn = !isNoLiveApi && allLifts.length ? `Live lifts: <strong>${rawOpenLifts} / ${allLifts.length} open</strong> · Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>` : null;
 
@@ -594,18 +654,18 @@
         `山頂陣風 <strong>${fmtWind(maxGust)}</strong>，能見度 <strong>${fmtVis(visM)}</strong>（如需查詢夏季觀光／單車請睇官網）`
       ]) : (isAllLiftsClosed || hasNoSnow || isLimitedOpen || hasThinSnow) ? (isEn ? [
         liftBulletEn || `Summit snow <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · Base <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>`,
-        `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} · Base ${fmtTemp(bCur.temperature_2m)}`,
+        `${lastNightPartEn}Today's snow: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} · Base ${fmtTemp(bCur.temperature_2m)}`,
         `Summit gusts <strong>${fmtWind(maxGust)}</strong> · Visibility <strong>${fmtVis(visM)}</strong>`
       ] : [
         liftBulletZh || `山頂積雪 <strong>${summitSnowCm != null ? `${summitSnowCm} cm` : '--'}</strong> · 山腳積雪 <strong>${baseSnowCm != null ? `${baseSnowCm} cm` : '--'}</strong>`,
-        `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（山下 ${fmtTemp(bCur.temperature_2m)}）`,
+        `${lastNightPartZh}今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（山下 ${fmtTemp(bCur.temperature_2m)}）`,
         `山頂陣風 <strong>${fmtWind(maxGust)}（${windBeaufort(maxGust)} 級風）</strong>，能見度 <strong>${fmtVis(visM)}</strong>`
       ]) : (isEn ? [
-        `Today's snowfall: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
+        `${lastNightPartEn}Today's snow: <strong>${fmtSnow(todaySnow)}</strong> · Summit ${fmtTemp(sCur.temperature_2m)} (feels ${fmtTemp(sCur.apparent_temperature)})`,
         `Summit gusts up to <strong>${fmtWind(maxGust)} (Force ${windBeaufort(maxGust)})</strong> — ${maxGust >= 55 ? 'high summit wind-hold risk' : maxGust >= 45 ? 'upper lifts may hold' : maxGust >= 30 ? 'breezy on ridges' : 'lifts normal'}`,
         `Base ${fmtTemp(bCur.temperature_2m)} · Mountain visibility <strong>${fmtVis(visM)}</strong>`
       ] : [
-        `今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
+        `${lastNightPartZh}今日預計降雪約 <strong>${fmtSnow(todaySnow)}</strong>，山頂 ${fmtTemp(sCur.temperature_2m)}（體感 ${fmtTemp(sCur.apparent_temperature)}）`,
         `山頂最大陣風 <strong>${fmtWind(maxGust)}（${windBeaufort(maxGust)} 級風）</strong>，${maxGust >= 55 ? '高機會封山頂／停吊車' : maxGust >= 45 ? '山頂纜車易減速或停運' : maxGust >= 30 ? '山脊有風吹雪，注意保暖' : '纜車正常運行'}`,
         `山下市鎮 ${fmtTemp(bCur.temperature_2m)}，上山能見度約 <strong>${fmtVis(visM)}</strong>`
       ]);
@@ -662,25 +722,30 @@
         </div>`;
 
       document.getElementById('snowLineBadge').textContent = `${t.snowLine} ${fmtElev(snowLineM)}`;
-      const hSnow = summit.hourly.snowfall.slice(0, 24), maxH = Math.max(2, ...hSnow);
-      document.getElementById('hourlyStrip').innerHTML = summit.hourly.time.slice(0, 24).map((iso, i) => `
+      const hSnow = summit.hourly.snowfall.slice(hIdx, hIdx + 24), maxH = Math.max(2, ...hSnow);
+      document.getElementById('hourlyStrip').innerHTML = summit.hourly.time.slice(hIdx, hIdx + 24).map((iso, i) => `
         <div class="hour-col">
           <div class="hour-time">${iso.slice(11, 16)}</div>
           <div class="hour-bar-wrap"><div class="hour-bar" style="height:${Math.min(100, Math.round((hSnow[i] / maxH) * 100))}%"></div></div>
           <div class="hour-snow">${hSnow[i] > 0 ? hSnow[i].toFixed(1) : '0'}</div>
-          <div class="hour-temp">${fmtTemp(summit.hourly.temperature_2m[i])}</div>
+          <div class="hour-temp">${fmtTemp(summit.hourly.temperature_2m[hIdx + i])}</div>
         </div>`).join('');
 
-      const total16 = (summit.daily.snowfall_sum || []).reduce((acc, v) => acc + (v || 0), 0);
+      const dailyTimes = (summit.daily.time || []).slice(dIdx);
+      const dailySnow = (summit.daily.snowfall_sum || []).slice(dIdx);
+      const dailyCode = (summit.daily.weather_code || []).slice(dIdx);
+      const dailyMax = (summit.daily.temperature_2m_max || []).slice(dIdx);
+      const dailyMin = (summit.daily.temperature_2m_min || []).slice(dIdx);
+      const total16 = dailySnow.reduce((acc, v) => acc + (v || 0), 0);
       document.getElementById('totalSnow16Badge').textContent = `${t.total16Prefix} ❄ ${fmtSnow(total16)}`;
 
       const wZh = ['日','一','二','三','四','五','六'], wEn = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-      document.getElementById('dailyList').innerHTML = summit.daily.time.map((dStr, i) => {
-        const dt = new Date(dStr + 'T12:00:00'), sSum = summit.daily.snowfall_sum[i] || 0;
+      document.getElementById('dailyList').innerHTML = dailyTimes.map((dStr, i) => {
+        const dt = new Date(dStr + 'T12:00:00'), sSum = dailySnow[i] || 0;
         const label = i === 0 ? (isEn ? 'Today' : '今日') : (isEn ? `${wEn[dt.getDay()]} ${dStr.slice(8)}` : `${dStr.slice(5)} (${wZh[dt.getDay()]})`);
         const divider = i === 7 ? `<div class="trend-divider">${t.trendDivider}</div>` : '';
         const cls = `${sSum >= 10 ? 'pow-day' : ''} ${i >= 7 ? 'extended' : ''}`;
-        return `${divider}<div class="day-row ${cls}"><div class="day-name">${label}</div><div>${wmoIcon(summit.daily.weather_code[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(summit.daily.temperature_2m_max[i])} <span>/ ${fmtTemp(summit.daily.temperature_2m_min[i])}</span></div></div>`;
+        return `${divider}<div class="day-row ${cls}"><div class="day-name">${label}</div><div>${wmoIcon(dailyCode[i])}</div><div class="day-snow">${sSum > 0.1 ? `❄ ${fmtSnow(sSum)}` : '—'}</div><div class="day-temps">${fmtTemp(dailyMax[i])} <span>/ ${fmtTemp(dailyMin[i])}</span></div></div>`;
       }).join('');
 
       document.getElementById('wxModelTitle').textContent = isEn ? 'Weather Models & Cross-Check' : '氣象模型與交叉核對';
@@ -711,14 +776,15 @@
       document.getElementById('roadLinks').innerHTML = roadLinks.map(l => `<a class="ext-link" href="${l.url}" target="_blank" rel="noopener"><div><div class="ext-link-title">${isEn ? l.titleEn : l.titleZh}</div><div class="ext-link-sub">${isEn ? l.subEn : l.subZh}</div></div><span class="ext-arrow">↗</span></a>`).join('');
 
       document.getElementById('resortElevBadge').textContent = `${fmtElev(r.baseElev)}–${fmtElev(r.summitElev)}`;
-      const surf = todaySnow >= 10 ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
+      const surf = (todaySnow >= 10 || (lastNightSnow != null && lastNightSnow >= 8)) ? (isEn ? 'Fresh Powder' : '新落粉雪') : sCur.temperature_2m <= -6 ? (isEn ? 'Crisp Groomers' : '乾冷壓雪 (刻滑佳)') : (isEn ? 'Packed / Soft' : '中性雪面');
       const sDepth = summitSnowCm != null ? `${summitSnowCm} cm` : '--';
       const sDepthLabel = hasOffSnow ? (isEn ? 'Official Summit Depth' : '實測山頂積雪') : (isEn ? 'Est. Summit Depth' : '推算山頂積雪');
+      const sDepthSub = lastNightSnow != null ? `<div class="metric-sub">${isEn ? 'Last night (18–06h)' : '昨晚降雪 (18–06h)'}: ${fmtSnow(lastNightSnow)}</div>` : '';
       const bDepth = baseSnowCm != null ? `${baseSnowCm} cm` : '--';
       document.getElementById('resortSpecsGrid').innerHTML = `
         <div class="metric-box"><div class="metric-label">${t.vertical}</div><div class="metric-val">${fmtElev(r.summitElev - r.baseElev)}</div><div class="metric-sub">${t.elevation}: ${fmtElev(r.summitElev)}</div></div>
         <div class="metric-box"><div class="metric-label">${t.surface}</div><div class="metric-val" style="font-size:17px;padding-top:4px;">${surf}</div><div class="metric-sub">${t.snowRatio}: ${calcSnowRatio(sCur.temperature_2m, isEn)}</div></div>
-        <div class="metric-box"><div class="metric-label">${sDepthLabel}</div><div class="metric-val">${sDepth}</div></div>
+        <div class="metric-box"><div class="metric-label">${sDepthLabel}</div><div class="metric-val">${sDepth}</div>${sDepthSub}</div>
         <div class="metric-box"><div class="metric-label">${isEn ? 'Est. Base Depth' : '推算山腳積雪'}</div><div class="metric-val">${bDepth}</div></div>`;
 
       const resortLinks = [
