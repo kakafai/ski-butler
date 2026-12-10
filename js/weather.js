@@ -638,14 +638,18 @@
           hZh = `積雪偏薄（山頂 ${summitSnowCm ?? '--'} cm），留意融雪與碎石`;
           hEn = `Thin Snowpack (${summitSnowCm ?? '--'} cm Summit) — Use Caution`;
         }
-      } else if (visM < 800) {
+      } else if (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) {
         level = 'caution';
-        hZh = `山頂大霧／能見度低（${fmtVis(visM)}），建議滑樹林道或山腰`;
-        hEn = `Low Summit Visibility (${fmtVis(visM)}) — Stick to Trees / Lower Runs`;
-      } else if (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8) || maxGust >= 42 || visM < 3000 || sCur.apparent_temperature <= -20) {
+        hZh = '粉雪日！建議早啲出發，滑行時留意雪況同能見度';
+        hEn = 'Go Early — Powder Day, Slow Drive';
+      } else if (maxGust >= 42 || sCur.apparent_temperature <= -20) {
         level = 'caution';
-        hZh = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? '粉雪日！建議早啲出發，滑行時留意雪況同能見度' : '可以出發，山頂有陣風記得做足保暖';
-        hEn = (todaySnow >= 10 || (overnightSnow != null && overnightSnow >= 8)) ? 'Go Early — Powder Day, Slow Drive' : 'Go — Watch Summit Gusts & Cold';
+        hZh = maxGust >= 42 ? '可以出發，山頂有陣風記得做足保暖' : '可以出發，山頂體感偏冷記得做好防寒';
+        hEn = maxGust >= 42 ? 'Go — Watch Summit Gusts & Cold' : 'Go — Bundle Up for Summit Cold';
+      } else if (visM < 400) {
+        level = 'caution';
+        hZh = `山頂濃霧（能見度約 ${fmtVis(visM)}），留意雪道邊界與標誌`;
+        hEn = `Dense Summit Fog (${fmtVis(visM)}) — Follow Trail Markers`;
       }
 
       document.getElementById('verdictCard').className = `verdict-card ${level}`;
