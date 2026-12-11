@@ -28,6 +28,7 @@ JP_SOURCES = {
     "sahoro": "https://sahoro-resort.com/winter/ski/course-info?lang=en",
     "kamui": "https://www.kamui-skilinks.com/en/today/",
     "asahidake": "https://asahidake.hokkaido.jp/en/",
+    "kurodake": "https://www.rinyu.co.jp/kurodake/",
     "asarigawa": "https://asari-ski.com/",
     "teine": "https://sapporo-teine.com/snow/lang/en/trailstatus/",
     "kokusai": "https://www.sapporo-kokusai.jp/en/slopes/",
@@ -613,6 +614,37 @@ def parse_kokusai():
     except Exception:
         pass
     return _attach_snow(parse_with_fallback("kokusai", "Sapporo Kokusai", en_lifts))
+
+
+def parse_kurodake():
+    url = JP_SOURCES["kurodake"]
+    known = [
+        ("Kurodake Ropeway", r'<div class="ropeway">([\s\S]*?)<!-- /\.ropeway -->'),
+        ("Kurodake Pair Lift", r'<div class="lift">([\s\S]*?)<!-- /\.lift -->'),
+    ]
+    raw = fetch_html(url)
+    lifts = []
+    for nm, pat in known:
+        m = re.search(pat, raw, flags=re.I)
+        if m:
+            txt = strip_tags(m.group(1))
+            hrs_m = re.search(r"(\d{1,2}:\d{2})\s*[〜～\-–]\s*(\d{1,2}:\d{2})", txt)
+            hrs = f"{hrs_m.group(1)}–{hrs_m.group(2)}" if hrs_m else "--:--"
+            if "運休" in txt or "CLOSED" in txt.upper():
+                st = "closed"
+                hrs = "--:--"
+            elif "運行" in txt or "OPEN" in txt.upper():
+                st = "open"
+            else:
+                st = infer_status(txt)
+            lifts.append({"name": nm, "status": st, "hours": hrs})
+        else:
+            lifts.append({"name": nm, "status": "closed", "hours": "--:--"})
+    out = {"source": url, "areas": [{"area": "Daisetsuzan Kurodake", "lifts": lifts}]}
+    sd_m = re.search(r"積雪\s*[：:]\s*(\d+)\s*[㎝cm]", raw, flags=re.I)
+    if sd_m:
+        out["snowSummitCm"] = int(sd_m.group(1))
+    return out
 
 
 def parse_sahoro():
@@ -1776,6 +1808,7 @@ def main():
         ("sahoro", parse_sahoro),
         ("kamui", parse_kamui),
         ("moiwa", parse_moiwa),
+        ("kurodake", parse_kurodake),
         ("tomamu", parse_tomamu),
         ("mtt", parse_mtt),
         ("nekoma", parse_nekoma),
