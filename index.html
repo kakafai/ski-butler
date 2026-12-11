@@ -15,14 +15,14 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png?v=5" />
   <link rel="icon" type="image/x-icon" href="./favicon.ico?v=5" />
   <link rel="apple-touch-icon" href="./icon.png?v=3" />
-  <link rel="manifest" href="./manifest.json?v=20261205m109" />
-  <link rel="stylesheet" href="./css/app.css?v=20261205m109" />
-  <script defer src="./js/data.js?v=20261205m109"></script>
-  <script defer src="./js/weather.js?v=20261205m109"></script>
-  <script defer src="./js/lifts.js?v=20261205m109"></script>
-  <script defer src="./js/map3d.js?v=20261205m109"></script>
-  <script defer src="./js/poi.js?v=20261205m109"></script>
-  <script defer src="./js/lock.js?v=20261205m109"></script>
+  <link rel="manifest" href="./manifest.json?v=20261205m110" />
+  <link rel="stylesheet" href="./css/app.css?v=20261205m110" />
+  <script defer src="./js/data.js?v=20261205m110"></script>
+  <script defer src="./js/weather.js?v=20261205m110"></script>
+  <script defer src="./js/lifts.js?v=20261205m110"></script>
+  <script defer src="./js/map3d.js?v=20261205m110"></script>
+  <script defer src="./js/poi.js?v=20261205m110"></script>
+  <script defer src="./js/lock.js?v=20261205m110"></script>
 </head>
 <body>
   <div class="app">
@@ -241,6 +241,14 @@
         <div id="liftMiniMapWrap" class="lift-mini-wrap" style="display:none;"></div>
         <div class="filter-row" id="liftFilterRow" style="display:none;margin-bottom:9px;"></div>
         <div id="liftStatusBody"></div>
+      </div>
+
+      <div class="card" id="liftTicketCard">
+        <div class="card-header">
+          <h3 class="card-title" id="liftTicketTitle">纜車票價與通行證</h3>
+          <span class="badge" id="liftTicketBadge">--</span>
+        </div>
+        <div id="liftTicketBody"></div>
       </div>
 
       <div class="card" id="liftLinksCard">
