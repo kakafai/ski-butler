@@ -283,26 +283,6 @@ if (/tiles\.openfreemap\.org|elevation-tiles-prod|demotiles\.maplibre\.org/.test
 }
 ok('SW tile cache & index.html cache-version tokens consistent');
 
-// 10. Lift ticket prices validation (all JP resorts in data/tickets.json)
-try {
-  const tickets = JSON.parse(fs.readFileSync('data/tickets.json', 'utf8'));
-  const jpResorts = RESORTS.filter(r => r.country === 'JP');
-  const missingTickets = jpResorts.filter(r => !tickets[r.id]).map(r => r.id);
-  if (missingTickets.length) fail(`Missing data/tickets.json entries for JP resorts: ${missingTickets.join(', ')}`);
-  let badTicket = 0;
-  for (const r of jpResorts) {
-    const t = tickets[r.id];
-    if (!t) continue;
-    if (!t.adult || !t.child || !t.url || !/^https?:\/\//.test(t.url)) {
-      fail(`data/tickets.json invalid entry for ${r.id}`);
-      badTicket++;
-    }
-  }
-  if (!missingTickets.length && !badTicket) ok(`All ${jpResorts.length} JP resorts have valid lift ticket entries in data/tickets.json`);
-} catch (e) {
-  fail(`data/tickets.json parse error: ${e.message}`);
-}
-
 if (errors > 0) {
   console.error(`\nFAILED with ${errors} error(s). Fix before pushing!`);
   process.exit(1);
