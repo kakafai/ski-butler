@@ -1766,6 +1766,38 @@ def parse_hakuba47():
     return res
 
 
+def parse_bankei():
+    url = JP_SOURCES["bankei"]
+    raw = fetch_html(url)
+    raw = re.sub(r"<!--[\s\S]*?-->", "", raw)
+    m = re.search(r'<div[^>]*class=["\'][^"\']*lift01[^"\']*["\'][^>]*>([\s\S]*?)</table>', raw, flags=re.I)
+    if not m:
+        raise ValueError("Bankei lift01 table not found")
+    parsed = {}
+    for row in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", m.group(1), flags=re.I):
+        cols = [strip_tags(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", row, flags=re.I)]
+        if len(cols) < 2 or not cols[0]:
+            continue
+        nm, hr_raw = cols[0].strip(), cols[1].strip()
+        hm = re.search(r"(\d{1,2}):(\d{2})\s*[-–~〜]\s*(\d{1,2}):(\d{2})", hr_raw)
+        low = hr_raw.lower()
+        if hm:
+            hours = f"{int(hm.group(1)):02d}:{hm.group(2)}–{int(hm.group(3)):02d}:{hm.group(4)}"
+            st = "standby" if any(k in low for k in ["減速", "見合", "待機", "slow", "delay", "standby"]) else "open"
+        elif any(k in low for k in ["減速", "見合", "準備", "待機", "slow", "delay", "standby"]):
+            hours = "--:--"
+            st = "standby"
+        else:
+            hours = "--:--"
+            st = "closed"
+        parsed[nm.lower()] = {"name": nm, "status": st, "hours": hours}
+    if not parsed:
+        raise ValueError("Bankei lift01 table parsed empty")
+    canonical = ["Orange Pair", "West Single", "West Pair", "East Pair", "Green Pair", "Center Triple"]
+    lifts = [parsed.get(c.lower(), {"name": c, "status": "closed", "hours": "--:--"}) for c in canonical]
+    return {"source": url, "areas": [{"area": "Bankei", "lifts": lifts}]}
+
+
 HEARTBEAT_MINUTES = 180
 
 
@@ -1808,6 +1840,7 @@ def main():
         ("sahoro", parse_sahoro),
         ("kamui", parse_kamui),
         ("moiwa", parse_moiwa),
+        ("bankei", parse_bankei),
         ("kurodake", parse_kurodake),
         ("tomamu", parse_tomamu),
         ("mtt", parse_mtt),
