@@ -121,7 +121,7 @@ def sanitize_areas(rid, areas):
     return cleaned, dropped
 
 
-def fetch_bytes(url, lang=None, timeout=12, retries=2, backoff=1):
+def fetch_bytes(url, lang=None, timeout=15, retries=2, backoff=1):
     hdrs = dict(HEADERS)
     if lang == "ja":
         hdrs["Accept-Language"] = "ja-JP,ja;q=0.9,en;q=0.5"
@@ -129,7 +129,7 @@ def fetch_bytes(url, lang=None, timeout=12, retries=2, backoff=1):
     raw = None
     last_err = None
     for attempt in range(retries):
-        cur_timeout = timeout if attempt == 0 else min(timeout, 8)
+        cur_timeout = timeout if attempt == 0 else max(timeout, 22)
         last_err = None
         try:
             raw = urllib.request.urlopen(req, timeout=cur_timeout).read()

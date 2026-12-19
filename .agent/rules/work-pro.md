@@ -11,9 +11,9 @@ trigger: always_on
 - **輕量 Graphify（先查後改＋證據分級）**：改千行大檔（`map3d.js`、`weather.js`、`fetch_lifts.py`）前先用 `rg` 定位行號與呼叫鏈再局部讀檔，唔成檔盲讀；改共用元件時順手核對相關設定／註解。拆解依賴或數據時標示 `EXTRACTED`（實測／原文）與 `INFERRED`（推論），多跳路徑以最弱一環作風險上限；除非明確要求 `graph.json`，否則唔行重型建圖 CLI。
 - **誠實揭露盲點**：每次改完 code 或做審查，結尾必簡短列出「跳過未查嘅項目、未跑嘅測試（例如真機／瀏覽器 UI／離線切換）與已知風險」。
 
-## 2. Ski Butler 現行架構（49 個雪場）
+## 2. Ski Butler 現行架構（50 個雪場）
 - **線上網址**：`https://kakafai.github.io/ski-butler/`（GitHub Pages，`kakafai/ski-butler`，`main` 分支）
-- **雪場版圖**：49 場（日本 32：北海道 14＋本州 18；中韓 4；紐西蘭 5；歐洲 8）。
+- **雪場版圖**：50 場（日本 33：北海道 15＋本州 18；中韓 4；紐西蘭 5；歐洲 8）。
 - **模組化前端**（改 code 按模組定位，慳 token、慳首屏流量）：
   - `index.html` + `css/app.css`：Dark Mode Mobile-First 外殼與快取版本號（每次改 JS/CSS 必升 `?v=20261205mXX`）。
   - `js/data.js`：`RESORTS`（嚴格 3 段式標題 `regionZh · baseZh · nameZh`）、`JP_LIFT_URLS`、`OFFICIAL_TRAIL_MAPS`、地名轉換。
@@ -23,13 +23,13 @@ trigger: always_on
   - `js/poi.js`：必滑路線 Dijkstra 連續橋接、Gate 疊加、餐廳清單與 Google Maps 導航。
   - `js/lock.js`：獨立可拆地圖磨砂預覽鎖（只 blur 3D 地圖與纜車迷你圖，文字卡開放；密碼僅存 SHA-256 hash；測試掣僅在 `?debug=1` 顯示）。
 - **資料目錄**（全部 JSON 保持 minified＋小數點 5 位座標）：
-  - `data/map-meta.json`（懶載入）：`bearings`、`sectors`（日本全 32 場中英雙語，Rusutsu 維持純英）、`shuttles`、`carparks`（全 49 場，對齊 OSM 真實停車場／售票處／登山路標）。
+  - `data/map-meta.json`（懶載入）：`bearings`、`sectors`（日本全 33 場中英雙語，Rusutsu 維持純英）、`shuttles`、`carparks`（全 50 場，對齊 OSM 真實停車場／售票處／登山路標）。
   - `data/carparks.json`：OSM 真實停車場多邊形（不含遠離雪場嘅市區車位）。
   - `data/pistes/<id>.json`：雪道、纜車、必備 `stations`；禁止閉合環形 polygon；`rawDiff` 為 `expert`/`extreme` 升為 `double_black`。
   - `data/routes/<id>.json`：必滑風景路線（必須驗證 0m 連通不斷線）及日本 Gate／BC 區（`zonePoly` 必須完整包覆 `returnPath`，且 `routes[]` 內 `category: 'gate'` 卡片與 `gates.features` 嚴格 1-to-1 對應，`properties` 必備 `code`/`kind`/`nameZh`/`nameEn`）。
   - `data/restaurants/<id>.json`：真實雪場餐廳／咖啡／酒吧及必食推薦。
   - `data/maps/<id>.jpg`：官方高清雪道圖（Progressive JPEG，上限 2000px，聯通場共用同一張避免重複）。
-  - `lift-status.json` + `scripts/fetch_lifts.py`：全 49 場即時纜車清單與 GitHub Actions 自動抓取器。
+  - `lift-status.json` + `scripts/fetch_lifts.py`：全 50 場即時纜車清單與 GitHub Actions 自動抓取器。
 
 ## 3. 不可違反嘅設計與 QA 鐵律
 - **嚴禁自創假名／錯位餐廳**：新增或修改餐廳必須核實雪場官網或實地資料，絕不用 `Base Dining`／`Terminal Dining` 等通用假名；夜間酒吧／非午市地點須標明營業時間與真實位置。

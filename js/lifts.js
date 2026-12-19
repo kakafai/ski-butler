@@ -20,9 +20,16 @@
 
     function liftPillMeta(st, hoursStr, r, isEn) {
       if (st === 'unknown') return { cls: 'closed', text: isEn ? 'Check Site' : '現場為準' };
-      if (st === 'closed') return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
       if (st === 'standby') return { cls: 'standby', text: isEn ? 'Standby' : '待機/慢行' };
-      return { cls: 'open', text: isEn ? 'Open' : '運行中' };
+      if (st === 'open') return { cls: 'open', text: isEn ? 'Open' : '運行中' };
+      const hrs = parseLiftHours(hoursStr);
+      const nowM = hrs ? resortLocalMinutes(r && r.tz) : null;
+      if (hrs && nowM !== null) {
+        if (nowM < hrs.startM) return { cls: 'closed', text: isEn ? 'Pre-open' : '未開門' };
+        if (nowM >= hrs.endM) return { cls: 'closed', text: isEn ? 'Ended' : '已收工' };
+        return { cls: 'closed', text: isEn ? 'Closed' : '停運' };
+      }
+      return { cls: 'closed', text: isEn ? 'Closed' : '未開放' };
     }
 
     const _liftPreNorm = s => {
@@ -627,9 +634,17 @@
 
       const isNoLiveApi = !!(entry.noLiveApi || r.id === 'yunding' || r.id === 'songhua');
       const sbPart = standbyCnt > 0 ? (isEn ? ` (${standbyCnt} Standby)` : ` (${standbyCnt} 待機)`) : '';
+      let summaryTxt = `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
+      if (!isNoLiveApi && totalCnt > 0 && openCnt === 0 && standbyCnt === 0) {
+        const pills = liftItems.map(it => liftPillMeta(it.st, it.hours, r, isEn).text);
+        const endedLbl = isEn ? 'Ended' : '已收工';
+        const preLbl = isEn ? 'Pre-open' : '未開門';
+        if (pills.every(p => p === endedLbl)) summaryTxt = isEn ? `${totalCnt} Ended` : `已收工 (${totalCnt})`;
+        else if (pills.every(p => p === preLbl)) summaryTxt = isEn ? `${totalCnt} Pre-open` : `未開門 (${totalCnt})`;
+      }
       badge.textContent = isNoLiveApi
         ? (isEn ? `${totalCnt} Lifts · No Live API` : `${totalCnt} 條索道 · 暫無即時 API`)
-        : `${openCnt} / ${totalCnt} ${isEn ? 'Open' : '運行'}${sbPart}`;
+        : summaryTxt;
       const srcLink = jpUrl ? ` · <a href="${jpUrl}" target="_blank" rel="noopener" style="color:var(--emerald);text-decoration:none;">${isEn ? 'Official ↗' : '官網核對 ↗'}</a>` : '';
       const feedErrBanner = buildFeedErrBanner(true);
       const noApiBanner = isNoLiveApi

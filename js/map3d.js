@@ -336,16 +336,6 @@
       return bundle;
     }
 
-    function ptSegDistSq(px, py, ax, ay, bx, by, cosLat) {
-      const dx = (bx - ax) * cosLat, dy = by - ay;
-      const px0 = (px - ax) * cosLat, py0 = py - ay;
-      const l2 = dx * dx + dy * dy;
-      if (l2 < 1e-12) return px0 * px0 + py0 * py0;
-      const t = Math.max(0, Math.min(1, (px0 * dx + py0 * dy) / l2));
-      const ex = px0 - t * dx, ey = py0 - t * dy;
-      return ex * ex + ey * ey;
-    }
-
     function buildResortTreesAndBounds(r, bundle) {
       let minLon = Infinity, minLat = Infinity, maxLon = -Infinity, maxLat = -Infinity;
       const segs = [];

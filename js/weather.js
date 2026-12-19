@@ -340,8 +340,6 @@
       if (mapInstance) renderMapMarkers();
     }
 
-    function setUnit() { state.unit = 'metric'; }
-
     function selectResort(id, goOverview = false) {
       state.resortId = id; localStorage.setItem('sb_resort', id);
       selectedLiftKey = null; liftFilter = 'all'; collapsedLiftAreas = {};
