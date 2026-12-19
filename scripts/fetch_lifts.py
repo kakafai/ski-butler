@@ -1779,7 +1779,7 @@ def parse_bankei():
         if len(cols) < 2 or not cols[0]:
             continue
         nm, hr_raw = cols[0].strip(), cols[1].strip()
-        hm = re.search(r"(\d{1,2}):(\d{2})\s*[-–~〜]\s*(\d{1,2}):(\d{2})", hr_raw)
+        hm = re.search(r"(\d{1,2}):(\d{2})\s*[-–~〜～]\s*(\d{1,2}):(\d{2})", hr_raw)
         low = hr_raw.lower()
         if hm:
             hours = f"{int(hm.group(1)):02d}:{hm.group(2)}–{int(hm.group(3)):02d}:{hm.group(4)}"
@@ -1796,6 +1796,126 @@ def parse_bankei():
     canonical = ["Orange Pair", "West Single", "West Pair", "East Pair", "Green Pair", "Center Triple"]
     lifts = [parsed.get(c.lower(), {"name": c, "status": "closed", "hours": "--:--"}) for c in canonical]
     return {"source": url, "areas": [{"area": "Bankei", "lifts": lifts}]}
+
+
+def parse_asahidake():
+    url = JP_SOURCES["asahidake"]
+    raw = fetch_html(url)
+    sm = re.search(r'class=["\']statusTxt["\'][^>]*>([\s\S]*?)</p>', raw, flags=re.I)
+    if not sm:
+        raise ValueError("Asahidake statusTxt not found")
+    txt = strip_tags(sm.group(1)).lower()
+    if any(k in txt for k in ["temporarily suspended", "standby", "delayed", "on hold"]):
+        st = "standby"
+    elif any(k in txt for k in ["suspended", "closed", "cancelled", "canceled", "out of service", "ended"]):
+        st = "closed"
+    elif any(k in txt for k in ["in service", "operating", "in operation", "normal", "open"]):
+        st = "open"
+    else:
+        st = "unknown"
+
+    def _to_24h(sel):
+        m = re.search(rf'class=["\']{sel}["\'][^>]*>([\s\S]*?)</td>', raw, flags=re.I)
+        if not m:
+            return None
+        tm = re.search(r"(\d{1,2}):(\d{2})\s*(am|pm)?", strip_tags(m.group(1)).lower())
+        if not tm:
+            return None
+        hh, mm, ap = int(tm.group(1)), int(tm.group(2)), tm.group(3)
+        if ap == "pm" and hh < 12:
+            hh += 12
+        elif ap == "am" and hh == 12:
+            hh = 0
+        return f"{hh:02d}:{mm:02d}"
+
+    t1, t2 = _to_24h("firstTime"), _to_24h("lastTime")
+    hours = f"{t1}–{t2}" if (t1 and t2) else "--:--"
+    return {
+        "source": url,
+        "areas": [{"area": "Asahidake", "lifts": [{"name": "Asahidake Ropeway", "status": st, "hours": hours}]}],
+    }
+
+
+def parse_asarigawa():
+    url = JP_SOURCES["asarigawa"]
+    raw = fetch_html(url)
+    blk = re.search(r'class=["\']asari-rift__content["\'][^>]*>([\s\S]*?)</div>\s*</div>', raw, flags=re.I)
+    if not blk:
+        raise ValueError("Asarigawa asari-rift__content not found")
+    name_map = {
+        "パープルリフト": "Purple Lift",
+        "グリーンリフト": "Green Lift",
+        "レッドリフト": "Red Lift",
+        "イエローリフト": "Yellow Lift",
+    }
+    parsed = {}
+    for item in re.findall(r'class=["\']asari-rift__item["\'][^>]*>([\s\S]*?)</div>', blk.group(1), flags=re.I):
+        tm = re.search(r'class=["\']title["\'][^>]*>([\s\S]*?)</p>', item, flags=re.I)
+        om = re.search(r'class=["\']open-close["\'][^>]*>([\s\S]*?)</p>', item, flags=re.I)
+        if not tm or not om:
+            continue
+        ja_nm = strip_tags(tm.group(1))
+        en_nm = name_map.get(ja_nm)
+        if not en_nm:
+            continue
+        hr_raw = strip_tags(om.group(1))
+        low = hr_raw.lower()
+        hm = re.search(r"(\d{1,2}):(\d{2})\s*[-–~〜～]\s*(\d{1,2}):(\d{2})", hr_raw)
+        if hm:
+            hours = f"{int(hm.group(1)):02d}:{hm.group(2)}–{int(hm.group(3)):02d}:{hm.group(4)}"
+            st = "standby" if any(k in low for k in ["減速", "見合", "待機", "slow", "delay", "standby"]) else "open"
+        elif any(k in low for k in ["減速", "見合", "準備", "待機", "slow", "delay", "standby"]):
+            hours, st = "--:--", "standby"
+        else:
+            hours, st = "--:--", "closed"
+        parsed[en_nm] = {"name": en_nm, "status": st, "hours": hours}
+    if not parsed:
+        raise ValueError("Asarigawa lift items parsed empty")
+    canonical = ["Yellow Lift", "Red Lift", "Green Lift", "Purple Lift"]
+    lifts = [parsed.get(c, {"name": c, "status": "closed", "hours": "--:--"}) for c in canonical]
+    return {"source": url, "areas": [{"area": "Asarigawa", "lifts": lifts}]}
+
+
+def parse_tenguyama():
+    url = JP_SOURCES["tenguyama"]
+    raw = fetch_html(url)
+    items = re.findall(r'p-page-top-info-todays-status-list__item["\'][^>]*>([\s\S]*?)</li>', raw, flags=re.I)
+    if not items:
+        raise ValueError("Tenguyama status list not found")
+    name_map = {
+        "ropeway": "Sightseeing Ropeway",
+        "pair lift": "Panorama Pair Lift",
+        "family lift": "Summit Family Lift",
+    }
+    parsed = {}
+    for item in items:
+        nm_m = re.search(r'p-page-top-info-todays-status-list__name["\'][^>]*>([\s\S]*?)</p>', item, flags=re.I)
+        lb_m = re.search(r'p-page-top-info-todays-status-list-status__label["\'][^>]*>([\s\S]*?)</span>', item, flags=re.I)
+        hr_m = re.search(r'p-page-top-info-todays-status-list-status__hours["\'][^>]*>([\s\S]*?)</span>', item, flags=re.I)
+        if not nm_m or not lb_m:
+            continue
+        key = strip_tags(nm_m.group(1)).lower()
+        en_nm = name_map.get(key)
+        if not en_nm:
+            continue
+        lbl = strip_tags(lb_m.group(1)).lower()
+        if any(k in lbl for k in ["standby", "suspended due", "delay", "slow", "prepar"]):
+            st = "standby"
+        elif any(k in lbl for k in ["in operation", "operating", "open"]):
+            st = "open"
+        else:
+            st = "closed"
+        hours = "--:--"
+        if hr_m:
+            hm = re.search(r"(\d{1,2}):(\d{2})\s*[-–~〜～]\s*(\d{1,2}):(\d{2})", strip_tags(hr_m.group(1)))
+            if hm:
+                hours = f"{int(hm.group(1)):02d}:{hm.group(2)}–{int(hm.group(3)):02d}:{hm.group(4)}"
+        parsed[en_nm] = {"name": en_nm, "status": st, "hours": hours}
+    if not parsed:
+        raise ValueError("Tenguyama status items parsed empty")
+    canonical = ["Sightseeing Ropeway", "Panorama Pair Lift", "Summit Family Lift"]
+    lifts = [parsed.get(c, {"name": c, "status": "closed", "hours": "--:--"}) for c in canonical]
+    return {"source": url, "areas": [{"area": "Tenguyama", "lifts": lifts}]}
 
 
 HEARTBEAT_MINUTES = 180
@@ -1841,6 +1961,9 @@ def main():
         ("kamui", parse_kamui),
         ("moiwa", parse_moiwa),
         ("bankei", parse_bankei),
+        ("tenguyama", parse_tenguyama),
+        ("asarigawa", parse_asarigawa),
+        ("asahidake", parse_asahidake),
         ("kurodake", parse_kurodake),
         ("tomamu", parse_tomamu),
         ("mtt", parse_mtt),
