@@ -1312,49 +1312,46 @@ def parse_stmoritz():
 
 def parse_lumiplan(station, area_rules, source_url):
     ep = f"https://bulletinv3.lumiplan.pro/bulletin.php?station={station}&region=alpes&pays=france&lang=en"
-    try:
-        h = fetch_html(ep)
-        if "bloc_pistes_remontees" not in h:
-            return {"source": source_url, "noLiveApi": True, "areas": []}
-        body = h.split("bloc_pistes_remontees", 1)[1]
-        cards = body.split('<div class="meteo_card">')[1:]
-        areas = []
-        for c in cards:
-            titles = [html.unescape(x).strip() for x in re.findall(r'bloc_title_text">([^<]+)<', c)]
-            raw_l = " ".join(titles).strip().lower()
-            matched_label = None
-            for kw, label in area_rules:
-                if kw in raw_l:
-                    matched_label = label
-                    break
-            if not matched_label or '<div class="title">Lifts</div>' not in c:
+    h = fetch_html(ep)
+    if "bloc_pistes_remontees" not in h:
+        raise ValueError(f"Lumiplan {station}: bloc_pistes_remontees not found")
+    body = h.split("bloc_pistes_remontees", 1)[1]
+    cards = body.split('<div class="meteo_card">')[1:]
+    areas = []
+    for c in cards:
+        titles = [html.unescape(x).strip() for x in re.findall(r'bloc_title_text">([^<]+)<', c)]
+        raw_l = " ".join(titles).strip().lower()
+        matched_label = None
+        for kw, label in area_rules:
+            if kw in raw_l:
+                matched_label = label
+                break
+        if not matched_label or '<div class="title">Lifts</div>' not in c:
+            continue
+        lifts_part = c.split('<div class="title">Lifts</div>', 1)[1].split('<div class="POI_title">', 1)[0]
+        items = lifts_part.split('<div class="POI_info">')[1:]
+        lifts = []
+        for it in items:
+            nm_m = re.search(r'<span class="nom">([^<]+)<', it)
+            if not nm_m:
                 continue
-            lifts_part = c.split('<div class="title">Lifts</div>', 1)[1].split('<div class="POI_title">', 1)[0]
-            items = lifts_part.split('<div class="POI_info">')[1:]
-            lifts = []
-            for it in items:
-                nm_m = re.search(r'<span class="nom">([^<]+)<', it)
-                if not nm_m:
-                    continue
-                nm = html.unescape(nm_m.group(1)).strip()
-                nm_clean = re.sub(r"^(?:TSD\d*|TSF\d*|TS\d*|TC\d*|TPH|TK|TMX|TB|TR|Tapis)\s+", "", nm, flags=re.I).strip() or nm
-                nm_clean = nm_clean.title() if nm_clean.isupper() else nm_clean
-                st_m = re.search(r'image/etats/([^"\']+)\.svg', it)
-                st_code = st_m.group(1).lower() if st_m else ""
-                if "opened" in st_code or st_code.endswith("_open"):
-                    st = "open"
-                elif any(k in st_code for k in ("scheduled", "prevision", "wait", "delay")):
-                    st = "standby"
-                else:
-                    st = "closed"
-                lifts.append({"name": nm_clean, "status": st, "hours": "09:00-16:30" if st == "open" else "--:--"})
-            if lifts:
-                areas.append({"area": matched_label, "lifts": lifts})
-        if areas:
-            return {"source": source_url, "areas": areas}
-    except Exception:
-        pass
-    return {"source": source_url, "noLiveApi": True, "areas": []}
+            nm = html.unescape(nm_m.group(1)).strip()
+            nm_clean = re.sub(r"^(?:TSD\d*|TSF\d*|TS\d*|TC\d*|TPH|TK|TMX|TB|TR|Tapis)\s+", "", nm, flags=re.I).strip() or nm
+            nm_clean = nm_clean.title() if nm_clean.isupper() else nm_clean
+            st_m = re.search(r'image/etats/([^"\']+)\.svg', it)
+            st_code = st_m.group(1).lower() if st_m else ""
+            if "opened" in st_code or st_code.endswith("_open"):
+                st = "open"
+            elif any(k in st_code for k in ("scheduled", "prevision", "wait", "delay")):
+                st = "standby"
+            else:
+                st = "closed"
+            lifts.append({"name": nm_clean, "status": st, "hours": "09:00-16:30" if st == "open" else "--:--"})
+        if lifts:
+            areas.append({"area": matched_label, "lifts": lifts})
+    if not areas:
+        raise ValueError(f"Lumiplan {station}: parsed 0 areas")
+    return {"source": source_url, "areas": areas}
 
 
 def parse_chamonix():
