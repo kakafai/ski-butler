@@ -423,7 +423,7 @@ def parse_furano():
         ("Kitanomine Romance #2", ["kitanomine romance", "北の峰第2"]),
         ("Link Lift", ["link lift", "連絡リフト"]),
     ]
-    # Primary: furapuri.com/ski/data.json (lgrs array: status 0 = OPEN, 1 = CLOSED, 2 = STANDBY)
+    # Primary: furapuri.com/ski/data.json (lgrs array: -1=Quiet hours, 0=OPEN, 1=CLOSE, 2=High wind/CLOSE, 3=Failure/CLOSE, 4=Maintenance/CLOSE)
     try:
         data = fetch_json("https://furapuri.com/ski/data.json")
         lgrs = data.get("lgrs", []) if isinstance(data, dict) else []
@@ -439,15 +439,12 @@ def parse_furano():
                     continue
                 if any(al.lower() in flow for al in aliases):
                     st_raw = obj.get("status")
-                    if st_raw == 0 or str(st_raw).strip() == "0":
-                        st = "open"
-                    elif st_raw == 2 or str(st_raw).strip() == "2":
-                        st = "standby"
-                    else:
-                        st = "closed"
-                    hrs = extract_hours(str(obj.get("operating_hours") or val_txt)) if st in ("open", "standby") else "--:--"
-                    # Replicate furapuri.com/ski/ frontend logic: status=0/2 shows CLOSE (Quiet hours) outside operating_hours JST
-                    if st in ("open", "standby") and hrs != "--:--":
+                    is_open_flag = (st_raw == 0 or str(st_raw).strip() == "0")
+                    st = "open" if is_open_flag else "closed"
+                    # Preserve operating_hours for scheduled-open lifts (status=0) so UI distinguishes 未開門/已收工 from 未開放
+                    hrs = extract_hours(str(obj.get("operating_hours") or val_txt)) if is_open_flag else "--:--"
+                    # Replicate furapuri.com/ski/ frontend logic: status=0 shows CLOSE (Quiet hours) outside operating_hours JST
+                    if st == "open" and hrs != "--:--":
                         hm = re.search(r"(\d{1,2}):(\d{2})\s*[–\-~]\s*(\d{1,2}):(\d{2})", hrs)
                         if hm:
                             now_jst = datetime.now(timezone(timedelta(hours=9)))
@@ -456,7 +453,6 @@ def parse_furano():
                             e_m = int(hm.group(3)) * 60 + int(hm.group(4))
                             if now_m < s_m or now_m > e_m:
                                 st = "closed"
-                                hrs = "--:--"
                     matched = {"name": nm, "status": st, "hours": hrs}
                     break
             lifts.append(matched or {"name": nm, "status": "closed", "hours": "--:--"})
