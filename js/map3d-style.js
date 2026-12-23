@@ -631,7 +631,7 @@ function buildPisteMapStyle(demSource) {
                 filter: ['has', 'heading'],
                 layout: {
                   'icon-image': 'user-heading-cone',
-                  'icon-size': 1,
+                  'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.95, 14, 1.15, 16, 1.35],
                   'icon-rotate': ['get', 'heading'],
                   'icon-rotation-alignment': 'map',
                   'icon-pitch-alignment': 'map',
@@ -833,28 +833,44 @@ function registerPisteMapIcons(pisteMapInstance) {
           // Directional GPS heading cone pointing North (0 deg) from center
           (() => {
             const c = document.createElement('canvas');
-            c.width = 160; c.height = 160;
+            c.width = 240; c.height = 240;
             const ctx = c.getContext('2d');
-            const cx = 80, cy = 80, rOuter = 74;
-            const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, rOuter);
-            g.addColorStop(0, 'rgba(14, 165, 233, 0.58)');
-            g.addColorStop(0.55, 'rgba(56, 189, 248, 0.28)');
+            const cx = 120, cy = 120, rOuter = 112, halfArc = 0.5;
+            const a0 = -Math.PI / 2 - halfArc, a1 = -Math.PI / 2 + halfArc;
+            const g = ctx.createRadialGradient(cx, cy, 12, cx, cy, rOuter);
+            g.addColorStop(0, 'rgba(2, 132, 199, 0.88)');
+            g.addColorStop(0.45, 'rgba(14, 165, 233, 0.52)');
+            g.addColorStop(0.82, 'rgba(56, 189, 248, 0.18)');
             g.addColorStop(1, 'rgba(56, 189, 248, 0)');
             ctx.fillStyle = g;
             ctx.beginPath();
             ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, rOuter, -Math.PI / 2 - 0.54, -Math.PI / 2 + 0.54);
+            ctx.arc(cx, cy, rOuter, a0, a1);
             ctx.closePath();
             ctx.fill();
-            // Subtle crisp outer edge highlight
-            ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
-            ctx.lineWidth = 1.6;
+            // High-contrast white-tinted side rays for snow glare legibility
+            ctx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
             ctx.beginPath();
             ctx.moveTo(cx, cy);
-            ctx.lineTo(cx + Math.cos(-Math.PI / 2 - 0.54) * 58, cy + Math.sin(-Math.PI / 2 - 0.54) * 58);
+            ctx.lineTo(cx + Math.cos(a0) * 90, cy + Math.sin(a0) * 90);
             ctx.moveTo(cx, cy);
-            ctx.lineTo(cx + Math.cos(-Math.PI / 2 + 0.54) * 58, cy + Math.sin(-Math.PI / 2 + 0.54) * 58);
+            ctx.lineTo(cx + Math.cos(a1) * 90, cy + Math.sin(a1) * 90);
             ctx.stroke();
-            pisteMapInstance.addImage('user-heading-cone', ctx.getImageData(0, 0, 160, 160), { pixelRatio: 2 });
+            // Crisp forward pointer chevron right outside the blue dot halo
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 3;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - 58);
+            ctx.lineTo(cx - 11, cy - 38);
+            ctx.lineTo(cx, cy - 43);
+            ctx.lineTo(cx + 11, cy - 38);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            pisteMapInstance.addImage('user-heading-cone', ctx.getImageData(0, 0, 240, 240), { pixelRatio: 2 });
           })();
 }
