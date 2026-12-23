@@ -1246,6 +1246,28 @@
     let userGpsWatchId = null;
     let userDemoTimer = null;
     let userGpsCentered = false;
+    let userGpsLastCoords = null;
+    let userGpsHeading = null;
+    let userCompassHandler = null;
+    let userCompassEventName = null;
+    let userCompassLastAt = 0;
+
+    function _gpsBearingDeg(a, b) {
+      const toRad = 0.017453292519943295;
+      const lat1 = a[1] * toRad, lat2 = b[1] * toRad;
+      const dLon = (b[0] - a[0]) * toRad;
+      const y = Math.sin(dLon) * Math.cos(lat2);
+      const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
+      return ((Math.atan2(y, x) * 57.29577951308232) + 360) % 360;
+    }
+
+    function _smoothHeading(prev, next, alpha = 0.28) {
+      if (typeof next !== 'number' || !Number.isFinite(next)) return prev;
+      const norm = ((next % 360) + 360) % 360;
+      if (typeof prev !== 'number' || !Number.isFinite(prev)) return norm;
+      const diff = ((norm - prev + 540) % 360) - 180;
+      return ((prev + diff * alpha) + 360) % 360;
+    }
 
     function _gpsHavM(a, b) {
       const dLat = (b[1] - a[1]) * 0.0174533, dLon = (b[0] - a[0]) * 0.0174533;
@@ -1272,13 +1294,71 @@
       }
     }
 
-    function _setUserLocPoint(coords) {
+    function _setUserLocPoint(coords, heading) {
+      userGpsLastCoords = coords ? coords.slice() : null;
       if (!pisteMapInstance || !pisteMapReady) return;
       const src = pisteMapInstance.getSource('ski-user-loc');
       if (!src) return;
+      const h = (typeof heading === 'number' && Number.isFinite(heading)) ? ((heading % 360) + 360) % 360 : null;
+      const props = h !== null ? { heading: h } : {};
       src.setData(coords
-        ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: coords }, properties: {} }] }
+        ? { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: coords }, properties: props }] }
         : { type: 'FeatureCollection', features: [] });
+    }
+
+    function _stopCompass() {
+      if (userCompassHandler && userCompassEventName) {
+        window.removeEventListener(userCompassEventName, userCompassHandler, true);
+      }
+      userCompassHandler = null;
+      userCompassEventName = null;
+      userCompassLastAt = 0;
+      userGpsHeading = null;
+    }
+
+    function _startCompass() {
+      _stopCompass();
+      if (typeof window.DeviceOrientationEvent === 'undefined') return;
+      const attach = () => {
+        if (userGpsWatchId === null) return;
+        const evName = 'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+        let lastEmit = 0;
+        const handler = e => {
+          let raw = null;
+          if (typeof e.webkitCompassHeading === 'number' && Number.isFinite(e.webkitCompassHeading)) {
+            raw = e.webkitCompassHeading;
+          } else if ((evName === 'deviceorientationabsolute' || e.absolute === true) && typeof e.alpha === 'number' && Number.isFinite(e.alpha)) {
+            raw = (360 - e.alpha) % 360;
+            const ang = (window.screen && window.screen.orientation && window.screen.orientation.angle) || window.orientation || 0;
+            raw = (raw + ang + 360) % 360;
+          }
+          if (raw === null) return;
+          userCompassLastAt = Date.now();
+          const next = _smoothHeading(userGpsHeading, raw, 0.25);
+          if (userGpsHeading !== null) {
+            const diff = Math.abs(((next - userGpsHeading + 540) % 360) - 180);
+            if (diff < 1.5) return;
+          }
+          userGpsHeading = next;
+          const now = Date.now();
+          if (userGpsLastCoords && now - lastEmit >= 90) {
+            lastEmit = now;
+            _setUserLocPoint(userGpsLastCoords, userGpsHeading);
+          }
+        };
+        userCompassEventName = evName;
+        userCompassHandler = handler;
+        window.addEventListener(evName, handler, true);
+      };
+      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          DeviceOrientationEvent.requestPermission()
+            .then(res => { if (res === 'granted') attach(); })
+            .catch(() => {});
+        } catch {}
+      } else {
+        attach();
+      }
     }
 
     function _nearestResortContext(coords) {
@@ -1423,6 +1503,7 @@
         clearInterval(userDemoTimer);
         userDemoTimer = null;
       }
+      _stopCompass();
       userGpsCentered = false;
       _setUserLocPoint(null);
       _syncGpsBtn('off');
@@ -1453,14 +1534,20 @@
       }
       frames.push(bestPts[bestPts.length - 1]);
       let idx = 0;
+      let demoHeading = null;
       _syncGpsBtn('demo');
       const step = () => {
         const pt = frames[idx];
+        const nextPt = frames[(idx + 1) % frames.length];
+        if (idx < frames.length - 1 && _gpsHavM(pt, nextPt) >= 0.5) {
+          demoHeading = _smoothHeading(demoHeading, _gpsBearingDeg(pt, nextPt), 0.35);
+        }
         const frac = idx / Math.max(1, frames.length - 1);
         const simAlt = r.summitElev && r.baseElev ? r.summitElev - (r.summitElev - r.baseElev) * (0.2 + frac * 0.65) : null;
-        _setUserLocPoint(pt);
+        _setUserLocPoint(pt, demoHeading);
         _renderGpsCard(pt, 6, simAlt, true);
         if (idx === 0) {
+          demoHeading = null;
           pisteMapInstance.easeTo({
             center: pt,
             zoom: 13.9,
@@ -1496,11 +1583,22 @@
         if (distKm > 30) {
           // Far from resort: keep resort camera cleanly
           if (userGpsWatchId !== null) { navigator.geolocation.clearWatch(userGpsWatchId); userGpsWatchId = null; }
+          _stopCompass();
           _syncGpsBtn('off');
           openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'GPS Active (Off-Resort)' : '已取得即時 GPS（未在雪場內）'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? `You are ~${Math.round(distKm).toLocaleString()} km from ${r.nameEn}. Resort view kept; your live blue dot appears automatically once on the mountain.` : `你目前距離「${r.nameZh}」約 ${Math.round(distKm).toLocaleString()} km，已保留雪場視角。到達雪場後會自動顯示即時藍點！`}</div>${demoBtn}`);
           return;
         }
-        _setUserLocPoint(coords);
+        // Prefer live compass; fall back to GPS heading / track bearing when compass is silent
+        const compassFresh = (Date.now() - userCompassLastAt) < 3000;
+        if (!compassFresh) {
+          const gpsH = pos.coords.heading;
+          if (typeof gpsH === 'number' && Number.isFinite(gpsH) && (pos.coords.speed == null || pos.coords.speed > 0.5)) {
+            userGpsHeading = _smoothHeading(userGpsHeading, gpsH, 0.35);
+          } else if (userGpsLastCoords && _gpsHavM(userGpsLastCoords, coords) >= 4) {
+            userGpsHeading = _smoothHeading(userGpsHeading, _gpsBearingDeg(userGpsLastCoords, coords), 0.35);
+          }
+        }
+        _setUserLocPoint(coords, userGpsHeading);
         _renderGpsCard(coords, pos.coords.accuracy, pos.coords.altitude, false);
         if (!userGpsCentered) {
           userGpsCentered = true;
@@ -1518,5 +1616,7 @@
         const demoBtn = isDebug ? `<button class="mic-steep-btn" style="margin-top:8px;background:rgba(45,212,191,0.18);border-color:rgba(94,234,212,0.5);color:#5eead4;" onclick="startDemoGps()">🎿 ${isEn ? 'Simulate On-Mountain GPS Here' : '模擬定位喺本雪場試玩'}</button>` : '';
         openMapPopup([r.lon, r.lat], `<div class="mic-head"><div class="mic-title"><span>📍 ${isEn ? 'Location Unavailable' : '暫未能取得定位權限'}</span></div><button class="mic-close" onclick="closeMapPopup()">✕</button></div><div class="ml-pop-sub" style="margin-top:4px;line-height:1.45;">${isEn ? 'Allow Location in browser settings to track live on the mountain.' : '請喺手機或瀏覽器設定允許位置權限，即可於雪場現場顯示即時藍點。'}</div>${demoBtn}`);
       }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 });
+      // Must be called synchronously inside user tap handler for iOS Safari compass permission
+      _startCompass();
     }
 

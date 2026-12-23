@@ -625,6 +625,21 @@ function buildPisteMapStyle(demSource) {
                 }
               },
               {
+                id: 'user-loc-heading',
+                type: 'symbol',
+                source: 'ski-user-loc',
+                filter: ['has', 'heading'],
+                layout: {
+                  'icon-image': 'user-heading-cone',
+                  'icon-size': 1,
+                  'icon-rotate': ['get', 'heading'],
+                  'icon-rotation-alignment': 'map',
+                  'icon-pitch-alignment': 'map',
+                  'icon-allow-overlap': true,
+                  'icon-ignore-placement': true
+                }
+              },
+              {
                 id: 'user-loc-halo',
                 type: 'circle',
                 source: 'ski-user-loc',
@@ -815,4 +830,31 @@ function registerPisteMapIcons(pisteMapInstance) {
             ctx.strokeStyle = '#18181b'; ctx.lineWidth = 1.8; ctx.beginPath();
             ctx.moveTo(28, 40.5); ctx.quadraticCurveTo(30, 43, 32, 40.8); ctx.quadraticCurveTo(34, 43, 36, 40.5); ctx.stroke();
           }), { pixelRatio: 2 });
+          // Directional GPS heading cone pointing North (0 deg) from center
+          (() => {
+            const c = document.createElement('canvas');
+            c.width = 160; c.height = 160;
+            const ctx = c.getContext('2d');
+            const cx = 80, cy = 80, rOuter = 74;
+            const g = ctx.createRadialGradient(cx, cy, 8, cx, cy, rOuter);
+            g.addColorStop(0, 'rgba(14, 165, 233, 0.58)');
+            g.addColorStop(0.55, 'rgba(56, 189, 248, 0.28)');
+            g.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, rOuter, -Math.PI / 2 - 0.54, -Math.PI / 2 + 0.54);
+            ctx.closePath();
+            ctx.fill();
+            // Subtle crisp outer edge highlight
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(-Math.PI / 2 - 0.54) * 58, cy + Math.sin(-Math.PI / 2 - 0.54) * 58);
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(-Math.PI / 2 + 0.54) * 58, cy + Math.sin(-Math.PI / 2 + 0.54) * 58);
+            ctx.stroke();
+            pisteMapInstance.addImage('user-heading-cone', ctx.getImageData(0, 0, 160, 160), { pixelRatio: 2 });
+          })();
 }
